@@ -66,7 +66,10 @@ describe("local-fork receipt-to-indexer proof", () => {
         to: `0x${"ef".repeat(20)}`,
         input: "0x12345678",
         calls: [{ to: diamond.toUpperCase(), input: `${updateVotingDelay[0]}${"00".repeat(32)}` }],
-      }, { to: diamond, input: `${failedTarget[0]}${"00".repeat(32)}`, error: "execution reverted" }],
+      }, { to: diamond, input: `${failedTarget[0]}${"00".repeat(32)}`, error: "execution reverted" }, {
+        to: diamond,
+        input: "0x123",
+      }, { to: diamond }],
     }, diamond, selectors).map(({ methodKey, callPath }) => ({ methodKey, callPath }))).toEqual([
       { methodKey: "TimelockFacet.execute", callPath: [] },
       { methodKey: "TimelockFacet.updateMinDelay", callPath: [0] },
@@ -89,6 +92,12 @@ describe("local-fork receipt-to-indexer proof", () => {
 
     expect(invocations).toHaveLength(1);
     expect(invocations[0]).toMatchObject({ methodKey: "GovernorFacet.updateVotingDelay", callPath: [0] });
+
+    const execute = [...buildWriteSelectorMap().entries()].find(([, value]) => value.methodKey === "TimelockFacet.execute")!;
+    expect(collectWriteInvocationsFromCallTrace({
+      to: diamond,
+      input: `${execute[0]}${"00".repeat(64)}`,
+    }, diamond).map(({ methodKey }) => methodKey)).toEqual(["TimelockFacet.execute"]);
   });
 
   it("normalizes projection declarations to table names", () => {
@@ -259,6 +268,10 @@ describe("local-fork receipt-to-indexer proof", () => {
     expect(mergePersistentProofReports({}, {
       "InvalidFacet.write": { evidence: [{ txHash: "not-a-transaction-hash" }] },
     })["InvalidFacet.write"].evidence).toEqual([]);
+    expect(mergePersistentProofReports({}, {})).toEqual({});
+    expect(mergePersistentProofReports({}, {
+      "EmptyEvidence.write": { evidence: [] },
+    })["EmptyEvidence.write"].evidence).toEqual([]);
 
     const invalidRows = {
       "NoEvidence.write": {},
