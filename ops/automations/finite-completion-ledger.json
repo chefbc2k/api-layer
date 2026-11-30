@@ -2400,6 +2400,29 @@
             "red team",
             "indexer assurance"
           ]
+        },
+        {
+          "sourceCommit": "15b7841de1efd2fad983f69e6d8d40f73d1a6fcc",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/46347618756",
+          "artifact": "coverage/coverage-summary.json (workflow artifact api-quality-4bebc7edbdba02c3f189ea830aa82ca5f44c4ab9)",
+          "artifactSha256": "6953e3c52d7eccb781de6d54dc7cca9cb228e06e5c41f1c7f9f32daea88ac0b3",
+          "checks": [
+            "dependency audit",
+            "pinned-selector codegen",
+            "TypeScript",
+            "Vercel entrypoint types",
+            "lint",
+            "build",
+            "disposable PostgreSQL and native USDC fork",
+            "regression",
+            "coverage",
+            "API surface",
+            "actor boundaries",
+            "red team",
+            "indexer assurance",
+            "preserve measured evidence"
+          ],
+          "result": "PR-head API quality workflow passed on 15b7841de1efd2fad983f69e6d8d40f73d1a6fcc; all configured checks passed, including regression, coverage, actor boundaries, red team, and indexer assurance. API-05 remains at 190/260 exact-method acceptance; CI adds no method proof credit."
         }
       ],
       "deliveredCommit": null,
@@ -3754,8 +3777,44 @@
     "Hosted coverage artifact SHA-256: f1292476cd3b41b2e9be7cbc012b0a6eefc5b4c450a9d179152ca4476987e74e."
   ],
   "resultLimitation": "API-08 remains open pending exact 100% whole-repository coverage and actual backend privacy/release acceptance."
-}
-],
+},
+        {
+          "sourceCommit": "15b7841de1efd2fad983f69e6d8d40f73d1a6fcc",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/46347618756",
+          "artifact": "coverage/coverage-summary.json (workflow artifact api-quality-4bebc7edbdba02c3f189ea830aa82ca5f44c4ab9)",
+          "artifactSha256": "6953e3c52d7eccb781de6d54dc7cca9cb228e06e5c41f1c7f9f32daea88ac0b3",
+          "checks": [
+            "dependency audit",
+            "pinned-selector codegen",
+            "TypeScript",
+            "Vercel entrypoint types",
+            "lint",
+            "build",
+            "disposable PostgreSQL and native USDC fork",
+            "regression",
+            "coverage",
+            "API surface",
+            "actor boundaries",
+            "red team",
+            "indexer assurance",
+            "preserve measured evidence"
+          ],
+          "coveragePercent": {
+            "lines": 99.92,
+            "statements": 99.93,
+            "branches": 99.45,
+            "functions": 99.93
+          },
+          "coveredTotals": {
+            "lines": "6876/6881",
+            "statements": "7357/7362",
+            "branches": "6348/6383",
+            "functions": "1643/1644"
+          },
+          "result": "PR-head API quality workflow passed. Whole-repository coverage is 99.92% lines, 99.93% statements, 99.45% branches, and 99.93% functions. The artifact records 6876/6881 lines, 7357/7362 statements, 6348/6383 branches, and 1643/1644 functions covered.",
+          "resultLimitation": "API-08 remains open: whole-repository coverage is below the frozen 100% requirement and backend privacy/release acceptance is not verified."
+        }
+      ],
       "deliveredCommit": null,
       "blocker": null
     },
