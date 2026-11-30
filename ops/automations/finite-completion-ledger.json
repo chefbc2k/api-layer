@@ -1316,6 +1316,31 @@
             "functions": 96.15,
             "lines": 93.62
           }
+        },
+        {
+          "sourceCommit": "544f354040d2b31e34925cbc76527c2d754dfc80",
+          "url": "https://github.com/chefbc2k/api-layer/commit/544f354040d2b31e34925cbc76527c2d754dfc80",
+          "artifact": "coverage/coverage-summary.json",
+          "result": "Canonical coverage now starts a disposable local PostgreSQL instance when no test database is configured, applies the repository bootstrap and migrations, and runs PostgreSQL-backed integration suites inside coverage shards. The exact-source run passed, but whole-repository coverage remains below the frozen 100% release requirement; API-08 stays open.",
+          "coveragePercent": {
+            "statements": 96.37,
+            "branches": 94.73,
+            "functions": 97.56,
+            "lines": 97.02
+          },
+          "coverageCounts": {
+            "statements": "7064/7330",
+            "branches": "6006/6340",
+            "functions": "1600/1640",
+            "lines": "6648/6852"
+          },
+          "checks": [
+            "pnpm run test:coverage passed with disposable PostgreSQL; funding reconciliation 29 tests, funding persistence 21 tests, purchase 3 tests, settlement 5 tests, indexer PostgreSQL 6 tests, and transaction-store PostgreSQL 4 tests ran in the measured report.",
+            "Separate pnpm run test:indexer:postgres passed 71 tests with one explicitly gated fork test skipped.",
+            "pnpm test passed 2812 tests with 114 environment-gated skips; pnpm run test:actor-negative-paths passed 1034 tests; pnpm run test:redteam passed 290 tests; pnpm run test:indexer:assurance passed 272 tests.",
+            "Pinned pnpm run build, pnpm exec tsc -b, pnpm run typecheck:vercel, pnpm run lint, and critical-level pnpm audit passed; audit reported zero critical vulnerabilities."
+          ],
+          "resultLimitation": "The 100% whole-repository coverage criterion is still unmet, so this evidence does not accept API-08."
         }
       ],
       "deliveredCommit": null,
@@ -2719,6 +2744,17 @@
           "checks": [
             "pnpm exec vitest run scripts/vercel-entrypoint.test.ts --maxWorkers 1: 1 passed",
             "pnpm run typecheck:vercel: passed"
+          ]
+        },
+        {
+          "sourceCommit": "544f354040d2b31e34925cbc76527c2d754dfc80",
+          "url": "https://github.com/chefbc2k/api-layer/commit/544f354040d2b31e34925cbc76527c2d754dfc80",
+          "artifact": "coverage/coverage-summary.json",
+          "result": "Added canonical measured execution of the PostgreSQL funding/indexer integration suites instead of silently skipping them when no external database URL is configured. This materially improves measured release evidence, but uncovered behavior remains in funding, API workflow, indexer, and release-proof code; the frozen interval-wide test-gap review remains incomplete.",
+          "checks": [
+            "The durable funding reconciliation integration suite ran 29 tests in canonical coverage and passed.",
+            "Current whole-repository coverage is 96.37% statements, 94.73% branches, 97.56% functions, and 97.02% lines.",
+            "API-08 and TEST-01 remain open; no coverage counters or acceptance criteria were normalized or waived."
           ]
         }
       ],
