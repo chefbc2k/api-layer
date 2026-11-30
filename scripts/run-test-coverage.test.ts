@@ -10,9 +10,19 @@ import {
   normalizeMergedCoverageArtifacts,
   resetCoverageDir,
   runCoverage,
+  startDisposableCoverageDatabase,
 } from "./run-test-coverage.js";
 
 describe("run-test-coverage helpers", () => {
+  it("starts and closes an isolated PostgreSQL instance for integration coverage", async () => {
+    const database = await startDisposableCoverageDatabase();
+    try {
+      expect(database.url).toMatch(/^postgresql:\/\/postgres@127\.0\.0\.1:\d+\/postgres$/);
+    } finally {
+      await database.close();
+    }
+  }, 20_000);
+
   it("forces live contract integration off during coverage runs", () => {
     expect(buildCoverageEnv({
       API_LAYER_RUN_CONTRACT_INTEGRATION: "1",
@@ -151,7 +161,7 @@ describe("run-test-coverage helpers", () => {
     });
 
     const runPromise = runCoverage({
-      env: { NODE_OPTIONS: "--inspect" },
+      env: { NODE_OPTIONS: "--inspect", API_LAYER_COVERAGE_SKIP_POSTGRES: "true" },
       mkdirFn: vi.fn().mockResolvedValue(undefined) as any,
       processExit: processExit as any,
       readFileFn,
@@ -175,6 +185,7 @@ describe("run-test-coverage helpers", () => {
       expect.objectContaining({
         stdio: "inherit",
         env: {
+          API_LAYER_COVERAGE_SKIP_POSTGRES: "true",
           API_LAYER_RUN_CONTRACT_INTEGRATION: "0",
           NODE_OPTIONS: expect.stringMatching(/--require .*scripts\/coverage-fs-patch\.cjs --inspect$/),
         },
@@ -248,7 +259,7 @@ describe("run-test-coverage helpers", () => {
     });
 
     await expect(runCoverage({
-      env: { NODE_OPTIONS: "--inspect" },
+      env: { NODE_OPTIONS: "--inspect", API_LAYER_COVERAGE_SKIP_POSTGRES: "true" },
       mkdirFn: vi.fn().mockResolvedValue(undefined) as any,
       processExit: processExit as any,
       readFileFn,
