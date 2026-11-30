@@ -1321,7 +1321,7 @@
           "sourceCommit": "544f354040d2b31e34925cbc76527c2d754dfc80",
           "url": "https://github.com/chefbc2k/api-layer/commit/544f354040d2b31e34925cbc76527c2d754dfc80",
           "artifact": "coverage/coverage-summary.json",
-          "result": "Canonical coverage now starts a disposable local PostgreSQL instance when no test database is configured, applies the repository bootstrap and migrations, and runs PostgreSQL-backed integration suites inside coverage shards. The exact-source run passed, but whole-repository coverage remains below the frozen 100% release requirement; API-08 stays open.",
+          "result": "Canonical coverage now starts a disposable local PostgreSQL instance when no test database is configured, applies the repository bootstrap and migrations, and runs PostgreSQL-backed integration suites inside coverage shards. The exact-source run passed, but whole-repository coverage remains below the frozen 100% release requirement; API-08 stays open. Hosted API quality CI also passed on the exact PR head; this does not change the outstanding 100% coverage criterion.",
           "coveragePercent": {
             "statements": 96.37,
             "branches": 94.73,
@@ -1338,9 +1338,13 @@
             "pnpm run test:coverage passed with disposable PostgreSQL; funding reconciliation 29 tests, funding persistence 21 tests, purchase 3 tests, settlement 5 tests, indexer PostgreSQL 6 tests, and transaction-store PostgreSQL 4 tests ran in the measured report.",
             "Separate pnpm run test:indexer:postgres passed 71 tests with one explicitly gated fork test skipped.",
             "pnpm test passed 2812 tests with 114 environment-gated skips; pnpm run test:actor-negative-paths passed 1034 tests; pnpm run test:redteam passed 290 tests; pnpm run test:indexer:assurance passed 272 tests.",
-            "Pinned pnpm run build, pnpm exec tsc -b, pnpm run typecheck:vercel, pnpm run lint, and critical-level pnpm audit passed; audit reported zero critical vulnerabilities."
+            "Pinned pnpm run build, pnpm exec tsc -b, pnpm run typecheck:vercel, pnpm run lint, and critical-level pnpm audit passed; audit reported zero critical vulnerabilities.",
+            "GitHub API quality workflow 46527140349 passed on PR #16 head 91e01f0eee0ed1f87be241731112c90258ba4df5: critical dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence upload."
           ],
-          "resultLimitation": "The 100% whole-repository coverage criterion is still unmet, so this evidence does not accept API-08."
+          "resultLimitation": "The 100% whole-repository coverage criterion is still unmet, so this evidence does not accept API-08.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46527140349",
+          "ciRunId": 46527140349,
+          "ciCommit": "91e01f0eee0ed1f87be241731112c90258ba4df5"
         }
       ],
       "deliveredCommit": null,
@@ -2754,8 +2758,12 @@
           "checks": [
             "The durable funding reconciliation integration suite ran 29 tests in canonical coverage and passed.",
             "Current whole-repository coverage is 96.37% statements, 94.73% branches, 97.56% functions, and 97.02% lines.",
-            "API-08 and TEST-01 remain open; no coverage counters or acceptance criteria were normalized or waived."
-          ]
+            "API-08 and TEST-01 remain open; no coverage counters or acceptance criteria were normalized or waived.",
+            "GitHub API quality workflow 46527140349 passed on PR #16 head 91e01f0eee0ed1f87be241731112c90258ba4df5: critical dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence upload."
+          ],
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46527140349",
+          "ciRunId": 46527140349,
+          "ciCommit": "91e01f0eee0ed1f87be241731112c90258ba4df5"
         }
       ],
       "deliveredCommit": null,
@@ -4810,7 +4818,7 @@
           },
           {
             "identifier": "OPS-29",
-            "title": "Wave 1 \u2013 Low-risk cron batch (draft)",
+            "title": "Wave 1 – Low-risk cron batch (draft)",
             "status": "blocked"
           }
         ]
