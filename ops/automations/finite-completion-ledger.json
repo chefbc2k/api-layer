@@ -2378,6 +2378,28 @@
             "The cumulative indexer artifact now lists 191 keys; AccessControlFacet.emergencyForceAdd remains excluded from API-05 acceptance because its canonical state enumeration disagreement is unresolved."
           ],
           "resultLimitation": "API-05 remains in_progress at 190/260. Sixty-eight ordinary exact-method proofs and two reviewed contract-only exceptions remain; hosted/default delivery and the other API release requirements are still open."
+        },
+        {
+          "sourceCommit": "dbc3a3c3368ef5fe01dd2856562e889e2498953d",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/45989434579",
+          "artifact": "output/api05-timelock-nested-proof-2026-11-27.json",
+          "artifactSha256": "90d2736649105f0f37d456c4543284d4ccd97c7644aa574ccb7b1070491cd6e8",
+          "result": "Exact-head API quality workflow passed on the release branch head containing the nested TimelockFacet.updateMinDelay receipt proof. This validates the released code and proof artifacts; it adds no method acceptance beyond 190/260.",
+          "checks": [
+            "dependency audit",
+            "pinned-selector codegen",
+            "TypeScript",
+            "Vercel entrypoint types",
+            "lint",
+            "build",
+            "disposable PostgreSQL and native USDC fork",
+            "regression",
+            "coverage",
+            "API surface",
+            "actor boundaries",
+            "red team",
+            "indexer assurance"
+          ]
         }
       ],
       "deliveredCommit": null,
