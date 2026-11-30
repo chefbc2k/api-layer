@@ -15,6 +15,7 @@ import {
   reportClassification,
   resolvePromotionEnvPath,
   runPromotion,
+  runPromotionCli,
   runCommand,
   safeBigInt,
   scenarioGate,
@@ -40,6 +41,47 @@ function readyEnv(): NodeJS.ProcessEnv {
 }
 
 describe("Base Sepolia promotion readiness", () => {
+  it("writes a blocked report when the runner has no environment file", async () => {
+    const isolatedCwd = mkdtempSync(path.join(tmpdir(), "base-sepolia-promotion-defaults-"));
+    const originalExitCode = process.exitCode;
+    const outputPath = path.join(isolatedCwd, "promotion.json");
+    const envPath = path.join(isolatedCwd, "missing.env");
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+
+    try {
+      await runPromotionCli(() => runPromotion({envPath, outputPath}));
+
+      const report = JSON.parse(readFileSync(outputPath, "utf8"));
+      expect(report).toMatchObject({
+        readiness: { status: "blocked" },
+        liveTarget: { checked: false },
+        scenarios: [],
+        finalClassification: "blocked by setup/state",
+      });
+      expect(error).toHaveBeenCalledOnce();
+      expect(process.exitCode).toBe(2);
+    } finally {
+      process.exitCode = originalExitCode;
+      error.mockRestore();
+      rmSync(isolatedCwd, { recursive: true, force: true });
+    }
+  });
+
+  it("routes runner failures through the CLI error handler", async () => {
+    const failure = new Error("promotion runner failed");
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const exit = vi.spyOn(process, "exit").mockImplementation((() => undefined) as never);
+
+    try {
+      await runPromotionCli(async () => { throw failure; });
+      expect(error).toHaveBeenCalledWith(failure);
+      expect(exit).toHaveBeenCalledWith(1);
+    } finally {
+      error.mockRestore();
+      exit.mockRestore();
+    }
+  });
+
   it("supports an explicit env path for isolated automation worktrees", () => {
     expect(resolvePromotionEnvPath({ API_LAYER_BASE_SEPOLIA_ENV_PATH: "../api-layer/.env" })).toBe(
       path.resolve("../api-layer/.env"),

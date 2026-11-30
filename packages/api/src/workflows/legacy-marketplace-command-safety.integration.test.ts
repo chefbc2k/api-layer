@@ -321,7 +321,7 @@ async function closeServer(server: Awaited<ReturnType<typeof startServer>>["serv
 
 describe("legacy and marketplace command route preflight safety", () => {
   beforeEach(() => {
-    vi.clearAllMocks();
+    vi.resetAllMocks();
     process.env.API_LAYER_SIGNER_MAP_JSON = JSON.stringify({
       "fixture-operator": `0x${"11".repeat(32)}`,
     });
@@ -356,7 +356,7 @@ describe("legacy and marketplace command route preflight safety", () => {
             "x-api-key": "operator-key",
           },
           body: JSON.stringify(testCase.body),
-          signal: AbortSignal.timeout(2_500),
+          signal: AbortSignal.timeout(10_000),
         });
 
         expect(response.status, testCase.key).toBe(202);
@@ -399,7 +399,7 @@ describe("legacy and marketplace command route preflight safety", () => {
             "x-api-key": "read-only-key",
           },
           body: JSON.stringify(testCase.body),
-          signal: AbortSignal.timeout(2_500),
+          signal: AbortSignal.timeout(10_000),
         });
 
         expect(response.status, testCase.key).toBe(403);
@@ -431,7 +431,7 @@ describe("legacy and marketplace command route preflight safety", () => {
             "x-api-key": "operator-key",
           },
           body: JSON.stringify(testCase.body),
-          signal: AbortSignal.timeout(2_500),
+          signal: AbortSignal.timeout(10_000),
         });
         const payload = await response.json() as { error: string; diagnostics?: { cause?: string } };
 

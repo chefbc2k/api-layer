@@ -589,9 +589,15 @@ export async function runPromotion(options: {
 
 const isMainModule = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
-if (isMainModule) {
-  runPromotion().catch((error) => {
+export async function runPromotionCli(run: () => Promise<void> = () => runPromotion()): Promise<void> {
+  try {
+    await run();
+  } catch (error) {
     console.error(error);
     process.exit(1);
-  });
+  }
+}
+
+if (isMainModule) {
+  void runPromotionCli();
 }
