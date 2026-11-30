@@ -317,6 +317,8 @@ describe("red-team replay, value, ordering, and signer oracles", () => {
     expect(buildWireMutations({ type: "address[1][]" }).map((mutation) => mutation.name)).toContain("nested-non-array");
 
     expect(redTeamHarnessInternals.canonicalize({ z: 1n, a: [2n, null] })).toEqual({ a: ["2", null], z: "1" });
+    expect(redTeamHarnessInternals.canonicalize(false)).toBe(false);
+    expect(redTeamHarnessInternals.canonicalize("canonical scalar")).toBe("canonical scalar");
     expect(redTeamHarnessInternals.integerBounds("uint8")).toEqual({ minimum: 0n, maximum: 255n });
     expect(redTeamHarnessInternals.integerBounds("int")).toEqual({
       minimum: -(1n << 255n),

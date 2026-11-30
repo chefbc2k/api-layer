@@ -224,13 +224,13 @@ function readJson<T>(filePath: string): T {
   return JSON.parse(readFileSync(filePath, "utf8")) as T;
 }
 
-function writeOutput(output: PromotionOutput): void {
-  writeFileSync(OUTPUT_PATH, `${JSON.stringify(output, null, 2)}\n`, "utf8");
+function writeOutput(output: PromotionOutput, outputPath = OUTPUT_PATH): void {
+  writeFileSync(outputPath, `${JSON.stringify(output, null, 2)}\n`, "utf8");
 }
 
-async function runCommand(command: string, args: string[], env: NodeJS.ProcessEnv): Promise<number> {
+export async function runCommand(command: string, args: string[], env: NodeJS.ProcessEnv, spawnProcess: typeof spawn = spawn): Promise<number> {
   return new Promise((resolve, reject) => {
-    const child = spawn(command, args, {
+    const child = spawnProcess(command, args, {
       cwd: process.cwd(),
       env,
       stdio: "inherit",
@@ -252,7 +252,7 @@ function uniqueValues<T>(values: T[]): T[] {
   });
 }
 
-function safeBigInt(value: unknown): bigint {
+export function safeBigInt(value: unknown): bigint {
   try {
     return BigInt(typeof value === "string" || typeof value === "number" || typeof value === "bigint" ? value : 0);
   } catch {
@@ -319,7 +319,7 @@ export function collectPromotionEvidence(values: unknown[]): PromotionEvidence {
   };
 }
 
-function reportClassification(report: unknown): DomainClassification {
+export function reportClassification(report: unknown): DomainClassification {
   if (!report || typeof report !== "object") {
     return "deeper issue remains";
   }
@@ -335,7 +335,7 @@ function reportClassification(report: unknown): DomainClassification {
   return "deeper issue remains";
 }
 
-function scenarioGate(fixture: SetupFixture, id: ScenarioResult["id"]): { ready: boolean; reason: string } {
+export function scenarioGate(fixture: SetupFixture, id: ScenarioResult["id"]): { ready: boolean; reason: string } {
   if (id === "governance") {
     return fixture.governance?.status === "ready"
       ? { ready: true, reason: "governance proposer role and voting power are ready" }
@@ -353,7 +353,7 @@ function scenarioGate(fixture: SetupFixture, id: ScenarioResult["id"]): { ready:
     : { ready: false, reason: listing?.reason ?? "marketplace fixture, buyer funds, or allowance is incomplete" };
 }
 
-function baseOutput(env: NodeJS.ProcessEnv, readiness: PromotionReadiness): PromotionOutput {
+export function baseOutput(env: NodeJS.ProcessEnv, readiness: PromotionReadiness): PromotionOutput {
   const diamondAddress = env.DIAMOND_ADDRESS ?? env.API_LAYER_DIAMOND_ADDRESS;
   return {
     generatedAt: new Date().toISOString(),
@@ -388,15 +388,65 @@ function baseOutput(env: NodeJS.ProcessEnv, readiness: PromotionReadiness): Prom
   };
 }
 
-async function main(): Promise<void> {
-  const envPath = resolvePromotionEnvPath();
+export async function inspectPromotionLiveTarget(
+  provider: {
+    getNetwork(): Promise<{ chainId: number | bigint }>;
+    getCode(address: string): Promise<string>;
+    destroy(): Promise<void>;
+  },
+  diamondAddress: string,
+): Promise<PromotionOutput["liveTarget"] & { ready: boolean }> {
+  try {
+    const [network, code] = await Promise.all([provider.getNetwork(), provider.getCode(diamondAddress)]);
+    const chainId = Number(network.chainId);
+    const diamondCodePresent = code !== "0x";
+    return {
+      checked: true,
+      chainId,
+      diamondCodePresent,
+      error: null,
+      ready: chainId === BASE_SEPOLIA_CHAIN_ID && diamondCodePresent,
+    };
+  } catch (error) {
+    return {
+      checked: true,
+      chainId: null,
+      diamondCodePresent: null,
+      error: error instanceof Error ? error.message : String(error),
+      ready: false,
+    };
+  } finally {
+    await provider.destroy();
+  }
+}
+
+export async function runPromotion(options: {
+  envPath?: string;
+  outputPath?: string;
+  argv?: string[];
+  fixturePath?: string;
+  marketplaceOutputPath?: string;
+  governanceOutputPath?: string;
+  runCommand?: typeof runCommand;
+  providerFactory?: (rpcUrl: string) => {
+    getNetwork(): Promise<{ chainId: number | bigint }>;
+    getCode(address: string): Promise<string>;
+    destroy(): Promise<void>;
+  };
+} = {}): Promise<void> {
+  const envPath = options.envPath ?? resolvePromotionEnvPath();
+  const fixturePath = options.fixturePath ?? FIXTURE_PATH;
+  const marketplaceOutputPath = options.marketplaceOutputPath ?? MARKETPLACE_OUTPUT_PATH;
+  const governanceOutputPath = options.governanceOutputPath ?? GOVERNANCE_OUTPUT_PATH;
+  const executeCommand = options.runCommand ?? runCommand;
+  const persistOutput = (output: PromotionOutput) => writeOutput(output, options.outputPath);
   const envFilePresent = existsSync(envPath);
   const fileEnv = envFilePresent ? parse(readFileSync(envPath, "utf8")) : {};
   const readiness = assessPromotionReadiness(fileEnv, envFilePresent);
   const output = baseOutput(fileEnv, readiness);
 
   if (readiness.status !== "ready") {
-    writeOutput(output);
+    persistOutput(output);
     console.error(JSON.stringify(output, null, 2));
     process.exitCode = 2;
     return;
@@ -404,61 +454,58 @@ async function main(): Promise<void> {
 
   const rpcUrl = fileEnv.RPC_URL ?? fileEnv.CBDP_RPC_URL!;
   const diamondAddress = fileEnv.DIAMOND_ADDRESS ?? fileEnv.API_LAYER_DIAMOND_ADDRESS!;
-  const provider = new JsonRpcProvider(rpcUrl, BASE_SEPOLIA_CHAIN_ID, { staticNetwork: true });
-  try {
-    const [network, code] = await Promise.all([provider.getNetwork(), provider.getCode(diamondAddress)]);
-    output.liveTarget = {
-      checked: true,
-      chainId: Number(network.chainId),
-      diamondCodePresent: code !== "0x",
-      error: null,
-    };
-    if (Number(network.chainId) !== BASE_SEPOLIA_CHAIN_ID || code === "0x") {
-      output.readiness.status = "blocked";
-      output.readiness.blockers.push("live-target: RPC chain or deployed diamond code does not match Base Sepolia readiness");
-      output.finalClassification = "blocked by setup/state";
-      writeOutput(output);
-      process.exitCode = 2;
-      return;
-    }
-  } catch (error) {
-    output.liveTarget = {
-      checked: true,
-      chainId: null,
-      diamondCodePresent: null,
-      error: error instanceof Error ? error.message : String(error),
-    };
+  const provider = options.providerFactory
+    ? options.providerFactory(rpcUrl)
+    : new JsonRpcProvider(rpcUrl, BASE_SEPOLIA_CHAIN_ID, { staticNetwork: true });
+  const liveTarget = await inspectPromotionLiveTarget(provider, diamondAddress);
+  output.liveTarget = {
+    checked: liveTarget.checked,
+    chainId: liveTarget.chainId,
+    diamondCodePresent: liveTarget.diamondCodePresent,
+    error: liveTarget.error,
+  };
+  if (!liveTarget.ready) {
+    const reason = liveTarget.error ?? "RPC chain or deployed diamond code does not match Base Sepolia readiness";
     output.readiness.status = "blocked";
-    output.readiness.blockers.push(`live-target: ${output.liveTarget.error}`);
+    output.readiness.blockers.push(`live-target: ${reason}`);
     output.finalClassification = "blocked by setup/state";
-    writeOutput(output);
+    persistOutput(output);
     process.exitCode = 2;
     return;
-  } finally {
-    await provider.destroy();
   }
 
-  if (process.argv.includes("--preflight")) {
+  if ((options.argv ?? process.argv).includes("--preflight")) {
     output.finalClassification = "semantically clarified but not fully proven";
-    writeOutput(output);
+    persistOutput(output);
     console.log(JSON.stringify(output, null, 2));
     return;
   }
 
   const childEnv = { ...process.env, ...fileEnv };
-  const fixtureMtimeBefore = existsSync(FIXTURE_PATH) ? statSync(FIXTURE_PATH).mtimeMs : 0;
-  const setupExit = await runCommand("pnpm", ["run", "setup:base-sepolia"], childEnv);
-  const fixtureWasRefreshed = existsSync(FIXTURE_PATH) && statSync(FIXTURE_PATH).mtimeMs > fixtureMtimeBefore;
+  const fixtureMtimeBefore = existsSync(fixturePath) ? statSync(fixturePath).mtimeMs : 0;
+  const setupExit = await executeCommand("pnpm", ["run", "setup:base-sepolia"], childEnv);
+  const fixtureWasRefreshed = existsSync(fixturePath) && statSync(fixturePath).mtimeMs > fixtureMtimeBefore;
   if (setupExit !== 0 || !fixtureWasRefreshed) {
     output.readiness.status = "blocked";
     output.readiness.blockers.push(`setup:base-sepolia exited ${setupExit} or did not refresh its fixture artifact`);
     output.finalClassification = "blocked by setup/state";
-    writeOutput(output);
+    persistOutput(output);
     process.exitCode = 2;
     return;
   }
 
-  const fixture = readJson<SetupFixture>(FIXTURE_PATH);
+  let fixture: SetupFixture;
+  try {
+    fixture = readJson<SetupFixture>(fixturePath);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    output.readiness.status = "blocked";
+    output.readiness.blockers.push(`setup fixture could not be read: ${reason}`);
+    output.finalClassification = "blocked by setup/state";
+    persistOutput(output);
+    process.exitCode = 2;
+    return;
+  }
   output.setup = fixture;
   const runtimeRpcUrl = fixture.network?.runtimeRpcUrl;
   if (
@@ -473,7 +520,7 @@ async function main(): Promise<void> {
     output.readiness.blockers.push("setup artifact did not prove a direct, ready Base Sepolia runtime");
     output.finalClassification = "blocked by setup/state";
     output.evidence = collectPromotionEvidence([fixture]);
-    writeOutput(output);
+    persistOutput(output);
     process.exitCode = 2;
     return;
   }
@@ -488,13 +535,13 @@ async function main(): Promise<void> {
       id: "marketplace-purchase",
       command: "pnpm run verify:marketplace:purchase:base-sepolia",
       args: ["run", "verify:marketplace:purchase:base-sepolia"],
-      outputPath: MARKETPLACE_OUTPUT_PATH,
+      outputPath: marketplaceOutputPath,
     },
     {
       id: "governance",
       command: "pnpm run verify:governance:base-sepolia",
       args: ["run", "verify:governance:base-sepolia"],
-      outputPath: GOVERNANCE_OUTPUT_PATH,
+      outputPath: governanceOutputPath,
     },
   ];
 
@@ -513,7 +560,7 @@ async function main(): Promise<void> {
     }
 
     const reportMtimeBefore = existsSync(scenario.outputPath) ? statSync(scenario.outputPath).mtimeMs : 0;
-    const exitCode = await runCommand("pnpm", scenario.args, childEnv);
+    const exitCode = await executeCommand("pnpm", scenario.args, childEnv);
     const reportWasRefreshed = existsSync(scenario.outputPath) && statSync(scenario.outputPath).mtimeMs > reportMtimeBefore;
     const report = reportWasRefreshed ? readJson<unknown>(scenario.outputPath) : null;
     const classification = reportClassification(report);
@@ -533,7 +580,7 @@ async function main(): Promise<void> {
     : output.scenarios.some((scenario) => scenario.finalClassification === "deeper issue remains")
       ? "deeper issue remains"
       : "blocked by setup/state";
-  writeOutput(output);
+  persistOutput(output);
   console.log(JSON.stringify(output, null, 2));
   if (output.finalClassification !== "proven working") {
     process.exitCode = 2;
@@ -542,9 +589,15 @@ async function main(): Promise<void> {
 
 const isMainModule = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
-if (isMainModule) {
-  main().catch((error) => {
+export async function runPromotionCli(run: () => Promise<void> = () => runPromotion()): Promise<void> {
+  try {
+    await run();
+  } catch (error) {
     console.error(error);
     process.exit(1);
-  });
+  }
+}
+
+if (isMainModule) {
+  void runPromotionCli();
 }

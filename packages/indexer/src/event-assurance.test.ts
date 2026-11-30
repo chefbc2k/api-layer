@@ -494,9 +494,9 @@ describe("generated event-to-indexer assurance", () => {
       }
     }
 
-    expect(expectationCount).toBe(276);
-    expect(declaredProjectionCount).toBe(151);
-    expect(projectedEventTargetCount).toBe(189);
-    expect(noEventWriteCount).toBe(33);
+    expect(expectationCount).toBe(268);
+    expect(declaredProjectionCount).toBe(150);
+    expect(projectedEventTargetCount).toBe(187);
+    expect(noEventWriteCount).toBe(39);
   });
 });

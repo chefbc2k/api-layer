@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedAt": "2026-11-24",
+  "reviewedAt": "2026-11-25",
   "methods": {
     "AccessControlFacet.configureRole": {
       "abiSignature": "configureRole(bytes32,(uint256,uint256,uint256,uint256,uint256,bytes32,bool,bool,bool,bool))",
@@ -70,17 +70,13 @@
       "abiSignature": "emergencyForceAdd(bytes32,address)",
       "requiredActor": {
         "kind": "role",
-        "roles": [
-          "ADMIN_ROLE_FOR_TARGET_ROLE",
-          "TIMELOCK_ROLE",
-          "FOUNDER_ROLE"
-        ],
-        "description": "The signer must hold the applicable ADMIN_ROLE_FOR_TARGET_ROLE or TIMELOCK_ROLE or FOUNDER_ROLE privilege for AccessControlFacet."
+        "roles": ["EMERGENCY_ADMIN_ROLE"],
+        "description": "The signer must hold EMERGENCY_ADMIN_ROLE for AccessControlFacet."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable ADMIN_ROLE_FOR_TARGET_ROLE or TIMELOCK_ROLE or FOUNDER_ROLE privilege for AccessControlFacet."
+          "description": "The signer must hold EMERGENCY_ADMIN_ROLE for AccessControlFacet."
         },
         {
           "kind": "argument",
@@ -102,12 +98,9 @@
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
       },
       "emittedEvents": {
-        "mode": "all",
-        "events": [
-          "AccessControlFacet.RoleGranted",
-          "AccessControlFacet.SecurityAction"
-        ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
+        "mode": "none",
+        "events": [],
+        "rationale": "The deployed emergencyForceAdd transition updates role membership without emitting RoleGranted or SecurityAction; verify its successful receipt and canonical hasRole readback."
       },
       "balanceEffects": {
         "mode": "none",
@@ -128,13 +121,10 @@
         "rationale": "This write can irreversibly upgrade, mint, transfer control, withdraw emergency funds, or change global emergency posture; automated proofs must stay on an isolated fork."
       },
       "indexerExpectations": {
-        "mode": "raw-event-only",
-        "events": [
-          "AccessControlFacet.RoleGranted",
-          "AccessControlFacet.SecurityAction"
-        ],
+        "mode": "none",
+        "events": [],
         "projections": [],
-        "assertion": "The raw log is decoded, deduplicated by chain/log identity, and remains replay-safe."
+        "assertion": "Index the successful receipt and block journal with no event rows; canonical role membership is verified by the HTTP proof."
       }
     },
     "AccessControlFacet.executeFounderSunset": {
@@ -595,34 +585,37 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "ADMIN_ROLE_FOR_TARGET_ROLE",
-          "TIMELOCK_ROLE",
-          "FOUNDER_ROLE"
+          "FOUNDER_ROLE",
+          "TIMELOCK_ROLE"
         ],
-        "description": "The signer must hold the applicable ADMIN_ROLE_FOR_TARGET_ROLE or TIMELOCK_ROLE or FOUNDER_ROLE privilege for AccessControlFacet."
+        "description": "The caller must hold FOUNDER_ROLE before founder sunset, or TIMELOCK_ROLE after sunset; AccessControlFacet.setPaused uses _requireFounderGovernanceControl."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable ADMIN_ROLE_FOR_TARGET_ROLE or TIMELOCK_ROLE or FOUNDER_ROLE privilege for AccessControlFacet."
+          "description": "The caller must hold FOUNDER_ROLE before founder sunset, or TIMELOCK_ROLE after sunset."
+        },
+        {
+          "kind": "protocol-state",
+          "description": "The diamond itself must hold EMERGENCY_ADMIN_ROLE because setPaused calls EmergencyFacet.triggerEmergency or emergencyResume through an external self-call, making the diamond the nested call actor."
         }
       ],
       "postStateReadbacks": {
         "mode": "required",
         "checks": [
           {
-            "method": "AccessControlFacet.getQuorum",
-            "assertion": "AccessControlFacet.getQuorum reflects the receipt-confirmed AccessControlFacet.setPaused transition for the affected identifiers and actor."
+            "method": "EmergencyFacet.getEmergencyState",
+            "assertion": "EmergencyFacet.getEmergencyState is PAUSED or LOCKED_DOWN after setPaused(true), depending on automatic escalation thresholds, and NORMAL after setPaused(false)."
           }
         ],
-        "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
+        "rationale": "setPaused delegates to EmergencyFacet.triggerEmergency or emergencyResume; triggerEmergency may escalate PAUSED to LOCKED_DOWN based on the active emergency thresholds, so verify the exact emitted state and canonical readback after each receipt."
       },
       "emittedEvents": {
         "mode": "all",
         "events": [
-          "AccessControlFacet.SecurityAction"
+          "EmergencyFacet.EmergencyStateChanged"
         ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
+        "rationale": "Both pause and resume delegate to EmergencyFacet transitions that emit EmergencyStateChanged."
       },
       "balanceEffects": {
         "mode": "none",
@@ -642,12 +635,14 @@
         "rationale": "This privileged or protocol-wide mutation is destructive to shared state and is permitted only on an isolated fork by default."
       },
       "indexerExpectations": {
-        "mode": "raw-event-only",
+        "mode": "required",
         "events": [
-          "AccessControlFacet.SecurityAction"
+          "EmergencyFacet.EmergencyStateChanged"
         ],
-        "projections": [],
-        "assertion": "The raw log is decoded, deduplicated by chain/log identity, and remains replay-safe."
+        "projections": [
+          "emergency_incidents:ledger"
+        ],
+        "assertion": "EmergencyStateChanged is decoded into the emergency_incidents ledger projection and replayed without duplicate state changes."
       }
     },
     "AccessControlFacet.setRecoveryActive": {
@@ -655,16 +650,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "ADMIN_ROLE_FOR_TARGET_ROLE",
-          "TIMELOCK_ROLE",
-          "FOUNDER_ROLE"
+          "TIMELOCK_ROLE"
         ],
-        "description": "The signer must hold the applicable ADMIN_ROLE_FOR_TARGET_ROLE or TIMELOCK_ROLE or FOUNDER_ROLE privilege for AccessControlFacet."
+        "description": "The caller must hold TIMELOCK_ROLE; AccessControlFacet.setRecoveryActive is guarded by onlyRole(TIMELOCK_ROLE)."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable ADMIN_ROLE_FOR_TARGET_ROLE or TIMELOCK_ROLE or FOUNDER_ROLE privilege for AccessControlFacet."
+          "description": "The signer must hold TIMELOCK_ROLE for AccessControlFacet.setRecoveryActive."
         },
         {
           "kind": "protocol-state",
@@ -675,18 +668,16 @@
         "mode": "required",
         "checks": [
           {
-            "method": "AccessControlFacet.isRoleActive",
-            "assertion": "AccessControlFacet.isRoleActive reflects the receipt-confirmed AccessControlFacet.setRecoveryActive transition for the affected identifiers and actor."
+            "method": "AccessControlFacet.getRoleConfig",
+            "assertion": "The recoveryActive field in AccessControlFacet.getRoleConfig(role) matches the receipt-confirmed active value."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
       },
       "emittedEvents": {
-        "mode": "all",
-        "events": [
-          "AccessControlFacet.SecurityAction"
-        ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
+        "mode": "none",
+        "events": [],
+        "rationale": "The contract setter only updates roleConfigs[role].recoveryActive and emits no event."
       },
       "balanceEffects": {
         "mode": "none",
@@ -707,12 +698,10 @@
         "rationale": "This privileged or protocol-wide mutation is destructive to shared state and is permitted only on an isolated fork by default."
       },
       "indexerExpectations": {
-        "mode": "raw-event-only",
-        "events": [
-          "AccessControlFacet.SecurityAction"
-        ],
+        "mode": "none",
+        "events": [],
         "projections": [],
-        "assertion": "The raw log is decoded, deduplicated by chain/log identity, and remains replay-safe."
+        "assertion": "The successful eventless receipt is journaled without fabricating raw-event or projection rows."
       }
     },
     "AccessControlFacet.setRoleAdmin": {
@@ -864,17 +853,14 @@
     "BurnThresholdFacet.thresholdBurnTokens": {
       "abiSignature": "thresholdBurnTokens(uint256)",
       "requiredActor": {
-        "kind": "role",
-        "roles": [
-          "GOVERNANCE_ROLE",
-          "BURNER_ROLE"
-        ],
-        "description": "The signer must hold the applicable GOVERNANCE_ROLE or BURNER_ROLE privilege for BurnThresholdFacet."
+        "kind": "permissionless",
+        "roles": [],
+        "description": "Any caller may burn tokens from their own balance, subject to the configured maximum burn threshold."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable GOVERNANCE_ROLE or BURNER_ROLE privilege for BurnThresholdFacet."
+          "description": "The caller burns only from their own token balance; no role is required."
         },
         {
           "kind": "argument",
@@ -893,19 +879,23 @@
         "mode": "required",
         "checks": [
           {
-            "method": "BurnThresholdFacet.thresholdGetBurnLimit",
-            "assertion": "BurnThresholdFacet.thresholdGetBurnLimit reflects the receipt-confirmed BurnThresholdFacet.thresholdBurnTokens transition for the affected identifiers and actor."
+            "method": "TokenSupplyFacet.tokenBalanceOf",
+            "assertion": "TokenSupplyFacet.tokenBalanceOf(caller) decreases by the receipt-confirmed BurnThresholdFacet.thresholdBurnTokens amount."
+          },
+          {
+            "method": "TokenSupplyFacet.totalSupply",
+            "assertion": "TokenSupplyFacet.totalSupply decreases by the receipt-confirmed BurnThresholdFacet.thresholdBurnTokens amount."
           }
         ],
-        "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
+        "rationale": "Verify the token and allowance balances affected by the burn against the successful receipt."
       },
       "emittedEvents": {
-        "mode": "one-of",
+        "mode": "all",
         "events": [
-          "BurnThresholdFacet.BurnThresholdUpdated",
-          "BurnThresholdFacet.ThresholdBurn"
+          "BurnThresholdFacet.ThresholdBurn",
+          "TokenSupplyFacet.Transfer"
         ],
-        "rationale": "The successful path must emit the applicable canonical event variant."
+        "rationale": "A successful threshold burn emits its threshold event and the ERC-20 burn Transfer."
       },
       "balanceEffects": {
         "mode": "tracked",
@@ -914,21 +904,20 @@
             "asset": "erc20",
             "direction": "burn",
             "accounts": [
-              "caller",
-              "affected owner or beneficiary",
-              "protocol custody/treasury when applicable"
+              "caller token balance",
+              "total supply"
             ],
-            "assertion": "Pre/post balances and allowances reconcile exactly with receipt amounts, fees, burns, mints, custody, and protocol-accounting deltas; failed or replayed calls move no value."
+            "assertion": "Caller token balance and total supply each decrease by exactly the successful receipt amount."
           }
         ],
-        "rationale": "This method can change ownership, custody, allowance, entitlement, supply, or a withdrawable balance."
+        "rationale": "This method burns tokens from the caller and reduces total supply."
       },
       "replayConstraints": {
-        "mode": "state-transition",
+        "mode": "repeatable",
         "keyFields": [
           "amount"
         ],
-        "assertion": "A second submission must observe the advanced lifecycle state and cannot repeat one-time ownership, value, or entitlement effects."
+        "assertion": "Each accepted invocation is a distinct burn; repeating the request burns again only if the remaining balance, allowance, and configured threshold still permit it."
       },
       "liveNetworkSafety": {
         "classification": "fork-only",
@@ -938,27 +927,24 @@
       "indexerExpectations": {
         "mode": "raw-event-only",
         "events": [
-          "BurnThresholdFacet.BurnThresholdUpdated",
-          "BurnThresholdFacet.ThresholdBurn"
+          "BurnThresholdFacet.ThresholdBurn",
+          "TokenSupplyFacet.Transfer"
         ],
         "projections": [],
-        "assertion": "The raw log is decoded, deduplicated by chain/log identity, and remains replay-safe."
+        "assertion": "Both burn logs are decoded and deduplicated by chain/log identity; replay adds no duplicate rows."
       }
     },
     "BurnThresholdFacet.thresholdBurnTokensFrom": {
       "abiSignature": "thresholdBurnTokensFrom(address,uint256)",
       "requiredActor": {
-        "kind": "role",
-        "roles": [
-          "GOVERNANCE_ROLE",
-          "BURNER_ROLE"
-        ],
-        "description": "The signer must hold the applicable GOVERNANCE_ROLE or BURNER_ROLE privilege for BurnThresholdFacet."
+        "kind": "permissionless",
+        "roles": [],
+        "description": "Any caller with sufficient allowance from the token owner may burn up to the configured threshold."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable GOVERNANCE_ROLE or BURNER_ROLE privilege for BurnThresholdFacet."
+          "description": "The caller must have allowance from the account for at least the burn amount."
         },
         {
           "kind": "argument",
@@ -981,19 +967,27 @@
         "mode": "required",
         "checks": [
           {
-            "method": "BurnThresholdFacet.thresholdGetBurnLimit",
-            "assertion": "BurnThresholdFacet.thresholdGetBurnLimit reflects the receipt-confirmed BurnThresholdFacet.thresholdBurnTokensFrom transition for the affected identifiers and actor."
+            "method": "TokenSupplyFacet.tokenBalanceOf",
+            "assertion": "TokenSupplyFacet.tokenBalanceOf(account) decreases by the receipt-confirmed BurnThresholdFacet.thresholdBurnTokensFrom amount."
+          },
+          {
+            "method": "TokenSupplyFacet.totalSupply",
+            "assertion": "TokenSupplyFacet.totalSupply decreases by the receipt-confirmed BurnThresholdFacet.thresholdBurnTokensFrom amount."
+          },
+          {
+            "method": "TokenSupplyFacet.tokenAllowance",
+            "assertion": "TokenSupplyFacet.tokenAllowance(account, caller) decreases by the exact burn amount."
           }
         ],
-        "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
+        "rationale": "Verify the token and allowance balances affected by the burn against the successful receipt."
       },
       "emittedEvents": {
-        "mode": "one-of",
+        "mode": "all",
         "events": [
-          "BurnThresholdFacet.BurnThresholdUpdated",
-          "BurnThresholdFacet.ThresholdBurn"
+          "BurnThresholdFacet.ThresholdBurn",
+          "TokenSupplyFacet.Transfer"
         ],
-        "rationale": "The successful path must emit the applicable canonical event variant."
+        "rationale": "A successful threshold burn emits its threshold event and the ERC-20 burn Transfer."
       },
       "balanceEffects": {
         "mode": "tracked",
@@ -1002,22 +996,22 @@
             "asset": "erc20",
             "direction": "burn",
             "accounts": [
-              "caller",
-              "affected owner or beneficiary",
-              "protocol custody/treasury when applicable"
+              "account token balance",
+              "caller allowance",
+              "total supply"
             ],
-            "assertion": "Pre/post balances and allowances reconcile exactly with receipt amounts, fees, burns, mints, custody, and protocol-accounting deltas; failed or replayed calls move no value."
+            "assertion": "Account token balance and total supply each decrease by exactly the receipt amount, and caller allowance decreases by the same amount."
           }
         ],
-        "rationale": "This method can change ownership, custody, allowance, entitlement, supply, or a withdrawable balance."
+        "rationale": "This method burns from an allowance-backed account and consumes that allowance."
       },
       "replayConstraints": {
-        "mode": "state-transition",
+        "mode": "repeatable",
         "keyFields": [
           "account",
           "amount"
         ],
-        "assertion": "A second submission must observe the advanced lifecycle state and cannot repeat one-time ownership, value, or entitlement effects."
+        "assertion": "Each accepted invocation is a distinct burn; repeating the request burns again only if the remaining balance, allowance, and configured threshold still permit it."
       },
       "liveNetworkSafety": {
         "classification": "fork-only",
@@ -1027,11 +1021,11 @@
       "indexerExpectations": {
         "mode": "raw-event-only",
         "events": [
-          "BurnThresholdFacet.BurnThresholdUpdated",
-          "BurnThresholdFacet.ThresholdBurn"
+          "BurnThresholdFacet.ThresholdBurn",
+          "TokenSupplyFacet.Transfer"
         ],
         "projections": [],
-        "assertion": "The raw log is decoded, deduplicated by chain/log identity, and remains replay-safe."
+        "assertion": "Both burn logs are decoded and deduplicated by chain/log identity; replay adds no duplicate rows."
       }
     },
     "BurnThresholdFacet.thresholdSetBurnLimit": {
@@ -1538,12 +1532,12 @@
       "requiredActor": {
         "kind": "self",
         "roles": [],
-        "description": "The signer acts on its own allowance, entitlement, position, or beneficiary state."
+        "description": "A valid EIP-712 delegation signature from the recovered signer authorizes only its signed delegatee, nonce, and expiry."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer acts on its own allowance, entitlement, position, or beneficiary state."
+          "description": "ECDSA recovery must identify the signer who authorized the delegatee, nonce, and expiry in the typed signature."
         },
         {
           "kind": "argument",
@@ -1554,10 +1548,6 @@
           "description": "The supplied time boundary is valid at the mined block and has not expired or bypassed a required delay."
         },
         {
-          "kind": "lifecycle",
-          "description": "The nonce or commitment has not been consumed and resolves to the submitted payload."
-        },
-        {
           "kind": "protocol-state",
           "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
         }
@@ -1566,8 +1556,12 @@
         "mode": "required",
         "checks": [
           {
-            "method": "DelegationFacet.getCurrentVotes",
-            "assertion": "DelegationFacet.getCurrentVotes reflects the receipt-confirmed DelegationFacet.delegateBySig transition for the affected identifiers and actor."
+            "method": "DelegationFacet.delegates",
+            "assertion": "DelegationFacet.delegates(recovered signer) equals the delegatee covered by the valid typed signature."
+          },
+          {
+            "method": "DelegationFacet.getTotalVotingPower",
+            "assertion": "DelegationFacet.getTotalVotingPower(delegatee) includes the recovered signer voting power after the receipt-confirmed delegation."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
@@ -1575,8 +1569,7 @@
       "emittedEvents": {
         "mode": "all",
         "events": [
-          "DelegationFacet.DelegateChanged(address,address,address)",
-          "DelegationFacet.VotingPowerUpdated"
+          "DelegationFacet.DelegateChanged(address,address,address)"
         ],
         "rationale": "Every listed canonical transition event must be present in the successful receipt."
       },
@@ -1600,8 +1593,7 @@
       "indexerExpectations": {
         "mode": "required",
         "events": [
-          "DelegationFacet.DelegateChanged(address,address,address)",
-          "DelegationFacet.VotingPowerUpdated"
+          "DelegationFacet.DelegateChanged(address,address,address)"
         ],
         "projections": [
           "governance_delegations:current"
@@ -1634,8 +1626,12 @@
         "mode": "required",
         "checks": [
           {
-            "method": "DelegationFacet.getTotalVotingPower",
-            "assertion": "DelegationFacet.getTotalVotingPower reflects the receipt-confirmed DelegationFacet.updateDelegatedVotingPower transition for the affected identifiers and actor."
+            "method": "VotingPowerFacet.getDelegatedVotingPower",
+            "assertion": "The delegated checkpoint equals the recomputed sum of current voting power for delegators assigned to the account."
+          },
+          {
+            "method": "DelegationFacet.getCurrentVotes",
+            "assertion": "The account current votes reflect the updated delegated checkpoint when the previous checkpoint was stale."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
@@ -1643,9 +1639,9 @@
       "emittedEvents": {
         "mode": "all",
         "events": [
-          "DelegationFacet.VotingPowerUpdated"
+          "DelegationFacet.DelegateVotesChanged(address,uint256,uint256)"
         ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
+        "rationale": "A stale delegated-power checkpoint changes during the accepted proof and emits this event."
       },
       "balanceEffects": {
         "mode": "none",
@@ -1653,11 +1649,11 @@
         "rationale": "This write changes protocol configuration or lifecycle state without moving an asset balance."
       },
       "replayConstraints": {
-        "mode": "idempotent",
+        "mode": "repeatable",
         "keyFields": [
           "account"
         ],
-        "assertion": "Repeating the same target state either leaves state unchanged or reverts without additional balance, event-projection, or lifecycle effects."
+        "assertion": "Each call is independently evaluated against current delegation and voting-power state; a receipt may contain a checkpoint-change event only when the recomputed amount differs."
       },
       "liveNetworkSafety": {
         "classification": "safe-with-fixture",
@@ -1667,12 +1663,12 @@
       "indexerExpectations": {
         "mode": "required",
         "events": [
-          "DelegationFacet.VotingPowerUpdated"
+          "DelegationFacet.DelegateVotesChanged(address,uint256,uint256)"
         ],
         "projections": [
           "governance_delegations:current"
         ],
-        "assertion": "Every expected log is decoded and projected once; duplicate ingestion is idempotent and the current/ledger projection matches post-state readbacks."
+        "assertion": "When the delegated checkpoint changes, the event is indexed and projected once; unchanged calls may produce no log. Duplicate ingestion is idempotent."
       }
     },
     "DelegationFacet.updateDelegatedVotingPowerBatch": {
@@ -1704,8 +1700,12 @@
         "mode": "required",
         "checks": [
           {
-            "method": "DelegationFacet.getTotalVotingPower",
-            "assertion": "DelegationFacet.getTotalVotingPower reflects the receipt-confirmed DelegationFacet.updateDelegatedVotingPowerBatch transition for the affected identifiers and actor."
+            "method": "VotingPowerFacet.getDelegatedVotingPower",
+            "assertion": "Each account delegated checkpoint equals the recomputed sum of current voting power for assigned delegators."
+          },
+          {
+            "method": "DelegationFacet.getCurrentVotes",
+            "assertion": "Each account current-votes checkpoint reflects the updated delegated amount when stale."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
@@ -1713,9 +1713,9 @@
       "emittedEvents": {
         "mode": "all",
         "events": [
-          "DelegationFacet.VotingPowerUpdated"
+          "DelegationFacet.DelegateVotesChanged(address,uint256,uint256)"
         ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
+        "rationale": "A stale delegated-power checkpoint changes during the accepted proof and emits this event."
       },
       "balanceEffects": {
         "mode": "none",
@@ -1723,11 +1723,11 @@
         "rationale": "This write changes protocol configuration or lifecycle state without moving an asset balance."
       },
       "replayConstraints": {
-        "mode": "idempotent",
+        "mode": "repeatable",
         "keyFields": [
           "accounts"
         ],
-        "assertion": "Repeating the same target state either leaves state unchanged or reverts without additional balance, event-projection, or lifecycle effects."
+        "assertion": "Each call is independently evaluated against current delegation and voting-power state; a receipt may contain a checkpoint-change event only when the recomputed amount differs."
       },
       "liveNetworkSafety": {
         "classification": "safe-with-fixture",
@@ -1737,12 +1737,12 @@
       "indexerExpectations": {
         "mode": "required",
         "events": [
-          "DelegationFacet.VotingPowerUpdated"
+          "DelegationFacet.DelegateVotesChanged(address,uint256,uint256)"
         ],
         "projections": [
           "governance_delegations:current"
         ],
-        "assertion": "Every expected log is decoded and projected once; duplicate ingestion is idempotent and the current/ledger projection matches post-state readbacks."
+        "assertion": "When the delegated checkpoint changes, the event is indexed and projected once; unchanged calls may produce no log. Duplicate ingestion is idempotent."
       }
     },
     "DiamondCutFacet.diamondCut": {
@@ -2101,15 +2101,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "CONFIGURED_ECHO_SCORE_ORACLE",
-          "GOVERNANCE_ROLE"
+          "PLATFORM_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+        "description": "The caller must hold PLATFORM_ADMIN_ROLE; EchoScoreFacetV3 enforces this through its onlyAdmin modifier."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+          "description": "The caller must hold PLATFORM_ADMIN_ROLE; EchoScoreFacetV3 enforces this through its onlyAdmin modifier."
         }
       ],
       "postStateReadbacks": {
@@ -2158,15 +2157,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "CONFIGURED_ECHO_SCORE_ORACLE",
-          "GOVERNANCE_ROLE"
+          "PLATFORM_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+        "description": "The caller must hold PLATFORM_ADMIN_ROLE; EchoScoreFacetV3 enforces this through its onlyAdmin modifier."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+          "description": "The caller must hold PLATFORM_ADMIN_ROLE; EchoScoreFacetV3 enforces this through its onlyAdmin modifier."
         },
         {
           "kind": "argument",
@@ -2231,15 +2229,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "CONFIGURED_ECHO_SCORE_ORACLE",
-          "GOVERNANCE_ROLE"
+          "PLATFORM_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+        "description": "The caller must hold PLATFORM_ADMIN_ROLE; EchoScoreFacetV3 enforces this through its onlyAdmin modifier."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+          "description": "The caller must hold PLATFORM_ADMIN_ROLE; EchoScoreFacetV3 enforces this through its onlyAdmin modifier."
         },
         {
           "kind": "argument",
@@ -2298,15 +2295,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "CONFIGURED_ECHO_SCORE_ORACLE",
-          "GOVERNANCE_ROLE"
+          "PLATFORM_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+        "description": "The caller must hold PLATFORM_ADMIN_ROLE; EchoScoreFacetV3 enforces this through its onlyAdmin modifier."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+          "description": "The caller must hold PLATFORM_ADMIN_ROLE; EchoScoreFacetV3 enforces this through its onlyAdmin modifier."
         },
         {
           "kind": "argument",
@@ -2374,15 +2370,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "CONFIGURED_ECHO_SCORE_ORACLE",
-          "GOVERNANCE_ROLE"
+          "PLATFORM_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+        "description": "The caller must hold PLATFORM_ADMIN_ROLE; EchoScoreFacetV3 enforces this through its onlyAdmin modifier."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+          "description": "The caller must hold PLATFORM_ADMIN_ROLE; EchoScoreFacetV3 enforces this through its onlyAdmin modifier."
         },
         {
           "kind": "argument",
@@ -2441,26 +2436,25 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "CONFIGURED_ECHO_SCORE_ORACLE",
-          "GOVERNANCE_ROLE"
+          "PLATFORM_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+        "description": "The caller must hold PLATFORM_ADMIN_ROLE; EchoScoreFacetV3 enforces this through its onlyAdmin modifier."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+          "description": "The caller must hold PLATFORM_ADMIN_ROLE; EchoScoreFacetV3 enforces this through its onlyAdmin modifier."
         }
       ],
       "postStateReadbacks": {
         "mode": "required",
         "checks": [
           {
-            "method": "EchoScoreFacetV3.getEchoScoreOracleV3",
-            "assertion": "EchoScoreFacetV3.getEchoScoreOracleV3 reflects the receipt-confirmed EchoScoreFacetV3.unpauseEchoScoreV3 transition for the affected identifiers and actor."
+            "method": "EchoScoreFacetV3.isEchoScorePausedV3",
+            "assertion": "EchoScoreFacetV3.isEchoScorePausedV3 is false after unpauseEchoScoreV3 succeeds."
           }
         ],
-        "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
+        "rationale": "Receipt success alone is insufficient; read the canonical paused state after finality."
       },
       "emittedEvents": {
         "mode": "all",
@@ -2559,14 +2553,16 @@
     "EmergencyFacet.approveRecovery": {
       "abiSignature": "approveRecovery(uint256)",
       "requiredActor": {
-        "kind": "self",
-        "roles": [],
-        "description": "The signer acts on its own allowance, entitlement, position, or beneficiary state."
+        "kind": "role",
+        "roles": [
+          "RECOVERY_APPROVER_ROLE"
+        ],
+        "description": "The caller must hold RECOVERY_APPROVER_ROLE or be registered as a recovery approver; each approver can approve an incident only once."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer acts on its own allowance, entitlement, position, or beneficiary state."
+          "description": "The caller must hold RECOVERY_APPROVER_ROLE or be registered as a recovery approver; each approver can approve an incident only once."
         },
         {
           "kind": "protocol-state",
@@ -2589,27 +2585,17 @@
         "rationale": "The reviewed ABI exposes no method-specific event for approveRecovery; receipt and state readbacks are authoritative."
       },
       "balanceEffects": {
-        "mode": "tracked",
-        "effects": [
-          {
-            "asset": "erc20",
-            "direction": "transfer",
-            "accounts": [
-              "caller",
-              "affected owner or beneficiary",
-              "protocol custody/treasury when applicable"
-            ],
-            "assertion": "Pre/post balances and allowances reconcile exactly with receipt amounts, fees, burns, mints, custody, and protocol-accounting deltas; failed or replayed calls move no value."
-          }
-        ],
-        "rationale": "This method can change ownership, custody, allowance, entitlement, supply, or a withdrawable balance."
+        "mode": "none",
+        "effects": [],
+        "rationale": "Approving a recovery plan changes its approval count and governance approval state without moving assets."
       },
       "replayConstraints": {
-        "mode": "repeatable",
+        "mode": "state-transition",
         "keyFields": [
-          "incidentId"
+          "incidentId",
+          "approver"
         ],
-        "assertion": "Repeated calls are allowed only when each call independently satisfies authorization and state guards; each receipt must reconcile its own effects."
+        "assertion": "Each recovery approver can approve a given incident once; a repeated approval by the same account reverts and cannot increment approvalCount twice."
       },
       "liveNetworkSafety": {
         "classification": "fork-only",
@@ -2628,16 +2614,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "EMERGENCY_ADMIN_ROLE",
-          "SECURITY_ADMIN_ROLE",
-          "RECOVERY_APPROVER_ROLE"
+          "EMERGENCY_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable EMERGENCY_ADMIN_ROLE or SECURITY_ADMIN_ROLE or RECOVERY_APPROVER_ROLE privilege for EmergencyFacet."
+        "description": "The caller must be the diamond owner, a registered emergency admin, or hold EMERGENCY_ADMIN_ROLE; SECURITY_ADMIN_ROLE and RECOVERY_APPROVER_ROLE alone do not authorize this transition."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable EMERGENCY_ADMIN_ROLE or SECURITY_ADMIN_ROLE or RECOVERY_APPROVER_ROLE privilege for EmergencyFacet."
+          "description": "The caller must be the diamond owner, a registered emergency admin, or hold EMERGENCY_ADMIN_ROLE; SECURITY_ADMIN_ROLE and RECOVERY_APPROVER_ROLE alone do not authorize this transition."
         },
         {
           "kind": "protocol-state",
@@ -2812,18 +2796,16 @@
     "EmergencyFacet.executeRecoveryAction": {
       "abiSignature": "executeRecoveryAction(bytes,uint256)",
       "requiredActor": {
-        "kind": "role",
+        "kind": "contract",
         "roles": [
-          "EMERGENCY_ADMIN_ROLE",
-          "SECURITY_ADMIN_ROLE",
-          "RECOVERY_APPROVER_ROLE"
+          "DIAMOND_SELF_CALL"
         ],
-        "description": "The signer must hold the applicable EMERGENCY_ADMIN_ROLE or SECURITY_ADMIN_ROLE or RECOVERY_APPROVER_ROLE privilege for EmergencyFacet."
+        "description": "Only the diamond itself may call executeRecoveryAction; direct HTTP/EOA calls revert InvalidCaller. The method is reached internally from executeRecoveryStep."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable EMERGENCY_ADMIN_ROLE or SECURITY_ADMIN_ROLE or RECOVERY_APPROVER_ROLE privilege for EmergencyFacet."
+          "description": "Only the diamond itself may call executeRecoveryAction; direct HTTP/EOA calls revert InvalidCaller. The method is reached internally from executeRecoveryStep."
         },
         {
           "kind": "protocol-state",
@@ -2831,21 +2813,14 @@
         }
       ],
       "postStateReadbacks": {
-        "mode": "required",
-        "checks": [
-          {
-            "method": "EmergencyFacet.getRecoveryPlan",
-            "assertion": "EmergencyFacet.getRecoveryPlan reflects the receipt-confirmed EmergencyFacet.executeRecoveryAction transition for the affected identifiers and actor."
-          }
-        ],
-        "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
+        "mode": "none",
+        "checks": [],
+        "rationale": "The direct method cannot be called by an HTTP EOA; state effects and readbacks belong to the parent executeRecoveryStep and its encoded action."
       },
       "emittedEvents": {
-        "mode": "all",
-        "events": [
-          "EmergencyFacet.RecoveryStepExecuted"
-        ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
+        "mode": "none",
+        "events": [],
+        "rationale": "executeRecoveryAction itself emits no event; successful recovery-step evidence is emitted by the parent executeRecoveryStep transaction."
       },
       "balanceEffects": {
         "mode": "none",
@@ -2866,14 +2841,15 @@
         "rationale": "This privileged or protocol-wide mutation is destructive to shared state and is permitted only on an isolated fork by default."
       },
       "indexerExpectations": {
-        "mode": "required",
-        "events": [
-          "EmergencyFacet.RecoveryStepExecuted"
-        ],
-        "projections": [
-          "emergency_incidents:ledger"
-        ],
-        "assertion": "Every expected log is decoded and projected once; duplicate ingestion is idempotent and the current/ledger projection matches post-state readbacks."
+        "mode": "none",
+        "events": [],
+        "projections": [],
+        "assertion": "The method has no independent external receipt; index the parent executeRecoveryStep receipt and its RecoveryStepExecuted event."
+      },
+      "acceptancePolicy": {
+        "classification": "reviewed-contract-only-exception",
+        "rationale": "The source rejects every caller except address(this), and execution is reached internally through EmergencyFacet.executeRecoveryStep. API-05 explicitly permits contract-only exceptions when an explicit reviewed policy is present; this key is dispositioned under that clause. This does not claim a successful direct HTTP transaction or independent receipt/indexer proof.",
+        "evidence": "contracts/security/emergency/EmergencyFacet.sol: executeRecoveryAction"
       }
     },
     "EmergencyFacet.executeRecoveryStep": {
@@ -2881,16 +2857,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "EMERGENCY_ADMIN_ROLE",
-          "SECURITY_ADMIN_ROLE",
-          "RECOVERY_APPROVER_ROLE"
+          "EMERGENCY_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable EMERGENCY_ADMIN_ROLE or SECURITY_ADMIN_ROLE or RECOVERY_APPROVER_ROLE privilege for EmergencyFacet."
+        "description": "The caller must be the diamond owner, a registered emergency admin, or hold EMERGENCY_ADMIN_ROLE; SECURITY_ADMIN_ROLE and RECOVERY_APPROVER_ROLE alone do not authorize this transition."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable EMERGENCY_ADMIN_ROLE or SECURITY_ADMIN_ROLE or RECOVERY_APPROVER_ROLE privilege for EmergencyFacet."
+          "description": "The caller must be the diamond owner, a registered emergency admin, or hold EMERGENCY_ADMIN_ROLE; SECURITY_ADMIN_ROLE and RECOVERY_APPROVER_ROLE alone do not authorize this transition."
         },
         {
           "kind": "protocol-state",
@@ -3479,16 +3453,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "EMERGENCY_ADMIN_ROLE",
-          "SECURITY_ADMIN_ROLE",
-          "RECOVERY_APPROVER_ROLE"
+          "EMERGENCY_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable EMERGENCY_ADMIN_ROLE or SECURITY_ADMIN_ROLE or RECOVERY_APPROVER_ROLE privilege for EmergencyFacet."
+        "description": "The caller must be the diamond owner, a registered emergency admin, or hold EMERGENCY_ADMIN_ROLE; SECURITY_ADMIN_ROLE and RECOVERY_APPROVER_ROLE alone do not authorize this transition."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable EMERGENCY_ADMIN_ROLE or SECURITY_ADMIN_ROLE or RECOVERY_APPROVER_ROLE privilege for EmergencyFacet."
+          "description": "The caller must be the diamond owner, a registered emergency admin, or hold EMERGENCY_ADMIN_ROLE; SECURITY_ADMIN_ROLE and RECOVERY_APPROVER_ROLE alone do not authorize this transition."
         },
         {
           "kind": "argument",
@@ -5047,11 +5019,9 @@
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
       },
       "emittedEvents": {
-        "mode": "all",
-        "events": [
-          "LegacyFacet.BeneficiaryUpdated"
-        ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
+        "mode": "none",
+        "events": [],
+        "rationale": "The deployed transition updates beneficiary state without emitting BeneficiaryUpdated; that event is emitted by updateBeneficiary. Verify this transition through its receipt and canonical beneficiary state readback."
       },
       "balanceEffects": {
         "mode": "none",
@@ -5073,12 +5043,10 @@
         "rationale": "Live execution requires an explicitly funded, disposable fixture actor and resource; local-fork proof remains the default."
       },
       "indexerExpectations": {
-        "mode": "raw-event-only",
-        "events": [
-          "LegacyFacet.BeneficiaryUpdated"
-        ],
+        "mode": "none",
+        "events": [],
         "projections": [],
-        "assertion": "The raw log is decoded, deduplicated by chain/log identity, and remains replay-safe."
+        "assertion": "Index the successful transaction receipt and confirm no contract event is required for this transition; canonical beneficiary state is verified by the HTTP proof."
       }
     },
     "LegacyFacet.addDatasets": {
@@ -5364,11 +5332,9 @@
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
       },
       "emittedEvents": {
-        "mode": "all",
-        "events": [
-          "LegacyFacet.BeneficiaryUpdated"
-        ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
+        "mode": "none",
+        "events": [],
+        "rationale": "The deployed transition updates beneficiary state without emitting BeneficiaryUpdated; that event is emitted by updateBeneficiary. Verify this transition through its receipt and canonical beneficiary state readback."
       },
       "balanceEffects": {
         "mode": "none",
@@ -5389,12 +5355,10 @@
         "rationale": "This privileged or protocol-wide mutation is destructive to shared state and is permitted only on an isolated fork by default."
       },
       "indexerExpectations": {
-        "mode": "raw-event-only",
-        "events": [
-          "LegacyFacet.BeneficiaryUpdated"
-        ],
+        "mode": "none",
+        "events": [],
         "projections": [],
-        "assertion": "The raw log is decoded, deduplicated by chain/log identity, and remains replay-safe."
+        "assertion": "Index the successful transaction receipt and confirm no contract event is required for this transition; canonical beneficiary state is verified by the HTTP proof."
       }
     },
     "LegacyFacet.setInheritanceConditions": {
@@ -5476,50 +5440,37 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "PLATFORM_ADMIN_ROLE"
+          "VOICE_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable PLATFORM_ADMIN_ROLE privilege for LegacyFacet."
+        "description": "The signer must hold the VOICE_ADMIN_ROLE privilege required by LegacyFacet.setMaxBeneficiaries."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable PLATFORM_ADMIN_ROLE privilege for LegacyFacet."
-        },
-        {
-          "kind": "argument",
-          "description": "Numeric amounts, rates, shares, thresholds, and durations remain within the contract-defined non-zero and upper bounds."
-        },
-        {
-          "kind": "protocol-state",
-          "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
+          "description": "The signer must hold VOICE_ADMIN_ROLE."
         }
       ],
       "postStateReadbacks": {
-        "mode": "required",
-        "checks": [
-          {
-            "method": "VoiceAssetFacet.getMaxRoyaltyRate",
-            "assertion": "VoiceAssetFacet.getMaxRoyaltyRate reflects the receipt-confirmed LegacyFacet.setMaxBeneficiaries transition for the affected identifiers and actor."
-          }
-        ],
-        "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
+        "mode": "none",
+        "checks": [],
+        "rationale": "Legacy storage has no getter for maxBeneficiaries. Source review confirms the successful call assigns this configuration field directly; receipt status is the only direct on-chain observation available through the deployed ABI."
       },
       "emittedEvents": {
         "mode": "none",
         "events": [],
-        "rationale": "The reviewed ABI exposes no method-specific event for setMaxBeneficiaries; receipt and state readbacks are authoritative."
+        "rationale": "The reviewed ABI exposes neither a method-specific event nor a getter for maxBeneficiaries; receipt status and source review are authoritative."
       },
       "balanceEffects": {
         "mode": "none",
         "effects": [],
-        "rationale": "This write changes protocol configuration or lifecycle state without moving an asset balance."
+        "rationale": "Source review confirms this method only writes the legacy beneficiary limit and performs no token or asset calls."
       },
       "replayConstraints": {
         "mode": "idempotent",
         "keyFields": [
           "max"
         ],
-        "assertion": "Repeating the same target state either leaves state unchanged or reverts without additional balance, event-projection, or lifecycle effects."
+        "assertion": "Repeating the same maximum leaves the configured value unchanged and produces no balance or event-projection effects."
       },
       "liveNetworkSafety": {
         "classification": "fork-only",
@@ -5530,7 +5481,7 @@
         "mode": "none",
         "events": [],
         "projections": [],
-        "assertion": "No method-specific ABI event is available; consumers must reconcile from receipt status and post-state reads."
+        "assertion": "No method-specific ABI event or projection is available; indexer acceptance requires the successful receipt without fabricating a projection."
       }
     },
     "LegacyFacet.setMinTimelockPeriod": {
@@ -5538,18 +5489,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "PLATFORM_ADMIN_ROLE"
+          "VOICE_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable PLATFORM_ADMIN_ROLE privilege for LegacyFacet."
+        "description": "The signer must hold VOICE_ADMIN_ROLE, which LegacyFacet.setMinTimelockPeriod checks directly."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable PLATFORM_ADMIN_ROLE privilege for LegacyFacet."
-        },
-        {
-          "kind": "funding",
-          "description": "Required balances, allowances, escrow, caps, and protocol liquidity are sufficient before submission."
+          "description": "The signer must hold VOICE_ADMIN_ROLE."
         },
         {
           "kind": "protocol-state",
@@ -5560,11 +5507,11 @@
         "mode": "required",
         "checks": [
           {
-            "method": "TimelockFacet.getMinDelay",
-            "assertion": "TimelockFacet.getMinDelay reflects the receipt-confirmed LegacyFacet.setMinTimelockPeriod transition for the affected identifiers and actor."
+            "method": "LegacyViewFacet.getLegacyPlan",
+            "assertion": "After the minimum timelock is lowered, a plan can be assigned that shorter condition and its canonical legacy plan readback contains the requested value; restore the previous global minimum after the proof."
           }
         ],
-        "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
+        "rationale": "LegacyFacet stores this global configuration without a getter. Verify its behavioral effect through the minimum accepted by setInheritanceConditions and read the resulting canonical plan."
       },
       "emittedEvents": {
         "mode": "none",
@@ -5572,20 +5519,9 @@
         "rationale": "The reviewed ABI exposes no method-specific event for setMinTimelockPeriod; receipt and state readbacks are authoritative."
       },
       "balanceEffects": {
-        "mode": "tracked",
-        "effects": [
-          {
-            "asset": "erc20",
-            "direction": "mint",
-            "accounts": [
-              "caller",
-              "affected owner or beneficiary",
-              "protocol custody/treasury when applicable"
-            ],
-            "assertion": "Pre/post balances and allowances reconcile exactly with receipt amounts, fees, burns, mints, custody, and protocol-accounting deltas; failed or replayed calls move no value."
-          }
-        ],
-        "rationale": "This method can change ownership, custody, allowance, entitlement, supply, or a withdrawable balance."
+        "mode": "none",
+        "effects": [],
+        "rationale": "Changing the minimum inheritance timelock does not move fungible tokens or affect account balances."
       },
       "replayConstraints": {
         "mode": "idempotent",
@@ -6299,8 +6235,8 @@
         "mode": "required",
         "checks": [
           {
-            "method": "MultiSigFacet.getOperation",
-            "assertion": "MultiSigFacet.getOperation reflects the receipt-confirmed MultiSigFacet.cancelOperation transition for the affected identifiers and actor."
+            "method": "MultiSigFacet.getOperationStatus",
+            "assertion": "MultiSigFacet.getOperationStatus reflects the receipt-confirmed MultiSigFacet.cancelOperation transition for the affected identifiers and actor."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
@@ -6501,8 +6437,8 @@
         "mode": "required",
         "checks": [
           {
-            "method": "MultiSigFacet.getOperation",
-            "assertion": "MultiSigFacet.getOperation reflects the receipt-confirmed MultiSigFacet.muSetPaused transition for the affected identifiers and actor."
+            "method": "MultiSigFacet.getOperationStatus",
+            "assertion": "MultiSigFacet.getOperationStatus reflects the receipt-confirmed MultiSigFacet.muSetPaused transition for the affected identifiers and actor."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
@@ -6563,8 +6499,8 @@
         "mode": "required",
         "checks": [
           {
-            "method": "MultiSigFacet.getOperation",
-            "assertion": "MultiSigFacet.getOperation reflects the receipt-confirmed MultiSigFacet.proposeOperation transition for the affected identifiers and actor."
+            "method": "MultiSigFacet.getOperationStatus",
+            "assertion": "MultiSigFacet.getOperationStatus reflects the receipt-confirmed MultiSigFacet.proposeOperation transition for the affected identifiers and actor."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
@@ -6763,8 +6699,8 @@
         "mode": "required",
         "checks": [
           {
-            "method": "MultiSigFacet.getOperation",
-            "assertion": "MultiSigFacet.getOperation reflects the receipt-confirmed MultiSigFacet.submitTransaction transition for the affected identifiers and actor."
+            "method": "MultiSigFacet.getOperationStatus",
+            "assertion": "MultiSigFacet.getOperationStatus reflects the receipt-confirmed MultiSigFacet.submitTransaction transition for the affected identifiers and actor."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
@@ -6809,29 +6745,35 @@
     "OwnershipFacet.acceptOwnership": {
       "abiSignature": "acceptOwnership()",
       "requiredActor": {
-        "kind": "self",
-        "roles": [],
-        "description": "The signer acts on its own allowance, entitlement, position, or beneficiary state."
+        "kind": "contract",
+        "roles": [
+          "PENDING_OWNER_CONTRACT"
+        ],
+        "description": "Only the preapproved pending owner contract can call acceptOwnership. Ownership target enforcement rejects EOAs; the mounted API signer map can represent only EOAs and cannot invoke a contract as msg.sender."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer acts on its own allowance, entitlement, position, or beneficiary state."
+          "description": "The caller must be the same contract stored as pendingOwner, and that target must have passed code-bearing approved-target enforcement."
         },
         {
           "kind": "protocol-state",
-          "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
+          "description": "A pending ownership proposal must exist for the caller contract."
         }
       ],
       "postStateReadbacks": {
         "mode": "required",
         "checks": [
           {
-            "method": "OwnershipFacet.isOwnershipPolicyEnforced",
-            "assertion": "OwnershipFacet.isOwnershipPolicyEnforced reflects the receipt-confirmed OwnershipFacet.acceptOwnership transition for the affected identifiers and actor."
+            "method": "OwnershipFacet.owner",
+            "assertion": "The new contract owner equals the preapproved pending owner after acceptance."
+          },
+          {
+            "method": "OwnershipFacet.pendingOwner",
+            "assertion": "Pending owner is cleared after acceptance."
           }
         ],
-        "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
+        "rationale": "Ownership transfer is a control-plane transition; owner and pending-owner getters prove the final state."
       },
       "emittedEvents": {
         "mode": "all",
@@ -6864,6 +6806,11 @@
           "ownership_transfers:current"
         ],
         "assertion": "Every expected log is decoded and projected once; duplicate ingestion is idempotent and the current/ledger projection matches post-state readbacks."
+      },
+      "acceptancePolicy": {
+        "classification": "reviewed-contract-only-exception",
+        "rationale": "The production guard requires a code-bearing approved target, and acceptOwnership requires that contract itself as msg.sender. Current HTTP signer execution maps API keys to EOAs, so a positive HTTP receipt cannot be obtained without a dedicated contract callback harness. API-05 explicitly permits contract-only exceptions when an explicit reviewed policy is present; this key is dispositioned under that clause. Do not accept a revert or an EOA bypass as proof of a successful write.",
+        "evidence": "contracts/diamond/facets/OwnershipFacet.sol: _enforceOwnershipPolicy and acceptOwnership"
       }
     },
     "OwnershipFacet.cancelOwnershipTransfer": {
@@ -7252,9 +7199,11 @@
     "PaymentFacet.approveMultisigWithdrawal": {
       "abiSignature": "approveMultisigWithdrawal(address,uint256,address)",
       "requiredActor": {
-        "kind": "self",
-        "roles": [],
-        "description": "The signer acts on its own allowance, entitlement, position, or beneficiary state."
+        "kind": "role",
+        "roles": [
+          "TREASURY_SIGNER_ROLE"
+        ],
+        "description": "A distinct authorized treasury signer records one approval for the requested treasury withdrawal."
       },
       "preconditions": [
         {
@@ -7286,12 +7235,12 @@
             "assertion": "PaymentFacet.getTreasuryWithdrawalLimit reflects the receipt-confirmed PaymentFacet.approveMultisigWithdrawal transition for the affected identifiers and actor."
           }
         ],
-        "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
+        "rationale": "Canonical treasury state must be read after finality; approval count is not exposed by the current deployed ABI."
       },
       "emittedEvents": {
         "mode": "none",
         "events": [],
-        "rationale": "The reviewed ABI exposes no method-specific event for approveMultisigWithdrawal; receipt and state readbacks are authoritative."
+        "rationale": "The current deployed ABI exposes no method-specific event for approveMultisigWithdrawal; receipt and state readbacks are authoritative."
       },
       "balanceEffects": {
         "mode": "tracked",
@@ -7307,7 +7256,7 @@
             "assertion": "Pre/post balances and allowances reconcile exactly with receipt amounts, fees, burns, mints, custody, and protocol-accounting deltas; failed or replayed calls move no value."
           }
         ],
-        "rationale": "This method can change ownership, custody, allowance, entitlement, supply, or a withdrawable balance."
+        "rationale": "This method can change ownership, custody, allowance, entitlement, position, supply, or a withdrawable balance."
       },
       "replayConstraints": {
         "mode": "state-transition",
@@ -10905,15 +10854,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "GOVERNANCE_ROLE",
-          "PAUSER_ROLE"
+          "PLATFORM_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable GOVERNANCE_ROLE or PAUSER_ROLE privilege for StakingFacet."
+        "description": "The caller must hold PLATFORM_ADMIN_ROLE; StakingFacet.setDegradedModeConfig uses onlyRole(PLATFORM_ADMIN_ROLE)."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable GOVERNANCE_ROLE or PAUSER_ROLE privilege for StakingFacet."
+          "description": "The caller must hold PLATFORM_ADMIN_ROLE; StakingFacet.setDegradedModeConfig uses onlyRole(PLATFORM_ADMIN_ROLE)."
         },
         {
           "kind": "argument",
@@ -10935,11 +10883,9 @@
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
       },
       "emittedEvents": {
-        "mode": "all",
-        "events": [
-          "StakingFacet.TierConfigUpdated"
-        ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
+        "mode": "none",
+        "events": [],
+        "rationale": "The implementation writes the degraded-mode configuration without emitting an event; canonical post-state reads are authoritative."
       },
       "balanceEffects": {
         "mode": "none",
@@ -10961,14 +10907,10 @@
         "rationale": "This privileged or protocol-wide mutation is destructive to shared state and is permitted only on an isolated fork by default."
       },
       "indexerExpectations": {
-        "mode": "required",
-        "events": [
-          "StakingFacet.TierConfigUpdated"
-        ],
-        "projections": [
-          "staking_positions:current"
-        ],
-        "assertion": "Every expected log is decoded and projected once; duplicate ingestion is idempotent and the current/ledger projection matches post-state readbacks."
+        "mode": "none",
+        "events": [],
+        "projections": [],
+        "assertion": "The receipt is successful and eventless; no raw event or projection is fabricated, and replay leaves indexed state unchanged."
       }
     },
     "StakingFacet.setEchoScoreBoost": {
@@ -11926,10 +11868,6 @@
           "description": "Numeric amounts, rates, shares, thresholds, and durations remain within the contract-defined non-zero and upper bounds."
         },
         {
-          "kind": "funding",
-          "description": "Required balances, allowances, escrow, caps, and protocol liquidity are sufficient before submission."
-        },
-        {
           "kind": "protocol-state",
           "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
         }
@@ -11950,20 +11888,9 @@
         "rationale": "The reviewed ABI exposes no method-specific event for setMinimumTwaveVestingDuration; receipt and state readbacks are authoritative."
       },
       "balanceEffects": {
-        "mode": "tracked",
-        "effects": [
-          {
-            "asset": "erc20",
-            "direction": "transfer",
-            "accounts": [
-              "caller",
-              "affected owner or beneficiary",
-              "protocol custody/treasury when applicable"
-            ],
-            "assertion": "Pre/post balances and allowances reconcile exactly with receipt amounts, fees, burns, mints, custody, and protocol-accounting deltas; failed or replayed calls move no value."
-          }
-        ],
-        "rationale": "This method can change ownership, custody, allowance, entitlement, supply, or a withdrawable balance."
+        "mode": "none",
+        "effects": [],
+        "rationale": "Source review confirms this method only updates the minimum vesting-duration configuration and makes no token calls."
       },
       "replayConstraints": {
         "mode": "idempotent",

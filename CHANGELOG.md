@@ -1,3 +1,169 @@
+# 2026-11-25 — Prove immediate ownership transfer
+
+- Proved `OwnershipFacet.transferOwnership` through HTTP on a disposable persistent fork. The owner approved the deployed USDC contract target, transferred ownership to it, observed `OwnershipTransferred`, and verified the canonical owner readback. PostgreSQL indexed the ownership event/projection and replay was idempotent; the fork was discarded after proof.
+- API-05 advances from `158/260` to `159/260`, leaving `101` open. Source commit `0f5294c8edc792c0dc60126c7f04cf1829f6b412`. See [immediate ownership transfer proof](output/api05-ownership-transfer-immediate-proof-2026-11-25.json).
+- `OwnershipFacet.acceptOwnership` is now explicitly documented as a reviewed contract-only exception: enforcement requires a code-bearing approved pending owner, and that contract itself must call `acceptOwnership`. It remains open in the exact-method count pending release exception accounting.
+
+# 2026-11-25 — Prove ERC721 escrow receiver callback
+
+- Proved the mounted `EscrowFacet.onERC721Received` route through HTTP on a persistent local fork. Two calls produced status-1 receipts with the exact callback selector and no logs; escrow owner/state remained unchanged. PostgreSQL journaled the eventless receipts and replay was idempotent.
+- API-05 advances from `157/260` to `158/260`, leaving `102` open. Source commit `da365d601a16e9212b034057a0d651e7c96d9ec8`. See [callback proof](output/api05-escrow-receiver-callback-proof-2026-11-25.json) and [cumulative indexer report](verify-local-fork-indexer-output.json).
+
+# 2026-11-25 — Prove signed EchoScore writes
+
+- Proved `EchoScoreFacetV3.updateScore` and `EchoScoreFacetV3.batchUpdateScores` through HTTP on a disposable fork using signed payloads. Single and two-entry batch receipts emitted their expected events; exact reputation reads and update counts matched. PostgreSQL indexed all six receipts/events/block journals and replay was idempotent; original oracle and quorum settings were restored.
+- API-05 advances from `155/260` to `157/260`, leaving `103` open. Source commit `76eb7993933b30ab25e0f3c1abee0bbb69be6719`. Durable proof: [signed EchoScore write proof](output/api05-echo-score-signed-write-proof-2026-11-25.json) and [cumulative indexer report](verify-local-fork-indexer-output.json).
+
+# 2026-11-25 — Revalidate full HTTP contract receipts
+
+- The current-branch full HTTP contract integration passed `56/56`. The local-fork receipt artifact contributed 218 transaction hashes; PostgreSQL indexing and replay passed. Cumulative indexer evidence now covers 5,718 receipts, 8,641 raw events, and 5,533 projection rows.
+- The broad suite added no new unique API-05 method keys: acceptance remains `155/260`, with `105` open. API quality CI [45569433597](https://github.com/chefbc2k/api-layer/actions/runs/45569433597) passed on source commit `6feac57d48b40c535ca151d179af3f86131aa931`; it predates the current branch head and is not represented as current-head CI.
+- Durable receipt list: [full integration receipt artifact](output/api05-full-contract-integration-receipts-2026-11-25.json); cumulative indexer report: [verify-local-fork-indexer-output.json](verify-local-fork-indexer-output.json).
+
+# 2026-11-25 — Prove ownership proposal and cancellation lifecycle
+
+- Added a fork-only HTTP proof for `OwnershipFacet.proposeOwnershipTransfer` and `OwnershipFacet.cancelOwnershipTransfer`. With approved-contract enforcement enabled, the current owner temporarily approved the deployed USDC contract, proposed it, cancelled the proposal, and removed the temporary approval. The owner stayed unchanged and pending-owner state returned to zero; PostgreSQL indexed four receipts and replay passed.
+- API-05 advances from `153/260` to `155/260` unique write methods proven, leaving `105` open. See [ownership transfer lifecycle proof](output/api05-ownership-transfer-propose-cancel-proof-2026-11-25.json).
+
+# 2026-11-25 — Prove direct emergency withdrawal execution
+
+- Extended the disposable-fork lifecycle to set the required approval count to one, create a second request, and submit `EmergencyWithdrawalFacet.executeWithdrawal` as a distinct HTTP transaction. The receipt emitted `EmergencyWithdrawalExecuted`; custody, licensed-recipient, and total-supply deltas matched, and replay was rejected.
+- API-05 advances from `152/260` to `153/260` unique write methods proven, leaving `107` open. The related request and approval proofs are recorded alongside the execution receipt in [the proof artifact](output/api05-emergency-withdrawal-execute-proof-2026-11-25.json).
+
+# 2026-11-25 — Prove emergency withdrawal request and approval
+
+- Preserved the disposable-fork state for an opt-in indexer proof of the emergency-withdrawal workflow. The API proof funded 1 token unit into custody, requested and approved withdrawal, checked exact balance conservation and replay rejection, then indexed the request, approval, and funding receipts with raw events, projections, block journals, and idempotent replay.
+- API-05 advanced from `150/260` to `152/260` unique write methods proven, leaving `108` open at that point. The follow-on proof now covers `EmergencyWithdrawalFacet.executeWithdrawal` as a separate successful transaction. See [request and approval proof](output/api05-emergency-withdrawal-methods-proof-2026-11-25.json) and [direct execution proof](output/api05-emergency-withdrawal-execute-proof-2026-11-25.json).
+
+# 2026-11-25 — Prove owner-target approval lifecycle
+
+- Added a loopback-fork HTTP proof for `OwnershipFacet.setApprovedOwnerTarget`. The test used a fresh target address, verified the approval through canonical and HTTP reads, restored the original unapproved state, and confirmed both receipt events in PostgreSQL with `ownership_transfers` projections, block journals, and idempotent replay.
+- API-05 advances from `149/260` to `150/260` unique write methods proven, leaving `110` open. See [owner-target approval proof](output/api05-owner-target-approval-proof-2026-11-25.json).
+
+# 2026-11-25 — Revalidate EchoScore pause lifecycle receipts
+
+- Revalidated the HTTP pause/resume lifecycle for `EchoScoreFacetV3.pauseEchoScoreV3` and `EchoScoreFacetV3.unpauseEchoScoreV3` on a disposable loopback Base Sepolia fork. Both receipts emitted the expected event, canonical and HTTP readbacks matched, original unpaused state was restored, and PostgreSQL indexing plus idempotent replay passed.
+- These methods already existed in the cumulative accepted-method report, so this adds fresh receipt evidence without changing API-05's `149/260` count or `111` remaining. Durable revalidation: [proof artifact](output/api05-echo-score-pause-revalidation-2026-11-25.json).
+
+# 2026-11-25 — Prove access-control pause lifecycle
+
+- Added a loopback-fork HTTP proof for `AccessControlFacet.setPaused`, including a temporary diamond `EMERGENCY_ADMIN_ROLE` grant for the nested emergency call, pause/resume state readbacks, and role revocation. The full run observed automatic escalation to `LOCKED_DOWN` and restored `NORMAL`; reviewed invariant metadata now records that behavior and the hidden role precondition.
+- PostgreSQL indexed both `EmergencyStateChanged` events into the emergency ledger projection, recorded the blocks, and passed idempotent replay. API-05 advances to `149/260` proven write methods, with `111` open. Hosted CI run [45565290774](https://github.com/chefbc2k/api-layer/actions/runs/45565290774) passed all configured gates on source commit `372329377bfe90299e42308f0b61a673101b4479`.
+- Durable proof: [pause lifecycle proof](output/api05-access-control-pause-proof-2026-11-25.json) and [cumulative indexer report](verify-local-fork-indexer-output.json).
+
+# 2026-11-25 — Prove degraded-mode staking configuration
+
+- Corrected `StakingFacet.setDegradedModeConfig` invariants to match the contract's `PLATFORM_ADMIN_ROLE` requirement and eventless receipt behavior. The local-fork HTTP test toggled degraded mode, verified canonical and HTTP readbacks, and restored the original configuration.
+- Both status-1, zero-log receipts were recorded in PostgreSQL as block-journal rows without fabricated raw events or projections; replay was idempotent. Full HTTP contract integration passed `53/53`; event-to-indexer assurance passed `210/210`. All 12 fork-assurance stages passed; safe reads passed `445/446` with the known `ProposalFacet.queue` fixture gap.
+- API-05 advances from `147/260` to `148/260` proven methods, leaving `112` open. Source commit `5f4e310b0d692129ad3d6d05331c3ba179592027` passed hosted API quality CI [45559294213](https://github.com/chefbc2k/api-layer/actions/runs/45559294213).
+- Durable proof: [degraded-mode proof](output/api05-staking-degraded-mode-proof-2026-11-25.json) and [cumulative indexer report](verify-local-fork-indexer-output.json).
+
+# 2026-11-25 — Prove EchoScore oracle address update
+
+- Added a fork-only HTTP receipt proof for `EchoScoreFacetV3.setEchoScoreOracleV3`. A `PLATFORM_ADMIN_ROLE` founder fixture changed the oracle address to a distinct test address, verified `OracleUpdated` and direct/HTTP readbacks, then restored the original address. Both receipts were indexed in PostgreSQL with raw-event and block-journal rows; replay was idempotent.
+- The focused test passed, and full HTTP contract integration passed `52/52`. All 12 local-fork assurance stages passed; safe reads passed `445/446` with the known `ProposalFacet.queue` fixture gap.
+- API-05 advances from `146/260` to `147/260` proven write methods, leaving `113` open. Source commit `7c99e5743ed1efc4c71f036819727a4d5fd09894` passed hosted API quality CI [45556710345](https://github.com/chefbc2k/api-layer/actions/runs/45556710345).
+- Durable proof: [oracle address proof](output/api05-echo-score-oracle-address-proof-2026-11-25.json) and [cumulative indexer report](verify-local-fork-indexer-output.json).
+
+# 2026-11-25 — Prove EchoScore oracle pause lifecycle
+
+- Corrected the reviewed EchoScore admin invariants to require `PLATFORM_ADMIN_ROLE` and the unpause post-state check to use `isEchoScorePausedV3`. Added a fork-only HTTP receipt proof for `pauseEchoScoreV3` and `unpauseEchoScoreV3`; the expected events and direct/HTTP reads matched, and the original unpaused state was restored. Reproved quorum signer configuration with the corrected role.
+- PostgreSQL stored each receipt's raw event and block journal without fabricated projections; replay was unchanged and idempotent. Full local-fork assurance passed all 12 stages and all `51/51` contract integration tests; the known `ProposalFacet.queue` safe-read gap remains (`445/446`).
+- API-05 advances from `144/260` to `146/260` distinct proven write methods, leaving `114` open. This run completed `2` of `116` open methods (`1.7241%`), below the bounded target of `35`; API-05 remains `in_progress`.
+- Durable proof: [EchoScore lifecycle proof](output/api05-echo-score-lifecycle-proof-2026-11-25.json) and [cumulative indexer report](verify-local-fork-indexer-output.json). Source commit `c83f869eb1e808110807b8718a6b7b0303df6e91` passed hosted API quality CI [45548791158](https://github.com/chefbc2k/api-layer/actions/runs/45548791158).
+
+# 2026-11-25 — Prove oracle quorum signer indexing
+
+- Added exact loopback-fork API proof for `EchoScoreFacetV3.setOracleQuorumSigners` through `PATCH /v1/staking/commands/set-oracle-quorum-signers`. The founder fixture signer with `GOVERNANCE_ROLE` added a distinct signer, verified the emitted `OracleQuorumConfigUpdated` event and canonical/HTTP readbacks, then restored the original five signers and threshold of three.
+- PostgreSQL stored both raw events and block journals with no fabricated projections; replay was unchanged and idempotent. All 12 local-fork assurance stages passed, including the 50/50 contract suite; the existing `ProposalFacet.queue` safe-read fixture gap remains (`445/446`).
+- API-05 advances from `143/260` to `144/260` distinct proven write methods, leaving `116` open. This run completed `1` of `117` open methods (`0.8547%`), below the bounded target of `35`; API-05 remains `in_progress`.
+- Durable proof: [oracle quorum signer proof](output/api05-oracle-quorum-signers-proof-2026-11-25.json) and [cumulative indexer report](verify-local-fork-indexer-output.json). Source commit `3a9c237c89e29f6e835e281be424660efbf7ef9d` passed hosted API quality CI [45545082300](https://github.com/chefbc2k/api-layer/actions/runs/45545082300); evidence commit `bb0ed0b4578b1ad5f2aef388514231d04713434c` passed [run 45546064595](https://github.com/chefbc2k/api-layer/actions/runs/45546064595).
+
+# 2026-11-25 — Prove ownership policy enforcement indexing
+
+- Added exact loopback-fork API proof for `OwnershipFacet.setOwnershipPolicyEnforced` through `PATCH /v1/ownership/commands/set-ownership-policy-enforced`. The diamond owner enabled the monotonic policy twice; both receipts succeeded and emitted `OwnershipPolicyEnforcementSet(true)`. Direct and HTTP query readbacks matched after each write.
+- PostgreSQL stored both raw events and `ownership_transfers` projections, with block journals and unchanged idempotent replay. Full local-fork assurance passed all 12 stages with the known `ProposalFacet.queue` safe-read gap (`445/446`); the HTTP contract suite passed `49/49`.
+- API-05 advances from `142/260` to `143/260` distinct proven write methods, leaving `117` open. This run completed `1` of `118` open methods (`0.8475%`), below the bounded target of `35`; API-05 remains `in_progress`.
+- Durable proof: [ownership policy proof](output/api05-ownership-policy-proof-2026-11-25.json) and [cumulative indexer report](verify-local-fork-indexer-output.json). Source commit `c80276e3e5dac3b701a8a59234bdb7537b8a0a53` passed [hosted API quality CI run 45538364188](https://github.com/chefbc2k/api-layer/actions/runs/45538364188); durable evidence commit `477bbdfbf4190b814e5f4515cbcd6ff6a59faa5f` passed [run 45539268849](https://github.com/chefbc2k/api-layer/actions/runs/45539268849).
+
+# 2026-11-25 — Prove proposal cancellation indexing
+
+- Added exact loopback-fork API proof for `ProposalFacet.cancelProposal`; created and canceled a pending no-op proposal through HTTP. Both receipts emitted their expected events; direct and HTTP reads confirmed `Canceled` and matching proposal deadlines.
+- PostgreSQL stored both raw events and `governance_proposals` projections; replay was idempotent. The full contract suite passed `48/48`; full local-fork assurance passed all 12 stages with the known safe-read gap (`445/446`).
+- API-05 advances to `142/260`, leaving `118` methods open. Hosted API quality CI run [45530793891](https://github.com/chefbc2k/api-layer/actions/runs/45530793891) passed every configured gate. The durable evidence commit passed [run 45531868472](https://github.com/chefbc2k/api-layer/actions/runs/45531868472).
+
+# 2026-11-25 — Strengthen emergency timeout configuration proof
+
+- Added exact loopback-fork update and restoration receipts for `EmergencyFacet.setEmergencyTimeout`; both emitted zero logs, and canonical plus HTTP readbacks matched. PostgreSQL stored block-journal rows only; replay was idempotent.
+- Full local-fork assurance passed all 12 stages with the known `ProposalFacet.queue` safe-read gap (`445/446`). This method was already included in the cumulative `141/260` proven count; the receipts strengthen its evidence and leave `119` methods open.
+- Hosted API quality runs [45524489919](https://github.com/chefbc2k/api-layer/actions/runs/45524489919) and [45525547983](https://github.com/chefbc2k/api-layer/actions/runs/45525547983) passed on the source and durable evidence commits.
+
+# 2026-11-25 — Prove emergency timeout configuration indexing
+
+- Added exact loopback-fork API proof for `EmergencyFacet.setEmergencyTimeout`; the value changed from `7201` to `7202` and was restored to `7201`. Both receipts had zero logs, and canonical plus HTTP readbacks matched.
+- PostgreSQL recorded block-journal rows only; replay was idempotent. Full local-fork assurance passed all 12 stages with the known `ProposalFacet.queue` safe-read gap (`445/446`).
+- API-05 advances to `142/260`, leaving `118` methods open. Hosted API quality runs [45524489919](https://github.com/chefbc2k/api-layer/actions/runs/45524489919) and [45525547983](https://github.com/chefbc2k/api-layer/actions/runs/45525547983) passed on the source and durable evidence commits.
+
+# 2026-11-25 — Prove oracle future-drift configuration indexing
+
+- Added exact loopback-fork API proof for `EchoScoreFacetV3.setOracleFutureDriftConfig`; `maxFutureSeconds` changed from `300` to `301` and was restored to `300`. Update and restore receipts emitted the expected event, and canonical plus HTTP readbacks matched.
+- PostgreSQL stored raw events `270` and `271` with block journals; no projection was expected, and replay was idempotent. Full local-fork assurance passed all 12 stages with the known `ProposalFacet.queue` safe-read gap (`445/446`).
+- API-05 advances to `141/260`, leaving `119` methods open. Hosted API quality runs [45521013544](https://github.com/chefbc2k/api-layer/actions/runs/45521013544) and [45522086295](https://github.com/chefbc2k/api-layer/actions/runs/45522086295) passed on the source and durable evidence commits.
+
+# 2026-11-24 — Prove oracle staleness configuration indexing
+
+- Added exact loopback-fork proof for `EchoScoreFacetV3.setOracleStalenessConfig`; API update and restoration receipts each emitted the expected event, and the final value was restored to `86400`.
+- The full contract integration stage passed `45/45`; PostgreSQL stored raw events `268` and `269` and their block journals, and idempotent replay passed. API-05 advances to `140/260`, leaving `120` methods open.
+- Hosted API quality run [45514446423](https://github.com/chefbc2k/api-layer/actions/runs/45514446423) passed every configured gate on evidence commit `c2a88afcb6a187cb4fc48264ff56fa23ed88e3ea`. The pinned local assurance rerun passed codegen and all stages except the known `ProposalFacet.queue` safe-read fixture gap.
+
+# 2026-11-24 — Record hosted CI for token supply finalization proof
+
+- Hosted API quality run [45509757772](https://github.com/chefbc2k/api-layer/actions/runs/45509757772) passed every configured gate on evidence commit `e9a76a58512cbb04bc54bbd77f593158e75f3a42`, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and measured-evidence preservation.
+- API-05 remains in progress at 139/260 proven write methods, with 121 open; the bounded 35-method target remains unmet.
+# 2026-11-24 — Record mint finalization proof
+
+- Added exact local-fork proof for `TokenSupplyFacet.supplyFinishMinting`; the receipt emitted `MintingFinished`, and both contract and HTTP readbacks confirmed finalization. PostgreSQL stored the raw event and block journal; replay was idempotent. The token flag fixture was restored after the proof.
+- Full local-fork assurance passed all 12 stages and all 44 HTTP contract integration tests; the known `ProposalFacet.queue` safe-read gap remains. API-05 advances to 139/260 proven methods, leaving 121 open.
+- Hosted API quality CI run [45506556173](https://github.com/chefbc2k/api-layer/actions/runs/45506556173) passed the supply-maximum proof gates on evidence commit `61908bec2d980fc0ea15c7812d4cf49d7078b576`. CI for the finalization change is pending.
+# 2026-11-24 — Record supply maximum indexer proof
+
+- Added exact current-source proof for `TokenSupplyFacet.supplySetMaximum`. The founder set and restored a valid cap through HTTP; both status-1 receipts were eventless, and canonical readbacks matched. The finalized-minting flag and cap were restored in loopback-fork storage after the proof.
+- Full local-fork assurance passed all 12 stages and 43/43 HTTP contract integration tests. PostgreSQL journaled both receipts without fabricated events or projections; replay remained idempotent. API-05 advances to 138/260 methods, with 122 open. The known `ProposalFacet.queue` read gap remains.
+# 2026-11-24 — Record allowance-backed token burn indexing proof
+
+- Added exact local-fork proof for `TokenSupplyFacet.burnFrom` through the API. The transferee burned 17 founder-approved units; balance, supply, allowance, both raw event rows, block journal, and idempotent replay were verified.
+- The 12-stage local-fork assurance passed with 42/42 HTTP contract integration tests. The known `ProposalFacet.queue` safe-read gap remains (445/446 passed). API-05 advances to 137/260 proven write methods, leaving 123 open.
+- Hosted API quality run [45503401718](https://github.com/chefbc2k/api-layer/actions/runs/45503401718) passed all configured gates on evidence commit `b4d77965427bcef8bd197b9911f8e2378bf9d98c` for source commit `3462b88c0b77e86086b4996b4732e08548f97727`.
+# 2026-11-24 — Prove caller token burn receipt indexing
+
+- Added a dedicated loopback-fork proof for `TokenSupplyFacet.burn`; its status-1 receipt emitted the expected `Transfer` burn event, and founder balance and total supply each fell by exactly one unit.
+- PostgreSQL stored the decoded raw event and receipt block journal; unchanged idempotent replay passed. The full local-fork assurance passed all 12 stages and 40 HTTP integration tests. Safe reads passed 445/446 with the known `ProposalFacet.queue` fixture gap.
+- API-05 advances from 135/260 to 136/260 proven write methods, leaving 124 open. Durable evidence: [token supply proof](output/api05-token-supply-burn-proof-2026-11-24.json) and [cumulative indexer report](verify-local-fork-indexer-output.json). A dedicated local-fork mint case temporarily reopens minting only in fork storage; CI for this update is pending.
+
+# 2026-11-24 — Prove delegation signatures and checkpoint refreshes
+
+- Added loopback-fork proofs for `DelegationFacet.delegateBySig`, `updateDelegatedVotingPower`, and `updateDelegatedVotingPowerBatch`. The signed operation rejected replay; the permissionless refreshes recomputed stale checkpoints and matched their receipt events and canonical readbacks.
+- The full local-fork assurance passed all 12 stages and all 39 HTTP integration tests. PostgreSQL indexed the delegation events and `governance_delegations` projections, journaled each receipt block, and passed unchanged replay. Safe reads passed 445/446 with the known `ProposalFacet.queue` fixture gap.
+- API-05 advances from 131/260 to 134/260 proven write methods, leaving 126 open. Durable evidence: [delegation proof](output/api05-delegation-refresh-proof-2026-11-24.json) and [cumulative indexer report](verify-local-fork-indexer-output.json). API quality CI [45493727587](https://github.com/chefbc2k/api-layer/actions/runs/45493727587) passed every configured gate on `273ed6d`.
+
+# 2026-11-24 — Prove direct and allowance-backed threshold burns
+
+- Added loopback-fork proofs for `thresholdBurnTokens` and `thresholdBurnTokensFrom`; non-role self-burn and allowance-backed burn receipts matched both burn events and exact balance, supply, and allowance changes. PostgreSQL ingestion and idempotent replay passed for both.
+- Full local-fork assurance passed all 12 stages and all 38 API integration tests. The known `ProposalFacet.queue` safe-read fixture gap remains (445/446). API-05 advances to 131/260 methods, with 129 open.
+- Durable proof: [threshold burn artifact](output/api05-threshold-token-burns-proof-2026-11-24.json). CI is pending.
+
+# 2026-11-24 — Prove permissionless threshold excess burn
+
+- Added a loopback-fork API proof for `BurnThresholdFacet.thresholdBurnExcess`. The permissionless receipt matched the `ThresholdBurn` event, founder balance and total-supply decreases, and threshold restoration; PostgreSQL raw-event ingestion and idempotent replay passed.
+- Full local-fork assurance passed 12 stages and all 37 API integration tests. The known `ProposalFacet.queue` safe-read fixture gap remains (445/446). API-05 advances to 129/260 methods, with 131 open.
+- Durable proof: [threshold burn artifact](output/api05-threshold-burn-excess-proof-2026-11-24.json). The first CI attempt (45479951551) exposed stale event-assurance projection totals; the assertions were corrected and the focused suite passed 210/210. API quality retry [45480938822](https://github.com/chefbc2k/api-layer/actions/runs/45480938822) passed every configured gate on 0662a5519b60fce68016ab020f8b517de7eec11f.
+
+# 2026-11-24 — Prove direct caller payment deadline through the API
+
+- Added a loopback-fork `PaymentFacet.distributePaymentWithDeadline` API proof. The successful receipt matched the payer, seller, amount, deadline, and distinct seller asset; payer/custody USDC deltas, seller pending proceeds, and global/per-asset revenue matched direct readbacks.
+- PostgreSQL indexed all five receipt logs, including duplicate `PaymentDistributed` emissions, into raw events and payment-flow projections. Replay left the stored evidence unchanged. Full local-fork assurance passed all 12 stages with the known `ProposalFacet.queue` safe-read gap (445/446 probes); cumulative indexer coverage is 127/260 methods, with 133 open.
+- Durable evidence: `output/api05-payment-from-deadline-proofs-2026-11-24.json` and `verify-local-fork-indexer-output.json`.
+
 ## 2026-11-24 — Prove payer-specific payment distribution deadlines
 
 - Added loopback fork evidence for `PaymentFacet.distributePaymentFrom` and `PaymentFacet.distributePaymentFromWithDeadline` through their mounted API command routes, using separate aged seller assets and checking payer/custody balances, seller proceeds, revenue readbacks, event arguments, PostgreSQL projections, and idempotent replay. Both receipts emitted duplicate `PaymentDistributed` events, preserved in the proof artifact as observed contract behavior.
@@ -6152,3 +6318,18 @@
 - Add an optional server-provisioned stable requestOwnerId for deliberate key rotation, preserve ownerless legacy rows without exposing them, and block browser database roles from private request storage.
 - Return non-disclosing unauthorized responses, redact storage failures, disable private-response caching and preserve public chain receipt lookup.
 - Add HTTP and real PostgreSQL ownership, restart, key-rotation, signer-isolation, legacy-record and browser-role regression checks; document migration-first rollout and secure rollback.
+
+# 2026-11-24 — Record hosted CI for caller payment deadline proof
+
+- Hosted API quality run [45462297910](https://github.com/chefbc2k/api-layer/actions/runs/45462297910) passed every configured gate on commit `ea1695f96ec4ba880163ed06b667418dd9208216`, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and measured-evidence preservation.
+- API-05 remains in progress at 127/260 proven write methods, with 133 open; the bounded 35-method target remains unmet.
+
+# 2026-11-24 — Record access-control recovery flag proof
+
+- Added an isolated-fork proof for `AccessControlFacet.setRecoveryActive`, corrected its reviewed authorization/readback/event invariant, and verified two eventless state toggles with journal-only PostgreSQL rows and idempotent replay.
+- The complete local-fork assurance run passed all 12 stages with the known `ProposalFacet.queue` safe-read gap. API-05 advances to 128/260 distinct proven write methods. Hosted API quality retry [45467848444](https://github.com/chefbc2k/api-layer/actions/runs/45467848444) passed all configured gates on `db65482d43c1ee5df2190ce7449b28c4a9edc2b6`; its first attempt exposed stale event-assurance counts, corrected to 275 event declarations and 34 eventless writes.
+
+# 2026-11-24 — Record pinned oracle assurance rerun
+
+- Pinned-manifest local assurance passed all 12 stages; safe reads passed 445/446, with only the known `ProposalFacet.queue` fixture gap. The prior inventory mismatch came from selecting the sibling contracts checkout's unpinned deployment manifest.
+- Hosted API quality run [45517260884](https://github.com/chefbc2k/api-layer/actions/runs/45517260884) passed every configured gate on commit `a8f8196df14675485ff753ff2ec6ada57619e336`.
