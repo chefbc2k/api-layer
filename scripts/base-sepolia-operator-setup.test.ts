@@ -3328,6 +3328,52 @@ describe("base sepolia operator setup helpers", () => {
     );
   });
 
+  it("prefers the oldest aged marketplace candidate before scanning newer assets", async () => {
+    const apiCallFn = vi.fn()
+      .mockResolvedValueOnce({ status: 200, payload: true })
+      .mockResolvedValueOnce({ status: 404, payload: null })
+      .mockResolvedValueOnce({ status: 404, payload: null })
+      .mockResolvedValueOnce({ status: 500, payload: { error: "listing failed" } })
+      .mockResolvedValueOnce({ status: 404, payload: null });
+
+    const result = await prepareAgedListingFixture({
+      candidateVoiceHashes: ["0xnewer", "0xoldest"],
+      voiceAsset: {
+        getVoiceAsset: vi.fn(async (voiceHash: string) => ({ createdAt: voiceHash === "0xnewer" ? "20" : "10" })),
+        getTokenId: vi.fn(async (voiceHash: string) => (voiceHash === "0xnewer" ? 20n : 10n)),
+      },
+      sellerAddress: "0xseller",
+      diamondAddress: "0xdiamond",
+      port: 8787,
+      latestTimestamp: 100_000n,
+      apiCallFn: apiCallFn as any,
+      retryApiReadFn: vi.fn(async (read: () => Promise<unknown>) => {
+        await read();
+        return { status: 404, payload: null };
+      }) as any,
+    });
+
+    expect(result).toMatchObject({
+      voiceHash: "0xoldest",
+      tokenId: "10",
+      status: "blocked",
+    });
+    expect(apiCallFn).toHaveBeenNthCalledWith(
+      2,
+      8787,
+      "GET",
+      "/v1/marketplace/queries/get-listing?tokenId=10",
+      { apiKey: "read-key" },
+    );
+    expect(apiCallFn).toHaveBeenNthCalledWith(
+      3,
+      8787,
+      "GET",
+      "/v1/marketplace/queries/get-listing?tokenId=20",
+      { apiKey: "read-key" },
+    );
+  });
+
   it("falls back from an inactive preferred listing without waiting on a failed list transaction", async () => {
     const apiCallFn = vi.fn()
       .mockResolvedValueOnce({ status: 200, payload: true })
