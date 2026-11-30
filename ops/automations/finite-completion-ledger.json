@@ -3999,6 +3999,16 @@
           ],
           "result": "Hosted exact-head whole-repository coverage remains 99.94% lines, 99.94% statements, 99.46% branches and 99.93% functions. The oldest-candidate behavior test did not change aggregate totals; all configured gates passed.",
           "resultLimitation": "API-08 remains open: coverage is below the frozen 100% requirement and backend privacy/release runtime acceptance is not verified."
+        },
+        {
+          "sourceCommit": "9a5adadc68d700d320fe59682a98a03c79636773",
+          "artifact": "output/api08-coverage-local-2026-11-30.json",
+          "result": "The full pnpm run test:coverage workflow completed locally on the exact candidate source. Aggregate coverage is 6880/6884 lines (99.94%), 7361/7365 statements (99.94%), 6350/6384 branches (99.46%), and 1644/1645 functions (99.93%). API-08 remains open because the frozen requirement is 100%.",
+          "checks": [
+            "pnpm run test:coverage: exit 0 across all discovered coverage shards.",
+            "Focused Base Sepolia operator setup coverage: 107/107 tests passed. The focused report covers scripts/base-sepolia-operator-setup.ts line 805, while the full-run merged fragments report that line uncovered; artifact records this shard discrepancy."
+          ],
+          "resultLimitation": "Coverage is below 100%; the full source-interval behavior audit and backend privacy/release runtime acceptance remain open."
         }
       ],
       "deliveredCommit": null,
@@ -5910,6 +5920,16 @@
             "functions": 99.93
           },
           "resultLimitation": "TEST-01 remains open pending the full frozen source-interval meaningful behavior audit and verified default-branch delivery."
+        },
+        {
+          "sourceCommit": "9a5adadc68d700d320fe59682a98a03c79636773",
+          "artifact": "output/api08-coverage-local-2026-11-30.json",
+          "result": "The frozen coverage suite completed and the Base Sepolia operator setup behavior suite passed 107/107. The full-run report lists four statement locations and 34 branch arms; a focused rerun covers the escrow seller-selection statement at line 805, indicating a shard aggregation discrepancy that needs reconciliation.",
+          "checks": [
+            "pnpm run test:coverage: exit 0.",
+            "pnpm exec vitest run scripts/base-sepolia-operator-setup.test.ts --maxWorkers 1 --coverage.enabled true --coverage.reporter=json: 107 passed; line 805 covered in isolated Istanbul output."
+          ],
+          "resultLimitation": "This does not complete the interval-wide meaningful behavior audit or establish default-branch delivery; no disposition is claimed for the artifact discrepancy."
         }
       ],
       "deliveredCommit": null,

@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "9a5adadc68d700d320fe59682a98a03c79636773",
+  "command": "pnpm run test:coverage",
+  "exitCode": 0,
+  "coverage": {
+    "lines": {
+      "total": 6884,
+      "covered": 6880,
+      "skipped": 0,
+      "pct": 99.94
+    },
+    "statements": {
+      "total": 7365,
+      "covered": 7361,
+      "skipped": 0,
+      "pct": 99.94
+    },
+    "functions": {
+      "total": 1645,
+      "covered": 1644,
+      "skipped": 0,
+      "pct": 99.93
+    },
+    "branches": {
+      "total": 6384,
+      "covered": 6350,
+      "skipped": 0,
+      "pct": 99.46
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": "Unknown"
+    }
+  },
+  "uncovered": [
+    {
+      "file": "scripts/base-sepolia-operator-setup.ts",
+      "statements": [
+        {
+          "line": 805,
+          "span": {
+            "start": {
+              "line": 805,
+              "column": 6
+            },
+            "end": {
+              "line": 810,
+              "column": 8
+            }
+          }
+        }
+      ],
+      "branches": [
+        {
+          "line": 502,
+          "arm": 1,
+          "type": "cond-expr"
+        },
+        {
+          "line": 802,
+          "arm": 1,
+          "type": "binary-expr"
+        },
+        {
+          "line": 802,
+          "arm": 2,
+          "type": "binary-expr"
+        },
+        {
+          "line": 804,
+          "arm": 0,
+          "type": "if"
+        },
+        {
+          "line": 864,
+          "arm": 1,
+          "type": "binary-expr"
+        }
+      ]
+    },
+    {
+      "file": "scripts/alchemy-debug-lib.ts",
+      "statements": [
+        {
+          "line": 256,
+          "span": {
+            "start": {
+              "line": 256,
+              "column": 2
+            },
+            "end": {
+              "line": 256,
+              "column": 108
+            }
+          }
+        }
+      ],
+      "branches": [
+        {
+          "line": 122,
+          "arm": 1,
+          "type": "cond-expr"
+        },
+        {
+          "line": 125,
+          "arm": 1,
+          "type": "binary-expr"
+        },
+        {
+          "line": 289,
+          "arm": 1,
+          "type": "binary-expr"
+        }
+      ]
+    },
+    {
+      "file": "packages/api/src/shared/execution-context.ts",
+      "statements": [],
+      "branches": [
+        {
+          "line": 269,
+          "arm": 0,
+          "type": "default-arg"
+        }
+      ]
+    },
+    {
+      "file": "scripts/red-team-harness-lib.ts",
+      "statements": [],
+      "branches": [
+        {
+          "line": 208,
+          "arm": 1,
+          "type": "binary-expr"
+        },
+        {
+          "line": 357,
+          "arm": 1,
+          "type": "if"
+        },
+        {
+          "line": 358,
+          "arm": 1,
+          "type": "binary-expr"
+        },
+        {
+          "line": 367,
+          "arm": 1,
+          "type": "binary-expr"
+        },
+        {
+          "line": 373,
+          "arm": 1,
+          "type": "binary-expr"
+        }
+      ]
+    },
+    {
+      "file": "packages/api/src/workflows/withdraw-marketplace-payments.ts",
+      "statements": [],
+      "branches": [
+        {
+          "line": 254,
+          "arm": 1,
+          "type": "cond-expr"
+        }
+      ]
+    },
+    {
+      "file": "packages/api/src/workflows/emergency-withdrawal-sequence.ts",
+      "statements": [],
+      "branches": [
+        {
+          "line": 33,
+          "arm": 1,
+          "type": "if"
+        },
+        {
+          "line": 336,
+          "arm": 1,
+          "type": "binary-expr"
+        },
+        {
+          "line": 348,
+          "arm": 1,
+          "type": "cond-expr"
+        }
+      ]
+    },
+    {
+      "file": "packages/api/src/workflows/stake-and-delegate.ts",
+      "statements": [],
+      "branches": [
+        {
+          "line": 262,
+          "arm": 1,
+          "type": "if"
+        }
+      ]
+    },
+    {
+      "file": "packages/api/src/workflows/release-beneficiary-vesting.ts",
+      "statements": [],
+      "branches": [
+        {
+          "line": 92,
+          "arm": 0,
+          "type": "if"
+        }
+      ]
+    },
+    {
+      "file": "packages/api/src/workflows/recover-from-emergency.ts",
+      "statements": [],
+      "branches": [
+        {
+          "line": 148,
+          "arm": 1,
+          "type": "binary-expr"
+        }
+      ]
+    },
+    {
+      "file": "scripts/api-surface-lib.ts",
+      "statements": [],
+      "branches": [
+        {
+          "line": 530,
+          "arm": 1,
+          "type": "cond-expr"
+        },
+        {
+          "line": 533,
+          "arm": 1,
+          "type": "binary-expr"
+        }
+      ]
+    },
+    {
+      "file": "scripts/promote-base-sepolia-scenarios.ts",
+      "statements": [
+        {
+          "line": 424,
+          "span": {
+            "start": {
+              "line": 424,
+              "column": 50
+            },
+            "end": {
+              "line": 424,
+              "column": 64
+            }
+          }
+        },
+        {
+          "line": 433,
+          "span": {
+            "start": {
+              "line": 433,
+              "column": 2
+            },
+            "end": {
+              "line": 433,
+              "column": 25
+            }
+          }
+        }
+      ],
+      "branches": [
+        {
+          "line": 15,
+          "arm": 0,
+          "type": "default-arg"
+        },
+        {
+          "line": 127,
+          "arm": 0,
+          "type": "default-arg"
+        },
+        {
+          "line": 131,
+          "arm": 0,
+          "type": "default-arg"
+        },
+        {
+          "line": 175,
+          "arm": 1,
+          "type": "cond-expr"
+        },
+        {
+          "line": 296,
+          "arm": 0,
+          "type": "default-arg"
+        },
+        {
+          "line": 297,
+          "arm": 1,
+          "type": "binary-expr"
+        },
+        {
+          "line": 315,
+          "arm": 1,
+          "type": "cond-expr"
+        },
+        {
+          "line": 339,
+          "arm": 0,
+          "type": "cond-expr"
+        },
+        {
+          "line": 354,
+          "arm": 1,
+          "type": "cond-expr"
+        },
+        {
+          "line": 424,
+          "arm": 0,
+          "type": "default-arg"
+        },
+        {
+          "line": 432,
+          "arm": 0,
+          "type": "if"
+        }
+      ]
+    }
+  ],
+  "focusedDiscrepancy": {
+    "file": "scripts/base-sepolia-operator-setup.ts",
+    "line": 805,
+    "focusedCommand": "pnpm exec vitest run scripts/base-sepolia-operator-setup.test.ts --maxWorkers 1 --coverage.enabled true --coverage.reporter=json",
+    "focusedResult": "107/107 passed; line 805 was covered in isolated coverage output, while merged full-run fragments mark it uncovered."
+  }
+}
