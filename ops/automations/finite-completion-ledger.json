@@ -2473,6 +2473,31 @@
           ],
           "result": "Exact-head API quality CI passed all configured gates. This test-only increment does not add exact-method proof; API-05 remains at 190/260 accepted methods.",
           "resultLimitation": "API-05 remains open pending the remaining fixed-inventory exact-method execution, post-state, PostgreSQL and replay evidence, with two contract-only exceptions requiring reviewed policy."
+        },
+        {
+          "sourceCommit": "a880f15d7c7cc7ee1a18f5e2bc7028738f826bf2",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/46389917699",
+          "artifact": "coverage/coverage-summary.json (workflow artifact api-quality-83784b0dfadd69bea2ef3488642e1b498c8d2ca5)",
+          "artifactSha256": "b0e6f39f3655f89340879a1d0f813bb7a2a95c1111aa70f12d78de7f9f2e8d1a",
+          "checks": [
+            "Exact-head API quality workflow completed successfully on a880f15d7c7cc7ee1a18f5e2bc7028738f826bf2.",
+            "dependency audit",
+            "pinned-selector codegen",
+            "TypeScript",
+            "Vercel entrypoint types",
+            "lint",
+            "build",
+            "disposable PostgreSQL and native USDC fork",
+            "regression",
+            "coverage",
+            "API surface",
+            "actor boundaries",
+            "red team",
+            "indexer assurance",
+            "preserve measured evidence"
+          ],
+          "result": "Exact-head API quality CI passed all configured gates. This additional behavior-test increment does not add exact-method proof; API-05 remains at 190/260 accepted methods.",
+          "resultLimitation": "API-05 remains open pending remaining fixed-inventory exact-method execution, post-state, PostgreSQL and replay evidence, with two contract-only exceptions requiring reviewed policy."
         }
       ],
       "deliveredCommit": null,
@@ -3937,6 +3962,43 @@
           ],
           "result": "Hosted whole-repository coverage from the exact-head successful workflow is 99.94% lines, 99.94% statements, 99.46% branches and 99.93% functions. Receipt-trace and scalar-canonicalization edge tests improved branch coverage by two points versus run 46352278739.",
           "resultLimitation": "API-08 remains open: all coverage categories are below the frozen 100% requirement and backend privacy/release runtime acceptance is not verified."
+        },
+        {
+          "sourceCommit": "a880f15d7c7cc7ee1a18f5e2bc7028738f826bf2",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/46389917699",
+          "artifact": "coverage/coverage-summary.json (workflow artifact api-quality-83784b0dfadd69bea2ef3488642e1b498c8d2ca5)",
+          "artifactSha256": "b0e6f39f3655f89340879a1d0f813bb7a2a95c1111aa70f12d78de7f9f2e8d1a",
+          "coveragePercent": {
+            "lines": 99.94,
+            "statements": 99.94,
+            "branches": 99.46,
+            "functions": 99.93
+          },
+          "coveredTotals": {
+            "lines": "6880/6884",
+            "statements": "7361/7365",
+            "branches": "6350/6384",
+            "functions": "1644/1645"
+          },
+          "checks": [
+            "Exact-head API quality workflow completed successfully on a880f15d7c7cc7ee1a18f5e2bc7028738f826bf2.",
+            "dependency audit",
+            "pinned-selector codegen",
+            "TypeScript",
+            "Vercel entrypoint types",
+            "lint",
+            "build",
+            "disposable PostgreSQL and native USDC fork",
+            "regression",
+            "coverage",
+            "API surface",
+            "actor boundaries",
+            "red team",
+            "indexer assurance",
+            "preserve measured evidence"
+          ],
+          "result": "Hosted exact-head whole-repository coverage remains 99.94% lines, 99.94% statements, 99.46% branches and 99.93% functions. The oldest-candidate behavior test did not change aggregate totals; all configured gates passed.",
+          "resultLimitation": "API-08 remains open: coverage is below the frozen 100% requirement and backend privacy/release runtime acceptance is not verified."
         }
       ],
       "deliveredCommit": null,
@@ -5822,6 +5884,25 @@
             "Exact-head API quality CI passed regression and coverage gates."
           ],
           "result": "Added tests for malformed/short trace inputs, default selector-map resolution, empty proof merges and canonicalized scalar passthrough. The exact-head hosted coverage artifact shows whole-repository branch coverage increased to 99.46%.",
+          "coveragePercent": {
+            "lines": 99.94,
+            "statements": 99.94,
+            "branches": 99.46,
+            "functions": 99.93
+          },
+          "resultLimitation": "TEST-01 remains open pending the full frozen source-interval meaningful behavior audit and verified default-branch delivery."
+        },
+        {
+          "sourceCommit": "a880f15d7c7cc7ee1a18f5e2bc7028738f826bf2",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/46389917699",
+          "artifact": "scripts/base-sepolia-operator-setup.test.ts",
+          "checks": [
+            "Focused Base Sepolia operator setup suite: 107/107 passed.",
+            "Focused Istanbul report confirms both sides of the candidate-age comparator branch at scripts/base-sepolia-operator-setup.ts:864.",
+            "ESLint for the changed test passed.",
+            "Exact-head API quality CI passed every configured gate, including Regression and Coverage."
+          ],
+          "result": "Added a regression proving that fixture selection scans the oldest eligible candidate before newer assets, alongside the existing equal-age token-ID tie case.",
           "coveragePercent": {
             "lines": 99.94,
             "statements": 99.94,
