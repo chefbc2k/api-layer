@@ -2448,6 +2448,31 @@
           ],
           "result": "Exact-head API quality CI passed all configured gates on the release candidate. No exact-method proof was added; API-05 remains at 190/260 accepted methods.",
           "resultLimitation": "API-05 remains open pending the remaining fixed-inventory exact-method execution, post-state, PostgreSQL and replay evidence, with two contract-only exceptions requiring reviewed policy."
+        },
+        {
+          "sourceCommit": "d2a7d6e08942dc848d103016b26412425b262e60",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/46375748143",
+          "artifact": "coverage/coverage-summary.json (workflow artifact api-quality-63442fe1a68bccb354d50d3c0cba5e096218640e)",
+          "artifactSha256": "b0e6f39f3655f89340879a1d0f813bb7a2a95c1111aa70f12d78de7f9f2e8d1a",
+          "checks": [
+            "Exact-head API quality workflow completed successfully on d2a7d6e08942dc848d103016b26412425b262e60.",
+            "dependency audit",
+            "pinned-selector codegen",
+            "TypeScript",
+            "Vercel entrypoint types",
+            "lint",
+            "build",
+            "disposable PostgreSQL and native USDC fork",
+            "regression",
+            "coverage",
+            "API surface",
+            "actor boundaries",
+            "red team",
+            "indexer assurance",
+            "preserve measured evidence"
+          ],
+          "result": "Exact-head API quality CI passed all configured gates. This test-only increment does not add exact-method proof; API-05 remains at 190/260 accepted methods.",
+          "resultLimitation": "API-05 remains open pending the remaining fixed-inventory exact-method execution, post-state, PostgreSQL and replay evidence, with two contract-only exceptions requiring reviewed policy."
         }
       ],
       "deliveredCommit": null,
@@ -3875,6 +3900,43 @@
           ],
           "result": "Hosted whole-repository coverage artifact from the exact-head successful workflow confirms 99.94% lines, 99.94% statements, 99.43% branches and 99.93% functions. The focused regression hardening passed the full configured regression gate.",
           "resultLimitation": "API-08 remains open: coverage is below the frozen 100% requirement and backend privacy/release runtime acceptance is not verified."
+        },
+        {
+          "sourceCommit": "d2a7d6e08942dc848d103016b26412425b262e60",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/46375748143",
+          "artifact": "coverage/coverage-summary.json (workflow artifact api-quality-63442fe1a68bccb354d50d3c0cba5e096218640e)",
+          "artifactSha256": "b0e6f39f3655f89340879a1d0f813bb7a2a95c1111aa70f12d78de7f9f2e8d1a",
+          "coveragePercent": {
+            "lines": 99.94,
+            "statements": 99.94,
+            "branches": 99.46,
+            "functions": 99.93
+          },
+          "coveredTotals": {
+            "lines": "6880/6884",
+            "statements": "7361/7365",
+            "branches": "6350/6384",
+            "functions": "1644/1645"
+          },
+          "checks": [
+            "Exact-head API quality workflow completed successfully on d2a7d6e08942dc848d103016b26412425b262e60.",
+            "dependency audit",
+            "pinned-selector codegen",
+            "TypeScript",
+            "Vercel entrypoint types",
+            "lint",
+            "build",
+            "disposable PostgreSQL and native USDC fork",
+            "regression",
+            "coverage",
+            "API surface",
+            "actor boundaries",
+            "red team",
+            "indexer assurance",
+            "preserve measured evidence"
+          ],
+          "result": "Hosted whole-repository coverage from the exact-head successful workflow is 99.94% lines, 99.94% statements, 99.46% branches and 99.93% functions. Receipt-trace and scalar-canonicalization edge tests improved branch coverage by two points versus run 46352278739.",
+          "resultLimitation": "API-08 remains open: all coverage categories are below the frozen 100% requirement and backend privacy/release runtime acceptance is not verified."
         }
       ],
       "deliveredCommit": null,
@@ -5745,6 +5807,25 @@
             "lines": 99.94,
             "statements": 99.94,
             "branches": 99.43,
+            "functions": 99.93
+          },
+          "resultLimitation": "TEST-01 remains open pending the full frozen source-interval meaningful behavior audit and verified default-branch delivery."
+        },
+        {
+          "sourceCommit": "d2a7d6e08942dc848d103016b26412425b262e60",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/46375748143",
+          "artifact": "scripts/indexer-receipt-proof-lib.test.ts; scripts/red-team-harness-lib.test.ts",
+          "checks": [
+            "Focused receipt-proof and red-team suites: 30/30 passed.",
+            "Focused receipt-proof suite with Istanbul: 12/12 passed; module measured 100% lines, statements, branches and functions.",
+            "ESLint for both changed test files passed.",
+            "Exact-head API quality CI passed regression and coverage gates."
+          ],
+          "result": "Added tests for malformed/short trace inputs, default selector-map resolution, empty proof merges and canonicalized scalar passthrough. The exact-head hosted coverage artifact shows whole-repository branch coverage increased to 99.46%.",
+          "coveragePercent": {
+            "lines": 99.94,
+            "statements": 99.94,
+            "branches": 99.46,
             "functions": 99.93
           },
           "resultLimitation": "TEST-01 remains open pending the full frozen source-interval meaningful behavior audit and verified default-branch delivery."
