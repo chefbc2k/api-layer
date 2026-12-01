@@ -1504,6 +1504,12 @@
           "artifactSha256": "908970aebd877c5c64a17b893895e287ea82c0e7afc4ce26e86343e03c4c3433",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46577053937",
           "ciConclusion": "success"
+        },
+        {
+          "sourceCommit": "b68afc73f3bcfaa7f2ba3f7a6a0dfc53b21a284f",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/46578219238",
+          "result": "The latest API release candidate ledger commit passed the full hosted API quality workflow, including coverage, regression, actor boundaries, red team, indexer assurance, and evidence preservation. Product coverage remains below the frozen 100% requirement, so this validates the candidate gates without accepting API-08.",
+          "ciConclusion": "success"
         }
       ],
       "deliveredCommit": null,
