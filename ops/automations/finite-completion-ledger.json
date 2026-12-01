@@ -1510,6 +1510,28 @@
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/46578219238",
           "result": "The latest API release candidate ledger commit passed the full hosted API quality workflow, including coverage, regression, actor boundaries, red team, indexer assurance, and evidence preservation. Product coverage remains below the frozen 100% requirement, so this validates the candidate gates without accepting API-08.",
           "ciConclusion": "success"
+        },
+        {
+          "sourceCommit": "de30173757e86a81193d99c2d817c34e6553fe34",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/46583971262",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46583971262",
+          "ciConclusion": "success",
+          "artifact": ".runtime/dependency-audit.json",
+          "artifactSha256": "a896ae2c7d86e30f570ce15d1616068e646ca2d921629e17bbad5a43e5aa11c0",
+          "result": "A newly published critical advisory affected cross-spawn 7.0.6 in development tooling. Added a targeted pnpm override to patched 7.1.0; exact-source hosted CI passed, and its dependency audit artifact reports 0 critical advisories (2 low, 26 moderate, 15 high remain). The frozen coverage requirement and API-08 remain open.",
+          "advisory": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "patchedRelease": "https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.0",
+          "checks": [
+            "pnpm audit --registry=https://registry.npmjs.org --audit-level critical --json: exit 0; critical=0",
+            "pnpm why cross-spawn --depth 2: one resolved version, 7.1.0",
+            "Hosted API quality CI run 46583971262 passed on exact commit de30173757e86a81193d99c2d817c34e6553fe34."
+          ],
+          "remainingAdvisoryCounts": {
+            "critical": 0,
+            "high": 15,
+            "moderate": 26,
+            "low": 2
+          }
         }
       ],
       "deliveredCommit": null,
@@ -2984,6 +3006,17 @@
           "artifact": "output/coinbase-usdc/2026-11-16-am-verification.json",
           "result": "Verified backend security increment and exact-source full local/GitHub CI; whole unit remains blocked_external, not accepted",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/43883645807"
+        },
+        {
+          "sourceCommit": "de30173757e86a81193d99c2d817c34e6553fe34",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/46583971262",
+          "result": "Resolved the newly surfaced critical cross-spawn advisory with a pnpm override to 7.1.0 and passed the exact-source critical dependency audit in hosted CI. This does not satisfy C20\u2019s existing compatible SDK/Zod backport review or integrated migration/runtime release acceptance; C20 remains blocked_external.",
+          "advisory": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+          "checks": [
+            "Critical audit: 0 critical advisories after remediation.",
+            "Hosted workflow 46583971262: success."
+          ],
+          "resultLimitation": "The previously recorded C20 security/backport and rollout blockers remain unresolved; no production migration or release was performed."
         }
       ],
       "deliveredCommit": "9daadafc021b8f9c102308cd044e1b5dfdefa671",
