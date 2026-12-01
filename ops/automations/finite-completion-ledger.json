@@ -1331,6 +1331,21 @@
             "action": "Provide approved direct Base Sepolia RPC_URL and ALCHEMY_RPC_URL endpoints, explicitly enable API_LAYER_BASE_SEPOLIA_PROMOTION_READY=true, and confirm authorization for fixture-backed testnet writes; API-04 queue contract dependency also remains unresolved."
           },
           "artifactSha256": "25aa13c131e34b8f506e1664c1c31c770ae79d6815d442fbb05345f1fde388ae"
+        },
+        {
+          "sourceCommit": "2901a2d4720dea8a30ed8a5849acca76cd39c71e",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/46586716209",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46586716209",
+          "ciConclusion": "success after rerunning a transient Foundry release-attestation download failure",
+          "artifact": "output/base-sepolia-promotion-gates-coverage-2026-12-01.json",
+          "result": "Expanded Base Sepolia promotion gating tests to cover known/unknown proof classifications, governance readiness and blocker reasons, and marketplace aged-listing readiness with funded balance and allowance thresholds. The focused 14-test suite passed; helper coverage for the promotion script is 100/196 statements, 133/218 branches, and 21/32 functions. API-07 still requires the two direct Base Sepolia workflow receipts and remains dependency-blocked.",
+          "checks": [
+            "pnpm exec vitest run scripts/promote-base-sepolia-scenarios.test.ts --maxWorkers 1: 14 passed",
+            "pnpm exec tsc -b: passed",
+            "pnpm run lint: passed",
+            "Hosted API quality workflow 46586716209: success on exact commit 2901a2d4720dea8a30ed8a5849acca76cd39c71e."
+          ],
+          "resultLimitation": "No public RPC calls or testnet transactions were made by these helper tests. They do not satisfy API-07 direct live-workflow acceptance or cover the main promotion orchestrator."
         }
       ],
       "deliveredCommit": null,
@@ -1532,6 +1547,22 @@
             "moderate": 26,
             "low": 2
           }
+        },
+        {
+          "sourceCommit": "2901a2d4720dea8a30ed8a5849acca76cd39c71e",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/46586716209",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46586716209",
+          "ciConclusion": "success after rerunning a transient Foundry release-attestation download failure",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "a275523cfb1e3f1fc4c259db763c2cf61b1d5979ee37fd7a91d9f8aeeb2af56b",
+          "result": "Hosted canonical coverage after the promotion-gate test expansion measures 96.82% statements, 95.26% branches, 97.80% functions, and 97.47% lines. This improved the previous 96.57%/94.79%/97.62%/97.21% result but still does not meet the frozen 100% requirement; API-08 remains open.",
+          "coverageCounts": {
+            "statements": "7097/7330",
+            "branches": "6040/6340",
+            "functions": "1604/1640",
+            "lines": "6679/6852"
+          },
+          "resultLimitation": "Backend privacy and production release acceptance are still unverified; no production deployment or live transaction was performed."
         }
       ],
       "deliveredCommit": null,
