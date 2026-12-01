@@ -27,12 +27,6 @@ const adminWriteCases = [
     denial: "unauthorized read-only founder sunset scheduling",
   },
   {
-    key: "AccessControlFacet.setPaused",
-    path: "/v1/access-control/admin/set-paused",
-    body: { paused: true },
-    denial: "unauthorized read-only access-control suspension",
-  },
-  {
     key: "AccessControlFacet.setRecoveryActive",
     path: "/v1/access-control/admin/set-recovery-active",
     body: { role, active: true },
@@ -398,7 +392,7 @@ describe("control-plane admin route safety", () => {
         });
       }
 
-      expect(selectedGapKeys).toHaveLength(35);
+      expect(selectedGapKeys).toHaveLength(34);
       expect(evidence).toHaveLength(selectedGapKeys.size);
 
       const outputPath = process.env.API_LAYER_CONTROL_PLANE_GUARD_ARTIFACT ?? null;

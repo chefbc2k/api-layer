@@ -233,6 +233,10 @@ const inputPaths = {
 } as const;
 
 const apiExclusions: Record<string, { reason: string; guardTest: string }> = {
+  "AccessControlFacet.setPaused": {
+    reason: "direct HTTP invocation is excluded because the contract wrapper's emergency self-call fails on the current release target",
+    guardTest: "packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts",
+  },
   "ProposalFacet.propose(string,string,address[],uint256[],bytes[],uint8)": {
     reason: "legacy overloaded proposal variant is intentionally excluded from the HTTP surface",
     guardTest: "packages/api/src/workflows/legacy-proposal-exclusion-safety.integration.test.ts",

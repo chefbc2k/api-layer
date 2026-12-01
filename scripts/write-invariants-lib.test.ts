@@ -9,7 +9,7 @@ import {
   type ReviewedWriteInvariantFile,
   type WriteInvariant,
 } from "./write-invariants-lib.js";
-import { syncReviewedWriteInvariants } from "./sync-reviewed-write-invariants.js";
+import { deriveWriteInvariant, syncReviewedWriteInvariants } from "./sync-reviewed-write-invariants.js";
 import { generatedManifestDir, readJson } from "./utils.js";
 
 const registry: AbiRegistry = {
@@ -170,5 +170,19 @@ describe("write invariant metadata", () => {
     const output = syncReviewedWriteInvariants(registry, current, { reviewedAt: "2026-10-06" });
 
     expect(output).toEqual(current);
+  });
+
+  it("derives the AccessControl pause transition from its delegated emergency facet", async () => {
+    const currentRegistry = await readJson<AbiRegistry>(path.join(generatedManifestDir, "abi-method-registry.json"));
+    const method = currentRegistry.methods["AccessControlFacet.setPaused"];
+    expect(method).toBeDefined();
+
+    const output = deriveWriteInvariant("AccessControlFacet.setPaused", method!, currentRegistry);
+    expect(output.requiredActor.roles).toEqual(["FOUNDER_ROLE", "TIMELOCK_ROLE"]);
+    expect(output.postStateReadbacks.checks).toEqual(expect.arrayContaining([
+      expect.objectContaining({ method: "EmergencyFacet.getEmergencyState" }),
+    ]));
+    expect(output.emittedEvents.events).toContain("EmergencyFacet.EmergencyStateChanged");
+    expect(output.indexerExpectations.events).toContain("EmergencyFacet.EmergencyStateChanged");
   });
 });

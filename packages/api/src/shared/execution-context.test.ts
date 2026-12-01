@@ -799,7 +799,7 @@ describe("executeHttpMethodDefinition", () => {
       .filter(([key, method]) => method.category === "write" && Boolean(surfaceMethods[key]))
       .map(([key, method]) => ({ key, ...method, ...surfaceMethods[key] }));
 
-    expect(writeDefinitions).toHaveLength(259);
+    expect(writeDefinitions).toHaveLength(258);
     for (const definition of writeDefinitions) {
       await expect(executeHttpMethodDefinition(
         context as never,
@@ -831,7 +831,7 @@ describe("executeHttpMethodDefinition", () => {
       .map(([key, method]) => ({ key, ...method, ...surfaceMethods[key] }));
     const actorRoles = ["buyer", "seller", "licensee", "collaborator"];
 
-    expect(adminDefinitions).toHaveLength(50);
+    expect(adminDefinitions).toHaveLength(49);
     for (const role of actorRoles) {
       for (const definition of adminDefinitions) {
         await expect(executeHttpMethodDefinition(
@@ -872,7 +872,7 @@ describe("executeHttpMethodDefinition", () => {
       throw new Error("API key not permitted for live admin execution");
     });
 
-    expect(adminDefinitions).toHaveLength(50);
+    expect(adminDefinitions).toHaveLength(49);
     for (const definition of adminDefinitions) {
       await expect(executeHttpMethodDefinition(
         context as never,
@@ -955,7 +955,7 @@ describe("executeHttpMethodDefinition", () => {
       .filter(([key, method]) => method.category === "write" && Boolean(surfaceMethods[key]))
       .map(([key, method]) => ({ key, ...method, ...surfaceMethods[key] }));
 
-    expect(writeDefinitions).toHaveLength(259);
+    expect(writeDefinitions).toHaveLength(258);
     for (const definition of writeDefinitions) {
       await expect(executeHttpMethodDefinition(
         context as never,
@@ -1030,8 +1030,8 @@ describe("executeHttpMethodDefinition", () => {
     ));
     mocked.decodeParamsFromWire.mockReturnValue([]);
 
-    expect(roleGatedDefinitions).toHaveLength(148);
-    expect(roleGatedDefinitions.filter(({ classification }) => classification === "admin")).toHaveLength(46);
+    expect(roleGatedDefinitions).toHaveLength(147);
+    expect(roleGatedDefinitions.filter(({ classification }) => classification === "admin")).toHaveLength(45);
 
     let rejectionCount = 0;
     let apiRoleRejectionCount = 0;
@@ -1069,14 +1069,14 @@ describe("executeHttpMethodDefinition", () => {
           }
         }
       }
-      expect(mocked.contractStaticCall).toHaveBeenCalledTimes(852);
+      expect(mocked.contractStaticCall).toHaveBeenCalledTimes(849);
     }
 
-    expect(rejectionCount).toBe(3_108);
-    expect(apiRoleRejectionCount).toBe(552);
-    expect(contractLifecycleRejectionCount).toBe(2_556);
+    expect(rejectionCount).toBe(3_087);
+    expect(apiRoleRejectionCount).toBe(540);
+    expect(contractLifecycleRejectionCount).toBe(2_547);
     expect(context.txStore.insert).not.toHaveBeenCalled();
-    expect(mocked.contractPopulateTransaction).toHaveBeenCalledTimes(2_556);
+    expect(mocked.contractPopulateTransaction).toHaveBeenCalledTimes(2_547);
     expect(mocked.walletSendTransaction).not.toHaveBeenCalled();
   });
 
@@ -1095,7 +1095,7 @@ describe("executeHttpMethodDefinition", () => {
     mocked.contractStaticCall.mockReset();
     mocked.contractStaticCall.mockRejectedValue(new Error("contract authorization preflight rejected actor"));
 
-    expect(writeDefinitions).toHaveLength(259);
+    expect(writeDefinitions).toHaveLength(258);
     let rejectionCount = 0;
     let adminRoleRejectionCount = 0;
     for (const role of actorRoles) {
@@ -1129,9 +1129,9 @@ describe("executeHttpMethodDefinition", () => {
       }
     }
 
-    expect(rejectionCount).toBe(1_813);
-    expect(adminRoleRejectionCount).toBe(200);
-    expect(mocked.contractStaticCall).toHaveBeenCalledTimes(1_613);
+    expect(rejectionCount).toBe(1_806);
+    expect(adminRoleRejectionCount).toBe(196);
+    expect(mocked.contractStaticCall).toHaveBeenCalledTimes(1_610);
     expect(context.txStore.insert).not.toHaveBeenCalled();
     expect(mocked.walletSendTransaction).not.toHaveBeenCalled();
   });

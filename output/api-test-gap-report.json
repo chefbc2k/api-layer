@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-15T21:52:55.843Z",
+  "generatedAt": "2026-12-01T21:54:44.840Z",
   "methodology": {
     "testAttribution": "A protocol test is attributed by a bounded facet-qualified ABI key, an exact generated HTTP path (optionally followed by a query or fragment), or a unique signature/name/wrapper/operation id used as an invoked function, invoked member, mock-invocation assertion target, invoked computed member, or non-assertion call argument. Ambiguous cross-facet names and overloaded signatures require qualified evidence. Passive result and DTO member reads, assertion values, incidental variable names, object fields, prose, and metadata literals do not count. Tests that declare known ABI keys in key, methodKey, or eventKey properties are scoped to those keys. Negative/economic/red-team depth additionally requires a nearby proof keyword. Inventory-only reporter, registry, API-surface, verification-report, and fixture-planner tests are excluded to avoid self-attribution.",
     "liveAttribution": "A proven verify domain is attributed only by an exact generated HTTP method/path match. Evidence may be successful route execution or an explicit fail-closed-before-provider live-network guard outcome. Guard outcomes count only for admin endpoints with route-scoped 403 evidence naming the exact ABI key and Base Sepolia guard context. Fork markers and nested loopback RPC URLs classify local-fork proof; other tracked verify artifacts classify Base Sepolia proof.",
@@ -16,11 +16,22 @@
       "packages/api/src/app.contract-integration.test.ts",
       "packages/api/src/app.routes.test.ts",
       "packages/api/src/app.test.ts",
+      "packages/api/src/funding/approval.test.ts",
       "packages/api/src/funding/checkout.test.ts",
+      "packages/api/src/funding/fork.postgres.integration.test.ts",
       "packages/api/src/funding/funding.test.ts",
+      "packages/api/src/funding/http-dependencies.test.ts",
       "packages/api/src/funding/postgres.integration.test.ts",
       "packages/api/src/funding/processor.test.ts",
+      "packages/api/src/funding/proxy-ip.test.ts",
+      "packages/api/src/funding/purchase.postgres.integration.test.ts",
+      "packages/api/src/funding/purchase.test.ts",
       "packages/api/src/funding/readiness.test.ts",
+      "packages/api/src/funding/reconciliation.postgres.integration.test.ts",
+      "packages/api/src/funding/reconciliation.test.ts",
+      "packages/api/src/funding/sdk-zod-backport.test.ts",
+      "packages/api/src/funding/settlement.postgres.integration.test.ts",
+      "packages/api/src/funding/settlement.test.ts",
       "packages/api/src/funding/webhook.test.ts",
       "packages/api/src/modules/access-control/primitives/access-control-reads.test.ts",
       "packages/api/src/modules/governance/primitives/proposal-reads.test.ts",
@@ -40,6 +51,7 @@
       "packages/api/src/shared/tx-store.test.ts",
       "packages/api/src/shared/validation.test.ts",
       "packages/api/src/transaction-request-privacy.test.ts",
+      "packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts",
       "packages/api/src/workflows/access-emergency-governance-command-safety.integration.test.ts",
       "packages/api/src/workflows/cancel-marketplace-listing.test.ts",
       "packages/api/src/workflows/catalog-listing-operations.integration.test.ts",
@@ -171,9 +183,12 @@
       "scripts/base-sepolia-operator-setup.test.ts",
       "scripts/coverage-fs-patch.test.ts",
       "scripts/custom-coverage-provider.test.ts",
+      "scripts/funding-release-readiness.postgres.integration.test.ts",
+      "scripts/funding-release-readiness.test.ts",
       "scripts/indexer-receipt-proof-lib.test.ts",
       "scripts/indexer-trace-capability-lib.test.ts",
       "scripts/license-template-helper.test.ts",
+      "scripts/local-fork-read-fixture.test.ts",
       "scripts/promote-base-sepolia-scenarios.test.ts",
       "scripts/red-team-access-control-workflow.test.ts",
       "scripts/red-team-auth-boundaries.test.ts",
@@ -185,6 +200,7 @@
       "scripts/sync-reviewed-metadata.test.ts",
       "scripts/transient-rpc-retry.test.ts",
       "scripts/utils.test.ts",
+      "scripts/vercel-entrypoint.test.ts",
       "scripts/verify-governance-workflows.test.ts",
       "scripts/verify-layer1-helpers.test.ts",
       "scripts/verify-marketplace-purchase-live.test.ts",
@@ -211,14 +227,14 @@
     "proofCounts": {
       "abiManifest": 710,
       "rpcRegistry": 710,
-      "httpRegistry": 709,
-      "reviewedApiSurface": 709,
+      "httpRegistry": 708,
+      "reviewedApiSurface": 708,
       "unit": 710,
-      "workflow": 334,
-      "localFork": 128,
-      "baseSepolia": 84,
-      "negativePath": 347,
-      "economic": 194,
+      "workflow": 335,
+      "localFork": 140,
+      "baseSepolia": 83,
+      "negativePath": 348,
+      "economic": 201,
       "redTeam": 272,
       "indexer": 218
     },
@@ -250,7 +266,7 @@
         "proofDepth": {
           "minimumLevel": "unit",
           "maximumLevel": "indexer",
-          "averageScore": 2.77,
+          "averageScore": 2.75,
           "maximumScore": 8
         }
       },
@@ -1537,20 +1553,17 @@
           "signature": "setPaused(bool)",
           "category": "write",
           "mutability": "nonpayable",
-          "endpoint": {
-            "method": "POST",
-            "path": "/v1/access-control/admin/set-paused"
-          },
-          "apiExclusion": null,
+          "endpoint": null,
+          "apiExclusion": "direct HTTP invocation is excluded because the contract wrapper's emergency self-call fails on the current release target",
           "proof": {
             "abiManifest": true,
             "rpcRegistry": true,
-            "httpRegistry": true,
-            "reviewedApiSurface": true,
+            "httpRegistry": false,
+            "reviewedApiSurface": false,
             "unit": true,
             "workflow": true,
             "localFork": false,
-            "baseSepolia": true,
+            "baseSepolia": false,
             "negativePath": true,
             "economic": false,
             "redTeam": false,
@@ -1558,33 +1571,26 @@
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 4,
+            "score": 3,
             "maximumScore": 8
           },
           "classification": "ready",
           "gaps": [],
           "evidence": {
             "tests": [
-              "packages/api/src/workflows/control-plane-admin-safety.integration.test.ts"
+              "packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts",
+              "scripts/actor-negative-paths-lib.test.ts"
             ],
             "workflowTests": [
-              "packages/api/src/workflows/control-plane-admin-safety.integration.test.ts"
+              "packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts"
             ],
             "negativePathTests": [
-              "packages/api/src/workflows/control-plane-admin-safety.integration.test.ts"
+              "scripts/actor-negative-paths-lib.test.ts"
             ],
             "economicTests": [],
             "redTeamTests": [],
             "indexerTests": [],
-            "verifyArtifacts": [
-              {
-                "artifact": "verify-control-plane-guard-output.json",
-                "domain": "control-plane-live-admin-guard",
-                "route": "POST /v1/access-control/admin/set-paused",
-                "network": "base-sepolia",
-                "proofKind": "fail-closed-before-provider"
-              }
-            ]
+            "verifyArtifacts": []
           }
         },
         {
@@ -5292,6 +5298,13 @@
                 "route": "POST /v1/diamond-admin/admin/set-trusted-init-codehash",
                 "network": "base-sepolia",
                 "proofKind": "fail-closed-before-provider"
+              },
+              {
+                "artifact": "verify-local-fork-indexer-output.json",
+                "domain": "DiamondCutFacet.setTrustedInitCodehash",
+                "route": "POST /v1/diamond-admin/admin/set-trusted-init-codehash",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
               }
             ]
           }
@@ -5360,6 +5373,13 @@
                 "route": "POST /v1/diamond-admin/admin/set-trusted-init-contract",
                 "network": "base-sepolia",
                 "proofKind": "fail-closed-before-provider"
+              },
+              {
+                "artifact": "verify-local-fork-indexer-output.json",
+                "domain": "DiamondCutFacet.setTrustedInitContract",
+                "route": "POST /v1/diamond-admin/admin/set-trusted-init-contract",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
               }
             ]
           }
@@ -5428,6 +5448,13 @@
                 "route": "POST /v1/diamond-admin/admin/set-trusted-init-selector",
                 "network": "base-sepolia",
                 "proofKind": "fail-closed-before-provider"
+              },
+              {
+                "artifact": "verify-local-fork-indexer-output.json",
+                "domain": "DiamondCutFacet.setTrustedInitSelector",
+                "route": "POST /v1/diamond-admin/admin/set-trusted-init-selector",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
               }
             ]
           }
@@ -7286,7 +7313,7 @@
         "proofDepth": {
           "minimumLevel": "unit",
           "maximumLevel": "indexer",
-          "averageScore": 3.52,
+          "averageScore": 3.55,
           "maximumScore": 8
         }
       },
@@ -7933,7 +7960,7 @@
             "httpRegistry": true,
             "reviewedApiSurface": true,
             "unit": true,
-            "workflow": false,
+            "workflow": true,
             "localFork": false,
             "baseSepolia": true,
             "negativePath": true,
@@ -7943,7 +7970,7 @@
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 5,
+            "score": 6,
             "maximumScore": 8
           },
           "classification": "ready",
@@ -7951,9 +7978,12 @@
           "evidence": {
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts",
               "scripts/red-team-local-fork.test.ts"
             ],
-            "workflowTests": [],
+            "workflowTests": [
+              "packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts"
+            ],
             "negativePathTests": [
               "packages/api/src/app.contract-integration.test.ts",
               "scripts/red-team-local-fork.test.ts"
@@ -8423,6 +8453,13 @@
                 "route": "POST /v1/emergency/admin/set-emergency-timeout",
                 "network": "base-sepolia",
                 "proofKind": "fail-closed-before-provider"
+              },
+              {
+                "artifact": "verify-local-fork-indexer-output.json",
+                "domain": "EmergencyFacet.setEmergencyTimeout",
+                "route": "POST /v1/emergency/admin/set-emergency-timeout",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
               }
             ]
           }
@@ -8491,6 +8528,13 @@
                 "route": "POST /v1/emergency/admin/set-resume-delay",
                 "network": "base-sepolia",
                 "proofKind": "fail-closed-before-provider"
+              },
+              {
+                "artifact": "verify-local-fork-indexer-output.json",
+                "domain": "EmergencyFacet.setResumeDelay",
+                "route": "POST /v1/emergency/admin/set-resume-delay",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
               }
             ]
           }
@@ -8878,10 +8922,12 @@
           "evidence": {
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts",
               "packages/api/src/workflows/trigger-emergency.test.ts",
               "packages/indexer/src/event-assurance.test.ts"
             ],
             "workflowTests": [
+              "packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts",
               "packages/api/src/workflows/trigger-emergency.test.ts"
             ],
             "negativePathTests": [],
@@ -9586,6 +9632,13 @@
                 "route": "POST /v1/emergency/admin/set-recipient-whitelist",
                 "network": "base-sepolia",
                 "proofKind": "fail-closed-before-provider"
+              },
+              {
+                "artifact": "verify-local-fork-indexer-output.json",
+                "domain": "EmergencyWithdrawalFacet.setRecipientWhitelist",
+                "route": "POST /v1/emergency/admin/set-recipient-whitelist",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
               }
             ]
           }
@@ -9656,6 +9709,13 @@
                 "route": "POST /v1/emergency/admin/update-withdrawal-config",
                 "network": "base-sepolia",
                 "proofKind": "fail-closed-before-provider"
+              },
+              {
+                "artifact": "verify-local-fork-indexer-output.json",
+                "domain": "EmergencyWithdrawalFacet.updateWithdrawalConfig",
+                "route": "POST /v1/emergency/admin/update-withdrawal-config",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
               }
             ]
           }
@@ -10159,9 +10219,9 @@
           "needs indexer proof": 0
         },
         "proofDepth": {
-          "minimumLevel": "workflow",
+          "minimumLevel": "adversarial",
           "maximumLevel": "indexer",
-          "averageScore": 3.4,
+          "averageScore": 3.6,
           "maximumScore": 8
         }
       },
@@ -10301,13 +10361,13 @@
             "localFork": false,
             "baseSepolia": false,
             "negativePath": false,
-            "economic": false,
+            "economic": true,
             "redTeam": false,
             "indexer": false
           },
           "proofDepth": {
-            "level": "workflow",
-            "score": 2,
+            "level": "adversarial",
+            "score": 3,
             "maximumScore": 8
           },
           "classification": "ready",
@@ -10316,13 +10376,16 @@
           ],
           "evidence": {
             "tests": [
+              "packages/api/src/funding/purchase.test.ts",
               "packages/api/src/workflows/selected-gap-read-fixtures.test.ts"
             ],
             "workflowTests": [
               "packages/api/src/workflows/selected-gap-read-fixtures.test.ts"
             ],
             "negativePathTests": [],
-            "economicTests": [],
+            "economicTests": [
+              "packages/api/src/funding/purchase.test.ts"
+            ],
             "redTeamTests": [],
             "indexerTests": [],
             "verifyArtifacts": []
@@ -10353,26 +10416,29 @@
             "localFork": false,
             "baseSepolia": true,
             "negativePath": false,
-            "economic": false,
+            "economic": true,
             "redTeam": false,
             "indexer": false
           },
           "proofDepth": {
-            "level": "live",
-            "score": 3,
+            "level": "adversarial",
+            "score": 4,
             "maximumScore": 8
           },
           "classification": "ready",
           "gaps": [],
           "evidence": {
             "tests": [
+              "packages/api/src/funding/purchase.test.ts",
               "packages/api/src/workflows/selected-gap-read-fixtures.test.ts"
             ],
             "workflowTests": [
               "packages/api/src/workflows/selected-gap-read-fixtures.test.ts"
             ],
             "negativePathTests": [],
-            "economicTests": [],
+            "economicTests": [
+              "packages/api/src/funding/purchase.test.ts"
+            ],
             "redTeamTests": [],
             "indexerTests": [],
             "verifyArtifacts": [
@@ -12710,9 +12776,9 @@
           "needs indexer proof": 0
         },
         "proofDepth": {
-          "minimumLevel": "unit",
+          "minimumLevel": "adversarial",
           "maximumLevel": "indexer",
-          "averageScore": 4.33,
+          "averageScore": 4.4,
           "maximumScore": 8
         }
       },
@@ -12822,6 +12888,8 @@
           "evidence": {
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.test.ts",
               "packages/api/src/funding/readiness.test.ts",
               "packages/api/src/workflows/create-dataset-and-list-for-sale.test.ts",
               "packages/api/src/workflows/create-marketplace-listing.test.ts",
@@ -12844,6 +12912,8 @@
             ],
             "economicTests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.test.ts",
               "packages/api/src/funding/readiness.test.ts"
             ],
             "redTeamTests": [
@@ -12893,13 +12963,13 @@
             "localFork": false,
             "baseSepolia": false,
             "negativePath": false,
-            "economic": false,
+            "economic": true,
             "redTeam": false,
             "indexer": false
           },
           "proofDepth": {
-            "level": "unit",
-            "score": 1,
+            "level": "adversarial",
+            "score": 2,
             "maximumScore": 8
           },
           "classification": "ready",
@@ -12908,11 +12978,14 @@
           ],
           "evidence": {
             "tests": [
-              "packages/api/src/app.contract-integration.test.ts"
+              "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/purchase.test.ts"
             ],
             "workflowTests": [],
             "negativePathTests": [],
-            "economicTests": [],
+            "economicTests": [
+              "packages/api/src/funding/purchase.test.ts"
+            ],
             "redTeamTests": [],
             "indexerTests": [],
             "verifyArtifacts": []
@@ -13414,6 +13487,7 @@
           "gaps": [],
           "evidence": {
             "tests": [
+              "packages/api/src/funding/purchase.test.ts",
               "packages/api/src/workflows/purchase-marketplace-asset.test.ts",
               "packages/indexer/src/event-assurance.test.ts"
             ],
@@ -13421,9 +13495,12 @@
               "packages/api/src/workflows/purchase-marketplace-asset.test.ts"
             ],
             "negativePathTests": [
+              "packages/api/src/funding/purchase.test.ts",
               "packages/api/src/workflows/purchase-marketplace-asset.test.ts"
             ],
-            "economicTests": [],
+            "economicTests": [
+              "packages/api/src/funding/purchase.test.ts"
+            ],
             "redTeamTests": [],
             "indexerTests": [
               "packages/indexer/src/event-assurance.test.ts"
@@ -15878,7 +15955,7 @@
         "proofDepth": {
           "minimumLevel": "unit",
           "maximumLevel": "indexer",
-          "averageScore": 3.28,
+          "averageScore": 3.55,
           "maximumScore": 8
         }
       },
@@ -15968,7 +16045,7 @@
             "reviewedApiSurface": true,
             "unit": true,
             "workflow": true,
-            "localFork": false,
+            "localFork": true,
             "baseSepolia": false,
             "negativePath": true,
             "economic": true,
@@ -15977,31 +16054,40 @@
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 5,
+            "score": 6,
             "maximumScore": 8
           },
           "classification": "ready",
-          "gaps": [
-            "no proven verify-artifact route outcome"
-          ],
+          "gaps": [],
           "evidence": {
             "tests": [
-              "packages/api/src/workflows/payment-command-safety.integration.test.ts"
+              "packages/api/src/workflows/payment-command-safety.integration.test.ts",
+              "scripts/verify-marketplace-purchase-live.test.ts"
             ],
             "workflowTests": [
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
             ],
             "negativePathTests": [
-              "packages/api/src/workflows/payment-command-safety.integration.test.ts"
+              "packages/api/src/workflows/payment-command-safety.integration.test.ts",
+              "scripts/verify-marketplace-purchase-live.test.ts"
             ],
             "economicTests": [
-              "packages/api/src/workflows/payment-command-safety.integration.test.ts"
+              "packages/api/src/workflows/payment-command-safety.integration.test.ts",
+              "scripts/verify-marketplace-purchase-live.test.ts"
             ],
             "redTeamTests": [
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
             ],
             "indexerTests": [],
-            "verifyArtifacts": []
+            "verifyArtifacts": [
+              {
+                "artifact": "verify-local-fork-indexer-output.json",
+                "domain": "PaymentFacet.commitDistribution",
+                "route": "POST /v1/marketplace/commands/commit-distribution",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
+              }
+            ]
           }
         },
         {
@@ -16026,38 +16112,48 @@
             "reviewedApiSurface": true,
             "unit": true,
             "workflow": true,
-            "localFork": false,
+            "localFork": true,
             "baseSepolia": false,
             "negativePath": true,
-            "economic": false,
+            "economic": true,
             "redTeam": true,
             "indexer": false
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 4,
+            "score": 6,
             "maximumScore": 8
           },
           "classification": "ready",
-          "gaps": [
-            "no proven verify-artifact route outcome"
-          ],
+          "gaps": [],
           "evidence": {
             "tests": [
-              "packages/api/src/workflows/payment-command-safety.integration.test.ts"
+              "packages/api/src/workflows/payment-command-safety.integration.test.ts",
+              "scripts/verify-marketplace-purchase-live.test.ts"
             ],
             "workflowTests": [
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
             ],
             "negativePathTests": [
-              "packages/api/src/workflows/payment-command-safety.integration.test.ts"
+              "packages/api/src/workflows/payment-command-safety.integration.test.ts",
+              "scripts/verify-marketplace-purchase-live.test.ts"
             ],
-            "economicTests": [],
+            "economicTests": [
+              "scripts/verify-marketplace-purchase-live.test.ts"
+            ],
             "redTeamTests": [
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
             ],
             "indexerTests": [],
-            "verifyArtifacts": []
+            "verifyArtifacts": [
+              {
+                "artifact": "verify-local-fork-indexer-output.json",
+                "domain": "PaymentFacet.commitWithdraw",
+                "route": "POST /v1/marketplace/commands/commit-withdraw",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
+              }
+            ]
           }
         },
         {
@@ -16082,7 +16178,7 @@
             "reviewedApiSurface": true,
             "unit": true,
             "workflow": true,
-            "localFork": false,
+            "localFork": true,
             "baseSepolia": false,
             "negativePath": true,
             "economic": true,
@@ -16091,13 +16187,11 @@
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 5,
+            "score": 6,
             "maximumScore": 8
           },
           "classification": "ready",
-          "gaps": [
-            "no proven verify-artifact route outcome"
-          ],
+          "gaps": [],
           "evidence": {
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
@@ -16117,7 +16211,15 @@
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
             ],
             "indexerTests": [],
-            "verifyArtifacts": []
+            "verifyArtifacts": [
+              {
+                "artifact": "verify-local-fork-indexer-output.json",
+                "domain": "PaymentFacet.distributePayment",
+                "route": "POST /v1/marketplace/commands/distribute-payment",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
+              }
+            ]
           }
         },
         {
@@ -16142,7 +16244,7 @@
             "reviewedApiSurface": true,
             "unit": true,
             "workflow": true,
-            "localFork": false,
+            "localFork": true,
             "baseSepolia": false,
             "negativePath": true,
             "economic": false,
@@ -16151,13 +16253,11 @@
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 4,
+            "score": 5,
             "maximumScore": 8
           },
           "classification": "ready",
-          "gaps": [
-            "no proven verify-artifact route outcome"
-          ],
+          "gaps": [],
           "evidence": {
             "tests": [
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
@@ -16173,7 +16273,15 @@
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
             ],
             "indexerTests": [],
-            "verifyArtifacts": []
+            "verifyArtifacts": [
+              {
+                "artifact": "verify-local-fork-indexer-output.json",
+                "domain": "PaymentFacet.distributePaymentFrom",
+                "route": "POST /v1/marketplace/commands/distribute-payment-from",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
+              }
+            ]
           }
         },
         {
@@ -16198,7 +16306,7 @@
             "reviewedApiSurface": true,
             "unit": true,
             "workflow": true,
-            "localFork": false,
+            "localFork": true,
             "baseSepolia": false,
             "negativePath": true,
             "economic": false,
@@ -16207,13 +16315,11 @@
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 4,
+            "score": 5,
             "maximumScore": 8
           },
           "classification": "ready",
-          "gaps": [
-            "no proven verify-artifact route outcome"
-          ],
+          "gaps": [],
           "evidence": {
             "tests": [
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
@@ -16229,7 +16335,15 @@
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
             ],
             "indexerTests": [],
-            "verifyArtifacts": []
+            "verifyArtifacts": [
+              {
+                "artifact": "verify-local-fork-indexer-output.json",
+                "domain": "PaymentFacet.distributePaymentFromWithDeadline",
+                "route": "POST /v1/marketplace/commands/distribute-payment-from-with-deadline",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
+              }
+            ]
           }
         },
         {
@@ -16724,7 +16838,6 @@
               "packages/api/src/workflows/withdraw-marketplace-payments.test.ts"
             ],
             "negativePathTests": [
-              "packages/api/src/app.contract-integration.test.ts",
               "packages/api/src/workflows/withdraw-marketplace-payments.test.ts"
             ],
             "economicTests": [
@@ -17041,12 +17154,16 @@
           "evidence": {
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.test.ts",
               "packages/api/src/funding/readiness.test.ts"
             ],
             "workflowTests": [],
             "negativePathTests": [],
             "economicTests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.test.ts",
               "packages/api/src/funding/readiness.test.ts"
             ],
             "redTeamTests": [],
@@ -17159,12 +17276,14 @@
           ],
           "evidence": {
             "tests": [
-              "packages/api/src/app.contract-integration.test.ts"
+              "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/purchase.test.ts"
             ],
             "workflowTests": [],
             "negativePathTests": [],
             "economicTests": [
-              "packages/api/src/app.contract-integration.test.ts"
+              "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/purchase.test.ts"
             ],
             "redTeamTests": [],
             "indexerTests": [],
@@ -17361,7 +17480,7 @@
             "reviewedApiSurface": true,
             "unit": true,
             "workflow": true,
-            "localFork": false,
+            "localFork": true,
             "baseSepolia": false,
             "negativePath": true,
             "economic": false,
@@ -17370,13 +17489,11 @@
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 4,
+            "score": 5,
             "maximumScore": 8
           },
           "classification": "ready",
-          "gaps": [
-            "no proven verify-artifact route outcome"
-          ],
+          "gaps": [],
           "evidence": {
             "tests": [
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
@@ -17392,7 +17509,15 @@
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
             ],
             "indexerTests": [],
-            "verifyArtifacts": []
+            "verifyArtifacts": [
+              {
+                "artifact": "verify-local-fork-indexer-output.json",
+                "domain": "PaymentFacet.setBuybackConfig",
+                "route": "PATCH /v1/marketplace/commands/set-buyback-config",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
+              }
+            ]
           }
         },
         {
@@ -17417,7 +17542,7 @@
             "reviewedApiSurface": true,
             "unit": true,
             "workflow": true,
-            "localFork": false,
+            "localFork": true,
             "baseSepolia": false,
             "negativePath": true,
             "economic": false,
@@ -17426,13 +17551,11 @@
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 4,
+            "score": 5,
             "maximumScore": 8
           },
           "classification": "ready",
-          "gaps": [
-            "no proven verify-artifact route outcome"
-          ],
+          "gaps": [],
           "evidence": {
             "tests": [
               "packages/api/src/workflows/payment-command-safety.integration.test.ts",
@@ -17449,7 +17572,15 @@
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
             ],
             "indexerTests": [],
-            "verifyArtifacts": []
+            "verifyArtifacts": [
+              {
+                "artifact": "verify-local-fork-indexer-output.json",
+                "domain": "PaymentFacet.setBuybackConfigStruct",
+                "route": "PATCH /v1/marketplace/commands/set-buyback-config-struct",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
+              }
+            ]
           }
         },
         {
@@ -17474,22 +17605,20 @@
             "reviewedApiSurface": true,
             "unit": true,
             "workflow": true,
-            "localFork": false,
+            "localFork": true,
             "baseSepolia": false,
             "negativePath": true,
-            "economic": false,
+            "economic": true,
             "redTeam": true,
             "indexer": false
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 4,
+            "score": 6,
             "maximumScore": 8
           },
           "classification": "ready",
-          "gaps": [
-            "no proven verify-artifact route outcome"
-          ],
+          "gaps": [],
           "evidence": {
             "tests": [
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
@@ -17505,7 +17634,22 @@
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
             ],
             "indexerTests": [],
-            "verifyArtifacts": []
+            "verifyArtifacts": [
+              {
+                "artifact": "verify-local-fork-indexer-output.json",
+                "domain": "PaymentFacet.setMevProtectionConfig",
+                "route": "PATCH /v1/marketplace/commands/set-mev-protection-config",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
+              },
+              {
+                "artifact": "verify-marketplace-purchase-output.json",
+                "domain": "marketplace-purchase",
+                "route": "PATCH /v1/marketplace/commands/set-mev-protection-config",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
+              }
+            ]
           }
         },
         {
@@ -17595,7 +17739,7 @@
             "reviewedApiSurface": true,
             "unit": true,
             "workflow": true,
-            "localFork": false,
+            "localFork": true,
             "baseSepolia": false,
             "negativePath": true,
             "economic": false,
@@ -17604,13 +17748,11 @@
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 4,
+            "score": 5,
             "maximumScore": 8
           },
           "classification": "ready",
-          "gaps": [
-            "no proven verify-artifact route outcome"
-          ],
+          "gaps": [],
           "evidence": {
             "tests": [
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
@@ -17626,7 +17768,15 @@
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
             ],
             "indexerTests": [],
-            "verifyArtifacts": []
+            "verifyArtifacts": [
+              {
+                "artifact": "verify-local-fork-indexer-output.json",
+                "domain": "PaymentFacet.setStakingConfig",
+                "route": "PATCH /v1/marketplace/commands/set-staking-config",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
+              }
+            ]
           }
         },
         {
@@ -17716,22 +17866,20 @@
             "reviewedApiSurface": true,
             "unit": true,
             "workflow": true,
-            "localFork": false,
+            "localFork": true,
             "baseSepolia": false,
             "negativePath": true,
-            "economic": false,
+            "economic": true,
             "redTeam": true,
             "indexer": false
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 4,
+            "score": 6,
             "maximumScore": 8
           },
           "classification": "ready",
-          "gaps": [
-            "no proven verify-artifact route outcome"
-          ],
+          "gaps": [],
           "evidence": {
             "tests": [
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
@@ -17747,7 +17895,22 @@
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
             ],
             "indexerTests": [],
-            "verifyArtifacts": []
+            "verifyArtifacts": [
+              {
+                "artifact": "verify-local-fork-indexer-output.json",
+                "domain": "PaymentFacet.setUsdcToken",
+                "route": "PATCH /v1/marketplace/commands/set-usdc-token",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
+              },
+              {
+                "artifact": "verify-marketplace-purchase-output.json",
+                "domain": "marketplace-purchase",
+                "route": "PATCH /v1/marketplace/commands/set-usdc-token",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
+              }
+            ]
           }
         },
         {
@@ -18094,7 +18257,7 @@
             "reviewedApiSurface": true,
             "unit": true,
             "workflow": true,
-            "localFork": false,
+            "localFork": true,
             "baseSepolia": false,
             "negativePath": true,
             "economic": false,
@@ -18103,13 +18266,11 @@
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 4,
+            "score": 5,
             "maximumScore": 8
           },
           "classification": "ready",
-          "gaps": [
-            "no proven verify-artifact route outcome"
-          ],
+          "gaps": [],
           "evidence": {
             "tests": [
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
@@ -18125,7 +18286,15 @@
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
             ],
             "indexerTests": [],
-            "verifyArtifacts": []
+            "verifyArtifacts": [
+              {
+                "artifact": "verify-local-fork-indexer-output.json",
+                "domain": "PaymentFacet.withdrawPaymentsWithDeadline",
+                "route": "POST /v1/marketplace/commands/withdraw-payments-with-deadline",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
+              }
+            ]
           }
         }
       ],
@@ -18943,22 +19112,20 @@
             "reviewedApiSurface": true,
             "unit": true,
             "workflow": true,
-            "localFork": false,
+            "localFork": true,
             "baseSepolia": false,
             "negativePath": false,
-            "economic": false,
+            "economic": true,
             "redTeam": false,
             "indexer": true
           },
           "proofDepth": {
             "level": "indexer",
-            "score": 3,
+            "score": 5,
             "maximumScore": 8
           },
           "classification": "ready",
-          "gaps": [
-            "no proven verify-artifact route outcome"
-          ],
+          "gaps": [],
           "evidence": {
             "tests": [
               "packages/api/src/workflows/withdraw-marketplace-payments.test.ts",
@@ -18973,7 +19140,15 @@
             "indexerTests": [
               "packages/indexer/src/event-assurance.test.ts"
             ],
-            "verifyArtifacts": []
+            "verifyArtifacts": [
+              {
+                "artifact": "verify-marketplace-purchase-output.json",
+                "domain": "marketplace-purchase",
+                "route": "POST /v1/marketplace/events/usdcpayment-withdrawn/query",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
+              }
+            ]
           }
         },
         {
@@ -20636,7 +20811,7 @@
         "proofDepth": {
           "minimumLevel": "unit",
           "maximumLevel": "indexer",
-          "averageScore": 2.57,
+          "averageScore": 2.62,
           "maximumScore": 8
         }
       },
@@ -20741,7 +20916,8 @@
           "evidence": {
             "tests": [
               "packages/api/src/workflows/rights-staking-token-command-safety.integration.test.ts",
-              "packages/api/src/workflows/selected-gap-write-safety.integration.test.ts"
+              "packages/api/src/workflows/selected-gap-write-safety.integration.test.ts",
+              "scripts/local-fork-read-fixture.test.ts"
             ],
             "workflowTests": [
               "packages/api/src/workflows/rights-staking-token-command-safety.integration.test.ts",
@@ -20749,7 +20925,8 @@
             ],
             "negativePathTests": [
               "packages/api/src/workflows/rights-staking-token-command-safety.integration.test.ts",
-              "packages/api/src/workflows/selected-gap-write-safety.integration.test.ts"
+              "packages/api/src/workflows/selected-gap-write-safety.integration.test.ts",
+              "scripts/local-fork-read-fixture.test.ts"
             ],
             "economicTests": [],
             "redTeamTests": [
@@ -20983,14 +21160,14 @@
             "workflow": false,
             "localFork": false,
             "baseSepolia": false,
-            "negativePath": false,
+            "negativePath": true,
             "economic": false,
             "redTeam": false,
             "indexer": false
           },
           "proofDepth": {
-            "level": "unit",
-            "score": 1,
+            "level": "adversarial",
+            "score": 2,
             "maximumScore": 8
           },
           "classification": "ready",
@@ -20999,10 +21176,13 @@
           ],
           "evidence": {
             "tests": [
-              "packages/client/src/runtime/read-gap-fixtures.test.ts"
+              "packages/client/src/runtime/read-gap-fixtures.test.ts",
+              "scripts/local-fork-read-fixture.test.ts"
             ],
             "workflowTests": [],
-            "negativePathTests": [],
+            "negativePathTests": [
+              "scripts/local-fork-read-fixture.test.ts"
+            ],
             "economicTests": [],
             "redTeamTests": [],
             "indexerTests": [],
@@ -26118,7 +26298,7 @@
         "proofDepth": {
           "minimumLevel": "adversarial",
           "maximumLevel": "indexer",
-          "averageScore": 4,
+          "averageScore": 3.96,
           "maximumScore": 8
         }
       },
@@ -26164,6 +26344,8 @@
           "evidence": {
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.test.ts",
               "packages/api/src/funding/readiness.test.ts",
               "scripts/base-sepolia-operator-setup.main.test.ts",
               "scripts/base-sepolia-operator-setup.test.ts"
@@ -26174,6 +26356,8 @@
             ],
             "economicTests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.test.ts",
               "packages/api/src/funding/readiness.test.ts",
               "scripts/base-sepolia-operator-setup.main.test.ts",
               "scripts/base-sepolia-operator-setup.test.ts"
@@ -26222,6 +26406,7 @@
           "evidence": {
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/approval.test.ts",
               "packages/api/src/workflows/multisig-protocol-change-helpers.test.ts",
               "packages/api/src/workflows/stake-and-delegate.test.ts"
             ],
@@ -26231,10 +26416,12 @@
             ],
             "negativePathTests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/approval.test.ts",
               "packages/api/src/workflows/multisig-protocol-change-helpers.test.ts"
             ],
             "economicTests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/approval.test.ts",
               "packages/api/src/workflows/stake-and-delegate.test.ts"
             ],
             "redTeamTests": [],
@@ -26291,6 +26478,8 @@
           "evidence": {
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.test.ts",
               "packages/api/src/funding/readiness.test.ts",
               "packages/api/src/workflows/marketplace-purchase.integration.test.ts",
               "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts",
@@ -26310,6 +26499,8 @@
             ],
             "economicTests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.test.ts",
               "packages/api/src/funding/readiness.test.ts",
               "packages/api/src/workflows/marketplace-purchase.integration.test.ts",
               "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts",
@@ -26489,12 +26680,16 @@
           "evidence": {
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.test.ts",
               "packages/api/src/funding/readiness.test.ts"
             ],
             "workflowTests": [],
             "negativePathTests": [],
             "economicTests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.test.ts",
               "packages/api/src/funding/readiness.test.ts"
             ],
             "redTeamTests": [],
@@ -26702,14 +26897,14 @@
             "workflow": false,
             "localFork": false,
             "baseSepolia": false,
-            "negativePath": true,
+            "negativePath": false,
             "economic": true,
             "redTeam": false,
             "indexer": false
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 3,
+            "score": 2,
             "maximumScore": 8
           },
           "classification": "ready",
@@ -26721,9 +26916,7 @@
               "packages/api/src/app.contract-integration.test.ts"
             ],
             "workflowTests": [],
-            "negativePathTests": [
-              "packages/api/src/app.contract-integration.test.ts"
-            ],
+            "negativePathTests": [],
             "economicTests": [
               "packages/api/src/app.contract-integration.test.ts"
             ],
@@ -26781,7 +26974,6 @@
               "packages/api/src/workflows/selected-gap-write-safety.integration.test.ts"
             ],
             "negativePathTests": [
-              "packages/api/src/app.contract-integration.test.ts",
               "packages/api/src/workflows/rights-staking-token-command-safety.integration.test.ts",
               "packages/api/src/workflows/selected-gap-write-safety.integration.test.ts"
             ],
@@ -28437,6 +28629,13 @@
                 "route": "POST /v1/diamond-admin/admin/set-upgrade-control-enforced",
                 "network": "base-sepolia",
                 "proofKind": "fail-closed-before-provider"
+              },
+              {
+                "artifact": "verify-local-fork-indexer-output.json",
+                "domain": "UpgradeControllerFacet.setUpgradeControlEnforced",
+                "route": "POST /v1/diamond-admin/admin/set-upgrade-control-enforced",
+                "network": "local-fork",
+                "proofKind": "successful-route-execution"
               }
             ]
           }
@@ -32057,6 +32256,7 @@
           "evidence": {
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/purchase.test.ts",
               "packages/api/src/modules/voice-assets/workflows/transfer-rights.test.ts"
             ],
             "workflowTests": [
@@ -32067,7 +32267,8 @@
               "packages/api/src/modules/voice-assets/workflows/transfer-rights.test.ts"
             ],
             "economicTests": [
-              "packages/api/src/app.contract-integration.test.ts"
+              "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/purchase.test.ts"
             ],
             "redTeamTests": [],
             "indexerTests": [],
@@ -35672,7 +35873,7 @@
         "proofDepth": {
           "minimumLevel": "unit",
           "maximumLevel": "indexer",
-          "averageScore": 3.75,
+          "averageScore": 3.79,
           "maximumScore": 8
         }
       },
@@ -36010,14 +36211,14 @@
             "workflow": false,
             "localFork": false,
             "baseSepolia": false,
-            "negativePath": false,
+            "negativePath": true,
             "economic": false,
             "redTeam": false,
             "indexer": false
           },
           "proofDepth": {
-            "level": "unit",
-            "score": 1,
+            "level": "adversarial",
+            "score": 2,
             "maximumScore": 8
           },
           "classification": "ready",
@@ -36029,7 +36230,9 @@
               "packages/api/src/app.contract-integration.test.ts"
             ],
             "workflowTests": [],
-            "negativePathTests": [],
+            "negativePathTests": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
             "economicTests": [],
             "redTeamTests": [],
             "indexerTests": [],
@@ -36796,13 +36999,15 @@
           "evidence": {
             "tests": [
               "packages/api/src/workflows/collaborator-license-lifecycle.test.ts",
-              "packages/indexer/src/event-assurance.test.ts"
+              "packages/indexer/src/event-assurance.test.ts",
+              "scripts/verify-layer1-helpers.test.ts"
             ],
             "workflowTests": [
               "packages/api/src/workflows/collaborator-license-lifecycle.test.ts"
             ],
             "negativePathTests": [
-              "packages/api/src/workflows/collaborator-license-lifecycle.test.ts"
+              "packages/api/src/workflows/collaborator-license-lifecycle.test.ts",
+              "scripts/verify-layer1-helpers.test.ts"
             ],
             "economicTests": [],
             "redTeamTests": [],

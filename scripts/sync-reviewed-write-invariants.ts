@@ -62,7 +62,7 @@ const eventNamesByMethodKey: Record<string, string[]> = {
   "AccessControlFacet.revokeRole": ["RoleRevoked", "ParticipantRoleRevoked"],
   "AccessControlFacet.setDefaultValidityPeriod": ["SecurityAction"],
   "AccessControlFacet.setMinValidations": ["SecurityAction"],
-  "AccessControlFacet.setPaused": ["SecurityAction"],
+  "AccessControlFacet.setPaused": ["EmergencyFacet.EmergencyStateChanged"],
   "AccessControlFacet.setRecoveryActive": ["SecurityAction"],
   "CommunityRewardsFacet.claim": ["Claimed"],
   "CommunityRewardsFacet.createCampaign": ["CampaignCreated", "CampaignVestingConfig", "CampaignCapConfig"],
@@ -170,6 +170,7 @@ const allEventsRequiredMethods = new Set([
 ]);
 
 const readbackOverrides: Record<string, string[]> = {
+  "AccessControlFacet.setPaused": ["EmergencyFacet.getEmergencyState"],
   "AccessControlFacet.grantRole": ["AccessControlFacet.hasRole", "AccessControlFacet.getRoleMember"],
   "AccessControlFacet.revokeRole": ["AccessControlFacet.hasRole", "AccessControlFacet.getRoleMember"],
   "DiamondCutFacet.diamondCut": ["DiamondLoupeFacet.facets", "DiamondLoupeFacet.facetFunctionSelectors"],
@@ -222,6 +223,13 @@ function similarity(left: string, right: string): number {
 }
 
 function actorFor(method: AbiMethod): WriteInvariant["requiredActor"] {
+  if (method.facetName === "AccessControlFacet" && method.methodName === "setPaused") {
+    return {
+      kind: "role",
+      roles: ["FOUNDER_ROLE", "TIMELOCK_ROLE"],
+      description: "Before founder sunset, the signer must hold FOUNDER_ROLE; after founder sunset, the signer must hold TIMELOCK_ROLE.",
+    };
+  }
   if (method.methodName === "onERC721Received") {
     return { kind: "contract", roles: [], description: "The ERC-721 contract invokes this receiver callback during a safe transfer." };
   }
@@ -306,9 +314,14 @@ function readbacksFor(key: string, method: AbiMethod, registry: AbiRegistry): Wr
 function eventsFor(key: string, method: AbiMethod, registry: AbiRegistry): Array<[string, AbiEvent]> {
   const overrides = eventNamesByMethodKey[key];
   if (overrides) {
-    return overrides.flatMap((eventName) => Object.entries(registry.events)
-      .filter(([, event]) => event.facetName === method.facetName && event.eventName === eventName)
-      .map(([eventKey, event]) => [eventKey, event] as [string, AbiEvent]));
+    return overrides.flatMap((qualifiedName) => {
+      const separator = qualifiedName.indexOf(".");
+      const facetName = separator === -1 ? method.facetName : qualifiedName.slice(0, separator);
+      const eventName = separator === -1 ? qualifiedName : qualifiedName.slice(separator + 1);
+      return Object.entries(registry.events)
+        .filter(([, event]) => event.facetName === facetName && event.eventName === eventName)
+        .map(([eventKey, event]) => [eventKey, event] as [string, AbiEvent]);
+    });
   }
   const candidates = Object.entries(registry.events)
     .filter(([, event]) => event.facetName === method.facetName)
@@ -460,7 +473,7 @@ export function syncReviewedWriteInvariants(
     .map(([key, method]) => {
       const current = existing.methods[key];
       const derived = deriveWriteInvariant(key, method, registry);
-      if (options.regenerateAll || !current) return [key, derived];
+      if (options.regenerateAll || !current || key === "AccessControlFacet.setPaused") return [key, derived];
       if (options.projectionOnly) {
         return [key, mergeProjectionOnlyInvariant(key, current, derived)];
       }
