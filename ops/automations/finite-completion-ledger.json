@@ -423,12 +423,34 @@
             "API quality workflow 45392034598 completed successfully on default master commit 32c13038936c78d0f9811c83c85435ac1a913ecb.",
             "Dependency audit, selector codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/fork, regression, coverage, API surface, actor boundaries, red team, and indexer assurance all passed."
           ]
+        },
+        {
+          "sourceCommit": "0364a8b7adc8f4d02a708aed74b4d8e54d32ea0e",
+          "url": "https://github.com/chefbc2k/api-layer/commit/0364a8b7adc8f4d02a708aed74b4d8e54d32ea0e",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46531253795",
+          "artifact": "output/local-fork-aggregate-evidence-2026-12-01.json",
+          "artifactSha256": "b5c80a1313fe171887be69a821b685b2cd7bd613c48a3523bbaa93e19ba320d1",
+          "relatedContractSource": {
+            "sourceCommit": "3b814442ca9eea1b56bd8683b8b7b19343c9c383",
+            "paths": [
+              "contracts/governance/dao/ProposalFacet.sol:1045-1049",
+              "contracts/shared/validation/BlockComparisons.sol:332-346"
+            ]
+          },
+          "result": "The exact-source local-fork aggregate completed with all 12 runner stages passing on a fresh ephemeral Base Sepolia fork served only on loopback. The HTTP contract suite passed 36/36 on its second attempt after a failed first attempt was reverted to its fork checkpoint. The aggregate remains open because ProposalFacet.queue is the sole safe-read gap: GET /v1/governance/queries/queue?proposalId=43 returned HTTP 500 with ProposalExpired(uint256). The current contracts source confirms the unit-mismatch path; no corrected deployed evidence was found. API quality CI passed on this exact source commit.",
+          "checks": [
+            "Local-fork assurance: 12/12 stages passed; HTTP contract proof 36/36; control-plane proof passed; lifecycle, purchase, governance, PostgreSQL indexing/replay, and safe-read/event stages passed.",
+            "Safe-read/event sweep: 445/446 probes passed; only ProposalFacet.queue failed with ProposalExpired(uint256).",
+            "Indexer stage: 222 receipts indexed, 125/260 write methods proven in this aggregate, 326 raw events, 217 projections, replay idempotent; 135 methods remained unproven in this run.",
+            "Full aggregate status was passed with structured gaps, not clean acceptance. Live and live-destructive opt-ins were false; the RPC target was loopback.",
+            "API quality workflow 46531253795 succeeded on exact PR source commit 0364a8b7adc8f4d02a708aed74b4d8e54d32ea0e."
+          ]
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "CONTRACTS release owner",
-        "action": "Correct the deployed ProposalFacet.queue expiry validation. The current implementation passes proposal.endBlock as the start bound and block.timestamp as the exclusive end bound, so the read reverts ProposalExpired(uint256) even immediately after proposal submission. Deliver the corrected contract deployment/ABI evidence, then rerun the API loopback aggregate; the other 445 safe reads and all 12 runner stages are proven."
+        "action": "The contracts source currently passes proposal.endBlock as the start bound and block.timestamp as the exclusive end bound to a helper that compares both bounds against block.timestamp; the mounted queue read returns ProposalExpired(uint256) for a newly submitted proposal. Contract release owner must correct and deploy this behavior, provide deployed ABI evidence, then rerun the API loopback aggregate. The current exact-source aggregate passes 12/12 stages and 445/446 safe-read/event probes; queue is the only remaining safe-read gap."
       },
       "handoffNote": "Standalone tooling buildout job paused as consolidated. Required actual guarded-fork/full-runner release evidence remains OPEN here; deterministic CI does not claim that evidence."
     },
@@ -1004,6 +1026,22 @@
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/45458828912",
           "ciRunId": 45458828912,
           "ciCommit": "253f7bc94004358fea662cd6519fde3a99da3e50"
+        },
+        {
+          "sourceCommit": "0364a8b7adc8f4d02a708aed74b4d8e54d32ea0e",
+          "url": "https://github.com/chefbc2k/api-layer/commit/0364a8b7adc8f4d02a708aed74b4d8e54d32ea0e",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46531253795",
+          "artifact": "output/local-fork-aggregate-evidence-2026-12-01.json",
+          "artifactSha256": "b5c80a1313fe171887be69a821b685b2cd7bd613c48a3523bbaa93e19ba320d1",
+          "indexerArtifact": "verify-local-fork-indexer-output.json",
+          "result": "The current exact-source aggregate indexed 222 receipts across 125 distinct write methods and produced 326 raw-event rows plus 217 projections with idempotent replay. Its cumulative tracked indexer artifact retains 126/260 distinct proven write methods across 2,301 receipts (134 remain); the 126th method is the earlier PaymentFacet.withdrawPayments proof, which this aggregate did not re-exercise. API-05 remains in progress, with the full exact-method acceptance criterion unmet.",
+          "checks": [
+            "Full aggregate indexer stage reported 222 indexed receipts, 125 proven write methods, 260 catalog write methods, 135 remaining methods, 326 raw events, and 217 projection rows.",
+            "Updated cumulative verify-local-fork-indexer-output.json reports 2,301 indexed receipts, 126/260 distinct proven methods, 134 remaining methods, 3,468 raw events, and 2,290 projection rows.",
+            "The run passed all 12 aggregate stages; this revalidated 125 distinct methods on the current run but did not expand the historical cumulative method count.",
+            "API quality workflow 46531253795 succeeded on exact PR source commit 0364a8b7adc8f4d02a708aed74b4d8e54d32ea0e."
+          ],
+          "resultLimitation": "Current aggregate execution proves only 125 unique method keys; one historical PaymentFacet.withdrawPayments key remains in the cumulative 126/260 evidence, and 134 mounted write methods still need exact transaction, post-state, PostgreSQL, replay, or reviewed contract-only dispositions."
         }
       ],
       "deliveredCommit": null,
@@ -1150,6 +1188,26 @@
           "result": "The current-source HTTP contract run on a disposable Base Sepolia fork passed the vesting diagnostic that detects the beneficiary credit deficit and verifies revoke accounting. This confirms the reported payout blocker. The diagnostic does not satisfy the payout acceptance criterion.",
           "checks": [
             "HTTP API contract integration: detects the vesting release custody deficit and proves revoke accounting on an isolated fork"
+          ]
+        },
+        {
+          "sourceCommit": "0364a8b7adc8f4d02a708aed74b4d8e54d32ea0e",
+          "url": "https://github.com/chefbc2k/api-layer/commit/0364a8b7adc8f4d02a708aed74b4d8e54d32ea0e",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46531253795",
+          "relatedContractSource": {
+            "sourceCommit": "3b814442ca9eea1b56bd8683b8b7b19343c9c383",
+            "paths": [
+              "contracts/marketplace/facets/PaymentFacet.sol:1154-1175",
+              "contracts/marketplace/interfaces/IPaymentFacet.sol",
+              "contracts/token/vesting/VestingFacet.sol:602-634"
+            ]
+          },
+          "result": "Read-only inspection of the current contracts source found the multisig approval function updates approval mappings/counts without emitting an approval event, and IPaymentFacet exposes no approval-count readback. The local-fork diagnostic for the vesting release custody deficit still passes as a detector, not as beneficiary payout acceptance. The deployed treasury signer-admin holder and a corrected deployed vesting payout remain unverified; API-06 stays open.",
+          "checks": [
+            "Current contracts source commit 3b814442ca9eea1b56bd8683b8b7b19343c9c383 inspected without modifying that repository.",
+            "PaymentFacet.approveMultisigWithdrawal records mappings and increments multisigApprovalCounts but emits no event; IPaymentFacet has no count getter.",
+            "VestingFacet.releaseTokensFor updates internal beneficiary balances and released accounting; the current API fork diagnostic continues to detect the separate custody deficit and does not establish deployed payout acceptance.",
+            "API quality workflow 46531253795 succeeded on the API PR source commit; CI does not attest production treasury role holders or deployed payout behavior."
           ]
         }
       ],
