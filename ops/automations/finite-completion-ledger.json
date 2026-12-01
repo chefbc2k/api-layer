@@ -1042,10 +1042,37 @@
             "API quality workflow 46531253795 succeeded on exact PR source commit 0364a8b7adc8f4d02a708aed74b4d8e54d32ea0e."
           ],
           "resultLimitation": "Current aggregate execution proves only 125 unique method keys; one historical PaymentFacet.withdrawPayments key remains in the cumulative 126/260 evidence, and 134 mounted write methods still need exact transaction, post-state, PostgreSQL, replay, or reviewed contract-only dispositions."
+        },
+        {
+          "sourceCommit": "e54d792204677822b5e50b547d37b57d59cadb92",
+          "url": "https://github.com/chefbc2k/api-layer/commit/e54d792204677822b5e50b547d37b57d59cadb92",
+          "result": "Reconciled the API-05 denominator without changing the frozen inventory: 260 write-invariant keys contain 259 mounted HTTP writes and one legacy ProposalFacet.propose(string,string,...) overload with an explicit contract-only exclusion policy. The policy exception is supported by the route-coverage exclusion, safety test, and roadmap documentation; 133 mounted methods still lack exact receipt proof.",
+          "checks": [
+            "pnpm exec vitest run packages/api/src/workflows/legacy-proposal-exclusion-safety.integration.test.ts --maxWorkers 1: 1 passed",
+            "Reviewed registry reconciliation: 260 invariant writes, 259 mounted write endpoints, exact one unmounted key ProposalFacet.propose(string,string,address[],uint256[],bytes[],uint8)."
+          ],
+          "limitation": "No exact transaction/indexer proof is claimed for the contract-only overload; its acceptance is limited to the reviewed no-HTTP-exposure policy. The 260-key denominator remains unchanged.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46577053937",
+          "ciConclusion": "success on exact source commit e54d792204677822b5e50b547d37b57d59cadb92"
         }
       ],
       "deliveredCommit": null,
-      "blocker": null
+      "blocker": null,
+      "scopeReconciliation": {
+        "frozenWriteInvariantKeys": 260,
+        "mountedHttpWriteKeys": 259,
+        "reviewedContractOnlyException": {
+          "methodKey": "ProposalFacet.propose(string,string,address[],uint256[],bytes[],uint8)",
+          "classification": "legacy overloaded ABI write intentionally excluded from HTTP exposure; retain in frozen registry as a reviewed contract-only exception",
+          "sources": [
+            "scripts/check-http-api-coverage.ts: explicit excludedKeys entry",
+            "packages/api/src/workflows/legacy-proposal-exclusion-safety.integration.test.ts: asserts RPC registry inclusion, HTTP registry/surface exclusion, and fork-only invariant metadata",
+            "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md: documents intentional overload exclusion"
+          ],
+          "status": "reviewed_policy_exception"
+        },
+        "countInterpretation": "The indexer artifact remains 126/260 exact-receipt methods with 134 receipt-unproven keys. One of the 134 is the accepted reviewed contract-only policy exception; 133 mounted HTTP write methods remain without exact receipt proof. The frozen 260-key inventory is unchanged."
+      }
     },
     {
       "id": "API-06",
@@ -1449,6 +1476,34 @@
             "pnpm exec vitest run scripts/funding-release-readiness.test.ts --maxWorkers 1: 4 passed"
           ],
           "coverageImpact": "No canonical coverage percentage is claimed from this focused test run; measured coverage remains at the last committed full-run value until a new canonical coverage run completes."
+        },
+        {
+          "sourceCommit": "9f9786df4f56fc210db7acede7c8b8d6d80f7261",
+          "url": "https://github.com/chefbc2k/api-layer/commit/9f9786df4f56fc210db7acede7c8b8d6d80f7261",
+          "result": "Canonical disposable-PostgreSQL coverage completed successfully after adding the funding release database-outage regression. Measured coverage improved to 96.43% statements, 94.74% branches, 97.56% functions, and 97.09% lines. This exact-source run remains below the frozen 100% criterion; the later funding release CLI env-file regression was added after this run.",
+          "command": "pnpm run test:coverage",
+          "coverageCounts": {
+            "statements": "7069/7330",
+            "branches": "6007/6340",
+            "functions": "1600/1640",
+            "lines": "6653/6852"
+          },
+          "resultLimitation": "No API-08 acceptance: coverage is below 100%, and backend privacy/production release acceptance remains unverified."
+        },
+        {
+          "sourceCommit": "e54d792204677822b5e50b547d37b57d59cadb92",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/46577053937",
+          "artifact": "coverage/coverage-summary.json",
+          "result": "Hosted API quality CI succeeded on the exact PR source. The canonical coverage artifact measures 96.57% statements, 94.79% branches, 97.62% functions, and 97.21% lines after the funding release readiness outage and CLI report tests. Coverage remains below the frozen 100% requirement; API-08 stays open.",
+          "coverageCounts": {
+            "statements": "7079/7330",
+            "branches": "6010/6340",
+            "functions": "1601/1640",
+            "lines": "6661/6852"
+          },
+          "artifactSha256": "908970aebd877c5c64a17b893895e287ea82c0e7afc4ce26e86343e03c4c3433",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46577053937",
+          "ciConclusion": "success"
         }
       ],
       "deliveredCommit": null,
