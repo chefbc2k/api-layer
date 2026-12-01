@@ -1440,6 +1440,15 @@
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46527140349",
           "ciRunId": 46527140349,
           "ciCommit": "91e01f0eee0ed1f87be241731112c90258ba4df5"
+        },
+        {
+          "sourceCommit": "ba7f74183d7302a0f81fe1637e51c829d4587fd1",
+          "url": "https://github.com/chefbc2k/api-layer/commit/ba7f74183d7302a0f81fe1637e51c829d4587fd1",
+          "result": "Added a fail-closed regression case for the funding release readiness inspector when its configured database is unreachable. The report remains non-accepting, exposes no connection-string credentials, and accurately reflects independent provider/webhook/feature-flag settings. This closes one meaningful readiness error-path test gap only; canonical whole-repository coverage and production release acceptance remain open.",
+          "checks": [
+            "pnpm exec vitest run scripts/funding-release-readiness.test.ts --maxWorkers 1: 4 passed"
+          ],
+          "coverageImpact": "No canonical coverage percentage is claimed from this focused test run; measured coverage remains at the last committed full-run value until a new canonical coverage run completes."
         }
       ],
       "deliveredCommit": null,
