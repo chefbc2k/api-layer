@@ -1346,6 +1346,22 @@
             "Hosted API quality workflow 46586716209: success on exact commit 2901a2d4720dea8a30ed8a5849acca76cd39c71e."
           ],
           "resultLimitation": "No public RPC calls or testnet transactions were made by these helper tests. They do not satisfy API-07 direct live-workflow acceptance or cover the main promotion orchestrator."
+        },
+        {
+          "sourceCommit": "9ecc66bec02570391528ed08f63ddcac827140d9",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/46634133615",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46634133615",
+          "ciConclusion": "success",
+          "artifact": "output/base-sepolia-promotion-gates-coverage-2026-12-01.json",
+          "result": "Refactored the Base Sepolia promotion runner around injectable dependencies and exercised orchestration outcomes, JSON/process helpers, and env-file entry behavior. The focused 35-test suite passes; the main runner is now 191/195 statements, 212/226 branches, and 32/34 functions covered. API-07 still requires the two authorized direct Base Sepolia workflow receipts and corrected API-04 prerequisite evidence.",
+          "checks": [
+            "pnpm exec vitest run scripts/promote-base-sepolia-scenarios.test.ts --maxWorkers 1: 35 passed",
+            "pnpm exec tsc -b: passed",
+            "pnpm run lint: passed",
+            "Hosted API quality workflow 46634133615 passed on exact commit 9ecc66bec02570391528ed08f63ddcac827140d9."
+          ],
+          "resultLimitation": "No public RPC calls or testnet transactions were made. Direct live-workflow acceptance remains open.",
+          "artifactSha256": "e9fbb964258c3a3690ae7f39ba591d9a1ca9490a33ae90976c35504f30a3096e"
         }
       ],
       "deliveredCommit": null,
@@ -1563,6 +1579,32 @@
             "lines": "6679/6852"
           },
           "resultLimitation": "Backend privacy and production release acceptance are still unverified; no production deployment or live transaction was performed."
+        },
+        {
+          "sourceCommit": "9ecc66bec02570391528ed08f63ddcac827140d9",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/46634133615",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46634133615",
+          "ciConclusion": "success",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "52bf29f933874c36fb5ca2a2a2aff4799de4e29ff152c2cc25356f6400352ac9",
+          "result": "Exact-source hosted canonical coverage measured 98.07% statements, 96.39% branches, 98.35% functions, and 98.75% lines after promotion-orchestrator coverage expansion. All measures improved, but the frozen 100% whole-repository requirement remains unmet; API-08 stays open.",
+          "coveragePercent": {
+            "statements": 98.07,
+            "branches": 96.39,
+            "functions": 98.35,
+            "lines": 98.75
+          },
+          "coverageCounts": {
+            "statements": "7188/7329",
+            "branches": "6119/6348",
+            "functions": "1615/1642",
+            "lines": "6766/6851"
+          },
+          "checks": [
+            "Hosted API quality workflow 46634133615 passed on exact commit 9ecc66bec02570391528ed08f63ddcac827140d9.",
+            "The canonical coverage artifact is preserved by the CI run."
+          ],
+          "resultLimitation": "Coverage remains below 100%; production privacy/release acceptance is also still unverified."
         }
       ],
       "deliveredCommit": null,

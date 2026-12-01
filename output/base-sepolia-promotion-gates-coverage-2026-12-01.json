@@ -1,27 +1,27 @@
 {
-  "sourceCommit": "2901a2d4720dea8a30ed8a5849acca76cd39c71e",
-  "command": "NODE_OPTIONS=\"--require ./scripts/coverage-fs-patch.cjs\" API_LAYER_RUN_CONTRACT_INTEGRATION=0 pnpm exec vitest run --coverage.enabled true --coverage.reporter json --coverage.reportsDirectory .runtime/promotion-coverage --coverage.clean false scripts/promote-base-sepolia-scenarios.test.ts --maxWorkers 1",
+  "sourceCommit": "9ecc66bec02570391528ed08f63ddcac827140d9",
+  "command": "NODE_OPTIONS=\"--require ./scripts/coverage-fs-patch.cjs\" API_LAYER_RUN_CONTRACT_INTEGRATION=0 pnpm exec vitest run --coverage.enabled true --coverage.reporter json --coverage.reportsDirectory .runtime/promotion-orchestrator-coverage --coverage.clean false scripts/promote-base-sepolia-scenarios.test.ts --maxWorkers 1",
   "testResult": {
     "file": "scripts/promote-base-sepolia-scenarios.test.ts",
-    "passed": 14
+    "passed": 35
   },
   "fileCoverage": {
     "statements": {
-      "covered": 100,
-      "total": 196,
-      "percent": 51.02
+      "covered": 191,
+      "total": 195,
+      "percent": 97.95
     },
     "branches": {
-      "covered": 133,
-      "total": 218,
-      "percent": 61.01
+      "covered": 212,
+      "total": 226,
+      "percent": 93.81
     },
     "functions": {
-      "covered": 21,
-      "total": 32,
-      "percent": 65.62
+      "covered": 32,
+      "total": 34,
+      "percent": 94.12
     }
   },
-  "sourceCoverageArtifactSha256": "0292ed3abaa77db7100a6689462ec1be0780dd8049107a9262998ed4a6a11e0e",
-  "limitations": "Focused helper coverage only. The promotion main orchestrator remains incompletely covered; no live RPC calls or transactions were made and no API-07 testnet acceptance is claimed."
+  "sourceCoverageArtifactSha256": "32b30dfd9612d6c34aac2fe4da2f97aac4a5a817d9867362a7a29024ab007071",
+  "limitations": "Focused promotion orchestrator coverage only. Hosted API quality CI passed for the exact source and reports whole-repository coverage below the frozen 100% criterion. No public RPC calls or testnet transactions were made; API-07 live workflow acceptance remains open."
 }
