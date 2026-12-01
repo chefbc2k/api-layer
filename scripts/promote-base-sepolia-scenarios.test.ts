@@ -1,9 +1,11 @@
 import { Wallet } from "ethers";
-import { describe, expect, it } from "vitest";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import { describe, expect, it, vi } from "vitest";
 
 import path from "node:path";
 
-import { assessPromotionReadiness, collectPromotionEvidence, reportClassification, resolvePromotionEnvPath, scenarioGate } from "./promote-base-sepolia-scenarios.js";
+import { assessPromotionReadiness, collectPromotionEvidence, executePromotion, isLoopbackRpcUrl, main, readJson, reportClassification, resolvePromotionEnvPath, runCommand, scenarioGate, writeOutput, type PromotionRunnerDependencies } from "./promote-base-sepolia-scenarios.js";
 
 const founder = Wallet.createRandom();
 const seller = Wallet.createRandom();
@@ -24,12 +26,67 @@ function readyEnv(): NodeJS.ProcessEnv {
   };
 }
 
+function readyFixture() {
+  return {
+    network: { chainId: 84532, runtimeRpcUrl: "https://base-sepolia.example.invalid/rpc", forkedFrom: null },
+    setup: { status: "ready" },
+    governance: { status: "ready" },
+    marketplace: {
+      agedListingFixture: {
+        status: "ready",
+        purchaseReadiness: "purchase-ready",
+        listing: { readback: { payload: { price: "100" } } },
+      },
+      usdcFunding: { buyerBalance: "100", buyerAllowance: "100" },
+    },
+  };
+}
+
+function runnerDependencies(overrides: Partial<PromotionRunnerDependencies> = {}) {
+  const fixture = readyFixture();
+  const provider = {
+    getNetwork: async () => ({ chainId: 84532n }),
+    getCode: async () => "0x1234",
+    destroy: vi.fn(async () => undefined),
+  };
+  const statCounts = new Map<string, number>();
+  const dependencies: PromotionRunnerDependencies = {
+    fileEnv: readyEnv(),
+    envFilePresent: true,
+    argv: [],
+    providerFactory: () => provider,
+    exists: () => true,
+    stat: (filePath) => {
+      const count = (statCounts.get(filePath) ?? 0) + 1;
+      statCounts.set(filePath, count);
+      return { mtimeMs: count };
+    },
+    readJson: ((filePath: string) => {
+      if (filePath.endsWith("base-sepolia-operator-fixtures.json")) return fixture;
+      return { summary: "proven working" };
+    }) as <T>(filePath: string) => T,
+    writeOutput: () => undefined,
+    runCommand: async () => 0,
+    log: () => undefined,
+    logError: () => undefined,
+    ...overrides,
+  };
+  return { dependencies, provider, fixture };
+}
+
 describe("Base Sepolia promotion readiness", () => {
   it("supports an explicit env path for isolated automation worktrees", () => {
     expect(resolvePromotionEnvPath({ API_LAYER_BASE_SEPOLIA_ENV_PATH: "../api-layer/.env" })).toBe(
       path.resolve("../api-layer/.env"),
     );
     expect(resolvePromotionEnvPath({})).toBe(path.resolve(".env"));
+    expect(resolvePromotionEnvPath()).toBe(path.resolve(".env"));
+  });
+
+  it("classifies malformed loopback hints conservatively", () => {
+    expect(isLoopbackRpcUrl("not a url pointing to localhost" )).toBe(true);
+    expect(isLoopbackRpcUrl("not a url pointing to 127.0.0.1" )).toBe(true);
+    expect(isLoopbackRpcUrl("https://rpc.example.invalid" )).toBe(false);
   });
 
   it("accepts only an explicitly opted-in direct Base Sepolia target with distinct actors", () => {
@@ -69,6 +126,14 @@ describe("Base Sepolia promotion readiness", () => {
     expect(result.status).toBe("blocked");
     expect(result.blockers.length).toBeGreaterThanOrEqual(6);
   });
+
+  it("rejects nonempty malformed actor keys", () => {
+    const env = readyEnv();
+    env.ORACLE_SIGNER_PRIVATE_KEY_1 = "invalid-private-key";
+    const result = assessPromotionReadiness(env);
+    expect(result.checks.find(({ name }) => name === "required-actors")?.ready).toBe(false);
+    expect(result.checks.find(({ name }) => name === "distinct-actors")?.ready).toBe(false);
+  });
 });
 
 describe("Base Sepolia promotion evidence", () => {
@@ -104,6 +169,10 @@ describe("Base Sepolia promotion evidence", () => {
       "buyer",
       buyer.address,
     ]);
+  });
+
+  it("records object-valued actor labels even when they have no address", () => {
+    expect(collectPromotionEvidence([{ actors: { service: {}, invalid: { address: "not-an-address" } } }]).actors).toEqual(["service", "invalid"]);
   });
 });
 
@@ -161,5 +230,272 @@ describe("Base Sepolia promotion scenario gates", () => {
       ready: false,
       reason: "fixture too young",
     });
+  });
+});
+
+describe("Base Sepolia promotion orchestration", () => {
+  it("stops before RPC or subprocess work when live readiness is blocked", async () => {
+    const providerFactory = vi.fn();
+    const runCommand = vi.fn(async () => 0);
+    const writeOutput = vi.fn();
+    const { dependencies } = runnerDependencies({
+      fileEnv: {},
+      envFilePresent: false,
+      providerFactory,
+      runCommand,
+      writeOutput,
+    });
+
+    const result = await executePromotion(dependencies);
+
+    expect(result.exitCode).toBe(2);
+    expect(result.output.readiness.status).toBe("blocked");
+    expect(providerFactory).not.toHaveBeenCalled();
+    expect(runCommand).not.toHaveBeenCalled();
+    expect(writeOutput).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    [{ chainId: 1n }, "0x1234", "RPC chain"],
+    [{ chainId: 84532n }, "0x", "RPC chain"],
+  ])("rejects a mismatched live deployment (%s, %s)", async (network, code, reason) => {
+    const provider = {
+      getNetwork: async () => network,
+      getCode: async () => code,
+      destroy: vi.fn(async () => undefined),
+    };
+    const providerFactory = vi.fn(() => provider);
+    const runCommand = vi.fn(async () => 0);
+    const { dependencies } = runnerDependencies({ providerFactory, runCommand });
+
+    const result = await executePromotion(dependencies);
+
+    expect(result.exitCode).toBe(2);
+    expect(result.output.liveTarget).toMatchObject({ checked: true, diamondCodePresent: code !== "0x" });
+    expect(result.output.readiness.blockers.join(" ")).toContain(reason);
+    expect(provider.destroy).toHaveBeenCalledOnce();
+    expect(runCommand).not.toHaveBeenCalled();
+  });
+
+  it("sanitizes provider errors and always destroys the provider", async () => {
+    const provider = {
+      getNetwork: async () => { throw new Error("https://user:sensitive-secret@rpc.invalid/sensitive-path-credential"); },
+      getCode: async () => "0x1234",
+      destroy: vi.fn(async () => undefined),
+    };
+    const { dependencies } = runnerDependencies({ providerFactory: () => provider });
+
+    const result = await executePromotion(dependencies);
+
+    expect(result.exitCode).toBe(2);
+    expect(result.output.liveTarget.error).toBe("Error");
+    expect(JSON.stringify(result.output)).not.toMatch(/sensitive-secret|sensitive-path-credential/);
+    expect(provider.destroy).toHaveBeenCalledOnce();
+  });
+
+  it("performs read-only preflight and never runs setup or scenario commands", async () => {
+    const runCommand = vi.fn(async () => 0);
+    const writeOutput = vi.fn();
+    const log = vi.fn();
+    const { dependencies, provider } = runnerDependencies({
+      argv: ["--preflight"],
+      runCommand,
+      writeOutput,
+      log,
+    });
+
+    const result = await executePromotion(dependencies);
+
+    expect(result.exitCode).toBeUndefined();
+    expect(result.output.finalClassification).toBe("semantically clarified but not fully proven");
+    expect(result.output.liveTarget).toMatchObject({ checked: true, chainId: 84532, diamondCodePresent: true });
+    expect(runCommand).not.toHaveBeenCalled();
+    expect(writeOutput).toHaveBeenCalledOnce();
+    expect(log).toHaveBeenCalledOnce();
+    expect(provider.destroy).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    [1, true],
+    [0, false],
+  ])("blocks setup failure or a stale fixture artifact", async (setupExit, refreshed) => {
+    const runCommand = vi.fn(async () => setupExit);
+    const writeOutput = vi.fn();
+    const { dependencies } = runnerDependencies({
+      runCommand,
+      writeOutput,
+      stat: (() => {
+        let count = 0;
+        return () => ({ mtimeMs: refreshed ? ++count : 1 });
+      })(),
+    });
+
+    const result = await executePromotion(dependencies);
+
+    expect(result.exitCode).toBe(2);
+    expect(result.output.readiness.status).toBe("blocked");
+    expect(result.output.scenarios).toEqual([]);
+    expect(runCommand).toHaveBeenCalledOnce();
+    expect(writeOutput).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    [{ setup: { status: "blocked", blockers: ["fixture setup blocked"] } }, "fixture setup blocked"],
+    [{ network: { chainId: 84532, runtimeRpcUrl: "http://127.0.0.1:8545", forkedFrom: null } }, "direct, ready Base Sepolia runtime"],
+    [{ network: { chainId: 1, runtimeRpcUrl: "https://base-sepolia.example.invalid/rpc", forkedFrom: null } }, "direct, ready Base Sepolia runtime"],
+    [{ network: { chainId: 84532, runtimeRpcUrl: "https://base-sepolia.example.invalid/rpc", forkedFrom: "base-sepolia" } }, "direct, ready Base Sepolia runtime"],
+  ])("rejects an unsafe or incomplete setup fixture (%s)", async (fixtureOverride, reason) => {
+    const fixture = { ...readyFixture(), ...fixtureOverride };
+    const runCommand = vi.fn(async () => 0);
+    const readJson = (() => fixture) as <T>(filePath: string) => T;
+    const { dependencies } = runnerDependencies({ runCommand, readJson });
+
+    const result = await executePromotion(dependencies);
+
+    expect(result.exitCode).toBe(2);
+    expect(result.output.readiness.blockers.join(" ")).toContain(reason);
+    expect(result.output.scenarios).toEqual([]);
+    expect(result.output.setup).toEqual(fixture);
+    expect(runCommand).toHaveBeenCalledOnce();
+  });
+
+  it("runs only scenarios whose fixture gates are ready and records proof evidence", async () => {
+    const fixture = { ...readyFixture(), marketplace: { agedListingFixture: { status: "blocked", reason: "listing too young" } } };
+    const runCommand = vi.fn(async () => 0);
+    const readJson = ((filePath: string) => filePath.endsWith("base-sepolia-operator-fixtures.json")
+      ? fixture
+      : { summary: "proven working", transactionHash: `0x${"ab".repeat(32)}`, blockNumber: 123 }) as <T>(filePath: string) => T;
+    const { dependencies } = runnerDependencies({ runCommand, readJson });
+
+    const result = await executePromotion(dependencies);
+
+    expect(result.exitCode).toBe(2);
+    expect(result.output.scenarios.map(({ id, status, reason }) => ({ id, status, reason }))).toEqual([
+      { id: "marketplace-purchase", status: "skipped", reason: "listing too young" },
+      { id: "governance", status: "proven", reason: "proof report classified proven working" },
+    ]);
+    expect(runCommand).toHaveBeenCalledTimes(2);
+    expect(result.output.evidence.txHashes).toEqual([`0x${"ab".repeat(32)}`]);
+    expect(result.output.evidence.blockNumbers).toEqual([123]);
+  });
+
+  it("classifies a nonzero scenario command as a deeper issue", async () => {
+    const runCommand = vi.fn(async (_command: string, args: string[]) => args[0] === "run" && args[1] === "verify:marketplace:purchase:base-sepolia" ? 1 : 0);
+    const { dependencies } = runnerDependencies({ runCommand });
+
+    const result = await executePromotion(dependencies);
+
+    expect(result.exitCode).toBe(2);
+    expect(result.output.finalClassification).toBe("deeper issue remains");
+    expect(result.output.scenarios[0]).toMatchObject({ status: "failed", finalClassification: "deeper issue remains", reason: "command exited 1" });
+  });
+
+  it("does not trust an unchanged scenario report and classifies blocked reports", async () => {
+    const readJson = ((filePath: string) => filePath.endsWith("base-sepolia-operator-fixtures.json")
+      ? readyFixture()
+      : { summary: "blocked by setup/state" }) as <T>(filePath: string) => T;
+    const fixtureStat = (() => {
+      let count = 0;
+      return (filePath: string) => ({ mtimeMs: filePath.endsWith("base-sepolia-operator-fixtures.json") ? ++count : 1 });
+    })();
+    const stat = fixtureStat;
+    const { dependencies } = runnerDependencies({ readJson, stat });
+
+    const result = await executePromotion(dependencies);
+
+    expect(result.exitCode).toBe(2);
+    expect(result.output.finalClassification).toBe("deeper issue remains");
+    expect(result.output.scenarios.every(({ status }) => status === "blocked")).toBe(true);
+    expect(result.output.scenarios.every(({ report }) => report === null)).toBe(true);
+  });
+});
+
+describe("Base Sepolia promotion file and process helpers", () => {
+  it("reads and writes JSON artifacts at the requested temporary paths", async () => {
+    const directory = await mkdtemp(path.join(os.tmpdir(), "promotion-json-"));
+    const inputPath = path.join(directory, "input.json");
+    const outputPath = path.join(directory, "output.json");
+    try {
+      await writeFile(inputPath, JSON.stringify({ status: "ready" }));
+      expect(readJson(inputPath)).toEqual({ status: "ready" });
+      expect(() => readJson(path.join(directory, "missing.json"))).toThrow();
+      writeOutput({ status: "blocked" } as never, outputPath);
+      expect(JSON.parse(await readFile(outputPath, "utf8"))).toEqual({ status: "blocked" });
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+
+  it("returns child exit codes, maps signal exits to failure, and rejects spawn errors", async () => {
+    expect(await runCommand(process.execPath, ["-e", "process.exit(7)"], process.env)).toBe(7);
+    expect(await runCommand(process.execPath, ["-e", "process.kill(process.pid, 'SIGTERM')"], process.env)).toBe(1);
+    await expect(runCommand("/codex-missing-command-for-promotion-test", [], process.env)).rejects.toThrow();
+  });
+
+  it("runs the CLI main with an env file and preserves read-only exit status", async () => {
+    const directory = await mkdtemp(path.join(os.tmpdir(), "promotion-main-"));
+    const envPath = path.join(directory, ".env");
+    const env = readyEnv();
+    await writeFile(envPath, Object.entries(env).map(([key, value]) => `${key}=${value}`).join("\n"));
+    const provider = {
+      getNetwork: async () => ({ chainId: 84532n }),
+      getCode: async () => "0x1234",
+      destroy: vi.fn(async () => undefined),
+    };
+    const write = vi.fn();
+    const previousExitCode = process.exitCode;
+    process.exitCode = undefined;
+    try {
+      await main({
+        envPath,
+        argv: ["--preflight"],
+        dependencies: {
+          providerFactory: () => provider,
+          exists: () => true,
+          stat: () => ({ mtimeMs: 1 }),
+          readJson: (() => readyFixture()) as <T>(filePath: string) => T,
+          writeOutput: write,
+          runCommand: async () => 0,
+          log: () => undefined,
+          logError: () => undefined,
+        },
+      });
+      expect(write).toHaveBeenCalledOnce();
+      expect(provider.destroy).toHaveBeenCalledOnce();
+      expect(process.exitCode).toBeUndefined();
+    } finally {
+      process.exitCode = previousExitCode;
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+
+  it("sets the blocked CLI exit code for a missing env file without calling RPC", async () => {
+    const directory = await mkdtemp(path.join(os.tmpdir(), "promotion-main-missing-"));
+    const providerFactory = vi.fn();
+    const write = vi.fn();
+    const previousExitCode = process.exitCode;
+    process.exitCode = undefined;
+    try {
+      await main({
+        envPath: path.join(directory, "missing.env"),
+        argv: [],
+        dependencies: {
+          providerFactory,
+          exists: () => false,
+          stat: () => ({ mtimeMs: 1 }),
+          readJson: (() => ({})) as <T>(filePath: string) => T,
+          writeOutput: write,
+          runCommand: async () => 0,
+          log: () => undefined,
+          logError: () => undefined,
+        },
+      });
+      expect(process.exitCode).toBe(2);
+      expect(providerFactory).not.toHaveBeenCalled();
+      expect(write).toHaveBeenCalledOnce();
+    } finally {
+      process.exitCode = previousExitCode;
+      await rm(directory, { recursive: true, force: true });
+    }
   });
 });
