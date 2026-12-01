@@ -1209,6 +1209,43 @@
             "VestingFacet.releaseTokensFor updates internal beneficiary balances and released accounting; the current API fork diagnostic continues to detect the separate custody deficit and does not establish deployed payout acceptance.",
             "API quality workflow 46531253795 succeeded on the API PR source commit; CI does not attest production treasury role holders or deployed payout behavior."
           ]
+        },
+        {
+          "sourceCommit": "37db1d2db75dda01bfed2c654759201b669f22a3",
+          "url": "https://github.com/chefbc2k/api-layer/pull/16",
+          "relatedContractSource": {
+            "sourceCommit": "3b814442ca9eea1b56bd8683b8b7b19343c9c383",
+            "paths": [
+              "contracts/shared/constants/RoleConstants.sol:72",
+              "contracts/security/access/initializers/AccessControlInit.sol:159-170",
+              "contracts/security/access/facets/AccessControlFacet.sol:300-333"
+            ]
+          },
+          "treasuryReadOnlySnapshot": {
+            "chainId": 84532,
+            "rpc": "https://sepolia.base.org (queried through a fresh disposable local Anvil fork; no direct writes)",
+            "blockNumber": 65877537,
+            "diamond": "0xa14088AcbF0639EF1C3655768a3001E6B8DC9669",
+            "treasuryAddress": "0x4eC36f50ee25016a5DB3a09CddcBea0069052f5a",
+            "treasurySignerRole": "0x4d2ef557af4d8dfaa7cdf673963992d6d0f441a313df51bdc0713efa011877b0",
+            "roleAdmin": "0xe1dcbdb91df27212a29bc27177c840cf2f819ecf2187432e1fac86c2dd5dfca9",
+            "roleAdminMatchesTreasuryRole": true,
+            "treasurySignerMembers": [],
+            "treasuryRoleMembers": [],
+            "calls": [
+              "getRoleAdmin(TREASURY_SIGNER_ROLE)",
+              "getRoleMembers(TREASURY_SIGNER_ROLE)",
+              "getRoleMembers(returned admin role)",
+              "PaymentFacet.getTreasuryAddress"
+            ]
+          },
+          "result": "A fresh read-only fork snapshot returned TREASURY_ROLE as TREASURY_SIGNER_ROLE admin and empty member arrays for both roles at block 65877537. The source initializer also configures that relationship. No authorized admin holder or two provisioned test signers were demonstrated; API-06 remains open.",
+          "checks": [
+            "No onchain transactions were sent; queries ran against a disposable loopback fork of Base Sepolia.",
+            "cast keccak TREASURY_ROLE matches the roleAdmin hash returned by getRoleAdmin(TREASURY_SIGNER_ROLE).",
+            "Contract source inspection confirms TREASURY_SIGNER_ROLE is initialized with TREASURY_ROLE as admin.",
+            "This unpinned public-network head snapshot is point-in-time evidence and does not establish deployed API behavior or authorization."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -4876,7 +4913,7 @@
           },
           {
             "identifier": "OPS-29",
-            "title": "Wave 1 – Low-risk cron batch (draft)",
+            "title": "Wave 1 \u2013 Low-risk cron batch (draft)",
             "status": "blocked"
           }
         ]
