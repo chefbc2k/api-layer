@@ -179,8 +179,22 @@ describe.skipIf(!database)("funding event processing", () => {
     for(const [id,status] of [["life1","ONRAMP_TRANSACTION_STATUS_FAILED"],["life2","ONRAMP_TRANSACTION_STATUS_SUCCESS"],["life3","ONRAMP_TRANSACTION_STATUS_IN_PROGRESS"]]) {
       await enqueue(id,{...event,status}); await drain();
     }
+    const txHash="0x"+"cc".repeat(32);await enqueue("life4",{...event,status:"ONRAMP_TRANSACTION_STATUS_SUCCESS",completedAt:"2026-10-27T00:00:01Z",txHash});await drain();
     expect((await store.getAttempt(attempt.id,"lifecycle_owner"))?.provider_status).toBe("ONRAMP_ORDER_STATUS_COMPLETED");
-    expect((await pool.query("SELECT provider_transaction_id FROM funding_attempts WHERE id=$1",[attempt.id])).rows[0].provider_transaction_id).toBe(event.transactionId);
+    expect((await pool.query("SELECT provider_transaction_id,provider_tx_hash FROM funding_attempts WHERE id=$1",[attempt.id])).rows[0]).toEqual({provider_transaction_id:event.transactionId,provider_tx_hash:txHash});
+  });
+  it("classifies unsupported event types, payload/type mismatches, and malformed provider bytes",async()=>{
+    await pool.query("UPDATE funding_webhook_inbox SET quarantined_at=now() WHERE processed_at IS NULL");
+    const inbox=new PostgresWebhookInbox(pool);
+    const enqueueRaw=async(id:string,eventType:string,raw:Buffer)=>inbox.enqueue(id,eventType,createHash("sha256").update(raw).digest("hex"),raw);
+    await enqueueRaw("unsupported_type","onramp.transaction.unknown",Buffer.from(JSON.stringify({eventType:"onramp.transaction.unknown"})));
+    await enqueueRaw("mismatched_type","onramp.transaction.updated",Buffer.from(JSON.stringify({eventType:"onramp.transaction.failed"})));
+    await enqueueRaw("malformed_provider_body","onramp.transaction.updated",Buffer.from("{"));
+    const worker=new FundingProcessor(pool,{getOrder:async()=>{throw new Error("untrusted provider detail");}});
+    for(let i=0;i<3;i++)expect(await worker.runOne()).toBe("retry");
+    const rows=(await pool.query("SELECT event_id,last_error,attempts,processed_at FROM funding_webhook_inbox WHERE event_id=ANY($1::text[])",[ ["unsupported_type","mismatched_type","malformed_provider_body"] ])).rows;
+    expect(Object.fromEntries(rows.map(row=>[row.event_id,row.last_error]))).toEqual({unsupported_type:"unsupported_event",mismatched_type:"unsupported_event",malformed_provider_body:"processing_failed"});
+    expect(rows.every(row=>row.attempts===1 && row.processed_at===null)).toBe(true);
   });
   it("keeps poisoned/unknown events durable, retries then quarantines without leaking payloads",async()=>{
     await enqueue("unknown_event",{eventType:"onramp.transaction.updated",partnerUserRef:"unknown",secret:"never log this"});
