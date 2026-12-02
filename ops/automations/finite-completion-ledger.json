@@ -3037,26 +3037,6 @@
           ],
           "remainingBranches": 125,
           "remainingWorktrees": 66
-        },
-        {
-          "sourceCommit": "282973bb9f231e880ab9dfa6bccbaf16a814ee67",
-          "url": "https://github.com/chefbc2k/api-layer/commit/282973bb9f231e880ab9dfa6bccbaf16a814ee67",
-          "result": "Reconciled one additional frozen branch by inspecting its unique commit against the current pinned deployment inventory. The candidate is superseded because it admits unmounted methods and breaks overload identity; it is not a delivery passenger.",
-          "checks": [
-            "git show --stat 65dfa22091fb98be2600e256a50d29590b70904a: one file changed, reviewed/reviewed-method-policy.json.",
-            "Compared JSON key sets: candidate policy has 510 entries versus 492 on current origin/master; 20 candidate-only entries and two missing mounted PaymentFacet keys.",
-            "Canonical pinned codegen and wrapper coverage passed at 492 methods on the current release branch."
-          ],
-          "resolvedBranches": [
-            {
-              "name": "codex/autosave-20261028-production-indexer-write-coverage",
-              "frozenCommit": "65dfa22091fb98be2600e256a50d29590b70904a",
-              "disposition": "superseded",
-              "proof": "Pinned selector inventory and exact method-policy key comparison"
-            }
-          ],
-          "remainingBranches": 125,
-          "remainingWorktrees": 66
         }
       ],
       "deliveredCommit": null,
