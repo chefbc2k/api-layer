@@ -35,8 +35,31 @@ describe("live customer wallet readiness",()=>{
     const {rpc,run}=fixture();rpc.estimateGas.mockRejectedValueOnce(new Error("private provider error"));
     expect((await run()).blockers).toEqual(["purchase_simulation_unavailable"]);
   });
+  it("uses the legacy gas-price quote when max fee is unavailable",async()=>{
+    const {rpc,run}=fixture();rpc.getFeeData.mockResolvedValueOnce({maxFeePerGas:null,gasPrice:3n} as never);
+    expect(await run()).toMatchObject({gasBudgetWei:"360000",readiness:"ready_for_user_signature"});
+  });
+  it("rejects a missing or mismatched height in the RPC block snapshot",async()=>{
+    const missing=fixture();missing.rpc.getBlock.mockResolvedValueOnce(null as never);
+    await expect(missing.run()).rejects.toThrow("Readiness block unavailable");
+    const mismatched=fixture();mismatched.rpc.getBlock.mockResolvedValueOnce({number:99,timestamp:nowSeconds,hash:"0xblock"} as never);
+    await expect(mismatched.run()).rejects.toThrow("stale or inconsistent");
+    const hashless=fixture();hashless.rpc.getBlock.mockResolvedValueOnce({number:100,timestamp:nowSeconds,hash:null} as never);
+    await expect(hashless.run()).rejects.toThrow("stale or inconsistent");
+  });
   it.each([{chain:1},{token:wallet},{decimals:18},{active:false},{expiry:999n},{price:0n}])("rejects wrong deployment or unavailable listing %s",async patch=>{
     await expect(fixture(patch).run()).rejects.toThrow();
+  });
+  it("allows the listing through its exact expiry timestamp and rejects an expiry one second earlier",async()=>{
+    expect((await fixture({expiry:BigInt(nowSeconds)}).run()).readiness).toBe("ready_for_user_signature");
+    await expect(fixture({expiry:BigInt(nowSeconds-1)}).run()).rejects.toThrow("Listing is unavailable");
+  });
+  it("does not estimate customer gas for a contract wallet and reports unusable fee data",async()=>{
+    const contractWallet=fixture({code:"0x6000"});
+    expect((await contractWallet.run()).blockers).toContain("customer_sponsorship_unverified");
+    expect(contractWallet.rpc.estimateGas).not.toHaveBeenCalled();
+    const noFee=fixture();noFee.rpc.getFeeData.mockResolvedValueOnce({maxFeePerGas:null,gasPrice:null} as never);
+    expect((await noFee.run()).blockers).toContain("purchase_simulation_unavailable");
   });
   it.each([
     [{blockNumber:99},0],

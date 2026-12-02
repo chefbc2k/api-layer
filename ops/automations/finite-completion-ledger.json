@@ -1082,6 +1082,16 @@
           "limitation": "No successful setPaused receipt is claimed. The cumulative indexer artifact remains 126/260 proven methods, with 134 receipt-unproven keys; two are reviewed HTTP exclusions (legacy ProposalFacet overload and AccessControlFacet.setPaused), leaving 132 mounted writes without exact receipt proof. The full pnpm test rerun ended with two runner timeouts after 189 files passed (2,833 tests passed and 114 gated skips in that attempt); the coverage runner did not return a final summary. Local full-suite and coverage commands encountered runner timeouts, but hosted workflow 46776061651 passed its corresponding full Regression and Coverage gates on descendant commit 1a309812eef01abf42c147aaae15465593.",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46776061651",
           "ciConclusion": "success on descendant commit 1a309812eef01abf42c147aaae15465593daa4a3; includes source commit 72ad9c5"
+        },
+        {
+          "sourceCommit": "7752432a28d9a5cfdca6fe9f6296a54d4f1aa9ea",
+          "result": "Added focused adversarial purchase-receipt verification cases for pending transaction/receipt state, malformed hash and wrong chain, insufficient finality, missing finalized hash, mismatched purchase event, removed USDC transfer, and post-readback receipt reorganization. These strengthen API-05 receipt-proof behavior; exact successful receipt-indexer proof for every mounted write remains incomplete.",
+          "checks": [
+            "pnpm exec vitest run packages/api/src/funding/purchase.test.ts --maxWorkers 1: 19 passed",
+            "pnpm exec vitest run packages/api/src/funding/readiness.test.ts packages/api/src/funding/purchase.test.ts --maxWorkers 1: 39 passed",
+            "Focused Istanbul report for readiness.test.ts: readiness.ts at 80.30% statements, 92.85% branches, and 78.72% lines; HTTP router lines 64-74 remain unexercised in this focused unit run"
+          ],
+          "limitation": "These focused tests do not substitute for the canonical full coverage run or exact transaction/indexer receipt proof across the remaining mounted write keys."
         }
       ],
       "deliveredCommit": null,
@@ -1646,6 +1656,24 @@
             "Uploaded coverage/coverage-summary.json: 7,188/7,329 statements (98.07%), 6,119/6,348 branches (96.39%), 1,615/1,642 functions (98.35%), and 6,766/6,851 lines (98.75%)."
           ],
           "limitation": "API-08 remains open. Whole-repository code coverage remains below the frozen 100% criterion. Actual deployed backend privacy/release acceptance is also unverified and requires the deployment owner evidence recorded under PRIV-ROLLOUT."
+        },
+        {
+          "sourceCommit": "7752432a28d9a5cfdca6fe9f6296a54d4f1aa9ea",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46854692542",
+          "result": "Hosted API quality CI passed on the current release ledger head. Its canonical coverage artifact matches the previous measured source: 98.07% statements, 96.39% branches, 98.35% functions, and 98.75% lines. Focused readiness tests improve exercised local branches but cannot satisfy the 100% whole-repository threshold. API-08 remains open.",
+          "coveragePercent": {
+            "statements": 98.07,
+            "branches": 96.39,
+            "functions": 98.35,
+            "lines": 98.75
+          },
+          "coverageCounts": {
+            "statements": "7188/7329",
+            "branches": "6119/6348",
+            "functions": "1615/1642",
+            "lines": "6766/6851"
+          },
+          "resultLimitation": "Coverage remains below 100%, and deployed backend privacy/release acceptance remains unverified."
         }
       ],
       "deliveredCommit": null,
@@ -3127,6 +3155,18 @@
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46527140349",
           "ciRunId": 46527140349,
           "ciCommit": "91e01f0eee0ed1f87be241731112c90258ba4df5"
+        },
+        {
+          "sourceCommit": "7752432a28d9a5cfdca6fe9f6296a54d4f1aa9ea",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/46854692542",
+          "result": "Reviewed current hosted coverage and added focused regressions for purchase finality and readiness boundaries. A full canonical coverage retry was attempted but one workflow integration shard hit a transient Vitest worker transform timeout after 808 tests passed; the affected legacy migration integration suite passed all 3 tests in an isolated retry. The current hosted run remains the authoritative full gate, while interval-wide meaningful gap review is still open.",
+          "checks": [
+            "pnpm exec vitest run packages/api/src/funding/purchase.test.ts --maxWorkers 1: 19 passed",
+            "pnpm exec vitest run packages/api/src/funding/readiness.test.ts packages/api/src/funding/purchase.test.ts --maxWorkers 1: 39 passed",
+            "pnpm exec vitest run packages/api/src/workflows/legacy-migration-recovery.integration.test.ts --maxWorkers 1: 3 passed after the coverage-shard transform timeout"
+          ],
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46854692542",
+          "ciCommit": "7752432a28d9a5cfdca6fe9f6296a54d4f1aa9ea"
         }
       ],
       "deliveredCommit": null,
