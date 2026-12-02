@@ -1,9 +1,16 @@
-import { describe,expect,it } from "vitest";
-import { assertHeadlessOrderValue, assertObservationTimestamp, chooseStatus } from "./processor.js";
+import { describe,expect,it,vi } from "vitest";
+import { Pool,PoolClient } from "pg";
+import { assertHeadlessOrderValue, assertObservationTimestamp, chooseStatus,FundingProcessor } from "./processor.js";
 import type { CoinbaseOrder } from "./provider.js";
 const t=new Date("2026-10-27T00:00:00Z"),later=new Date(t.getTime()+1000),earlier=new Date(t.getTime()-1000);
 const s=(value:string)=>`ONRAMP_ORDER_STATUS_${value}`;
 describe("funding lifecycle ordering",()=>{
+  it("rolls back the outer database transaction and releases its client after query failure",async()=>{
+    const query=vi.fn(async(sql:string)=>{if(sql.includes("SELECT * FROM funding_webhook_inbox"))throw new Error("database unavailable");if(sql==="ROLLBACK")throw new Error("rollback unavailable");return {rows:[],rowCount:0};});
+    const client={query,release:vi.fn()} as unknown as PoolClient,pool={connect:vi.fn(async()=>client)} as unknown as Pool;
+    await expect(new FundingProcessor(pool,{getOrder:vi.fn()}).runOne()).rejects.toThrow("database unavailable");
+    expect(query).toHaveBeenCalledWith("ROLLBACK");expect(client.release).toHaveBeenCalledOnce();
+  });
   it("accepts progress and failure without accepting pending regressions",()=>{
     expect(chooseStatus(s("PROCESSING"),s("FAILED"),t,later)).toBe(s("FAILED"));
     expect(chooseStatus(s("PROCESSING"),s("PENDING_PAYMENT"),t,later)).toBeNull();
