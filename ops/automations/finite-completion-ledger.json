@@ -3051,6 +3051,44 @@
           "remainingWorktrees": 66,
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46805293672",
           "ciConclusion": "success on descendant commit 666dfceaaa583e8e70f278fcc066ab2f4401573c"
+        },
+        {
+          "sourceCommit": "d5bd4525b0095d536b14c0856b6443a5a9ef7c5f",
+          "result": "Re-audited all 66 previously unresolved worktree records using checkout availability, clean status, and ancestry against origin/master. Five currently present, clean checkouts match the frozen commits but remain outside default history; 17 other clean ancestor checkouts were already accepted. Dirty checkouts and missing paths were preserved. No additional candidate met the delivery acceptance rule.",
+          "checks": [
+            "git --no-optional-locks -C <worktree> status --porcelain=v1 --untracked-files=normal",
+            "git -C <worktree> merge-base --is-ancestor HEAD refs/remotes/origin/master",
+            "Compared each current HEAD to the frozen worktree commit in the DELIVERY-01 baseline"
+          ],
+          "unresolvedBranches": 125,
+          "unresolvedWorktrees": {
+            "checkoutUnavailable": 15,
+            "frozenCommitOutsideDefaultHistory": 36,
+            "localChangesPreserved": 15
+          },
+          "cleanOutOfHistoryCheckouts": [
+            {
+              "path": "/Users/chef/.codex/worktrees/abi-gap-report-20261028/api-layer",
+              "frozenCommit": "7b777570e9e592c2b05e850c45015fca2b773271"
+            },
+            {
+              "path": "/Users/chef/.codex/worktrees/api-assurance-abi-gap-report-20261025",
+              "frozenCommit": "3012c100463875a728f3fa4793388e39e0bcdd14"
+            },
+            {
+              "path": "/Users/chef/.codex/worktrees/api-assurance-event-indexer-proof-20261026",
+              "frozenCommit": "dcbba7320b839a5e90b1f2df3dd2fbc9c2b21492"
+            },
+            {
+              "path": "/Users/chef/.codex/worktrees/api-assurance-gap-20261023/api-layer",
+              "frozenCommit": "68abf8abfc814431c3f3544185e06b814a1d9af3"
+            },
+            {
+              "path": "/Users/chef/.codex/worktrees/contracts-api-20261110",
+              "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85"
+            }
+          ],
+          "limitation": "The available checkout set has changed since the previous audit: 15 paths are now unavailable and 15 present checkouts contain local changes. This observation records the current state only; it does not authorize cleanup, deletion, or cherry-picking."
         }
       ],
       "deliveredCommit": null,
