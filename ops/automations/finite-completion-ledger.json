@@ -3245,6 +3245,18 @@
             "Focused purchase/readiness regression suites passed 39 tests."
           ],
           "limitation": "Whole-repository coverage remains below 100%, and deployed backend privacy/release evidence remains external/unverified."
+        },
+        {
+          "sourceCommit": "c2db2a35839bcb736e62248ac47e3213d90973cf",
+          "url": "https://github.com/chefbc2k/api-layer/commit/c2db2a35839bcb736e62248ac47e3213d90973cf",
+          "result": "Added route-level funding readiness regressions for successful customer-bound response serialization, invalid tokenId rejection before provider access, and fail-closed provider errors without leaking provider detail. The route behavior is now directly exercised, in addition to the existing inspectReadiness unit matrix.",
+          "checks": [
+            "pnpm exec vitest run packages/api/src/funding/readiness.router.test.ts packages/api/src/funding/readiness.test.ts --maxWorkers 1: 23 passed",
+            "pnpm exec vitest run packages/api/src/funding/readiness.router.test.ts --maxWorkers 1 --coverage.enabled true --coverage.provider istanbul: 3 passed; readiness.ts 91.48% line and 100% function coverage in the focused route-only report",
+            "pnpm exec tsc -b: passed",
+            "pnpm run lint: passed"
+          ],
+          "limitation": "The route-focused Istanbul report is not a whole-repository coverage result. The canonical hosted coverage gate for this new source head is pending, and interval-wide meaningful behavior-gap review remains open."
         }
       ],
       "deliveredCommit": null,
