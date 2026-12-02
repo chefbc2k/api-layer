@@ -1727,6 +1727,31 @@
             "Focused purchase/readiness regression suites passed 39 tests."
           ],
           "limitation": "Whole-repository coverage remains below 100%, and deployed backend privacy/release evidence remains external/unverified."
+        },
+        {
+          "sourceCommit": "eeb4ff2ed1eee61dae6f6f60b9dde42ddba1ccb5",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46892003042",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "8827a5c0e2e30279d7bfeb86ed807a0226737cd1054578de07569e597e90bdbd",
+          "result": "The exact-source hosted API quality workflow passed all gates, including regression, canonical coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation. Coverage improved after adding funding readiness HTTP route tests: 98.32% statements, 96.56% branches, 98.53% functions, and 98.87% lines. API-08 remains open because the frozen threshold is 100%.",
+          "coveragePercent": {
+            "statements": 98.32,
+            "branches": 96.56,
+            "functions": 98.53,
+            "lines": 98.87
+          },
+          "coverageCounts": {
+            "statements": "7206/7329",
+            "branches": "6130/6348",
+            "functions": "1618/1642",
+            "lines": "6774/6851"
+          },
+          "checks": [
+            "Exact-source GitHub API quality workflow 46892003042 succeeded on eeb4ff2ed1eee61dae6f6f60b9dde42ddba1ccb5.",
+            "Coverage artifact downloaded from the run and SHA-256 verified.",
+            "The added funding readiness route test and prior readiness unit tests passed in hosted Regression and Coverage gates."
+          ],
+          "limitation": "Whole-repository coverage remains below 100%, deployed backend privacy/release acceptance remains unverified, and interval-wide meaningful test-gap review remains open."
         }
       ],
       "deliveredCommit": null,
@@ -3257,6 +3282,31 @@
             "pnpm run lint: passed"
           ],
           "limitation": "The route-focused Istanbul report is not a whole-repository coverage result. The canonical hosted coverage gate for this new source head is pending, and interval-wide meaningful behavior-gap review remains open."
+        },
+        {
+          "sourceCommit": "eeb4ff2ed1eee61dae6f6f60b9dde42ddba1ccb5",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46892003042",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "8827a5c0e2e30279d7bfeb86ed807a0226737cd1054578de07569e597e90bdbd",
+          "result": "The exact-source hosted API quality workflow passed all gates, including regression, canonical coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation. Coverage improved after adding funding readiness HTTP route tests: 98.32% statements, 96.56% branches, 98.53% functions, and 98.87% lines. API-08 remains open because the frozen threshold is 100%.",
+          "coveragePercent": {
+            "statements": 98.32,
+            "branches": 96.56,
+            "functions": 98.53,
+            "lines": 98.87
+          },
+          "coverageCounts": {
+            "statements": "7206/7329",
+            "branches": "6130/6348",
+            "functions": "1618/1642",
+            "lines": "6774/6851"
+          },
+          "checks": [
+            "Exact-source GitHub API quality workflow 46892003042 succeeded on eeb4ff2ed1eee61dae6f6f60b9dde42ddba1ccb5.",
+            "Coverage artifact downloaded from the run and SHA-256 verified.",
+            "The added funding readiness route test and prior readiness unit tests passed in hosted Regression and Coverage gates."
+          ],
+          "limitation": "Whole-repository coverage remains below 100%, deployed backend privacy/release acceptance remains unverified, and interval-wide meaningful test-gap review remains open."
         }
       ],
       "deliveredCommit": null,
