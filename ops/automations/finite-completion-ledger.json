@@ -1855,6 +1855,33 @@
             "Downloaded the exact-source canonical coverage-summary.json and verified SHA-256 6e8c944787761d2a8297ee31f22a0aceb9dc7aa95709bf8e961e221ea8f2512e."
           ],
           "limitation": "Whole-repository coverage remains below 100%; deployed backend privacy/release acceptance remains unverified, and the interval-wide meaningful test-gap review remains open."
+        },
+        {
+          "sourceCommit": "38b1fea542f6213a440ac1444c8f358132845111",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46961115291",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "0052841aa3ac760d13d8c93751a0038dc06d0e3f152304dcabe5a0598ee3a8dd",
+          "result": "The exact-source hosted API quality workflow passed every gate. Additional funding webhook processor event and replay coverage raised the canonical repository report to 98.52% statements, 96.94% branches, 98.66% functions, and 99.00% lines. The 100% repository threshold and deployed privacy/release acceptance remain open.",
+          "coveragePercent": {
+            "statements": 98.52,
+            "branches": 96.94,
+            "functions": 98.66,
+            "lines": 99.0
+          },
+          "coverageCounts": {
+            "statements": "7221/7329",
+            "branches": "6154/6348",
+            "functions": "1620/1642",
+            "lines": "6783/6851"
+          },
+          "checks": [
+            "Focused funding event processing PostgreSQL suite: 6 passed; malformed and unsupported webhook payloads retain fixed error categories, and duplicate completion preserves the transaction hash.",
+            "Focused Istanbul processor.ts report improved from 91/102 to 92/102 statements and 91/116 to 99/116 branches.",
+            "pnpm exec tsc --noEmit, focused ESLint, and git diff --check passed.",
+            "Exact-source hosted API quality workflow 46961115291 passed Disposable PostgreSQL and native USDC fork, Regression, Coverage, API surface, Actor boundaries, Red team, Indexer assurance, and all preceding gates.",
+            "Downloaded the exact-source canonical coverage-summary.json and verified SHA-256 0052841aa3ac760d13d8c93751a0038dc06d0e3f152304dcabe5a0598ee3a8dd."
+          ],
+          "limitation": "Whole-repository coverage remains below 100%; deployed backend privacy/release acceptance remains unverified, and the interval-wide meaningful test-gap review remains open."
         }
       ],
       "deliveredCommit": null,
@@ -3490,6 +3517,33 @@
             "Downloaded canonical coverage-summary.json and verified SHA-256 6e8c944787761d2a8297ee31f22a0aceb9dc7aa95709bf8e961e221ea8f2512e."
           ],
           "limitation": "Whole-repository coverage is below the frozen 100% target and interval-wide gap audit is incomplete."
+        },
+        {
+          "sourceCommit": "38b1fea542f6213a440ac1444c8f358132845111",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46961115291",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "0052841aa3ac760d13d8c93751a0038dc06d0e3f152304dcabe5a0598ee3a8dd",
+          "result": "Added behavior-focused PostgreSQL checks for unsupported event types, payload/type mismatches, malformed provider bytes, and duplicate completed transaction delivery. The focused funding processor coverage improved to 92/102 statements and 99/116 branches; canonical repository coverage is 98.52% statements, 96.94% branches, 98.66% functions, and 99.00% lines.",
+          "coveragePercent": {
+            "statements": 98.52,
+            "branches": 96.94,
+            "functions": 98.66,
+            "lines": 99.0
+          },
+          "coverageCounts": {
+            "statements": "7221/7329",
+            "branches": "6154/6348",
+            "functions": "1620/1642",
+            "lines": "6783/6851"
+          },
+          "checks": [
+            "Focused funding event processing PostgreSQL suite: 6 passed; malformed and unsupported webhook payloads retain fixed error categories, and duplicate completion preserves the transaction hash.",
+            "Focused Istanbul processor.ts report improved from 91/102 to 92/102 statements and 91/116 to 99/116 branches.",
+            "pnpm exec tsc --noEmit, focused ESLint, and git diff --check passed.",
+            "Exact-source hosted API quality workflow 46961115291 passed Disposable PostgreSQL and native USDC fork, Regression, Coverage, API surface, Actor boundaries, Red team, Indexer assurance, and all preceding gates.",
+            "Downloaded canonical coverage-summary.json and verified SHA-256 0052841aa3ac760d13d8c93751a0038dc06d0e3f152304dcabe5a0598ee3a8dd."
+          ],
+          "limitation": "Whole-repository coverage remains below the frozen 100% target and interval-wide gap audit remains incomplete."
         }
       ],
       "deliveredCommit": null,
