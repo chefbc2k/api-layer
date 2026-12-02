@@ -445,6 +445,25 @@
             "Full aggregate status was passed with structured gaps, not clean acceptance. Live and live-destructive opt-ins were false; the RPC target was loopback.",
             "API quality workflow 46531253795 succeeded on exact PR source commit 0364a8b7adc8f4d02a708aed74b4d8e54d32ea0e."
           ]
+        },
+        {
+          "sourceCommit": "c71fac06fa7a72db5d88bced4fa1ad7404284d16",
+          "relatedContractSource": {
+            "repository": "/Users/chef/Public/CONTRACTS",
+            "sourceCommit": "3b814442ca9eea1b56bd8683b8b7b19343c9c383",
+            "paths": [
+              "contracts/governance/dao/ProposalFacet.sol:1013-1016",
+              "contracts/governance/dao/ProposalFacet.sol:1045-1049",
+              "contracts/shared/validation/BlockComparisons.sol:332-346"
+            ]
+          },
+          "result": "Read-only reinspection of the contract checkout found no correction to ProposalFacet.queue. The helper still interprets its first parameter as a timestamp and adds TIMESTAMP_BUFFER, while queue passes proposal.endBlock; the current timestamp is then used as the exclusive end bound. The contract checkout also contains unrelated dirty .codex/AGENTS.md and an untracked api-layer/ directory; both were left untouched. The existing 445/446 local-fork result remains the authoritative runtime proof; this source inspection independently confirms the same defect, not a deployed fix.",
+          "checks": [
+            "git -C /Users/chef/Public/CONTRACTS status --short --branch: Main at 3b814442; unrelated dirty paths preserved",
+            "Inspected ProposalFacet.sol queue and _validateProposalExpiry plus BlockComparisons.isWithinValidWindowView",
+            "No contract tests or transactions run; no source files in the contract checkout were modified"
+          ],
+          "limitation": "API-04 remains waiting_dependency on contract owner correction, deployed ABI/revision evidence, and a clean API local-fork rerun."
         }
       ],
       "deliveredCommit": null,
@@ -1402,6 +1421,15 @@
           ],
           "resultLimitation": "No public RPC calls or testnet transactions were made. Direct live-workflow acceptance remains open.",
           "artifactSha256": "e9fbb964258c3a3690ae7f39ba591d9a1ca9490a33ae90976c35504f30a3096e"
+        },
+        {
+          "sourceCommit": "c71fac06fa7a72db5d88bced4fa1ad7404284d16",
+          "result": "Checked the active shell and API release worktree env files for approved Base Sepolia promotion configuration. RPC_URL, ALCHEMY_RPC_URL, and API_LAYER_BASE_SEPOLIA_PROMOTION_READY are absent from the active environment and no local env file contains these key names. No RPC request or testnet transaction was made.",
+          "checks": [
+            "Environment presence-only inspection; secret values were not printed or read into output",
+            "No .env or output env file contained the required configuration keys"
+          ],
+          "limitation": "API-07 remains waiting_dependency. The two fixture-backed workflows were authorized by the user, but execution still needs approved direct RPC endpoints, deliberate promotion-ready opt-in, funded test actors, and API-04 correction."
         }
       ],
       "deliveredCommit": null,
