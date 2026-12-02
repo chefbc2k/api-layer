@@ -1752,6 +1752,32 @@
             "The added funding readiness route test and prior readiness unit tests passed in hosted Regression and Coverage gates."
           ],
           "limitation": "Whole-repository coverage remains below 100%, deployed backend privacy/release acceptance remains unverified, and interval-wide meaningful test-gap review remains open."
+        },
+        {
+          "sourceCommit": "ded7c7bc9cdecef4ba711da71e3d48fa217bb508",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46907372982",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "aaf264a1f21f683b504248ef82da28eae5e8a779f8028c82a95d84e1a4d29ee8",
+          "result": "The exact-source hosted API quality workflow passed every gate. Funding readiness is now directly covered through HTTP behavior and Base mainnet/Sepolia branches; focused Istanbul coverage is 100% statements, branches, functions, and lines for packages/api/src/funding/readiness.ts. The canonical repository artifact reports 98.32% statements, 96.58% branches, 98.53% functions, and 98.87% lines. The repository-level 100% threshold and interval-wide test-gap review remain open.",
+          "coveragePercent": {
+            "statements": 98.32,
+            "branches": 96.58,
+            "functions": 98.53,
+            "lines": 98.87
+          },
+          "coverageCounts": {
+            "statements": "7206/7329",
+            "branches": "6131/6348",
+            "functions": "1618/1642",
+            "lines": "6774/6851"
+          },
+          "checks": [
+            "pnpm exec vitest run packages/api/src/funding/readiness.router.test.ts packages/api/src/funding/readiness.test.ts --maxWorkers 1: 26 passed",
+            "Focused Istanbul report for readiness.ts: 100% statements, branches, functions, and lines.",
+            "Exact-source GitHub API quality workflow 46907372982 succeeded on ded7c7bc9cdecef4ba711da71e3d48fa217bb508.",
+            "Canonical coverage artifact downloaded from the run and SHA-256 verified."
+          ],
+          "limitation": "Whole-repository coverage remains below 100%, deployed backend privacy/release acceptance remains unverified, and meaningful gap review across the full frozen interval remains open."
         }
       ],
       "deliveredCommit": null,
@@ -3307,6 +3333,32 @@
             "The added funding readiness route test and prior readiness unit tests passed in hosted Regression and Coverage gates."
           ],
           "limitation": "Whole-repository coverage remains below 100%, deployed backend privacy/release acceptance remains unverified, and interval-wide meaningful test-gap review remains open."
+        },
+        {
+          "sourceCommit": "ded7c7bc9cdecef4ba711da71e3d48fa217bb508",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46907372982",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "aaf264a1f21f683b504248ef82da28eae5e8a779f8028c82a95d84e1a4d29ee8",
+          "result": "The exact-source hosted API quality workflow passed every gate. Funding readiness is now directly covered through HTTP behavior and Base mainnet/Sepolia branches; focused Istanbul coverage is 100% statements, branches, functions, and lines for packages/api/src/funding/readiness.ts. The canonical repository artifact reports 98.32% statements, 96.58% branches, 98.53% functions, and 98.87% lines. The repository-level 100% threshold and interval-wide test-gap review remain open.",
+          "coveragePercent": {
+            "statements": 98.32,
+            "branches": 96.58,
+            "functions": 98.53,
+            "lines": 98.87
+          },
+          "coverageCounts": {
+            "statements": "7206/7329",
+            "branches": "6131/6348",
+            "functions": "1618/1642",
+            "lines": "6774/6851"
+          },
+          "checks": [
+            "pnpm exec vitest run packages/api/src/funding/readiness.router.test.ts packages/api/src/funding/readiness.test.ts --maxWorkers 1: 26 passed",
+            "Focused Istanbul report for readiness.ts: 100% statements, branches, functions, and lines.",
+            "Exact-source GitHub API quality workflow 46907372982 succeeded on ded7c7bc9cdecef4ba711da71e3d48fa217bb508.",
+            "Canonical coverage artifact downloaded from the run and SHA-256 verified."
+          ],
+          "limitation": "Whole-repository coverage remains below 100%, deployed backend privacy/release acceptance remains unverified, and meaningful gap review across the full frozen interval remains open."
         }
       ],
       "deliveredCommit": null,
