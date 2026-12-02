@@ -1635,6 +1635,17 @@
             "The canonical coverage artifact is preserved by the CI run."
           ],
           "resultLimitation": "Coverage remains below 100%; production privacy/release acceptance is also still unverified."
+        },
+        {
+          "sourceCommit": "282973bb9f231e880ab9dfa6bccbaf16a814ee67",
+          "url": "https://github.com/chefbc2k/api-layer/commit/282973bb9f231e880ab9dfa6bccbaf16a814ee67",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46779129622",
+          "result": "Hosted API quality workflow passed every gate. Its canonical coverage artifact still does not meet the frozen 100% whole-repository acceptance threshold.",
+          "checks": [
+            "Hosted API quality workflow 46779129622 succeeded on commit 282973bb9f231e880ab9dfa6bccbaf16a814ee67, including Regression and Coverage.",
+            "Uploaded coverage/coverage-summary.json: 7,188/7,329 statements (98.07%), 6,119/6,348 branches (96.39%), 1,615/1,642 functions (98.35%), and 6,766/6,851 lines (98.75%)."
+          ],
+          "limitation": "API-08 remains open. Whole-repository code coverage remains below the frozen 100% criterion. Actual deployed backend privacy/release acceptance is also unverified and requires the deployment owner evidence recorded under PRIV-ROLLOUT."
         }
       ],
       "deliveredCommit": null,
@@ -3025,7 +3036,8 @@
           "checks": [
             "git show --stat 65dfa22091fb98be2600e256a50d29590b70904a: one file changed, reviewed/reviewed-method-policy.json.",
             "Compared JSON key sets: candidate policy has 510 entries versus 492 on current origin/master; 20 candidate-only entries and two missing mounted PaymentFacet keys.",
-            "Canonical pinned codegen and wrapper coverage passed at 492 methods on the current release branch."
+            "Canonical pinned codegen and wrapper coverage passed at 492 methods on the current release branch.",
+            "Hosted API quality workflow 46805293672 passed on descendant ledger commit 666dfceaaa583e8e70f278fcc066ab2f4401573c; the canonical API build, coverage, API surface, actor, red-team, and indexer gates all succeeded."
           ],
           "resolvedBranches": [
             {
@@ -3036,7 +3048,9 @@
             }
           ],
           "remainingBranches": 125,
-          "remainingWorktrees": 66
+          "remainingWorktrees": 66,
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46805293672",
+          "ciConclusion": "success on descendant commit 666dfceaaa583e8e70f278fcc066ab2f4401573c"
         }
       ],
       "deliveredCommit": null,
