@@ -1674,6 +1674,31 @@
             "lines": "6766/6851"
           },
           "resultLimitation": "Coverage remains below 100%, and deployed backend privacy/release acceptance remains unverified."
+        },
+        {
+          "sourceCommit": "a9fdcb6f1b44ac8ebc5ed8d6f12fd578f5e162b3",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46869181477",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "747fffe0eba8a77b3e0c6ce1d357d4ef78f57e9a5a6b823e3fa41f10fd93e6a2",
+          "result": "The exact-source hosted API quality workflow passed every gate, including Regression, Coverage, API surface, actor boundaries, red team, and indexer assurance. Coverage improved to 98.18% statements, 96.53% branches, 98.35% functions, and 98.75% lines. The frozen 100% requirement remains unmet; item stays open.",
+          "coveragePercent": {
+            "statements": 98.18,
+            "branches": 96.53,
+            "functions": 98.35,
+            "lines": 98.75
+          },
+          "coverageCounts": {
+            "statements": "7196/7329",
+            "branches": "6128/6348",
+            "functions": "1615/1642",
+            "lines": "6766/6851"
+          },
+          "checks": [
+            "Exact-source GitHub API quality workflow 46869181477 succeeded on a9fdcb6f1b44ac8ebc5ed8d6f12fd578f5e162b3.",
+            "Coverage artifact downloaded from the run and SHA-256 verified.",
+            "Focused purchase/readiness regression suites passed 39 tests."
+          ],
+          "limitation": "Whole-repository coverage remains below 100%, and deployed backend privacy/release evidence remains external/unverified."
         }
       ],
       "deliveredCommit": null,
@@ -3167,6 +3192,31 @@
           ],
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46854692542",
           "ciCommit": "7752432a28d9a5cfdca6fe9f6296a54d4f1aa9ea"
+        },
+        {
+          "sourceCommit": "a9fdcb6f1b44ac8ebc5ed8d6f12fd578f5e162b3",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46869181477",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "747fffe0eba8a77b3e0c6ce1d357d4ef78f57e9a5a6b823e3fa41f10fd93e6a2",
+          "result": "The exact-source hosted API quality workflow passed every gate, including Regression, Coverage, API surface, actor boundaries, red team, and indexer assurance. Coverage improved to 98.18% statements, 96.53% branches, 98.35% functions, and 98.75% lines. The frozen 100% requirement remains unmet; item stays open.",
+          "coveragePercent": {
+            "statements": 98.18,
+            "branches": 96.53,
+            "functions": 98.35,
+            "lines": 98.75
+          },
+          "coverageCounts": {
+            "statements": "7196/7329",
+            "branches": "6128/6348",
+            "functions": "1615/1642",
+            "lines": "6766/6851"
+          },
+          "checks": [
+            "Exact-source GitHub API quality workflow 46869181477 succeeded on a9fdcb6f1b44ac8ebc5ed8d6f12fd578f5e162b3.",
+            "Coverage artifact downloaded from the run and SHA-256 verified.",
+            "Focused purchase/readiness regression suites passed 39 tests."
+          ],
+          "limitation": "Whole-repository coverage remains below 100%, and deployed backend privacy/release evidence remains external/unverified."
         }
       ],
       "deliveredCommit": null,
