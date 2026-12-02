@@ -13,13 +13,15 @@ function fixture(overrides:Record<string,unknown[]>={}) {
 }
 describe("funded explicit customer purchase",()=>{
  it("prepares a fresh exact allowance purchase without signing or broadcasting",async()=>{const f=fixture(),result=await f.run();expect(result).toMatchObject({priceUsdcUnits:"10000001",seller,requiresUserSignature:true,onchainConstraints:{seller:false,deadline:false},transaction:{from:buyer,to:diamond,value:"0x0"}});expect(f.rpc.broadcastTransaction).not.toHaveBeenCalled();});
+ it("rejects a block reorganization after readiness reads but before intent creation",async()=>{const f=fixture(),block=await f.rpc.getBlock(100);let reads=0;f.rpc.getBlock=vi.fn(async()=>{reads+=1;return reads<3?block:{...block,hash:"0x"+"ef".repeat(32)};});await expect(f.run()).rejects.toThrow("Purchase snapshot changed; prepare again");expect(f.rpc.getBlock).toHaveBeenCalledTimes(3);});
  it.each([{allowance:[10000002n]},{balanceOf:[1n]},{ownerOf:[seller]},{getOriginalOwner:[buyer]},{isInEscrow:[false]},{isPaused:[true]},{paymentPaused:[true]},{getListing:[[1,seller,10000002n,0,0,0,0,true]]},{getListing:[[1,seller,10000001n,0,0,0,0,false]]}])("rejects changed funding, price, seller ownership or pause state %s",async overrides=>{await expect(fixture(overrides).run()).rejects.toThrow();});
  it.each([{...purchaseFixtureInput,authorizePurchase:false},{...purchaseFixtureInput,expectedPriceUsdcUnits:"0"},{...purchaseFixtureInput,expectedSeller:"bad"},{...purchaseFixtureInput,spender:buyer}])("requires explicit bounded purchase consent %s",input=>expect(()=>purchaseInput.parse(input)).toThrow());
  it("verifies the signed transaction, finalized event, actual native-USDC debit and receipt-block ownership",async()=>{
   const f=fixture(),intent=await f.run(),hash="0x"+"cd".repeat(32),blockHash="0x"+"ab".repeat(32);
   const event=abi.encodeEventLog(abi.getEvent("AssetPurchased")!,[1,seller,buyer,10000001n]),debit=abi.encodeEventLog(abi.getEvent("Transfer")!,[buyer,seller,10000001n]);
   const tx={hash,chainId:84532n,from:buyer,to:diamond,data:intent.transaction.data,value:0n};
-  const receipt={hash,status:1,blockNumber:100,blockHash,logs:[{address:diamond,...event,removed:false},{address:BASE_SEPOLIA_USDC,...debit,removed:false}]};
+  const unrelatedDebit=abi.encodeEventLog(abi.getEvent("Transfer")!,[seller,buyer,500n]);
+  const receipt={hash,status:1,blockNumber:100,blockHash,logs:[{address:diamond,...event,removed:false},{address:BASE_SEPOLIA_USDC,...debit,removed:false},{address:BASE_SEPOLIA_USDC,...unrelatedDebit,removed:false}]};
   const rpc={...f.rpc,getTransaction:vi.fn(async()=>tx),getTransactionReceipt:vi.fn(async()=>receipt)};f.values.ownerOf=[buyer];
   expect(await verifyPurchase(rpc as unknown as Provider,intent,hash)).toMatchObject({txHash:hash,priceUsdcUnits:"10000001",owner:buyer});
   for(const field of ["from","to","data","value","chainId"] as const){const old=tx[field];Object.assign(tx,{[field]:field==="value"?1n:field==="chainId"?8453n:field==="data"?"0x":seller});await expect(verifyPurchase(rpc as unknown as Provider,intent,hash)).rejects.toThrow();Object.assign(tx,{[field]:old});}
