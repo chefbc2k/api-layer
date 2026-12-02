@@ -1111,6 +1111,17 @@
             "Focused Istanbul report for readiness.test.ts: readiness.ts at 80.30% statements, 92.85% branches, and 78.72% lines; HTTP router lines 64-74 remain unexercised in this focused unit run"
           ],
           "limitation": "These focused tests do not substitute for the canonical full coverage run or exact transaction/indexer receipt proof across the remaining mounted write keys."
+        },
+        {
+          "sourceCommit": "97231548908074fcba86109d018d030de7b74fac",
+          "result": "Added a successful PostgreSQL-backed HTTP purchase lifecycle fixture. It submits against a customer-owned funding attempt marked test_verified, verifies the prepared signature-required intent is persisted with the attempt/customer/chain, then proves a finalized fixture receipt through the owner-scoped receipt route and verifies tx hash, economic proof, and confirmation timestamp are durably stored.",
+          "checks": [
+            "Disposable PostgreSQL-backed purchase.postgres.integration.test.ts: 4 passed, including the new prepare-and-confirm success flow.",
+            "pnpm exec tsc --noEmit: passed.",
+            "ESLint for packages/api/src/funding/purchase.postgres.integration.test.ts: passed.",
+            "git diff --check: passed."
+          ],
+          "limitation": "Fixture-backed API persistence and receipt verification do not count as a mounted contract write receipt/indexer proof. API-05 remains in progress with the frozen exact-method inventory and deployment evidence gaps unchanged."
         }
       ],
       "deliveredCommit": null,
@@ -3359,6 +3370,16 @@
             "Canonical coverage artifact downloaded from the run and SHA-256 verified."
           ],
           "limitation": "Whole-repository coverage remains below 100%, deployed backend privacy/release acceptance remains unverified, and meaningful gap review across the full frozen interval remains open."
+        },
+        {
+          "sourceCommit": "97231548908074fcba86109d018d030de7b74fac",
+          "result": "Closed a meaningful purchase workflow gap by exercising the successful customer purchase-request and finalized receipt lifecycle through HTTP against disposable PostgreSQL and a deterministic provider fixture.",
+          "checks": [
+            "Disposable PostgreSQL-backed purchase.postgres.integration.test.ts: 4 passed.",
+            "The new test verifies customer ownership, exact funding linkage, signature-required intent persistence, finalized receipt proof, and durable confirmation update.",
+            "TypeScript and focused ESLint passed."
+          ],
+          "limitation": "Canonical whole-repository coverage and the interval-wide gap audit remain incomplete; no global coverage claim is made from this focused test."
         }
       ],
       "deliveredCommit": null,
