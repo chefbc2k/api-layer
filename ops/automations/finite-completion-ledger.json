@@ -1119,9 +1119,11 @@
             "Disposable PostgreSQL-backed purchase.postgres.integration.test.ts: 4 passed, including the new prepare-and-confirm success flow.",
             "pnpm exec tsc --noEmit: passed.",
             "ESLint for packages/api/src/funding/purchase.postgres.integration.test.ts: passed.",
-            "git diff --check: passed."
+            "git diff --check: passed.",
+            "Exact-source GitHub API quality workflow 46932969696 succeeded on c5f4bc3fd591eced3d206189e228b0c9496fce77; disposable PostgreSQL/native-USDC fork, regression, canonical coverage, API surface, actor boundaries, red team, and indexer assurance passed."
           ],
-          "limitation": "Fixture-backed API persistence and receipt verification do not count as a mounted contract write receipt/indexer proof. API-05 remains in progress with the frozen exact-method inventory and deployment evidence gaps unchanged."
+          "limitation": "Fixture-backed API persistence and receipt verification do not count as a mounted contract write receipt/indexer proof. API-05 remains in progress with the frozen exact-method inventory and deployment evidence gaps unchanged.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46932969696"
         }
       ],
       "deliveredCommit": null,
@@ -1789,6 +1791,31 @@
             "Canonical coverage artifact downloaded from the run and SHA-256 verified."
           ],
           "limitation": "Whole-repository coverage remains below 100%, deployed backend privacy/release acceptance remains unverified, and meaningful gap review across the full frozen interval remains open."
+        },
+        {
+          "sourceCommit": "c5f4bc3fd591eced3d206189e228b0c9496fce77",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46932969696",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "2faff728b540468f33d30d0b8c89d4f8a703ae79de47dd861cabbf94d77833e5",
+          "result": "The exact-source hosted API quality workflow passed every gate. Successful PostgreSQL-backed purchase request and finalized receipt route coverage raised the canonical repository report to 98.47% statements, 96.67% branches, 98.66% functions, and 99.00% lines. The repository 100% threshold and deployed privacy/release acceptance remain open.",
+          "coveragePercent": {
+            "statements": 98.47,
+            "branches": 96.67,
+            "functions": 98.66,
+            "lines": 99.0
+          },
+          "coverageCounts": {
+            "statements": "7217/7329",
+            "branches": "6137/6348",
+            "functions": "1620/1642",
+            "lines": "6783/6851"
+          },
+          "checks": [
+            "Disposable PostgreSQL-backed purchase integration suite: 4 passed.",
+            "Hosted API quality workflow 46932969696 passed Regression, Coverage, API surface, actor boundaries, red team, indexer assurance, and all preceding gates on the exact source commit.",
+            "Downloaded canonical coverage-summary.json and verified SHA-256 2faff728b540468f33d30d0b8c89d4f8a703ae79de47dd861cabbf94d77833e5."
+          ],
+          "limitation": "Whole-repository coverage remains below 100%; deployed backend privacy/release acceptance remains unverified, and the interval-wide meaningful test-gap review remains open."
         }
       ],
       "deliveredCommit": null,
@@ -3377,9 +3404,26 @@
           "checks": [
             "Disposable PostgreSQL-backed purchase.postgres.integration.test.ts: 4 passed.",
             "The new test verifies customer ownership, exact funding linkage, signature-required intent persistence, finalized receipt proof, and durable confirmation update.",
-            "TypeScript and focused ESLint passed."
+            "TypeScript and focused ESLint passed.",
+            "Hosted API quality workflow 46932969696 passed canonical Coverage and Regression gates on the exact source commit.",
+            "Downloaded canonical coverage-summary.json and verified SHA-256 2faff728b540468f33d30d0b8c89d4f8a703ae79de47dd861cabbf94d77833e5."
           ],
-          "limitation": "Canonical whole-repository coverage and the interval-wide gap audit remain incomplete; no global coverage claim is made from this focused test."
+          "limitation": "Canonical coverage is 98.47% statements, 96.67% branches, 98.66% functions, and 99.00% lines, below the repository 100% threshold; the interval-wide gap audit remains incomplete.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46932969696",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "2faff728b540468f33d30d0b8c89d4f8a703ae79de47dd861cabbf94d77833e5",
+          "coveragePercent": {
+            "statements": 98.47,
+            "branches": 96.67,
+            "functions": 98.66,
+            "lines": 99.0
+          },
+          "coverageCounts": {
+            "statements": "7217/7329",
+            "branches": "6137/6348",
+            "functions": "1620/1642",
+            "lines": "6783/6851"
+          }
         }
       ],
       "deliveredCommit": null,
