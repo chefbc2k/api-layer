@@ -1054,24 +1054,51 @@
           "limitation": "No exact transaction/indexer proof is claimed for the contract-only overload; its acceptance is limited to the reviewed no-HTTP-exposure policy. The 260-key denominator remains unchanged.",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46577053937",
           "ciConclusion": "success on exact source commit e54d792204677822b5e50b547d37b57d59cadb92"
+        },
+        {
+          "sourceCommit": "14774f2259861c10c85ffc443c6a04a9b37640d0",
+          "url": "https://github.com/chefbc2k/api-layer/commit/14774f2259861c10c85ffc443c6a04a9b37640d0",
+          "result": "Fail-closed HTTP exclusion for AccessControlFacet.setPaused was implemented and validated in the isolated release worktree. The ABI method and frozen 260-write invariant inventory remain; the direct HTTP route is absent. This is a reviewed contract-only safety exception, not successful transaction/indexer proof. The prior loopback fork observation for the configured FOUNDER_ROLE actor returned HTTP 500, so a contract release correction is still required.",
+          "checks": [
+            "API_LAYER_DEPLOYMENT_MANIFEST=reviewed/ci-deployment-selectors.json pnpm run build: 492 RPC methods, 214 ABI events, 260/260 write invariants, 490 reviewed HTTP methods, and all client/API/indexer package builds passed.",
+            "pnpm run test:actor-negative-paths: 30 files and 1,035 tests passed; report:actor-negative-paths records 1,806 actor/method cases across 264 mounted HTTP writes, including 258 contract-backed writes.",
+            "Focused exclusion, actor, write-invariant, API-surface, registry, and roadmap tests passed: 73/73; exclusion-specific test passed 1/1.",
+            "pnpm exec tsc -b and pnpm run lint both exited 0."
+          ],
+          "limitation": "No successful setPaused receipt is claimed. The evidence remains cumulative 126/260 proven methods, with 134 receipt-unproven keys; two are reviewed HTTP exclusions (legacy ProposalFacet overload and AccessControlFacet.setPaused), leaving 132 mounted writes without exact receipt proof. The committed 14774 CI predates these local changes; no hosted CI evidence exists yet for this source."
+        },
+        {
+          "sourceCommit": "72ad9c5",
+          "url": "https://github.com/chefbc2k/api-layer/commit/72ad9c5",
+          "result": "Fail-closed HTTP exclusion for AccessControlFacet.setPaused was implemented and validated in the isolated release worktree. The ABI method and frozen 260-write invariant inventory remain; the direct HTTP route is absent. This is a reviewed contract-only safety exception, not successful transaction/indexer proof. The prior loopback fork observation for the configured FOUNDER_ROLE actor returned HTTP 500, so a contract release correction is still required.",
+          "checks": [
+            "API_LAYER_DEPLOYMENT_MANIFEST=reviewed/ci-deployment-selectors.json pnpm run build: 492 RPC methods, 214 ABI events, 260/260 write invariants, 490 reviewed HTTP methods, and all client/API/indexer package builds passed.",
+            "pnpm run test:actor-negative-paths: 30 files and 1,035 tests passed; report:actor-negative-paths records 1,806 actor/method cases across 264 mounted HTTP writes, including 258 contract-backed writes.",
+            "Focused exclusion, actor, write-invariant, API-surface, registry, and roadmap tests passed: 73/73; exclusion-specific test passed 1/1.",
+            "pnpm exec tsc -b and pnpm run lint both exited 0.",
+            "pnpm exec vitest run packages/indexer/src/event-assurance.test.ts --maxWorkers 1: 210 passed after updating the derived projection totals."
+          ],
+          "limitation": "No successful setPaused receipt is claimed. The cumulative indexer artifact remains 126/260 proven methods, with 134 receipt-unproven keys; two are reviewed HTTP exclusions (legacy ProposalFacet overload and AccessControlFacet.setPaused), leaving 132 mounted writes without exact receipt proof. The full pnpm test rerun ended with two runner timeouts after 189 files passed (2,833 tests passed and 114 gated skips in that attempt); the coverage runner did not return a final summary. No hosted CI evidence exists yet for source commit 72ad9c5."
         }
       ],
       "deliveredCommit": null,
       "blocker": null,
       "scopeReconciliation": {
         "frozenWriteInvariantKeys": 260,
-        "mountedHttpWriteKeys": 259,
-        "reviewedContractOnlyException": {
-          "methodKey": "ProposalFacet.propose(string,string,address[],uint256[],bytes[],uint8)",
-          "classification": "legacy overloaded ABI write intentionally excluded from HTTP exposure; retain in frozen registry as a reviewed contract-only exception",
-          "sources": [
-            "scripts/check-http-api-coverage.ts: explicit excludedKeys entry",
-            "packages/api/src/workflows/legacy-proposal-exclusion-safety.integration.test.ts: asserts RPC registry inclusion, HTTP registry/surface exclusion, and fork-only invariant metadata",
-            "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md: documents intentional overload exclusion"
-          ],
-          "status": "reviewed_policy_exception"
-        },
-        "countInterpretation": "The indexer artifact remains 126/260 exact-receipt methods with 134 receipt-unproven keys. One of the 134 is the accepted reviewed contract-only policy exception; 133 mounted HTTP write methods remain without exact receipt proof. The frozen 260-key inventory is unchanged."
+        "mountedHttpWriteKeys": 258,
+        "reviewedContractOnlyExceptions": [
+          {
+            "methodKey": "ProposalFacet.propose(string,string,address[],uint256[],bytes[],uint8)",
+            "classification": "legacy overloaded ABI write intentionally excluded from HTTP exposure; retain in frozen registry as reviewed contract-only exception",
+            "status": "reviewed_policy_exception"
+          },
+          {
+            "methodKey": "AccessControlFacet.setPaused",
+            "classification": "route excluded after observed HTTP 500 on loopback fork for the configured FOUNDER_ROLE actor; preserve invariant inventory pending contract behavior correction",
+            "status": "provisional_fail_closed_exclusion"
+          }
+        ],
+        "countInterpretation": "The indexer artifact has 126/260 exact-receipt methods and 134 receipt-unproven keys. Two are reviewed or provisional HTTP exclusions; 132 mounted contract-backed writes remain without exact receipt proof. The 260-key denominator is unchanged."
       }
     },
     {
