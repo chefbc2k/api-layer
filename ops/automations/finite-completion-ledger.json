@@ -478,12 +478,25 @@
             "Hosted Security workflow 47066471471: Slither analysis ran, but SARIF upload failed; Aderyn failed during setup."
           ],
           "limitation": "The PR is draft and not deployed. No live contract changes have been made; API safe-read 445/446 evidence is unchanged until the contract owner deploys and the API fork suite is rerun."
+        },
+        {
+          "contractRepo": "chefbc2k/CONTRACTS",
+          "contractCommit": "2b19d9d730e49fc482398d7439fcfa041757bf35",
+          "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "result": "Rechecked the designated contracts folder and current fix branch. The block-based ProposalFacet expiry correction is present and the focused Foundry suites pass, but PR #189 remains draft and hosted contract workflows fail before providing a successful complete CI result. Deployment inventory/documentation contains no transaction or deployed revision proof for the corrected facet; the existing API queue-read failure therefore remains unaccepted.",
+          "checks": [
+            "Reviewed ProposalFacet.sol expiry calculation and the API release PR #189 body/status.",
+            "Foundry Tests workflow 47066471447 failed at repository-wide lint before build/tests; the current Main baseline reproduces that lint failure.",
+            "Security workflow 47066471471 reports Aderyn setup/SARIF failures; no completed all-green security workflow is present.",
+            "Read-only inspection of deployment paths found no deployed facet transaction/block or revision attestation; no contract file, environment, or transaction was changed."
+          ],
+          "limitation": "API-04 remains waiting_dependency until contract owner review/deployment and an exact-source API fork aggregate accepts the deployed behavior."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "CONTRACTS release owner",
-        "action": "The contracts source currently passes proposal.endBlock as the start bound and block.timestamp as the exclusive end bound to a helper that compares both bounds against block.timestamp; the mounted queue read returns ProposalExpired(uint256) for a newly submitted proposal. Contract release owner must correct and deploy this behavior, provide deployed ABI evidence, then rerun the API loopback aggregate. The current exact-source aggregate passes 12/12 stages and 445/446 safe-read/event probes; queue is the only remaining safe-read gap."
+        "action": "Review and merge the block-based ProposalFacet expiry fix in CONTRACTS PR #189, deploy the corrected facet through the approved release process, provide deployed ABI/revision and transaction/block evidence, then rerun the API-04 local-fork aggregate. The API candidate fix and focused Foundry tests exist, but no deployed change or API acceptance rerun is evidenced."
       },
       "handoffNote": "Standalone tooling buildout job paused as consolidated. Required actual guarded-fork/full-runner release evidence remains OPEN here; deterministic CI does not claim that evidence."
     },
@@ -1371,6 +1384,19 @@
             "Contract source inspection confirms TREASURY_SIGNER_ROLE is initialized with TREASURY_ROLE as admin.",
             "This unpinned public-network head snapshot is point-in-time evidence and does not establish deployed API behavior or authorization."
           ]
+        },
+        {
+          "contractRepo": "chefbc2k/CONTRACTS",
+          "contractCommit": "2b19d9d730e49fc482398d7439fcfa041757bf35",
+          "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "result": "Rechecked the designated contracts checkout and deployment/evidence paths. Available repository contents provide source and local scenarios, but no deployed treasury-role admin identity, approval-count/event observability deployment, or vesting beneficiary payout transaction evidence. API-06 remains open.",
+          "checks": [
+            "Inspected the current contract branch and deployment-related documentation/scripts without modifying the contracts checkout.",
+            "No deployed treasury role admin holder or two approved treasury signers were evidenced.",
+            "No deployed approval-count read/event addition or vesting payout receipt with beneficiary credit was found.",
+            "No RPC query or transaction was performed during this folder evidence search."
+          ],
+          "limitation": "API-06 remains in_progress pending authorized deployed-role/admin evidence, approval observability, and deployed vesting payout proof."
         }
       ],
       "deliveredCommit": null,
@@ -1845,7 +1871,7 @@
             "statements": 98.47,
             "branches": 96.67,
             "functions": 98.66,
-            "lines": 99.0
+            "lines": 99
           },
           "coverageCounts": {
             "statements": "7217/7329",
@@ -1870,7 +1896,7 @@
             "statements": 98.51,
             "branches": 96.81,
             "functions": 98.66,
-            "lines": 99.0
+            "lines": 99
           },
           "coverageCounts": {
             "statements": "7220/7329",
@@ -1897,7 +1923,7 @@
             "statements": 98.52,
             "branches": 96.94,
             "functions": 98.66,
-            "lines": 99.0
+            "lines": 99
           },
           "coverageCounts": {
             "statements": "7221/7329",
@@ -2123,6 +2149,32 @@
             "Exact-source API quality workflow 47177425290 passed every configured gate."
           ],
           "limitation": "Whole-repository coverage remains below the frozen 100% requirement and the interval-wide behavior-gap audit remains incomplete."
+        },
+        {
+          "sourceCommit": "bb721fcbe6d323c441b29b46df7d57a432cf0384",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47180611903",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "c2e21751bae78f80fa409d933a56cd7acfa6313fe01faf605bc362b94bbf0f9f",
+          "result": "Exact-source hosted API quality workflow passed every configured gate. Whole-repository coverage improved to 99.46% statements, 98.89% branches, 99.69% functions, and 99.62% lines. Indexer worker coverage reached 100% for statements, branches, functions, and lines. The frozen 100% whole-repository requirement remains unmet.",
+          "coveragePercent": {
+            "statements": 99.46,
+            "branches": 98.89,
+            "functions": 99.69,
+            "lines": 99.62
+          },
+          "coverageCounts": {
+            "statements": "7302/7341",
+            "branches": "6273/6343",
+            "functions": "1639/1644",
+            "lines": "6836/6862"
+          },
+          "checks": [
+            "Added canonical block-hash failure, configured-start fallback, malformed/unknown trace selector, and database close coverage; indexer worker focused suite passed 22 tests and reached 114/114 statements, 79/79 branch counters, 27/27 functions, and 107/107 lines.",
+            "TypeScript, focused ESLint, and git diff --check passed.",
+            "Exact-source hosted API quality workflow 47180611903 passed dependency audit, selector bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, canonical coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded exact-source coverage/coverage-summary.json and verified SHA-256 c2e21751bae78f80fa409d933a56cd7acfa6313fe01faf605bc362b94bbf0f9f."
+          ],
+          "limitation": "Whole-repository coverage remains below the frozen 100% requirement; backend privacy/release acceptance and external release dependencies remain open."
         }
       ],
       "deliveredCommit": null,
@@ -3723,7 +3775,7 @@
             "statements": 98.47,
             "branches": 96.67,
             "functions": 98.66,
-            "lines": 99.0
+            "lines": 99
           },
           "coverageCounts": {
             "statements": "7217/7329",
@@ -3742,7 +3794,7 @@
             "statements": 98.51,
             "branches": 96.81,
             "functions": 98.66,
-            "lines": 99.0
+            "lines": 99
           },
           "coverageCounts": {
             "statements": "7220/7329",
@@ -3769,7 +3821,7 @@
             "statements": 98.52,
             "branches": 96.94,
             "functions": 98.66,
-            "lines": 99.0
+            "lines": 99
           },
           "coverageCounts": {
             "statements": "7221/7329",
@@ -3995,6 +4047,20 @@
             "Exact-source API quality workflow 47177425290 passed every configured gate."
           ],
           "limitation": "Whole-repository coverage remains below the frozen 100% requirement and the interval-wide behavior-gap audit remains incomplete."
+        },
+        {
+          "sourceCommit": "bb721fcbe6d323c441b29b46df7d57a432cf0384",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47180611903",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "c2e21751bae78f80fa409d933a56cd7acfa6313fe01faf605bc362b94bbf0f9f",
+          "result": "Extended the interval-wide gap review with indexer worker failure-path, reorg fallback, malformed trace, and shutdown coverage. The worker is now fully covered and exact-source API quality CI passed; repository-wide coverage and the remaining meaningful-gap audit are still open.",
+          "checks": [
+            "pnpm exec vitest run packages/indexer/src/worker.test.ts --coverage.enabled --coverage.reporter=json: 22 passed; focused worker coverage is 100% for statements, branches, functions, and lines.",
+            "TypeScript, focused ESLint, and git diff --check passed.",
+            "Hosted API quality workflow 47180611903 passed on exact source commit bb721fcbe6d323c441b29b46df7d57a432cf0384.",
+            "Canonical coverage artifact SHA-256 c2e21751bae78f80fa409d933a56cd7acfa6313fe01faf605bc362b94bbf0f9f reports 99.46% statements, 98.89% branches, 99.69% functions, and 99.62% lines."
+          ],
+          "limitation": "TEST-01 remains open: the frozen 100% whole-repository coverage target and complete interval-wide meaningful-gap review are unmet."
         }
       ],
       "deliveredCommit": null,
@@ -4054,7 +4120,7 @@
         {
           "sourceCommit": "de30173757e86a81193d99c2d817c34e6553fe34",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/46583971262",
-          "result": "Resolved the newly surfaced critical cross-spawn advisory with a pnpm override to 7.1.0 and passed the exact-source critical dependency audit in hosted CI. This does not satisfy C20\u2019s existing compatible SDK/Zod backport review or integrated migration/runtime release acceptance; C20 remains blocked_external.",
+          "result": "Resolved the newly surfaced critical cross-spawn advisory with a pnpm override to 7.1.0 and passed the exact-source critical dependency audit in hosted CI. This does not satisfy C20’s existing compatible SDK/Zod backport review or integrated migration/runtime release acceptance; C20 remains blocked_external.",
           "advisory": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
           "checks": [
             "Critical audit: 0 critical advisories after remediation.",
@@ -6060,7 +6126,7 @@
           },
           {
             "identifier": "OPS-29",
-            "title": "Wave 1 \u2013 Low-risk cron batch (draft)",
+            "title": "Wave 1 – Low-risk cron batch (draft)",
             "status": "blocked"
           }
         ]
