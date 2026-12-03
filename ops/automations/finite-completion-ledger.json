@@ -2202,6 +2202,32 @@
             "Downloaded exact-source coverage/coverage-summary.json and verified SHA-256 9c217c42dbee6322ccc1a83e5a7697834dbb102f7c796d76fab12c74ab0ad9f5."
           ],
           "limitation": "Whole-repository coverage remains below the frozen 100% requirement; backend privacy/release acceptance and external release dependencies remain open."
+        },
+        {
+          "sourceCommit": "e35a52cd0ddce3ebf747a1d3ef63de3b19adbb37",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47190605675",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "be632bc6a23a0bf2a119a368157128358141d6a39993ad77bea0246cf45472c7",
+          "result": "Exact-source hosted API quality workflow passed every configured gate. Whole-repository coverage improved to 99.60% statements, 99.02% branches, 99.69% functions, and 99.75% lines. The access-control workflow is now 100% covered across statements, branches, functions, and lines. The frozen 100% whole-repository requirement remains unmet.",
+          "coveragePercent": {
+            "statements": 99.6,
+            "branches": 99.02,
+            "functions": 99.69,
+            "lines": 99.75
+          },
+          "coverageCounts": {
+            "statements": "7312/7341",
+            "branches": "6281/6343",
+            "functions": "1639/1644",
+            "lines": "6845/6862"
+          },
+          "checks": [
+            "Added regressions for malformed/mismatched role configuration readback, mismatched role-admin readback, and write receipts that do not resolve. Focused suite passed 18 tests; manage-access-control.ts is 100% across all coverage metrics.",
+            "TypeScript, focused ESLint, and git diff --check passed.",
+            "Exact-source API quality workflow 47190605675 passed dependency audit, selector bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, canonical coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded exact-source coverage/coverage-summary.json and verified SHA-256 be632bc6a23a0bf2a119a368157128358141d6a39993ad77bea0246cf45472c7."
+          ],
+          "limitation": "Whole-repository coverage remains below the frozen 100% requirement; backend privacy/release acceptance and external release dependencies remain open."
         }
       ],
       "deliveredCommit": null,
@@ -4101,6 +4127,20 @@
             "TypeScript, focused ESLint, and git diff --check passed.",
             "Hosted API quality workflow 47186045303 passed on exact source commit 218143bbe8b88a7defb6abfa373547c3faf95788.",
             "Canonical coverage artifact SHA-256 9c217c42dbee6322ccc1a83e5a7697834dbb102f7c796d76fab12c74ab0ad9f5: 99.55% statements, 98.95% branches, 99.69% functions, and 99.69% lines."
+          ],
+          "limitation": "TEST-01 remains open: the frozen 100% whole-repository coverage target and complete interval-wide meaningful-gap review are unmet."
+        },
+        {
+          "sourceCommit": "e35a52cd0ddce3ebf747a1d3ef63de3b19adbb37",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47190605675",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "be632bc6a23a0bf2a119a368157128358141d6a39993ad77bea0246cf45472c7",
+          "result": "Closed the remaining focused coverage gaps in manage-access-control.ts with fail-closed readback and receipt regressions. The source module is fully covered and exact-source hosted CI passed; unrelated repository-wide gaps and release acceptance still remain.",
+          "checks": [
+            "pnpm exec vitest run packages/api/src/workflows/manage-access-control.test.ts --coverage.enabled --coverage.provider=istanbul --coverage.include=packages/api/src/workflows/manage-access-control.ts --coverage.reporter=json --coverage.reporter=text --maxWorkers 1: 18 passed; 100% statements, branches, functions, and lines.",
+            "TypeScript, focused ESLint, and git diff --check passed.",
+            "Hosted API quality workflow 47190605675 passed on exact source commit e35a52cd0ddce3ebf747a1d3ef63de3b19adbb37.",
+            "Canonical coverage artifact SHA-256 be632bc6a23a0bf2a119a368157128358141d6a39993ad77bea0246cf45472c7: 99.60% statements, 99.02% branches, 99.69% functions, and 99.75% lines."
           ],
           "limitation": "TEST-01 remains open: the frozen 100% whole-repository coverage target and complete interval-wide meaningful-gap review are unmet."
         }
