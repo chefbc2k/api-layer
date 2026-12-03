@@ -97,6 +97,7 @@ describe("Coinbase provider boundary", () => {
 describe("funding HTTP boundary", () => {
   const servers: Array<ReturnType<express.Express["listen"]>> = [];
   afterEach(async () => { for (const server of servers.splice(0)) await new Promise<void>(resolve => server.close(() => resolve())); });
+  afterEach(() => vi.unstubAllEnvs());
 
   async function setup(settings: { live?: boolean; disabled?: boolean; chain?: number; token?: string; configuredChain?: number; fundingId?: boolean; binding?: string; apiKeys?: Record<string, unknown>; defaultInspector?: boolean } = {}) {
     const provider = { options: vi.fn().mockResolvedValue(structuredClone(options)), quote: vi.fn().mockResolvedValue(structuredClone(quote)) };
@@ -217,6 +218,12 @@ describe("funding HTTP boundary", () => {
     provider.options.mockResolvedValue({ ...options, purchase_currencies: [] });
     expect((await call(input)).status).toBe(422);
   });
+  it("redacts unexpected provider failures behind a generic service error", async () => {
+    const { call, provider } = await setup();
+    provider.options.mockRejectedValueOnce(new Error("provider credential secret"));
+
+    expect(await call(undefined)).toMatchObject({ status: 500, body: { error: "Funding service is unavailable" } });
+  });
   it("supports CORS preflight without granting authentication", async () => {
     const { port, provider } = await setup();
     const response = await fetch(`http://127.0.0.1:${port}/v1/funding/quotes`, { method: "OPTIONS", headers: { origin: "https://app.example" } });
@@ -225,6 +232,20 @@ describe("funding HTTP boundary", () => {
   it("leaves funding unmounted when disabled", async () => {
     const { call, provider } = await setup({ disabled: true });
     expect((await call()).status).toBe(404); expect(provider.options).not.toHaveBeenCalled();
+  });
+  it("mounts the configured router with its default provider and store dependencies", () => {
+    vi.stubEnv("API_LAYER_FUNDING_ENABLED", "true");
+    vi.stubEnv("API_LAYER_FUNDING_MODE", "sandbox");
+    vi.stubEnv("CDP_API_KEY_ID", "test-key");
+    vi.stubEnv("CDP_API_KEY_SECRET", "test-secret");
+    vi.stubEnv("API_LAYER_FUNDING_ORIGINS_JSON", '["https://app.example"]');
+    vi.stubEnv("SUPABASE_DB_URL", "postgresql://localhost/funding");
+    const context = { apiKeys: loadApiKeys({ API_LAYER_KEYS_JSON: "{}" }), rateLimiter: new RateLimiter(), config: { chainId: 8453, diamondAddress: wallet } } as unknown as ApiExecutionContext;
+
+    const router = createFundingRouter(context);
+
+    expect(router.stack.some(layer => layer.route?.path === "/v1/funding/options")).toBe(true);
+    expect(router.stack.some(layer => layer.route?.path === "/v1/funding/quotes")).toBe(true);
   });
   it("enforces the customer rate limit before upstream requests", async () => {
     const { call, context, provider } = await setup();
