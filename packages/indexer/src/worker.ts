@@ -139,10 +139,9 @@ export class EventIndexer {
     cursorBlock: bigint,
     finalizedBlock: bigint,
     cursorBlockHash: string | null,
-    client?: PoolClient,
+    client: PoolClient,
   ): Promise<void> {
-    const query = client ? client.query.bind(client) : this.db.query.bind(this.db);
-    await query(
+    await client.query(
       `
         INSERT INTO indexer_checkpoints (chain_id, cursor_block, finalized_block, cursor_block_hash)
         VALUES ($1, $2, $3, $4)
@@ -398,7 +397,7 @@ export class EventIndexer {
         });
       }
       await this.saveBlockJournal(client, blocks);
-      await this.saveCheckpoint(toBlock, finalizedBlock, blocks.at(-1)?.blockHash ?? null, client);
+      await this.saveCheckpoint(toBlock, finalizedBlock, blocks.at(-1)!.blockHash, client);
     });
   }
 
