@@ -2455,6 +2455,30 @@
           "Downloaded hosted canonical coverage artifact SHA-256 verified: 11a4ef10c2446343d0cd37109ff17f3b829b7e6ab393982abb37fba59331cf8c; artifact reports the listed repository metrics and 100% across all four file metrics for scripts/funding-release-readiness.ts."
         ],
         "limitation": "TEST-01 remains open because full-repository coverage is below 100%, 17 files retain uncovered counters, and the interval-wide meaningful behavior-gap review is incomplete. API-08 remains open pending all dependent API release acceptance and deployed privacy/runtime evidence."
+      },
+      {
+        "sourceCommit": "61fe86b440443a6ae124834cf1a6971e66798c64",
+        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47228866140",
+        "artifact": "coverage/coverage-summary.json",
+        "artifactSha256": "11a4ef10c2446343d0cd37109ff17f3b829b7e6ab393982abb37fba59331cf8c",
+        "result": "The exact ledger-head API quality workflow passed all configured gates on 61fe86b. Its canonical coverage artifact is byte-for-byte consistent with source run 47227575107: 99.80% statements, 99.33% branches, 99.87% functions, and 99.86% lines; 17 files remain below 100%.",
+        "coveragePercent": {
+          "statements": 99.8,
+          "branches": 99.33,
+          "functions": 99.87,
+          "lines": 99.86
+        },
+        "coverageCounts": {
+          "statements": "7326/7340",
+          "branches": "6311/6353",
+          "functions": "1642/1644",
+          "lines": "6852/6861"
+        },
+        "checks": [
+          "Ledger commit 61fe86b440443a6ae124834cf1a6971e66798c64 passed hosted API quality workflow 47228866140, including dependency audit, generated-source bootstrap, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+          "Ledger-head run passed with no failed steps; its uploaded canonical coverage artifact matches the verified exact-source artifact SHA-256 11a4ef10c2446343d0cd37109ff17f3b829b7e6ab393982abb37fba59331cf8c."
+        ],
+        "limitation": "TEST-01 remains open because repository coverage is below the frozen 100% requirement, 17 files retain uncovered counters, and the interval-wide behavior-gap review is incomplete. Dependent API release and deployed privacy/runtime acceptance remain open."
         }
       ],
       "deliveredCommit": null,
