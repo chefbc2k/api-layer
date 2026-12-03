@@ -2279,6 +2279,31 @@
             "Exact-run coverage artifact SHA-256 verified: c62f6a4a4ea1c6c5b916b1c4a082475b742fbf06ee7b3c0de68410894af7d308."
           ],
           "resultLimitation": "This confirms the ledger commit and configured gates only. API-08 remains open because whole-repository coverage is below 100% and privacy/deployment acceptance and dependent release items remain open."
+        },
+        {
+          "sourceCommit": "279baaeb232afbf3c6902fee100ef204f29c45fa",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47206306613",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "ca98cb9cc6a197334b0c90868524e0ff8a3795a9609c9efac90007fb03eff19a",
+          "result": "Exact-source API quality CI passed on commit 279baae. Canonical coverage improved to 99.74% statements, 99.18% branches, 99.81% functions, and 99.83% lines. Funding config, settlement, and persistence store modules are 100% across all canonical file metrics; reconciliation improved to 97.14% statements, 97.61% branches, and 100% lines. Whole-repository coverage and backend deployed-release acceptance remain open.",
+          "coveragePercent": {
+            "statements": 99.74,
+            "branches": 99.18,
+            "functions": 99.81,
+            "lines": 99.83
+          },
+          "coverageCounts": {
+            "statements": "7322/7341",
+            "branches": "6291/6343",
+            "functions": "1641/1644",
+            "lines": "6851/6862"
+          },
+          "checks": [
+            "Hosted API quality workflow 47206306613 passed on exact source commit 279baaeb232afbf3c6902fee100ef204f29c45fa.",
+            "Canonical coverage artifact SHA-256 ca98cb9cc6a197334b0c90868524e0ff8a3795a9609c9efac90007fb03eff19a downloaded and verified.",
+            "The canonical coverage map shows 20 files with remaining counters; intervals remain under review."
+          ],
+          "resultLimitation": "API-08 remains open because every repository metric remains below the frozen 100% criterion and deployed privacy/runtime and dependent API release items are unverified."
         }
       ],
       "deliveredCommit": null,
@@ -4244,6 +4269,20 @@
             "git diff --check: passed."
           ],
           "limitation": "No canonical whole-repository coverage percentage is claimed from this focused run; TEST-01 remains open pending full CI and interval-wide gap review."
+        },
+        {
+          "sourceCommit": "279baaeb232afbf3c6902fee100ef204f29c45fa",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47206306613",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "ca98cb9cc6a197334b0c90868524e0ff8a3795a9609c9efac90007fb03eff19a",
+          "result": "Exact-source hosted API quality CI passed. The focused funding configuration tests close config.ts to 100% across all canonical metrics; reconciliation worker tests improve reconciliation.ts to 97.14% statements, 97.61% branches, and 100% lines. Repository coverage increased to 99.74% statements, 99.18% branches, 99.81% functions, and 99.83% lines.",
+          "checks": [
+            "Funding config suite: 134 passed; canonical config.ts coverage is 100% statements, branches, functions, and lines.",
+            "Reconciliation suite: 21 passed; exact-source canonical reconciliation.ts coverage is 97.14% statements, 97.61% branches, 83.33% functions, and 100% lines.",
+            "Exact-source API quality run 47206306613 passed on 279baaeb232afbf3c6902fee100ef204f29c45fa.",
+            "Canonical artifact SHA-256 ca98cb9cc6a197334b0c90868524e0ff8a3795a9609c9efac90007fb03eff19a verified."
+          ],
+          "limitation": "TEST-01 stays open: 20 files still contain uncovered counters and the frozen 100% whole-repository target and complete interval-wide meaningful-gap review remain unmet."
         }
       ],
       "deliveredCommit": null,
