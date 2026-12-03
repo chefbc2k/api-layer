@@ -1882,6 +1882,33 @@
             "Downloaded the exact-source canonical coverage-summary.json and verified SHA-256 0052841aa3ac760d13d8c93751a0038dc06d0e3f152304dcabe5a0598ee3a8dd."
           ],
           "limitation": "Whole-repository coverage remains below 100%; deployed backend privacy/release acceptance remains unverified, and the interval-wide meaningful test-gap review remains open."
+        },
+        {
+          "sourceCommit": "e1594719ad8922506b28c3a4640f7d27a6f6f907",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46981239292",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "a201f124eeeb8149be0d27b536acc90bb3d6939f3b42339dd3b6bb3353a935cc",
+          "result": "The exact-source hosted API quality workflow passed all gates. Additional funding processor behavior tests raised canonical whole-repository coverage to 98.66% statements, 97.21% branches, 98.72% functions, and 99.03% lines. The frozen 100% coverage threshold and deployed privacy/release acceptance remain open.",
+          "coveragePercent": {
+            "statements": 98.66,
+            "branches": 97.21,
+            "functions": 98.72,
+            "lines": 99.03
+          },
+          "coverageCounts": {
+            "statements": "7231/7329",
+            "branches": "6169/6346",
+            "functions": "1621/1642",
+            "lines": "6785/6851"
+          },
+          "checks": [
+            "Focused funding processor PostgreSQL and unit suites: 32 passed; 16 unrelated database tests skipped.",
+            "Focused Istanbul packages/api/src/funding/processor.ts coverage: 100% statements (102/102), branches (114/114), and functions (8/8).",
+            "TypeScript, focused ESLint, and git diff --check passed.",
+            "Exact-source hosted API quality workflow 46981239292 succeeded, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded the exact-source canonical coverage-summary.json from artifact 15661121371; artifact SHA-256 a201f124eeeb8149be0d27b536acc90bb3d6939f3b42339dd3b6bb3353a935cc."
+          ],
+          "limitation": "Whole-repository coverage remains below 100%; deployed backend privacy/release acceptance and the interval-wide meaningful test-gap review remain open."
         }
       ],
       "deliveredCommit": null,
@@ -3544,6 +3571,33 @@
             "Downloaded canonical coverage-summary.json and verified SHA-256 0052841aa3ac760d13d8c93751a0038dc06d0e3f152304dcabe5a0598ee3a8dd."
           ],
           "limitation": "Whole-repository coverage remains below the frozen 100% target and interval-wide gap audit remains incomplete."
+        },
+        {
+          "sourceCommit": "e1594719ad8922506b28c3a4640f7d27a6f6f907",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/46981239292",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "a201f124eeeb8149be0d27b536acc90bb3d6939f3b42339dd3b6bb3353a935cc",
+          "result": "Expanded funding processor behavior coverage for webhook event validation, provider payload identity, database rollback/release, and stable transaction references. Focused processor coverage reached 100% statements, branches, and functions; canonical repository coverage is 98.66% statements, 97.21% branches, 98.72% functions, and 99.03% lines.",
+          "coveragePercent": {
+            "statements": 98.66,
+            "branches": 97.21,
+            "functions": 98.72,
+            "lines": 99.03
+          },
+          "coverageCounts": {
+            "statements": "7231/7329",
+            "branches": "6169/6346",
+            "functions": "1621/1642",
+            "lines": "6785/6851"
+          },
+          "checks": [
+            "Focused funding processor PostgreSQL and unit suites: 32 passed; 16 unrelated database tests skipped.",
+            "Focused Istanbul packages/api/src/funding/processor.ts coverage: 100% statements (102/102), branches (114/114), and functions (8/8).",
+            "TypeScript, focused ESLint, and git diff --check passed.",
+            "Exact-source hosted API quality workflow 46981239292 succeeded, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded the exact-source canonical coverage-summary.json from artifact 15661121371; artifact SHA-256 a201f124eeeb8149be0d27b536acc90bb3d6939f3b42339dd3b6bb3353a935cc."
+          ],
+          "limitation": "TEST-01 whole-repository coverage remains below the frozen 100% target and interval-wide gap audit remains incomplete."
         }
       ],
       "deliveredCommit": null,

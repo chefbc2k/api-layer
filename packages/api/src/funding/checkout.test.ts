@@ -2,6 +2,7 @@ import express from "express";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createHash } from "node:crypto";
 import { createFundingRouter } from "./routes.js";
+import { createCheckoutRouter } from "./checkout.js";
 import { BASE_SEPOLIA_USDC, readFundingConfig, type FundingConfig } from "./config.js";
 import { CoinbaseFundingProvider } from "./provider.js";
 import { sealCheckout, openCheckout } from "./checkout-crypto.js";
@@ -95,6 +96,13 @@ describe("checkout HTTP and idempotency", () => {
     }
     return { call, provider, store, inspectChain, context, getAttempt: () => attempt };
   }
+  it("returns an empty router when checkout is disabled", async () => {
+    const context = { apiKeys: {}, rateLimiter: new RateLimiter(), config: { chainId: 84532 } } as unknown as ApiExecutionContext;
+    const app = express(); app.use(createCheckoutRouter(context, { ...config, checkoutEnabled: false }, vi.fn()));
+    const server = app.listen(0); servers.push(server); await new Promise<void>(resolve => server.once("listening", resolve));
+    const port = (server.address() as import("node:net").AddressInfo).port;
+    expect((await fetch(`http://127.0.0.1:${port}/v1/funding/history`)).status).toBe(404);
+  });
   it.each(["founder", "admin", "operator", "buyer", "seller", "licensee", "collaborator"])("denies role-only %s on both checkout writes", async role => {
     const { context, call, provider, store, inspectChain } = await setup(); context.apiKeys.buyer.roles=[role]; delete context.apiKeys.buyer.fundingUserId;
     expect((await call("orders",{quoteId})).status).toBe(403); expect((await call("sessions",{})).status).toBe(403);
@@ -123,16 +131,68 @@ describe("checkout HTTP and idempotency", () => {
     expect(provider.createOrder).toHaveBeenCalledWith(expect.objectContaining({ partnerOrderRef: id, partnerUserRef: ref, destinationAddress: expect.stringMatching(/^0x/i), purchaseAmount: "100.000000", domain: "app.example" }));
     expect(provider.createOrder.mock.calls[0][0]).not.toHaveProperty("email");
   });
+  it("uses the quoted payment amount and a stored provider customer reference", async () => {
+    const { call, provider, store } = await setup();
+    store.getQuoteRecord.mockResolvedValue({ ...quoteRecord, amount_kind: "payment", quote: { ...order, paymentTotal: "100" } });
+    const begin = store.beginAttempt.getMockImplementation()!;
+    store.beginAttempt.mockImplementationOnce(async input => {
+      const reservation = await begin(input);
+      reservation.attempt.provider_user_ref = ref;
+      return reservation;
+    });
+    expect(await call("orders", { quoteId })).toMatchObject({ status: 202 });
+    expect(provider.createOrder).toHaveBeenCalledWith(expect.objectContaining({ paymentAmount: "100.000000", partnerUserRef: ref }));
+  });
   it("replays the same creation even after the quote expires without another provider call", async () => {
     const { call, provider, store } = await setup();
     await call("orders", { quoteId }); store.getQuoteRecord.mockResolvedValue(null);
     expect((await call("orders", { quoteId })).status).toBe(200);
     expect(provider.createOrder).toHaveBeenCalledTimes(1);
   });
+  it("does not expose a ready replay when its ciphertext is missing or its link expired", async () => {
+    const { call, getAttempt } = await setup();
+    await call("sessions", {});
+    const attempt = getAttempt()!;
+    attempt.checkout_ciphertext = null;
+    expect(await call("sessions", {})).toMatchObject({ status: 200, body: { checkoutAvailable: false } });
+    attempt.checkout_ciphertext = sealCheckout({ checkoutUrl: "https://pay.coinbase.com/checkout" }, key, user, id);
+    attempt.checkout_expires_at = new Date(Date.now() - 1);
+    expect(await call("sessions", {})).toMatchObject({ status: 409, body: { error: expect.stringContaining("Checkout link expired") } });
+  });
   it("rejects idempotency-key reuse for a different quote", async () => {
     const { call, provider } = await setup(); await call("orders", { quoteId });
     expect((await call("orders", { quoteId: id })).status).toBe(409);
     expect(provider.createOrder).toHaveBeenCalledTimes(1);
+  });
+  it("rejects a destination chain that conflicts with live checkout mode", async () => {
+    const { provider, inspectChain, store } = await setup();
+    const liveConfig = { ...config, mode: "live" as const };
+    const app = express(); app.use(express.json());
+    const context = { apiKeys: loadApiKeys({ API_LAYER_KEYS_JSON: JSON.stringify({ buyer: { label: "buyer", fundingUserId: user, walletAddress: wallet } }) }), rateLimiter: new RateLimiter(), config: { chainId: 84532 } } as unknown as ApiExecutionContext;
+    const liveRouter = createCheckoutRouter(context, liveConfig, inspectChain, { provider, store }); app.use(liveRouter);
+    const server = app.listen(0); servers.push(server); await new Promise<void>(resolve => server.once("listening", resolve));
+    const port = (server.address() as import("node:net").AddressInfo).port;
+    const response = await fetch(`http://127.0.0.1:${port}/v1/funding/orders`, { method: "POST", headers: { "x-api-key": "buyer", "content-type": "application/json", "idempotency-key": "request_0002" }, body: JSON.stringify({ quoteId }) });
+    expect(response.status).toBe(409); expect(provider.createOrder).not.toHaveBeenCalled();
+    expect(await response.json()).toMatchObject({ error: "Funding destination does not match configured chain and USDC" });
+  });
+  it("does not create another order after the provider price rises above the quote", async () => {
+    const { call, provider, getAttempt } = await setup();
+    provider.createOrder.mockResolvedValueOnce({ order: { ...structuredClone(order), paymentTotal: "101" }, paymentLink: { url: "https://pay.coinbase.com/checkout" }, userAuthToken: "private" });
+    expect(await call("orders", { quoteId })).toMatchObject({ status: 202, body: { status: "outcome_unknown", retryCreation: false } });
+    expect(getAttempt()?.state).toBe("uncertain");
+  });
+  it("returns a concurrent reservation without creating a second provider session", async () => {
+    const { call, provider, store } = await setup();
+    await call("sessions", {});
+    const existing = store.beginAttempt.getMockImplementation()!;
+    store.findAttempt.mockResolvedValue(null);
+    store.beginAttempt.mockImplementationOnce(async input => {
+      const reservation = await existing(input);
+      return { ...reservation, created: false };
+    });
+    expect(await call("sessions", {})).toMatchObject({ status: 200, body: { checkoutUrl: "https://pay.coinbase.com/buy?sessionToken=secret" } });
+    expect(provider.createSession).toHaveBeenCalledTimes(1);
   });
   it("does not let a same-customer API key with a different wallet replay checkout authority", async () => {
     const { call, provider } = await setup();
@@ -202,6 +262,10 @@ describe("checkout HTTP and idempotency", () => {
     const { call, store, provider } = await setup(); store.getQuoteRecord.mockResolvedValue(null);
     expect((await call("orders", { quoteId })).status).toBe(404); expect(provider.createOrder).not.toHaveBeenCalled();
   });
+  it("redacts unexpected history database errors", async () => {
+    const { call, store } = await setup(); store.history.mockRejectedValue(new Error("postgres://secret"));
+    expect(await call("history")).toMatchObject({ status: 500, body: { error: "Funding checkout service is unavailable" } });
+  });
   it("refreshes owned order status without claiming verified settlement", async () => {
     const { call, provider } = await setup(); await call("orders", { quoteId });
     provider.getOrder.mockResolvedValue({ ...order, status: "ONRAMP_ORDER_STATUS_COMPLETED" });
@@ -225,5 +289,11 @@ describe("checkout HTTP and idempotency", () => {
     const response = await call("history?limit=1");
     expect(response.body.items).toHaveLength(1); expect(JSON.stringify(response)).not.toContain("pay.coinbase"); expect(JSON.stringify(response)).not.toContain("never-return-this");
     expect((await call("history?limit=101")).status).toBe(400);
+  });
+  it("returns a continuation cursor when more history rows exist", async () => {
+    const { call, store } = await setup();
+    const rows = [{ id, kind: "headless", sandbox: true, created_at: new Date(), state: "ready", settlement_status: "unverified", provider_transaction_id: null, provider_order_id: orderId }, { id: quoteId, kind: "hosted", sandbox: true, created_at: new Date(), state: "creating", settlement_status: "unverified", provider_transaction_id: null, provider_order_id: null }] as FundingAttempt[];
+    store.history.mockResolvedValue(rows);
+    expect(await call("history?limit=1")).toMatchObject({ status: 200, body: { items: [{ id }], nextCursor: id } });
   });
 });
