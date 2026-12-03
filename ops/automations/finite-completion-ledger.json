@@ -1936,6 +1936,31 @@
             "Downloaded exact-source canonical coverage-summary.json from artifact 15670412626; archive SHA-256 4601bb6fec9711365e800ecd1815c865eaf81711f739efd614024f77aeee0fb2."
           ],
           "limitation": "Whole-repository coverage remains below 100%; deployed backend privacy/release acceptance and the interval-wide meaningful test-gap review remain open."
+        },
+        {
+          "sourceCommit": "f0886fda6e67f9c2b48acd02a4d30ad9e59fdebb",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47003167081",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "2585654e7a6eca58b9bc173d7242ba9bd76c23b365ac3af5f47fd04b55a3e6b1",
+          "result": "The exact current release PR head passed the hosted API quality workflow. Its canonical coverage artifact matches the prior source measurement: 98.75% statements, 97.33% branches, 98.72% functions, and 99.12% lines. Coverage remains below the frozen 100% threshold; production privacy/release acceptance also remains open.",
+          "coveragePercent": {
+            "statements": 98.75,
+            "branches": 97.33,
+            "functions": 98.72,
+            "lines": 99.12
+          },
+          "coverageCounts": {
+            "statements": "7238/7329",
+            "branches": "6177/6346",
+            "functions": "1621/1642",
+            "lines": "6791/6851"
+          },
+          "checks": [
+            "Exact release PR head passed hosted API quality workflow 47003167081, including typecheck, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, canonical coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded the exact-head canonical coverage-summary.json from artifact 15671223200; verified archive SHA-256 2585654e7a6eca58b9bc173d7242ba9bd76c23b365ac3af5f47fd04b55a3e6b1.",
+            "Canonical coverage remains below the frozen 100% threshold. This ledger-only head change does not alter the measured source coverage."
+          ],
+          "limitation": "The 100% whole-repository coverage requirement and deployed backend privacy/release acceptance remain open."
         }
       ],
       "deliveredCommit": null,
@@ -3652,6 +3677,31 @@
             "Downloaded exact-source canonical coverage-summary.json from artifact 15670412626; archive SHA-256 4601bb6fec9711365e800ecd1815c865eaf81711f739efd614024f77aeee0fb2."
           ],
           "limitation": "TEST-01 remains below the frozen 100% whole-repository coverage target, and interval-wide test-gap review is incomplete."
+        },
+        {
+          "sourceCommit": "f0886fda6e67f9c2b48acd02a4d30ad9e59fdebb",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47003167081",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "2585654e7a6eca58b9bc173d7242ba9bd76c23b365ac3af5f47fd04b55a3e6b1",
+          "result": "The exact current release PR head passed all hosted quality gates. Canonical whole-repository coverage is 98.75% statements, 97.33% branches, 98.72% functions, and 99.12% lines; this is below the frozen 100% target.",
+          "coveragePercent": {
+            "statements": 98.75,
+            "branches": 97.33,
+            "functions": 98.72,
+            "lines": 99.12
+          },
+          "coverageCounts": {
+            "statements": "7238/7329",
+            "branches": "6177/6346",
+            "functions": "1621/1642",
+            "lines": "6791/6851"
+          },
+          "checks": [
+            "Exact release PR head passed hosted API quality workflow 47003167081, including typecheck, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, canonical coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded the exact-head canonical coverage-summary.json from artifact 15671223200; verified archive SHA-256 2585654e7a6eca58b9bc173d7242ba9bd76c23b365ac3af5f47fd04b55a3e6b1.",
+            "Canonical coverage remains below the frozen 100% threshold. This ledger-only head change does not alter the measured source coverage."
+          ],
+          "limitation": "The frozen 100% whole-repository coverage target and interval-wide meaningful test-gap review remain incomplete."
         }
       ],
       "deliveredCommit": null,
