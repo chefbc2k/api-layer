@@ -4223,7 +4223,7 @@
           "limitation": "TEST-01 remains open: all repository coverage metrics are below 100% and the interval-wide meaningful-gap audit is incomplete."
         },
         {
-          "sourceCommit": "pending",
+          "sourceCommit": "ef5789b4999398d864339aecf38d26fa93c51610",
           "result": "Added behavior cases for every funding configuration branch, including default/disabled flags, absent origins, absent or invalid encryption key, approved and absent redirect, and local-origin handling. The focused config source is fully covered.",
           "checks": [
             "pnpm exec vitest run packages/api/src/funding/funding.test.ts packages/api/src/funding/checkout.test.ts --coverage.enabled --coverage.provider=istanbul --coverage.include=packages/api/src/funding/config.ts --coverage.reporter=json --coverage.reporter=text --coverage.reporter=json-summary --maxWorkers 1: 134 passed; config.ts 100% statements, branches, functions, and lines (31/31, 37/37, 4/4, 27/27).",
