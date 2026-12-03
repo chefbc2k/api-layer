@@ -2055,6 +2055,32 @@
             "Downloaded exact-source coverage/coverage-summary.json; SHA-256 db987bdd2aa17135d052752e6a0453289baa74bc1191a7375561b398b572b05e."
           ],
           "limitation": "Whole-repository coverage remains below the frozen 100% target; interval-wide meaningful test-gap review remains incomplete."
+        },
+        {
+          "sourceCommit": "a7febb5e26a7f73cdde08adaa7cadf431ea01d07",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47156622270",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "4502ce9148665d1a21e9d00cab60fabbb22faa265d64153654d80e17ba7b0bf7",
+          "result": "Exact-source hosted API quality CI passed every configured gate. Whole-repository coverage is 99.37% statements, 98.55% branches, 99.45% functions, and 99.51% lines; gap-builder-plan.ts is now 100% statements, branches, functions, and lines. The frozen 100% repository target remains unmet.",
+          "coveragePercent": {
+            "statements": 99.37,
+            "branches": 98.55,
+            "functions": 99.45,
+            "lines": 99.51
+          },
+          "coverageCounts": {
+            "statements": "7292/7338",
+            "branches": "6258/6350",
+            "functions": "1634/1643",
+            "lines": "6826/6859"
+          },
+          "checks": [
+            "Refactored the gap planner CLI entrypoint into an explicit invoker and covered dispatch, non-entrypoint, rejection reporting, and default arguments; focused gap-builder suite passed 20 tests with 100% file coverage (102/102 statements, 92/92 branches, 23/23 functions, 93/93 lines).",
+            "TypeScript, focused ESLint, and git diff --check passed.",
+            "Exact-source hosted workflow 47156622270 passed all API quality gates, including canonical coverage and evidence preservation.",
+            "Downloaded exact-source coverage/coverage-summary.json and verified SHA-256 4502ce9148665d1a21e9d00cab60fabbb22faa265d64153654d80e17ba7b0bf7."
+          ],
+          "limitation": "Whole-repository coverage remains below the frozen 100% target; interval-wide meaningful test-gap review and release dependencies remain open."
         }
       ],
       "deliveredCommit": null,
@@ -3876,6 +3902,32 @@
             "Downloaded exact-source coverage/coverage-summary.json; SHA-256 db987bdd2aa17135d052752e6a0453289baa74bc1191a7375561b398b572b05e."
           ],
           "limitation": "Whole-repository coverage remains below the frozen 100% target; interval-wide meaningful test-gap review remains incomplete."
+        },
+        {
+          "sourceCommit": "a7febb5e26a7f73cdde08adaa7cadf431ea01d07",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47156622270",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "4502ce9148665d1a21e9d00cab60fabbb22faa265d64153654d80e17ba7b0bf7",
+          "result": "Exact-source hosted API quality CI passed every configured gate. Whole-repository coverage is 99.37% statements, 98.55% branches, 99.45% functions, and 99.51% lines; gap-builder-plan.ts is now 100% statements, branches, functions, and lines. The frozen 100% repository target remains unmet.",
+          "coveragePercent": {
+            "statements": 99.37,
+            "branches": 98.55,
+            "functions": 99.45,
+            "lines": 99.51
+          },
+          "coverageCounts": {
+            "statements": "7292/7338",
+            "branches": "6258/6350",
+            "functions": "1634/1643",
+            "lines": "6826/6859"
+          },
+          "checks": [
+            "Refactored the gap planner CLI entrypoint into an explicit invoker and covered dispatch, non-entrypoint, rejection reporting, and default arguments; focused gap-builder suite passed 20 tests with 100% file coverage (102/102 statements, 92/92 branches, 23/23 functions, 93/93 lines).",
+            "TypeScript, focused ESLint, and git diff --check passed.",
+            "Exact-source hosted workflow 47156622270 passed all API quality gates, including canonical coverage and evidence preservation.",
+            "Downloaded exact-source coverage/coverage-summary.json and verified SHA-256 4502ce9148665d1a21e9d00cab60fabbb22faa265d64153654d80e17ba7b0bf7."
+          ],
+          "limitation": "Whole-repository coverage remains below the frozen 100% target; interval-wide meaningful test-gap review and release dependencies remain open."
         }
       ],
       "deliveredCommit": null,
