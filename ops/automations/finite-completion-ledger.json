@@ -2175,6 +2175,33 @@
             "Downloaded exact-source coverage/coverage-summary.json and verified SHA-256 c2e21751bae78f80fa409d933a56cd7acfa6313fe01faf605bc362b94bbf0f9f."
           ],
           "limitation": "Whole-repository coverage remains below the frozen 100% requirement; backend privacy/release acceptance and external release dependencies remain open."
+        },
+        {
+          "sourceCommit": "218143bbe8b88a7defb6abfa373547c3faf95788",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47186045303",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "9c217c42dbee6322ccc1a83e5a7697834dbb102f7c796d76fab12c74ab0ad9f5",
+          "result": "Exact-source hosted API quality workflow passed every configured gate. Whole-repository coverage improved to 99.55% statements, 98.95% branches, 99.69% functions, and 99.69% lines. Funding webhook coverage is now 100% for statements, branches, functions, and lines. The frozen 100% whole-repository requirement remains unmet.",
+          "coveragePercent": {
+            "statements": 99.55,
+            "branches": 98.95,
+            "functions": 99.69,
+            "lines": 99.69
+          },
+          "coverageCounts": {
+            "statements": "7308/7341",
+            "branches": "6277/6343",
+            "functions": "1639/1644",
+            "lines": "6841/6862"
+          },
+          "checks": [
+            "Expanded webhook verification and persistence tests for signed-header exceptions, PostgreSQL inbox insertion/idempotency/collision, default-off configuration, invalid configuration, process-environment defaults, signature alias, invalid identity/JSON, and non-JSON request bodies. Focused webhook suite: 13 passed with 100% statements, branches, functions, and lines.",
+            "Expanded funding subscription health tests for unconfigured, healthy, disabled, mismatched configuration, and provider-unavailable outcomes. Focused reconciliation suite: 15 passed.",
+            "TypeScript, focused ESLint, and git diff --check passed.",
+            "Exact-source hosted API quality workflow 47186045303 passed dependency audit, selector bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, canonical coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded exact-source coverage/coverage-summary.json and verified SHA-256 9c217c42dbee6322ccc1a83e5a7697834dbb102f7c796d76fab12c74ab0ad9f5."
+          ],
+          "limitation": "Whole-repository coverage remains below the frozen 100% requirement; backend privacy/release acceptance and external release dependencies remain open."
         }
       ],
       "deliveredCommit": null,
@@ -4059,6 +4086,21 @@
             "TypeScript, focused ESLint, and git diff --check passed.",
             "Hosted API quality workflow 47180611903 passed on exact source commit bb721fcbe6d323c441b29b46df7d57a432cf0384.",
             "Canonical coverage artifact SHA-256 c2e21751bae78f80fa409d933a56cd7acfa6313fe01faf605bc362b94bbf0f9f reports 99.46% statements, 98.89% branches, 99.69% functions, and 99.62% lines."
+          ],
+          "limitation": "TEST-01 remains open: the frozen 100% whole-repository coverage target and complete interval-wide meaningful-gap review are unmet."
+        },
+        {
+          "sourceCommit": "218143bbe8b88a7defb6abfa373547c3faf95788",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47186045303",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "9c217c42dbee6322ccc1a83e5a7697834dbb102f7c796d76fab12c74ab0ad9f5",
+          "result": "Added meaningful regression coverage for funding webhook durability/security boundaries and persisted provider subscription-health outcomes. The webhook module is fully covered and exact-source hosted API quality CI passed. Remaining uncovered release code and repository-wide gaps mean TEST-01 stays open.",
+          "checks": [
+            "pnpm exec vitest run packages/api/src/funding/webhook.test.ts --coverage.enabled --coverage.provider=istanbul --coverage.include=packages/api/src/funding/webhook.ts --coverage.reporter=json --coverage.reporter=text --maxWorkers 1: 13 passed; 100% statements, branches, functions, and lines.",
+            "pnpm exec vitest run packages/api/src/funding/reconciliation.test.ts --coverage.enabled --coverage.provider=istanbul --coverage.include=packages/api/src/funding/reconciliation.ts --coverage.reporter=json --coverage.reporter=text --maxWorkers 1: 15 passed.",
+            "TypeScript, focused ESLint, and git diff --check passed.",
+            "Hosted API quality workflow 47186045303 passed on exact source commit 218143bbe8b88a7defb6abfa373547c3faf95788.",
+            "Canonical coverage artifact SHA-256 9c217c42dbee6322ccc1a83e5a7697834dbb102f7c796d76fab12c74ab0ad9f5: 99.55% statements, 98.95% branches, 99.69% functions, and 99.69% lines."
           ],
           "limitation": "TEST-01 remains open: the frozen 100% whole-repository coverage target and complete interval-wide meaningful-gap review are unmet."
         }
