@@ -2228,6 +2228,23 @@
             "Downloaded exact-source coverage/coverage-summary.json and verified SHA-256 be632bc6a23a0bf2a119a368157128358141d6a39993ad77bea0246cf45472c7."
           ],
           "limitation": "Whole-repository coverage remains below the frozen 100% requirement; backend privacy/release acceptance and external release dependencies remain open."
+        },
+        {
+          "sourceCommit": "9508c66cc9a711ca6b74b164106b1ce4ea7bf52b",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47200182680",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "c62f6a4a4ea1c6c5b916b1c4a082475b742fbf06ee7b3c0de68410894af7d308",
+          "result": "Added regression coverage for funding settlement and persistence edge cases. Exact-source hosted API quality CI passed. The canonical coverage artifact reports 99.71% statements, 99.11% branches, 99.81% functions, and 99.81% lines; the frozen 100% repository-wide criterion and complete interval-wide gap review remain unmet.",
+          "coveragePercent": {"statements": 99.71, "branches": 99.11, "functions": 99.81, "lines": 99.81},
+          "coverageCounts": {"statements": "7320/7341", "branches": "6287/6343", "functions": "1641/1644", "lines": "6849/6862"},
+          "checks": [
+            "Hosted API quality workflow 47200182680 passed on exact source commit 9508c66cc9a711ca6b74b164106b1ce4ea7bf52b.",
+            "Canonical coverage artifact SHA-256 c62f6a4a4ea1c6c5b916b1c4a082475b742fbf06ee7b3c0de68410894af7d308 was downloaded and verified.",
+            "Canonical packages/api/src/funding/settlement.ts coverage: 100% statements, branches, functions, and lines (70/70, 69/69, 4/4, 54/54).",
+            "Canonical packages/api/src/funding/store.ts coverage: 100% statements, branches, functions, and lines (31/31, 30/30, 10/10, 27/27).",
+            "Focused settlement suite: 21 passed; focused store suite: 8 passed; focused TypeScript, ESLint, and git diff --check passed."
+          ],
+          "limitation": "API-08 and TEST-01 remain open: whole-repository coverage is below 100%, the interval-wide meaningful-gap review is incomplete, and external release acceptance evidence remains outstanding."
         }
       ],
       "deliveredCommit": null,
@@ -4143,6 +4160,20 @@
             "Canonical coverage artifact SHA-256 be632bc6a23a0bf2a119a368157128358141d6a39993ad77bea0246cf45472c7: 99.60% statements, 99.02% branches, 99.69% functions, and 99.75% lines."
           ],
           "limitation": "TEST-01 remains open: the frozen 100% whole-repository coverage target and complete interval-wide meaningful-gap review are unmet."
+        },
+        {
+          "sourceCommit": "9508c66cc9a711ca6b74b164106b1ce4ea7bf52b",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47200182680",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "c62f6a4a4ea1c6c5b916b1c4a082475b742fbf06ee7b3c0de68410894af7d308",
+          "result": "Extended the funding gap review with settlement processor and persisted-store behavior. Exact-source hosted CI passed and both modified source modules reach 100% canonical file coverage; whole-repository coverage remains below the frozen 100% requirement.",
+          "checks": [
+            "Focused settlement suite: 21 passed; settlement.ts 100% statements, branches, functions, and lines.",
+            "Focused funding store suite: 8 passed; store.ts 100% statements, branches, functions, and lines.",
+            "Hosted API quality workflow 47200182680 passed on exact source commit 9508c66cc9a711ca6b74b164106b1ce4ea7bf52b.",
+            "Canonical coverage SHA-256 c62f6a4a4ea1c6c5b916b1c4a082475b742fbf06ee7b3c0de68410894af7d308: 7320/7341 statements, 6287/6343 branches, 1641/1644 functions, 6849/6862 lines."
+          ],
+          "limitation": "TEST-01 remains open: the frozen 100% whole-repository target and complete interval-wide meaningful-gap review are unmet."
         }
       ],
       "deliveredCommit": null,
