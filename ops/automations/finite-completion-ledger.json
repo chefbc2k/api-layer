@@ -1543,6 +1543,31 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "8eba5d41a43c6f5a1ce7f7c5ba2df79de94e1d9e",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47209397473",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "cc7755a1b2a0f3b356dc90cf6e959607a16cfe17163f502d347042f2cbbbda4b",
+          "result": "Exact-source hosted API quality CI passed on 8eba5d41. Canonical repository coverage is 99.74% statements, 99.19% branches, 99.81% functions, and 99.83% lines. Funding routes, config, settlement, and persistence store are now 100% across all canonical file metrics; reconciliation remains at 97.14% statements, 97.61% branches, 83.33% functions, and 100% lines. The canonical map still has 19 files with uncovered counters.",
+          "coveragePercent": {
+            "statements": 99.74,
+            "branches": 99.19,
+            "functions": 99.81,
+            "lines": 99.83
+          },
+          "coverageCounts": {
+            "statements": "7322/7341",
+            "branches": "6292/6343",
+            "functions": "1641/1644",
+            "lines": "6851/6862"
+          },
+          "checks": [
+            "Hosted API quality workflow 47209397473 passed on exact source commit 8eba5d41a43c6f5a1ce7f7c5ba2df79de94e1d9e.",
+            "Canonical coverage artifact downloaded and SHA-256 verified: cc7755a1b2a0f3b356dc90cf6e959607a16cfe17163f502d347042f2cbbbda4b.",
+            "The exact-source workflow passed audit, bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, canonical coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
+          ],
+          "resultLimitation": "API-08 remains open: whole-repository coverage is below the frozen 100% requirement, and deployed privacy/runtime and dependent API release acceptance are unverified."
+        },
+        {
           "sourceCommit": "9daadafc021b8f9c102308cd044e1b5dfdefa671",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/43883645807",
           "artifact": "output/coinbase-usdc/2026-11-16-am-coverage.json",
@@ -4295,6 +4320,20 @@
             "git diff --check: passed."
           ],
           "limitation": "Focused coverage is not a canonical whole-repository result. Exact-source hosted CI and the interval-wide test-gap review remain pending."
+        },
+        {
+          "sourceCommit": "8eba5d41a43c6f5a1ce7f7c5ba2df79de94e1d9e",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47209397473",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "cc7755a1b2a0f3b356dc90cf6e959607a16cfe17163f502d347042f2cbbbda4b",
+          "result": "Exact-source hosted API quality CI passed after default funding-router and unexpected-provider-error redaction regressions were added. Canonical funding routes coverage is 100% statements, branches, functions, and lines (113/113, 99/99, 18/18, 93/93). Repository coverage is 99.74% statements, 99.19% branches, 99.81% functions, and 99.83% lines; 19 files still contain uncovered counters.",
+          "checks": [
+            "Hosted API quality workflow 47209397473 passed on exact source commit 8eba5d41a43c6f5a1ce7f7c5ba2df79de94e1d9e.",
+            "Canonical coverage artifact downloaded and SHA-256 verified: cc7755a1b2a0f3b356dc90cf6e959607a16cfe17163f502d347042f2cbbbda4b.",
+            "Focused funding suite: 87 passed; routes.ts 100% across statements, branches, functions, and lines.",
+            "The frozen interval-wide meaningful-gap review remains incomplete."
+          ],
+          "limitation": "TEST-01 remains open because repository coverage is below the frozen 100% requirement, 19 files retain uncovered counters, and interval-wide behavior-gap review is incomplete."
         }
       ],
       "deliveredCommit": null,
