@@ -1909,6 +1909,33 @@
             "Downloaded the exact-source canonical coverage-summary.json from artifact 15661121371; artifact SHA-256 a201f124eeeb8149be0d27b536acc90bb3d6939f3b42339dd3b6bb3353a935cc."
           ],
           "limitation": "Whole-repository coverage remains below 100%; deployed backend privacy/release acceptance and the interval-wide meaningful test-gap review remain open."
+        },
+        {
+          "sourceCommit": "8a6d808e51bcc160d14ad3fb75bbfd39e73e3f2d",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47000889214",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "4601bb6fec9711365e800ecd1815c865eaf81711f739efd614024f77aeee0fb2",
+          "result": "The exact-source hosted API quality workflow passed every gate. Additional checkout route behavior coverage improved canonical whole-repository coverage to 98.75% statements, 97.33% branches, 98.72% functions, and 99.12% lines. The frozen 100% threshold and deployed privacy/release acceptance remain open.",
+          "coveragePercent": {
+            "statements": 98.75,
+            "branches": 97.33,
+            "functions": 98.72,
+            "lines": 99.12
+          },
+          "coverageCounts": {
+            "statements": "7238/7329",
+            "branches": "6177/6346",
+            "functions": "1621/1642",
+            "lines": "6791/6851"
+          },
+          "checks": [
+            "Added checkout route coverage for disabled configuration, expired or missing replay ciphertext, live-mode chain rejection, payment amount selection, provider price increase, reservation race, redacted history errors, and continuation cursor pagination.",
+            "Focused checkout suite: 49 passed; Istanbul coverage for checkout.ts: 99.04% statements, 92.55% branches, 100% functions, and 100% lines.",
+            "pnpm exec tsc --noEmit, focused ESLint, and git diff --check passed.",
+            "Exact-source hosted API quality workflow 47000889214 passed all gates, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded exact-source canonical coverage-summary.json from artifact 15670412626; archive SHA-256 4601bb6fec9711365e800ecd1815c865eaf81711f739efd614024f77aeee0fb2."
+          ],
+          "limitation": "Whole-repository coverage remains below 100%; deployed backend privacy/release acceptance and the interval-wide meaningful test-gap review remain open."
         }
       ],
       "deliveredCommit": null,
@@ -3598,6 +3625,33 @@
             "Downloaded the exact-source canonical coverage-summary.json from artifact 15661121371; artifact SHA-256 a201f124eeeb8149be0d27b536acc90bb3d6939f3b42339dd3b6bb3353a935cc."
           ],
           "limitation": "TEST-01 whole-repository coverage remains below the frozen 100% target and interval-wide gap audit remains incomplete."
+        },
+        {
+          "sourceCommit": "8a6d808e51bcc160d14ad3fb75bbfd39e73e3f2d",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47000889214",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "4601bb6fec9711365e800ecd1815c865eaf81711f739efd614024f77aeee0fb2",
+          "result": "Added checkout route tests for disabled configuration, replay-link expiry, mode/chain mismatch, provider price changes, reservation races, error redaction, and history pagination. Focused checkout.ts coverage reached 99.04% statements, 92.55% branches, and 100% functions/lines. Canonical repository coverage is 98.75% statements, 97.33% branches, 98.72% functions, and 99.12% lines.",
+          "coveragePercent": {
+            "statements": 98.75,
+            "branches": 97.33,
+            "functions": 98.72,
+            "lines": 99.12
+          },
+          "coverageCounts": {
+            "statements": "7238/7329",
+            "branches": "6177/6346",
+            "functions": "1621/1642",
+            "lines": "6791/6851"
+          },
+          "checks": [
+            "Added checkout route coverage for disabled configuration, expired or missing replay ciphertext, live-mode chain rejection, payment amount selection, provider price increase, reservation race, redacted history errors, and continuation cursor pagination.",
+            "Focused checkout suite: 49 passed; Istanbul coverage for checkout.ts: 99.04% statements, 92.55% branches, 100% functions, and 100% lines.",
+            "pnpm exec tsc --noEmit, focused ESLint, and git diff --check passed.",
+            "Exact-source hosted API quality workflow 47000889214 passed all gates, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded exact-source canonical coverage-summary.json from artifact 15670412626; archive SHA-256 4601bb6fec9711365e800ecd1815c865eaf81711f739efd614024f77aeee0fb2."
+          ],
+          "limitation": "TEST-01 remains below the frozen 100% whole-repository coverage target, and interval-wide test-gap review is incomplete."
         }
       ],
       "deliveredCommit": null,
