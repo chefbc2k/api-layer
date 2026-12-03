@@ -100,8 +100,8 @@ describe("funding HTTP boundary", () => {
     const server = app.listen(0); servers.push(server);
     await new Promise<void>(resolve => server.once("listening", resolve));
     const port = (server.address() as import("node:net").AddressInfo).port;
-    async function call(body?: unknown, headers: Record<string, string> = {}) {
-      const response = await fetch(`http://127.0.0.1:${port}/v1/funding/${body === undefined ? "options?country=US&subdivision=IL" : "quotes"}`, {
+    async function call(body?: unknown, headers: Record<string, string> = {}, optionsPath = "options?country=US&subdivision=IL") {
+      const response = await fetch(`http://127.0.0.1:${port}/v1/funding/${body === undefined ? optionsPath : "quotes"}`, {
         method: body === undefined ? "GET" : "POST", headers: { "x-api-key": "customer", "Content-Type": "application/json", ...headers }, ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       });
       return { status: response.status, body: await response.json().catch(() => null), headers: response.headers };
@@ -218,5 +218,20 @@ describe("funding HTTP boundary", () => {
     const { call, context, provider } = await setup();
     vi.spyOn(context.rateLimiter, "enforce").mockRejectedValue(new Error("rate limit exceeded"));
     expect((await call(input)).status).toBe(429); expect(provider.quote).not.toHaveBeenCalled();
+  });
+  it("returns no headless methods outside the US and rejects missing fiat or quote methods", async () => {
+    const { call, provider } = await setup();
+    expect(await call(undefined, {}, "options?country=CA")).toMatchObject({ status: 200, body: { headlessPaymentMethods: [] } });
+    provider.options.mockResolvedValueOnce({ ...options, payment_currencies: [] });
+    expect((await call(undefined, {}, "options?country=CA")).status).toBe(422);
+    provider.options.mockResolvedValueOnce({ ...options, payment_currencies: [{ id: "USD", limits: [] }] });
+    expect((await call(input)).status).toBe(422);
+    expect(provider.quote).not.toHaveBeenCalled();
+  });
+  it("rejects a provider quote whose fiat total exceeds the published payment range", async () => {
+    const { call, provider, store } = await setup();
+    provider.quote.mockResolvedValueOnce({ ...quote, paymentTotal: "3000", paymentSubtotal: "2999.25" });
+    expect(await call(input)).toMatchObject({ status: 422, body: { error: "Quoted fiat cost is outside provider payment limits" } });
+    expect(store.insertQuote).not.toHaveBeenCalled();
   });
 });
