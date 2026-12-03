@@ -185,6 +185,53 @@ describe("runManageAccessControlWorkflow", () => {
     });
   });
 
+  it("rejects role configuration when the confirmed readback is malformed or differs from the request", async () => {
+    mocks.createAccessControlPrimitiveService.mockReturnValue({
+      configureRole: vi.fn().mockResolvedValue({ body: { txHash: "0xconfigure" } }),
+      getRoleConfig: vi.fn().mockResolvedValue({ body: null }),
+    });
+    mocks.waitForWorkflowWriteReceipt.mockResolvedValue("0xconfigure-receipt");
+
+    await expect(runManageAccessControlWorkflow({} as never, auth, undefined, {
+      role,
+      config,
+    })).rejects.toMatchObject({
+      statusCode: 409,
+      message: expect.stringContaining("configureRole readback mismatch"),
+    });
+  });
+
+  it("rejects role-admin updates when readback does not match the requested role", async () => {
+    mocks.createAccessControlPrimitiveService.mockReturnValue({
+      setRoleAdmin: vi.fn().mockResolvedValue({ body: { txHash: "0xadmin" } }),
+      getRoleAdmin: vi.fn().mockResolvedValue({ body: founderRole }),
+    });
+    mocks.waitForWorkflowWriteReceipt.mockResolvedValue("0xadmin-receipt");
+
+    await expect(runManageAccessControlWorkflow({} as never, auth, undefined, {
+      role,
+      adminRole: ownerRole,
+    })).rejects.toMatchObject({
+      statusCode: 409,
+      message: expect.stringContaining("setRoleAdmin readback mismatch"),
+    });
+  });
+
+  it("fails closed when a policy write has no resolved transaction receipt", async () => {
+    mocks.createAccessControlPrimitiveService.mockReturnValue({
+      setDefaultValidityPeriod: vi.fn().mockResolvedValue({ body: { txHash: "0xvalidity" } }),
+    });
+    mocks.waitForWorkflowWriteReceipt.mockResolvedValue(null);
+
+    await expect(runManageAccessControlWorkflow({} as never, auth, undefined, {
+      role,
+      defaultValidityPeriod: "86400",
+    })).rejects.toMatchObject({
+      statusCode: 504,
+      message: expect.stringContaining("receipt did not resolve"),
+    });
+  });
+
   it("rejects renounceRole when the readback account is not bound to the request wallet", async () => {
     mocks.createAccessControlPrimitiveService.mockReturnValue({
       hasRole: vi.fn(),
