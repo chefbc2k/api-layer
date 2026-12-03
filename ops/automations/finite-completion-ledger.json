@@ -1543,6 +1543,31 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "f86cdc5e1fed4d262827500241ed3cc91d47d5db",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47213093246",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "1d91dc52a07cf3175eb9745980ec4acf6bc42e308a9b1857ef24e85265e7375e",
+          "result": "Exact-source hosted API quality CI passed on f86cdc5. Funding approval is now 100% for statements, functions, and lines, with 87.5% branches. Repository coverage improved to 99.76% statements, 99.24% branches, 99.81% functions, and 99.83% lines; 19 files retain uncovered counters.",
+          "coveragePercent": {
+            "statements": 99.76,
+            "branches": 99.24,
+            "functions": 99.81,
+            "lines": 99.83
+          },
+          "coverageCounts": {
+            "statements": "7324/7341",
+            "branches": "6295/6343",
+            "functions": "1641/1644",
+            "lines": "6851/6862"
+          },
+          "checks": [
+            "Hosted API quality workflow 47213093246 passed on exact source commit f86cdc5e1fed4d262827500241ed3cc91d47d5db.",
+            "Canonical coverage artifact downloaded and SHA-256 verified: 1d91dc52a07cf3175eb9745980ec4acf6bc42e308a9b1857ef24e85265e7375e.",
+            "Focused approval suite: 12 passed; TypeScript, ESLint, and git diff --check passed."
+          ],
+          "resultLimitation": "API-08 remains open: repository coverage is below the frozen 100% requirement, and deployed privacy/runtime and dependent API release acceptance are unverified."
+        },
+        {
           "sourceCommit": "17d6378fca73b52087d8b2935b4279c5d2003d38",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47211186488",
           "artifact": "coverage/coverage-summary.json",
@@ -4357,6 +4382,19 @@
             "Canonical coverage artifact downloaded and SHA-256 verified: cc7755a1b2a0f3b356dc90cf6e959607a16cfe17163f502d347042f2cbbbda4b.",
             "Focused funding suite: 87 passed; routes.ts 100% across statements, branches, functions, and lines.",
             "The frozen interval-wide meaningful-gap review remains incomplete."
+          ],
+          "limitation": "TEST-01 remains open because repository coverage is below the frozen 100% requirement, 19 files retain uncovered counters, and interval-wide behavior-gap review is incomplete."
+        },
+        {
+          "sourceCommit": "f86cdc5e1fed4d262827500241ed3cc91d47d5db",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47213093246",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "1d91dc52a07cf3175eb9745980ec4acf6bc42e308a9b1857ef24e85265e7375e",
+          "result": "Added approval regressions for unavailable/non-positive gas prices and approval-snapshot revalidation. Exact-source API quality CI passed; canonical approval coverage reached 100% statements, functions, and lines and 87.5% branches. Repository coverage improved to 99.76% statements, 99.24% branches, 99.81% functions, and 99.83% lines.",
+          "checks": [
+            "Focused approval suite: 12 passed; TypeScript, ESLint, and git diff --check passed.",
+            "Hosted API quality workflow 47213093246 passed on exact source commit f86cdc5e1fed4d262827500241ed3cc91d47d5db.",
+            "Canonical coverage artifact SHA-256 verified: 1d91dc52a07cf3175eb9745980ec4acf6bc42e308a9b1857ef24e85265e7375e."
           ],
           "limitation": "TEST-01 remains open because repository coverage is below the frozen 100% requirement, 19 files retain uncovered counters, and interval-wide behavior-gap review is incomplete."
         },
