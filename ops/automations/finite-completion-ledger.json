@@ -2002,6 +2002,32 @@
             "Downloaded artifact 15684642762 and verified archive SHA-256."
           ],
           "limitation": "Whole-repository coverage remains below the frozen 100% requirement. Backend privacy/deployed release acceptance and dependent API criteria remain open."
+        },
+        {
+          "sourceCommit": "146ff4919cf6cdf0af3c03a9bcfa2de91da81be2",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47104526839",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "208b12042a29dffbcbcedcd0843e95a36c9b31b709d543090a01b2adf9b5d454",
+          "result": "Exact-source hosted API quality CI passed all gates on the API release branch. Canonical repository coverage is 99.27% statements, 98.12% branches, 99.33% functions, and 99.46% lines; the frozen 100% threshold remains unmet.",
+          "coveragePercent": {
+            "statements": 99.27,
+            "branches": 98.12,
+            "functions": 99.33,
+            "lines": 99.46
+          },
+          "coverageCounts": {
+            "statements": "7282/7335",
+            "branches": "6231/6350",
+            "functions": "1632/1643",
+            "lines": "6819/6856"
+          },
+          "checks": [
+            "Added PostgreSQL reconciliation regressions for verified settlement amount/hash conflicts and matching hashes, plus stale and repeated-completion status observations.",
+            "Canonical local coverage completed successfully, including 34 PostgreSQL reconciliation tests; TypeScript, focused ESLint, and git diff --check passed.",
+            "Exact-source hosted workflow 47104526839 passed all gates, including disposable PostgreSQL/native USDC fork, regression, canonical coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded exact-source coverage/coverage-summary.json; file SHA-256 208b12042a29dffbcbcedcd0843e95a36c9b31b709d543090a01b2adf9b5d454."
+          ],
+          "limitation": "Whole-repository coverage remains below 100%; TEST-01 interval-wide meaningful test-gap review remains incomplete."
         }
       ],
       "deliveredCommit": null,
@@ -3770,6 +3796,32 @@
             "Downloaded artifact 15684642762 and verified archive SHA-256."
           ],
           "limitation": "Frozen 100% coverage threshold and interval-wide meaningful behavior-gap review remain incomplete."
+        },
+        {
+          "sourceCommit": "146ff4919cf6cdf0af3c03a9bcfa2de91da81be2",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47104526839",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "208b12042a29dffbcbcedcd0843e95a36c9b31b709d543090a01b2adf9b5d454",
+          "result": "Exact-source hosted API quality CI passed all gates on the API release branch. Canonical repository coverage is 99.27% statements, 98.12% branches, 99.33% functions, and 99.46% lines; the frozen 100% threshold remains unmet.",
+          "coveragePercent": {
+            "statements": 99.27,
+            "branches": 98.12,
+            "functions": 99.33,
+            "lines": 99.46
+          },
+          "coverageCounts": {
+            "statements": "7282/7335",
+            "branches": "6231/6350",
+            "functions": "1632/1643",
+            "lines": "6819/6856"
+          },
+          "checks": [
+            "Added PostgreSQL reconciliation regressions for verified settlement amount/hash conflicts and matching hashes, plus stale and repeated-completion status observations.",
+            "Canonical local coverage completed successfully, including 34 PostgreSQL reconciliation tests; TypeScript, focused ESLint, and git diff --check passed.",
+            "Exact-source hosted workflow 47104526839 passed all gates, including disposable PostgreSQL/native USDC fork, regression, canonical coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded exact-source coverage/coverage-summary.json; file SHA-256 208b12042a29dffbcbcedcd0843e95a36c9b31b709d543090a01b2adf9b5d454."
+          ],
+          "limitation": "Whole-repository coverage remains below 100%; TEST-01 interval-wide meaningful test-gap review remains incomplete."
         }
       ],
       "deliveredCommit": null,
