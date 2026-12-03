@@ -4232,6 +4232,18 @@
             "git diff --check: passed."
           ],
           "limitation": "TEST-01 repository-wide coverage and interval-wide behavior-gap review remain incomplete."
+        },
+        {
+          "sourceCommit": "1e3cf11335f51a7b2981dc5d0d99568ab78e160f",
+          "url": "https://github.com/chefbc2k/api-layer/commit/1e3cf11335f51a7b2981dc5d0d99568ab78e160f",
+          "result": "Added unit regressions for the funding reconciliation worker idle queue, payment quote amount path, stale provider status handling, provider outage retries and connection release, and outer transaction rollback. These are focused behavior tests; canonical impact awaits exact-source hosted coverage.",
+          "checks": [
+            "pnpm exec vitest run packages/api/src/funding/reconciliation.test.ts --coverage.enabled --coverage.provider=istanbul --coverage.include=packages/api/src/funding/reconciliation.ts --coverage.reporter=text --coverage.reporter=json-summary --maxWorkers 1: 21 passed.",
+            "pnpm exec tsc -p tsconfig.json --noEmit: passed.",
+            "pnpm exec eslint packages/api/src/funding/reconciliation.test.ts: passed.",
+            "git diff --check: passed."
+          ],
+          "limitation": "No canonical whole-repository coverage percentage is claimed from this focused run; TEST-01 remains open pending full CI and interval-wide gap review."
         }
       ],
       "deliveredCommit": null,
