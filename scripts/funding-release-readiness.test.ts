@@ -1,9 +1,13 @@
 import {mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
+import {spawnSync} from "node:child_process";
 import os from "node:os";
 import path from "node:path";
+import {pathToFileURL} from "node:url";
 import {describe,it,expect,vi} from "vitest";
 import type {Pool} from "pg";
+import type {ReleaseDatabaseReport} from "../packages/api/src/funding/release-readiness.js";
 import {createFundingReleasePool,fundingReleaseMain,inspectFundingReleaseDatabase,runFundingReleaseReadiness,fundingMigrationChecksums} from "./funding-release-readiness.js";
+import {rootDir} from "./utils.js";
 const fundingTables=["funding_quotes","funding_attempts","funding_webhook_inbox","funding_subscription_health","funding_settlements","funding_purchase_requests"] as const;
 type MockTable={exists?:boolean;rls?:boolean;browserGrants?:string[];serviceSelect?:boolean;uniqueColumns?:string[][]};
 function mockReleaseDb(options:{readOnly?:boolean;history?:boolean;migrations?:Record<string,string>;tables?:Partial<Record<typeof fundingTables[number],MockTable>>}={}) {
@@ -43,6 +47,11 @@ describe("funding database rollout inspection",()=>{
   const result=await runFundingReleaseReadiness({CDP_API_KEY_ID:"private-id",CDP_API_KEY_SECRET:"private-secret",API_LAYER_FUNDING_WEBHOOK_SECRET:"private-hook",API_LAYER_FUNDING_ENABLED:"true",API_LAYER_FUNDING_CHECKOUT_ENABLED:"true"});
   expect(result).toMatchObject({database:{status:"unconfigured"},configured:{cdpServerCredentials:true,webhookSecret:true},productionReleaseAccepted:false,productionWrites:0});expect(JSON.stringify(result)).not.toMatch(/private-id|private-secret|private-hook/);
  });
+ it("defaults to the current process environment when readiness is called without arguments",async()=>{
+  await expect(runFundingReleaseReadiness()).resolves.toMatchObject({
+   database:{status:"unconfigured"},productionReleaseAccepted:false,productionWrites:0,
+  });
+ });
  it("fails closed when the configured release database is unreachable without exposing its connection string",async()=>{
   const result=await runFundingReleaseReadiness({
    API_LAYER_FUNDING_RELEASE_DB_URL:"postgres://private-user:private-password@127.0.0.1:1/private-db?connect_timeout=1",
@@ -55,6 +64,46 @@ describe("funding database rollout inspection",()=>{
    productionReleaseAccepted:false,productionWrites:0,
   });
   expect(JSON.stringify(result)).not.toMatch(/private-user|private-password|private-db|private-id/);
+ });
+ it("keeps a verified database report separate from provider and production release acceptance",async()=>{
+  const verified:ReleaseDatabaseReport={status:"verified",readOnly:true,missingMigrations:[],checksumMismatches:[],missingTables:[],unsafeBrowserGrants:[],missingServiceGrants:[],rlsDisabled:[],missingUniqueIdentities:[]};
+  const pool={end:vi.fn().mockResolvedValue(undefined)};
+  const createPool=vi.fn().mockReturnValue(pool);
+  const inspectDatabase=vi.fn().mockResolvedValue(verified);
+  const migrationChecksums=vi.fn().mockResolvedValue({"0012_funding.sql":"checksum"});
+  const result=await runFundingReleaseReadiness({API_LAYER_FUNDING_RELEASE_DB_URL:"postgresql://release-db"},{
+   createPool:createPool as unknown as typeof createFundingReleasePool,
+   inspectDatabase:inspectDatabase as unknown as typeof inspectFundingReleaseDatabase,
+   migrationChecksums,
+  });
+  expect(result).toMatchObject({database:verified,productionReleaseAccepted:false,productionWrites:0});
+  expect(createPool).toHaveBeenCalledWith("postgresql://release-db");
+  expect(inspectDatabase).toHaveBeenCalledWith(pool,{"0012_funding.sql":"checksum"});
+  expect(migrationChecksums).toHaveBeenCalledOnce();
+  expect(pool.end).toHaveBeenCalledOnce();
+ });
+ it("writes a verified database report without accepting production release",async()=>{
+  const directory=await mkdtemp(path.join(os.tmpdir(),"funding-release-readiness-verified-"));
+  const output=path.join(directory,"output/coinbase-usdc/funding-release-readiness.json"),previousCwd=process.cwd(),previousExitCode=process.exitCode;
+  const verified:ReleaseDatabaseReport={status:"verified",readOnly:true,missingMigrations:[],checksumMismatches:[],missingTables:[],unsafeBrowserGrants:[],missingServiceGrants:[],rlsDisabled:[],missingUniqueIdentities:[]};
+  const pool={end:vi.fn().mockResolvedValue(undefined)};
+  try{
+   process.chdir(directory);
+   process.exitCode=undefined;
+   await fundingReleaseMain({API_LAYER_FUNDING_RELEASE_DB_URL:"postgresql://release-db"},null,{
+    createPool:vi.fn().mockReturnValue(pool) as unknown as typeof createFundingReleasePool,
+    inspectDatabase:vi.fn().mockResolvedValue(verified) as unknown as typeof inspectFundingReleaseDatabase,
+    migrationChecksums:vi.fn().mockResolvedValue({"0012_funding.sql":"checksum"}),
+   });
+   const report=JSON.parse(await readFile(output,"utf8"));
+   expect(report).toMatchObject({database:verified,productionReleaseAccepted:false,productionWrites:0});
+   expect(process.exitCode).toBeUndefined();
+   expect(pool.end).toHaveBeenCalledOnce();
+  }finally{
+   process.chdir(previousCwd);
+   process.exitCode=previousExitCode;
+   await rm(directory,{recursive:true,force:true});
+  }
  });
  it("uses the actual checked-in migration bytes and fixed migration names",async()=>{const hashes=await fundingMigrationChecksums();expect(Object.keys(hashes)).toContain("0012_funding_purchase_requests.sql");expect(Object.values(hashes).every(value=>/^[a-f0-9]{64}$/.test(value))).toBe(true);});
  it("loads an env file, lets process settings override it and writes a non-accepting report",async()=>{
@@ -93,6 +142,72 @@ describe("funding database rollout inspection",()=>{
    expect(process.exitCode).toBe(2);
   }finally{
    process.exitCode=previousExitCode;
+   await rm(directory,{recursive:true,force:true});
+  }
+ });
+ it("uses the process defaults when no CLI arguments are passed to the exported main",async()=>{
+  const directory=await mkdtemp(path.join(os.tmpdir(),"funding-release-readiness-defaults-"));
+  const output=path.join(directory,"report.json"),previousArg=process.argv[2],previousExitCode=process.exitCode;
+  const previousEnvFile=process.env.API_LAYER_FUNDING_RELEASE_ENV_FILE;
+  try{
+   delete process.env.API_LAYER_FUNDING_RELEASE_ENV_FILE;
+   process.argv[2]=output;
+   process.exitCode=undefined;
+   await fundingReleaseMain();
+   const report=JSON.parse(await readFile(output,"utf8"));
+   expect(report).toMatchObject({database:{status:"unconfigured"},productionReleaseAccepted:false,productionWrites:0});
+   expect(process.exitCode).toBe(2);
+  }finally{
+   if(previousArg===undefined)delete process.argv[2];else process.argv[2]=previousArg;
+   if(previousEnvFile===undefined)delete process.env.API_LAYER_FUNDING_RELEASE_ENV_FILE;else process.env.API_LAYER_FUNDING_RELEASE_ENV_FILE=previousEnvFile;
+   process.exitCode=previousExitCode;
+   await rm(directory,{recursive:true,force:true});
+  }
+ });
+ it("runs the CLI entrypoint and fails with sanitized output when its env file is unavailable",async()=>{
+  const directory=await mkdtemp(path.join(os.tmpdir(),"funding-release-readiness-cli-"));
+  const output=path.join(directory,"report.json");
+  try{
+   const result=spawnSync(process.execPath,[
+    path.join(rootDir,"node_modules/tsx/dist/cli.mjs"),
+    path.join(rootDir,"scripts/funding-release-readiness.ts"),
+    output,
+   ],{
+    cwd:rootDir,
+    encoding:"utf8",
+    env:{...process.env,API_LAYER_FUNDING_RELEASE_ENV_FILE:path.join(directory,"private-secret.env")},
+   });
+   expect(result.status).toBe(1);
+   expect(result.stderr).toContain("Funding release inspection failed; inspect private configuration");
+   expect(result.stderr).not.toContain(directory);
+   expect(result.stdout).toBe("");
+   await expect(readFile(output,"utf8")).rejects.toThrow();
+  }finally{
+   await rm(directory,{recursive:true,force:true});
+  }
+ });
+ it("executes the instrumented CLI guard and sanitizes asynchronous entrypoint failures",async()=>{
+  const directory=await mkdtemp(path.join(os.tmpdir(),"funding-release-readiness-entrypoint-"));
+  const scriptPath=path.join(rootDir,"scripts/funding-release-readiness.ts");
+  const previousArg=process.argv[1],previousOutputArg=process.argv[2],previousExitCode=process.exitCode;
+  const previousEnvFile=process.env.API_LAYER_FUNDING_RELEASE_ENV_FILE;
+  const stderr=vi.spyOn(process.stderr,"write").mockImplementation((()=>true) as typeof process.stderr.write);
+  try{
+   process.argv[1]=scriptPath;
+   process.argv[2]=path.join(directory,"report.json");
+   process.env.API_LAYER_FUNDING_RELEASE_ENV_FILE=path.join(directory,"private-secret.env");
+   process.exitCode=undefined;
+   await vi.resetModules();
+   await import("./funding-release-readiness.js");
+   await vi.waitFor(()=>expect(process.exitCode).toBe(1));
+   expect(stderr).toHaveBeenCalledWith("Funding release inspection failed; inspect private configuration\n");
+   expect(stderr.mock.calls.flat().join(" ")).not.toContain(directory);
+  }finally{
+   if(previousArg===undefined)delete process.argv[1];else process.argv[1]=previousArg;
+   if(previousOutputArg===undefined)delete process.argv[2];else process.argv[2]=previousOutputArg;
+   if(previousEnvFile===undefined)delete process.env.API_LAYER_FUNDING_RELEASE_ENV_FILE;else process.env.API_LAYER_FUNDING_RELEASE_ENV_FILE=previousEnvFile;
+   process.exitCode=previousExitCode;
+   stderr.mockRestore();
    await rm(directory,{recursive:true,force:true});
   }
  });
