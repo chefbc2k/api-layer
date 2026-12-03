@@ -2431,11 +2431,11 @@
           "limitation": "TEST-01 remains open because repository coverage is below the frozen 100% requirement, interval-wide meaningful behavior-gap review is incomplete, and dependent API release items remain open."
       },
       {
-        "sourceCommit": "3687b99ae669db592f0da34db332ab9b42ef57ff",
-        "ciRun": null,
+        "sourceCommit": "3522114d9fd29da459a38fd68427e50c6169cb5d",
+        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47227575107",
         "artifact": "coverage/coverage-summary.json",
-        "artifactSha256": null,
-        "result": "Added injectable funding-readiness dependencies and regressions for the default environment, verified-database non-acceptance, main output behavior, entrypoint guard, and sanitized CLI failure. Focused funding-release-readiness.ts coverage is 100% statements, branches, functions, and lines. The final local canonical repository coverage run passed, reporting 99.80% statements, 99.33% branches, 99.87% functions, and 99.86% lines; 17 files remain below 100%.",
+        "artifactSha256": "11a4ef10c2446343d0cd37109ff17f3b829b7e6ab393982abb37fba59331cf8c",
+        "result": "Added injectable funding-readiness dependencies and regressions for the default environment, verified-database non-acceptance, main output behavior, entrypoint guard, and sanitized CLI failure. Focused funding-release-readiness.ts coverage is 100% statements, branches, functions, and lines. Exact-source hosted API quality CI passed, including all configured assurance stages. Canonical hosted repository coverage is 99.80% statements, 99.33% branches, 99.87% functions, and 99.86% lines; 17 files remain below 100%.",
         "coveragePercent": {
           "statements": 99.8,
           "branches": 99.33,
@@ -2450,8 +2450,9 @@
         },
         "checks": [
           "Focused scripts/funding-release-readiness.test.ts Istanbul run: 16 passed; funding-release-readiness.ts reached 100% statements, branches, functions, and lines.",
-          "Canonical local pnpm run test:coverage passed on source commit 3687b99; TypeScript, focused ESLint, and git diff --check passed.",
-          "Hosted exact-source CI and its canonical artifact checksum are pending."
+          "Canonical local pnpm run test:coverage passed on pre-ledger source commit 3687b99; TypeScript, focused ESLint, and git diff --check passed.",
+          "Hosted API quality workflow 47227575107 passed on exact source commit 3522114d9fd29da459a38fd68427e50c6169cb5d, including dependency audit, generated-source bootstrap, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+          "Downloaded hosted canonical coverage artifact SHA-256 verified: 11a4ef10c2446343d0cd37109ff17f3b829b7e6ab393982abb37fba59331cf8c; artifact reports the listed repository metrics and 100% across all four file metrics for scripts/funding-release-readiness.ts."
         ],
         "limitation": "TEST-01 remains open because full-repository coverage is below 100%, 17 files retain uncovered counters, and the interval-wide meaningful behavior-gap review is incomplete. API-08 remains open pending all dependent API release acceptance and deployed privacy/runtime evidence."
         }
