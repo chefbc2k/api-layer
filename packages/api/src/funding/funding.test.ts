@@ -1,4 +1,5 @@
 import express from "express";
+import { AbiCoder } from "ethers";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createPrivateKey, createPublicKey, generateKeyPairSync, verify } from "node:crypto";
 import { BASE_USDC, BASE_SEPOLIA_USDC, decimalUnits, readFundingConfig, type FundingConfig } from "./config.js";
@@ -90,13 +91,17 @@ describe("funding HTTP boundary", () => {
   const servers: Array<ReturnType<express.Express["listen"]>> = [];
   afterEach(async () => { for (const server of servers.splice(0)) await new Promise<void>(resolve => server.close(() => resolve())); });
 
-  async function setup(settings: { live?: boolean; disabled?: boolean; chain?: number; token?: string; fundingId?: boolean; binding?: string; apiKeys?: Record<string, unknown> } = {}) {
+  async function setup(settings: { live?: boolean; disabled?: boolean; chain?: number; token?: string; configuredChain?: number; fundingId?: boolean; binding?: string; apiKeys?: Record<string, unknown>; defaultInspector?: boolean } = {}) {
     const provider = { options: vi.fn().mockResolvedValue(structuredClone(options)), quote: vi.fn().mockResolvedValue(structuredClone(quote)) };
     const store = { insertQuote: vi.fn().mockResolvedValue({ id: "quote-id", expiresAt: "2026-10-20T16:01:00.000Z" }) };
     const inspectChain = vi.fn().mockResolvedValue({ chainId: settings.chain ?? 84532, token: settings.token ?? BASE_SEPOLIA_USDC });
-    const context = { apiKeys: loadApiKeys({ API_LAYER_KEYS_JSON: JSON.stringify(settings.apiKeys ?? { customer: { label: "customer", walletAddress: settings.binding ?? wallet, ...(settings.fundingId === false ? {} : { fundingUserId: "user_a" }) } }) }), rateLimiter: new RateLimiter(), config: { chainId: 84532 } } as unknown as ApiExecutionContext;
+    const providerRouter = { withProvider: vi.fn(async (_mode: string, _label: string, work: (rpc: { getNetwork: () => Promise<{ chainId: bigint }>; call: () => Promise<string> }) => Promise<unknown>) => work({
+      getNetwork: async () => ({ chainId: BigInt(settings.chain ?? 84532) }),
+      call: async () => AbiCoder.defaultAbiCoder().encode(["address"], [settings.token ?? BASE_SEPOLIA_USDC]),
+    })) };
+    const context = { apiKeys: loadApiKeys({ API_LAYER_KEYS_JSON: JSON.stringify(settings.apiKeys ?? { customer: { label: "customer", walletAddress: settings.binding ?? wallet, ...(settings.fundingId === false ? {} : { fundingUserId: "user_a" }) } }) }), rateLimiter: new RateLimiter(), providerRouter, config: { chainId: settings.configuredChain ?? 84532, diamondAddress: "0x0000000000000000000000000000000000000001" } } as unknown as ApiExecutionContext;
     const app = express(); app.use(express.json());
-    app.use(createFundingRouter(context, { config: settings.disabled ? null : { ...config, mode: settings.live ? "live" : "sandbox" }, provider, store, inspectChain }));
+    app.use(createFundingRouter(context, { config: settings.disabled ? null : { ...config, mode: settings.live ? "live" : "sandbox" }, provider, store, ...(settings.defaultInspector ? {} : { inspectChain }) }));
     const server = app.listen(0); servers.push(server);
     await new Promise<void>(resolve => server.once("listening", resolve));
     const port = (server.address() as import("node:net").AddressInfo).port;
@@ -226,6 +231,22 @@ describe("funding HTTP boundary", () => {
     expect((await call(undefined, {}, "options?country=CA")).status).toBe(422);
     provider.options.mockResolvedValueOnce({ ...options, payment_currencies: [{ id: "USD", limits: [] }] });
     expect((await call(input)).status).toBe(422);
+    expect(provider.quote).not.toHaveBeenCalled();
+  });
+  it("reads the configured chain and USDC token through the default provider path", async () => {
+    const { call, context } = await setup({ defaultInspector: true });
+    expect((await call(undefined, {}, "options?country=US&subdivision=IL")).status).toBe(200);
+    expect(context.providerRouter.withProvider).toHaveBeenCalledWith("read", "funding.destination", expect.any(Function));
+  });
+  it("serves quote requests on the configured live Base mainnet destination", async () => {
+    const { call, provider, store } = await setup({ live: true, chain: 8453, token: BASE_USDC, configuredChain: 8453 });
+    expect(await call(input)).toMatchObject({ status: 201, body: { sandbox: false, payable: false } });
+    expect(provider.quote).toHaveBeenCalledOnce();
+    expect(store.insertQuote).toHaveBeenCalledWith(expect.objectContaining({ chainId: 8453, token: BASE_USDC, sandbox: false }));
+  });
+  it.each([{ purchaseAmount: "0" }, { purchaseAmount: undefined, paymentAmount: "0" }])("rejects zero funding amounts before provider quote", async patch => {
+    const { call, provider } = await setup();
+    expect((await call({ ...input, ...patch })).status).toBe(400);
     expect(provider.quote).not.toHaveBeenCalled();
   });
   it("rejects a provider quote whose fiat total exceeds the published payment range", async () => {
