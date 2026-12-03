@@ -2028,6 +2028,33 @@
             "Downloaded exact-source coverage/coverage-summary.json; file SHA-256 208b12042a29dffbcbcedcd0843e95a36c9b31b709d543090a01b2adf9b5d454."
           ],
           "limitation": "Whole-repository coverage remains below 100%; TEST-01 interval-wide meaningful test-gap review remains incomplete."
+        },
+        {
+          "sourceCommit": "76ace3d1ec47e02c6e8af2318c6ef68fdcc10436",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47126709015",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "db987bdd2aa17135d052752e6a0453289baa74bc1191a7375561b398b572b05e",
+          "result": "Exact-source hosted API quality CI passed every configured gate, including canonical coverage. Whole-repository coverage rose to 99.33% statements, 98.50% branches, 99.39% functions, and 99.47% lines; the frozen 100% target remains unmet.",
+          "coveragePercent": {
+            "statements": 99.33,
+            "branches": 98.5,
+            "functions": 99.39,
+            "lines": 99.47
+          },
+          "coverageCounts": {
+            "statements": "7286/7335",
+            "branches": "6255/6350",
+            "functions": "1633/1643",
+            "lines": "6820/6856"
+          },
+          "checks": [
+            "Added 14 Coinbase provider-adapter tests for quote/order/session/options/subscription/pagination behavior, sandbox URL handling, identifier validation, and sanitized failure responses. Focused provider.ts coverage reached 100% statements, branches, functions, and lines.",
+            "Expanded gap-builder tests for all blocker classes, fixture categories, verification commands, output rendering, and CLI defaults. Focused suite: 19 passed.",
+            "Focused typecheck, ESLint, and git diff --check passed.",
+            "Exact-source hosted API quality workflow 47126709015 passed including dependency audit, build, disposable PostgreSQL/native USDC fork, regression, canonical coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded exact-source coverage/coverage-summary.json; SHA-256 db987bdd2aa17135d052752e6a0453289baa74bc1191a7375561b398b572b05e."
+          ],
+          "limitation": "Whole-repository coverage remains below the frozen 100% target; interval-wide meaningful test-gap review remains incomplete."
         }
       ],
       "deliveredCommit": null,
@@ -3822,6 +3849,33 @@
             "Downloaded exact-source coverage/coverage-summary.json; file SHA-256 208b12042a29dffbcbcedcd0843e95a36c9b31b709d543090a01b2adf9b5d454."
           ],
           "limitation": "Whole-repository coverage remains below 100%; TEST-01 interval-wide meaningful test-gap review remains incomplete."
+        },
+        {
+          "sourceCommit": "76ace3d1ec47e02c6e8af2318c6ef68fdcc10436",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47126709015",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "db987bdd2aa17135d052752e6a0453289baa74bc1191a7375561b398b572b05e",
+          "result": "Exact-source hosted API quality CI passed every configured gate, including canonical coverage. Whole-repository coverage rose to 99.33% statements, 98.50% branches, 99.39% functions, and 99.47% lines; the frozen 100% target remains unmet.",
+          "coveragePercent": {
+            "statements": 99.33,
+            "branches": 98.5,
+            "functions": 99.39,
+            "lines": 99.47
+          },
+          "coverageCounts": {
+            "statements": "7286/7335",
+            "branches": "6255/6350",
+            "functions": "1633/1643",
+            "lines": "6820/6856"
+          },
+          "checks": [
+            "Added 14 Coinbase provider-adapter tests for quote/order/session/options/subscription/pagination behavior, sandbox URL handling, identifier validation, and sanitized failure responses. Focused provider.ts coverage reached 100% statements, branches, functions, and lines.",
+            "Expanded gap-builder tests for all blocker classes, fixture categories, verification commands, output rendering, and CLI defaults. Focused suite: 19 passed.",
+            "Focused typecheck, ESLint, and git diff --check passed.",
+            "Exact-source hosted API quality workflow 47126709015 passed including dependency audit, build, disposable PostgreSQL/native USDC fork, regression, canonical coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded exact-source coverage/coverage-summary.json; SHA-256 db987bdd2aa17135d052752e6a0453289baa74bc1191a7375561b398b572b05e."
+          ],
+          "limitation": "Whole-repository coverage remains below the frozen 100% target; interval-wide meaningful test-gap review remains incomplete."
         }
       ],
       "deliveredCommit": null,
