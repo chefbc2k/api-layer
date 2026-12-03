@@ -1,10 +1,22 @@
 import {describe,it,expect,vi} from "vitest";
 import {CoinbaseFundingProvider} from "./provider.js";
 import {FundingReconciler,validateHealthSettings} from "./reconciliation.js";
+import type {FundingAttempt} from "./store.js";
 const id="11111111-1111-4111-8111-111111111111";
 const webhookUrl="https://api.example/v1/webhooks/coinbase/onramp";
 const eventTypes=["onramp.transaction.created","onramp.transaction.updated","onramp.transaction.success","onramp.transaction.failed"];
 const config={mode:"sandbox" as const,apiKeyId:"fixture",apiKeySecret:"fixture",origins:["https://app.example"],databaseUrl:"postgresql://unused"};
+const transaction={transaction_id:"33333333-3333-4333-8333-333333333333",partner_user_ref:"provider-ref",wallet_address:"0x00000000000000000000000000000000000000aa",purchase_currency:"USDC",purchase_network:"base",purchase_amount:{currency:"USDC",value:"10.000000"},payment_total:{currency:"USD",value:"10.00"},created_at:new Date().toISOString(),status:"ONRAMP_TRANSACTION_STATUS_SUCCESS" as const,completed_at:new Date().toISOString(),tx_hash:`0x${"1".repeat(64)}`};
+function attempt(patch:Record<string,unknown>={}):FundingAttempt & Record<string,unknown> {
+  return {id, user_id:"owner",kind:"headless",fingerprint:"a".repeat(64),wallet_address:"0x00000000000000000000000000000000000000aa",chain_id:"84532",sandbox:true,state:"uncertain",provider_order_id:null,provider_transaction_id:null,provider_user_ref:"provider-ref",provider_status:null,provider_updated_at:null,provider_tx_hash:null,expected_usdc_units:null,settlement_status:"unverified",reconcile_next_at:new Date(),reconcile_attempts:0,reconcile_error:null,reconcile_page_key:null,reconcile_candidates:[],reconcile_seen_keys:[],quote_id:id,quote_amount_kind:"purchase",quote_request_amount:"10.000000",created_at:new Date(Date.now()-60_000),checkout_ciphertext:null,checkout_expires_at:null,...patch} as FundingAttempt & Record<string,unknown>;
+}
+function workerHarness(row:Record<string,unknown>|null,provider:Record<string,ReturnType<typeof vi.fn>>={}) {
+  const queries:Array<{sql:string,values?:unknown[]}>=[];
+  const client={query:vi.fn(async(sql:string,values?:unknown[])=>{queries.push({sql,values});if(sql.startsWith("SELECT a.*"))return {rows:row?[row]:[]};return {rows:[],rowCount:1};}),release:vi.fn()};
+  const pool={connect:vi.fn().mockResolvedValue(client)};
+  const source={transactions:vi.fn().mockResolvedValue({transactions:[transaction]}),getOrder:vi.fn(),subscription:vi.fn(),...provider};
+  return {worker:new FundingReconciler(pool as never,source as never),client,pool,source,queries};
+}
 describe("reconciliation provider boundary",()=>{
   it("binds JWT method/host/path and paginates without accepting arbitrary hosts",async()=>{
     const fetcher=vi.fn<typeof fetch>().mockResolvedValue(new Response(JSON.stringify({transactions:[],next_page_key:"next/=?secret"})));
@@ -36,6 +48,38 @@ describe("reconciliation provider boundary",()=>{
 
     expect(subscription).not.toHaveBeenCalled();
     expect(query).toHaveBeenCalledWith(expect.stringContaining("INSERT INTO funding_subscription_health"),["unconfigured","unconfigured"]);
+  });
+  it("claims no attempt when the reconciliation queue is empty",async()=>{
+    const h=workerHarness(null);
+    await expect(h.worker.runOne()).resolves.toBe("idle");
+    expect(h.client.query).toHaveBeenCalledWith("COMMIT");expect(h.client.release).toHaveBeenCalledOnce();
+  });
+  it("maps provider transaction states and ignores malformed optional hashes",async()=>{
+    const h=workerHarness(attempt(),{transactions:vi.fn().mockResolvedValue({transactions:[{...transaction,status:"ONRAMP_TRANSACTION_STATUS_CREATED",tx_hash:"bad-hash"}]})});
+    await expect(h.worker.runOne()).resolves.toBe("updated");
+    expect(h.queries.some(q=>q.values?.includes("ONRAMP_ORDER_STATUS_PENDING_PAYMENT"))).toBe(true);
+    expect(h.queries.some(q=>q.values?.includes(null))).toBe(true);
+  });
+  it("uses the payment quote amount when validating a headless transaction",async()=>{
+    const row=attempt({quote_amount_kind:"payment",quote_request_amount:"10.00"});
+    const h=workerHarness(row);
+    await expect(h.worker.runOne()).resolves.toBe("updated");
+  });
+  it("does not overwrite an earlier completed status with a failed provider update",async()=>{
+    const row=attempt({provider_status:"ONRAMP_ORDER_STATUS_COMPLETED",provider_updated_at:new Date(),settlement_status:"unverified"});
+    const h=workerHarness(row,{transactions:vi.fn().mockResolvedValue({transactions:[{...transaction,status:"ONRAMP_TRANSACTION_STATUS_FAILED"}]})});
+    await expect(h.worker.runOne()).resolves.toBe("updated");
+    expect(h.queries.some(q=>q.sql.includes("SET provider_status=$2"))).toBe(false);
+  });
+  it("retries provider outages and releases the claimed connection",async()=>{
+    const h=workerHarness(attempt(),{transactions:vi.fn().mockRejectedValue(new Error("private provider detail"))});
+    await expect(h.worker.runOne()).resolves.toBe("retry");
+    expect(h.queries.some(q=>q.values?.includes("provider_unavailable"))).toBe(true);expect(h.client.release).toHaveBeenCalledOnce();
+  });
+  it("rolls back and rethrows an outer transaction failure",async()=>{
+    const h=workerHarness(null);h.client.query.mockImplementation(async(sql:string)=>{if(sql==="BEGIN")throw new Error("database unavailable");return {rows:[],rowCount:1};});
+    await expect(h.worker.runOne()).rejects.toThrow("database unavailable");
+    expect(h.client.query).toHaveBeenCalledWith("ROLLBACK");expect(h.client.release).toHaveBeenCalledOnce();
   });
   it.each([
     ["healthy",{subscriptionId:id,isEnabled:true,eventTypes,target:{url:webhookUrl,method:"POST"}}],
