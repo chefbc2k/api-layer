@@ -1,11 +1,12 @@
 import { Wallet } from "ethers";
+import { existsSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import { describe, expect, it, vi } from "vitest";
 
 import path from "node:path";
 
-import { assessPromotionReadiness, collectPromotionEvidence, executePromotion, isLoopbackRpcUrl, main, readJson, reportClassification, resolvePromotionEnvPath, runCommand, scenarioGate, writeOutput, type PromotionRunnerDependencies } from "./promote-base-sepolia-scenarios.js";
+import { assessPromotionReadiness, collectPromotionEvidence, createPromotionProvider, executePromotion, isLoopbackRpcUrl, main, readJson, reportClassification, resolvePromotionEnvPath, runCommand, runDefaultPromotionMain, runPromotionCli, scenarioGate, writeOutput, type PromotionRunnerDependencies } from "./promote-base-sepolia-scenarios.js";
 
 const founder = Wallet.createRandom();
 const seller = Wallet.createRandom();
@@ -172,7 +173,7 @@ describe("Base Sepolia promotion evidence", () => {
   });
 
   it("records object-valued actor labels even when they have no address", () => {
-    expect(collectPromotionEvidence([{ actors: { service: {}, invalid: { address: "not-an-address" } } }]).actors).toEqual(["service", "invalid"]);
+    expect(collectPromotionEvidence([{ actors: { service: {}, invalid: { address: "not-an-address" }, missing: null, empty: "" } }]).actors).toEqual(["service", "invalid", "missing", "empty"]);
   });
 });
 
@@ -293,6 +294,19 @@ describe("Base Sepolia promotion orchestration", () => {
     expect(provider.destroy).toHaveBeenCalledOnce();
   });
 
+  it("classifies non-Error provider failures without exposing thrown values",async()=>{
+    const provider={
+      getNetwork:async()=>{throw "private RPC detail";},
+      getCode:async()=>"0x1234",
+      destroy:vi.fn(async()=>undefined),
+    };
+    const {dependencies}=runnerDependencies({providerFactory:()=>provider});
+    const result=await executePromotion(dependencies);
+    expect(result.output.liveTarget.error).toBe("Unknown provider error");
+    expect(JSON.stringify(result.output)).not.toContain("private RPC detail");
+    expect(provider.destroy).toHaveBeenCalledOnce();
+  });
+
   it("performs read-only preflight and never runs setup or scenario commands", async () => {
     const runCommand = vi.fn(async () => 0);
     const writeOutput = vi.fn();
@@ -313,6 +327,19 @@ describe("Base Sepolia promotion orchestration", () => {
     expect(writeOutput).toHaveBeenCalledOnce();
     expect(log).toHaveBeenCalledOnce();
     expect(provider.destroy).toHaveBeenCalledOnce();
+  });
+
+  it("accepts the documented RPC and diamond aliases for a read-only preflight",async()=>{
+    const fileEnv=readyEnv();
+    fileEnv.CBDP_RPC_URL=fileEnv.RPC_URL;
+    fileEnv.API_LAYER_DIAMOND_ADDRESS=fileEnv.DIAMOND_ADDRESS;
+    delete fileEnv.RPC_URL;
+    delete fileEnv.DIAMOND_ADDRESS;
+    const {dependencies}=runnerDependencies({fileEnv,argv:["--preflight"]});
+    const result=await executePromotion(dependencies);
+    expect(result.output.target.rpcOrigin).toBe("https://base-sepolia.example.invalid");
+    expect(result.output.target.diamondAddress).toBe(fileEnv.API_LAYER_DIAMOND_ADDRESS);
+    expect(result.exitCode).toBeUndefined();
   });
 
   it.each([
@@ -379,6 +406,33 @@ describe("Base Sepolia promotion orchestration", () => {
     expect(result.output.evidence.blockNumbers).toEqual([123]);
   });
 
+  it("accepts only refreshed reports proving both opted-in scenarios",async()=>{
+    const txHash=`0x${"cd".repeat(32)}`;
+    const runCommand=vi.fn(async()=>0);
+    const readJson=((filePath:string)=>filePath.endsWith("base-sepolia-operator-fixtures.json")
+      ? readyFixture()
+      : {summary:"proven working",transactionHash:txHash,blockNumber:456}) as <T>(filePath:string)=>T;
+    const {dependencies}=runnerDependencies({runCommand,readJson});
+    const result=await executePromotion(dependencies);
+    expect(result.exitCode).toBeUndefined();
+    expect(result.output.finalClassification).toBe("proven working");
+    expect(result.output.scenarios.map(({status})=>status)).toEqual(["proven","proven"]);
+    expect(result.output.evidence.txHashes).toEqual([txHash]);
+    expect(result.output.evidence.blockNumbers).toEqual([456]);
+    expect(runCommand).toHaveBeenCalledTimes(3);
+  });
+
+  it("blocks setup when a successful setup command fails to refresh the fixture",async()=>{
+    const exists=(filePath:string)=>!filePath.endsWith("base-sepolia-operator-fixtures.json");
+    const runCommand=vi.fn(async()=>0);
+    const {dependencies}=runnerDependencies({exists,runCommand});
+    const result=await executePromotion(dependencies);
+    expect(result.exitCode).toBe(2);
+    expect(result.output.finalClassification).toBe("blocked by setup/state");
+    expect(result.output.readiness.blockers.join(" ")).toContain("did not refresh its fixture artifact");
+    expect(runCommand).toHaveBeenCalledOnce();
+  });
+
   it("classifies a nonzero scenario command as a deeper issue", async () => {
     const runCommand = vi.fn(async (_command: string, args: string[]) => args[0] === "run" && args[1] === "verify:marketplace:purchase:base-sepolia" ? 1 : 0);
     const { dependencies } = runnerDependencies({ runCommand });
@@ -408,6 +462,16 @@ describe("Base Sepolia promotion orchestration", () => {
     expect(result.output.scenarios.every(({ status }) => status === "blocked")).toBe(true);
     expect(result.output.scenarios.every(({ report }) => report === null)).toBe(true);
   });
+
+  it("does not accept a successful scenario command with no output artifact",async()=>{
+    const exists=(filePath:string)=>!filePath.endsWith("verify-marketplace-purchase-output.json");
+    const runCommand=vi.fn(async()=>0);
+    const {dependencies}=runnerDependencies({exists,runCommand});
+    const result=await executePromotion(dependencies);
+    expect(result.exitCode).toBe(2);
+    expect(result.output.scenarios[0]).toMatchObject({status:"blocked",report:null,finalClassification:"deeper issue remains"});
+    expect(runCommand).toHaveBeenCalledTimes(3);
+  });
 });
 
 describe("Base Sepolia promotion file and process helpers", () => {
@@ -423,6 +487,18 @@ describe("Base Sepolia promotion file and process helpers", () => {
       expect(JSON.parse(await readFile(outputPath, "utf8"))).toEqual({ status: "blocked" });
     } finally {
       await rm(directory, { recursive: true, force: true });
+    }
+  });
+
+  it("writes to and restores the default output path when no path is supplied",()=>{
+    const outputPath=path.resolve("verify-base-sepolia-promotion-output.json");
+    const previous=existsSync(outputPath)?readFileSync(outputPath):undefined;
+    try {
+      writeOutput({status:"blocked"} as never);
+      expect(JSON.parse(readFileSync(outputPath,"utf8"))).toEqual({status:"blocked"});
+    } finally {
+      if(previous)writeFileSync(outputPath,previous);
+      else if(existsSync(outputPath))unlinkSync(outputPath);
     }
   });
 
@@ -496,6 +572,79 @@ describe("Base Sepolia promotion file and process helpers", () => {
     } finally {
       process.exitCode = previousExitCode;
       await rm(directory, { recursive: true, force: true });
+    }
+  });
+
+  it("uses environment and process defaults safely when the promotion env file is absent",async()=>{
+    const envKey="API_LAYER_BASE_SEPOLIA_ENV_PATH";
+    const previousEnv=process.env[envKey];
+    const previousArgv=process.argv;
+    const previousExitCode=process.exitCode;
+    const missingPath=path.join(os.tmpdir(),`promotion-missing-${process.pid}.env`);
+    const write=vi.fn();
+    process.env[envKey]=missingPath;
+    process.argv=["node","promotion-runner.ts"];
+    process.exitCode=undefined;
+    try {
+      await main({dependencies:{
+        exists:()=>false,
+        stat:()=>({mtimeMs:1}),
+        readJson:(()=>({})) as <T>(filePath:string)=>T,
+        writeOutput:write,
+        runCommand:async()=>0,
+        log:()=>undefined,
+        logError:()=>undefined,
+      }});
+      expect(write).toHaveBeenCalledOnce();
+      expect(process.exitCode).toBe(2);
+    } finally {
+      if(previousEnv===undefined)delete process.env[envKey];else process.env[envKey]=previousEnv;
+      process.argv=previousArgv;
+      process.exitCode=previousExitCode;
+    }
+  });
+
+  it("dispatches the promotion CLI only for its entrypoint and handles run failures",async()=>{
+    const run=vi.fn().mockResolvedValue(undefined);
+    const logError=vi.fn();
+    const exit=vi.fn();
+    expect(await runPromotionCli(false,run,logError,exit)).toBe(false);
+    expect(await runPromotionCli(true,run,logError,exit)).toBe(true);
+    expect(run).toHaveBeenCalledOnce();
+    const failure=new Error("promotion runner failed");
+    expect(await runPromotionCli(true,vi.fn().mockRejectedValue(failure),logError,exit)).toBe(true);
+    expect(logError).toHaveBeenCalledWith(failure);
+    expect(exit).toHaveBeenCalledWith(1);
+  });
+
+  it("constructs the Base Sepolia provider without making a request",async()=>{
+    const provider=createPromotionProvider("http://127.0.0.1:1");
+    expect(provider).toHaveProperty("getNetwork");
+    expect(provider).toHaveProperty("getCode");
+    await provider.destroy();
+  });
+
+  it("runs the default CLI main safely when its configured env file is absent",async()=>{
+    const envKey="API_LAYER_BASE_SEPOLIA_ENV_PATH";
+    const previousEnv=process.env[envKey];
+    const previousExitCode=process.exitCode;
+    const outputPath=path.resolve("verify-base-sepolia-promotion-output.json");
+    const previousOutput=existsSync(outputPath)?readFileSync(outputPath):undefined;
+    const oldLog=vi.spyOn(console,"log").mockImplementation(()=>undefined);
+    const oldError=vi.spyOn(console,"error").mockImplementation(()=>undefined);
+    process.env[envKey]=path.join(os.tmpdir(),`promotion-default-${process.pid}.env`);
+    process.exitCode=undefined;
+    try {
+      await runDefaultPromotionMain();
+      expect(process.exitCode).toBe(2);
+      expect(JSON.parse(readFileSync(outputPath,"utf8")).readiness.status).toBe("blocked");
+    } finally {
+      if(previousEnv===undefined)delete process.env[envKey];else process.env[envKey]=previousEnv;
+      process.exitCode=previousExitCode;
+      oldLog.mockRestore();
+      oldError.mockRestore();
+      if(previousOutput)writeFileSync(outputPath,previousOutput);
+      else if(existsSync(outputPath))unlinkSync(outputPath);
     }
   });
 });

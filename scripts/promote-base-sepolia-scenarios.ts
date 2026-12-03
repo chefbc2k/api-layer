@@ -96,6 +96,10 @@ export type PromotionOutput = {
 
 type PromotionRunnerProvider = Pick<JsonRpcProvider, "getNetwork" | "getCode" | "destroy">;
 
+export function createPromotionProvider(rpcUrl: string): PromotionRunnerProvider {
+  return new JsonRpcProvider(rpcUrl, BASE_SEPOLIA_CHAIN_ID, { staticNetwork: true });
+}
+
 export type PromotionRunnerDependencies = {
   fileEnv: NodeJS.ProcessEnv;
   envFilePresent: boolean;
@@ -297,7 +301,7 @@ export function collectPromotionEvidence(values: unknown[]): PromotionEvidence {
       return;
     }
     for (const [key, entry] of Object.entries(value as Record<string, unknown>)) {
-      const entryPath = valuePath ? `${valuePath}.${key}` : key;
+      const entryPath = `${valuePath}.${key}`;
       if ((key === "txHash" || key === "transactionHash") && typeof entry === "string" && /^0x[0-9a-fA-F]{64}$/.test(entry)) {
         txHashes.push(entry);
       }
@@ -570,7 +574,7 @@ export type PromotionMainOptions = {
   dependencies?: Partial<Omit<PromotionRunnerDependencies, "fileEnv" | "envFilePresent" | "argv">>;
 };
 
-export async function main(options: PromotionMainOptions = {}): Promise<void> {
+export async function main(options: PromotionMainOptions): Promise<void> {
   const envPath = options.envPath ?? resolvePromotionEnvPath();
   const envFilePresent = existsSync(envPath);
   const fileEnv = envFilePresent ? parse(readFileSync(envPath, "utf8")) : {};
@@ -578,7 +582,7 @@ export async function main(options: PromotionMainOptions = {}): Promise<void> {
     fileEnv,
     envFilePresent,
     argv: options.argv ?? process.argv,
-    providerFactory: (rpcUrl) => new JsonRpcProvider(rpcUrl, BASE_SEPOLIA_CHAIN_ID, { staticNetwork: true }),
+    providerFactory: createPromotionProvider,
     exists: existsSync,
     stat: statSync,
     readJson,
@@ -593,11 +597,31 @@ export async function main(options: PromotionMainOptions = {}): Promise<void> {
   }
 }
 
-const isMainModule = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-
-if (isMainModule) {
-  main().catch((error) => {
-    console.error(error);
-    process.exit(1);
-  });
+export async function runPromotionCli(
+  isEntrypoint: boolean,
+  run: () => Promise<void>,
+  logError: (error: unknown) => void,
+  exit: (code: number) => void,
+): Promise<boolean> {
+  if (!isEntrypoint) {
+    return false;
+  }
+  try {
+    await run();
+  } catch (error) {
+    logError(error);
+    exit(1);
+  }
+  return true;
 }
+
+export function runDefaultPromotionMain(): Promise<void> {
+  return main({});
+}
+
+void runPromotionCli(
+  Boolean(process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)),
+  runDefaultPromotionMain,
+  console.error,
+  process.exit,
+);
