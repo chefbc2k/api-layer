@@ -2405,6 +2405,30 @@
             "Canonical coverage artifact SHA-256 d521ce55972a8551b1ff6eef641e494e320dcbc0479948d2cbbd71176f742432 downloaded and verified."
           ],
           "limitation": "API-08 remains open because repository coverage is below the frozen 100% requirement and deployed privacy/runtime and dependent API release items are unverified."
+        },
+        {
+          "sourceCommit": "13df48cc9b9b2873505af17a762e6a3bdb659028",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47222077535",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "d521ce55972a8551b1ff6eef641e494e320dcbc0479948d2cbbd71176f742432",
+          "result": "The exact ledger-head API quality workflow passed every configured gate on 13df48c. Its canonical coverage artifact matches the exact-source run at 99.76% statements, 99.27% branches, 99.81% functions, and 99.83% lines. The 100% repository coverage target, interval-wide gap review, and deployed privacy/release acceptance remain open.",
+          "coveragePercent": {
+            "statements": 99.76,
+            "branches": 99.27,
+            "functions": 99.81,
+            "lines": 99.83
+          },
+          "coverageCounts": {
+            "statements": "7323/7340",
+            "branches": "6299/6345",
+            "functions": "1641/1644",
+            "lines": "6850/6861"
+          },
+          "checks": [
+            "Ledger commit 13df48cc9b9b2873505af17a762e6a3bdb659028 passed hosted API quality workflow 47222077535, including dependency audit, generated-source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Exact-run canonical coverage artifact SHA-256 verified: d521ce55972a8551b1ff6eef641e494e320dcbc0479948d2cbbd71176f742432."
+          ],
+          "limitation": "TEST-01 remains open because repository coverage is below the frozen 100% requirement, interval-wide meaningful behavior-gap review is incomplete, and dependent API release items remain open."
         }
       ],
       "deliveredCommit": null,
@@ -4474,6 +4498,30 @@
             "Exact-run coverage artifact SHA-256 verified: d521ce55972a8551b1ff6eef641e494e320dcbc0479948d2cbbd71176f742432."
           ],
           "limitation": "TEST-01 remains open because repository coverage is below the frozen 100% requirement and the interval-wide meaningful behavior-gap review is incomplete."
+        },
+        {
+          "sourceCommit": "13df48cc9b9b2873505af17a762e6a3bdb659028",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47222077535",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "d521ce55972a8551b1ff6eef641e494e320dcbc0479948d2cbbd71176f742432",
+          "result": "The exact ledger-head API quality workflow passed every configured gate on 13df48c. Its canonical coverage artifact matches the exact-source run at 99.76% statements, 99.27% branches, 99.81% functions, and 99.83% lines. The 100% repository coverage target, interval-wide gap review, and deployed privacy/release acceptance remain open.",
+          "coveragePercent": {
+            "statements": 99.76,
+            "branches": 99.27,
+            "functions": 99.81,
+            "lines": 99.83
+          },
+          "coverageCounts": {
+            "statements": "7323/7340",
+            "branches": "6299/6345",
+            "functions": "1641/1644",
+            "lines": "6850/6861"
+          },
+          "checks": [
+            "Ledger commit 13df48cc9b9b2873505af17a762e6a3bdb659028 passed hosted API quality workflow 47222077535, including dependency audit, generated-source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Exact-run canonical coverage artifact SHA-256 verified: d521ce55972a8551b1ff6eef641e494e320dcbc0479948d2cbbd71176f742432."
+          ],
+          "limitation": "TEST-01 remains open because repository coverage is below the frozen 100% requirement, interval-wide meaningful behavior-gap review is incomplete, and dependent API release items remain open."
         }
       ],
       "deliveredCommit": null,
