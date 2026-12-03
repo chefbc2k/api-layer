@@ -464,6 +464,20 @@
             "No contract tests or transactions run; no source files in the contract checkout were modified"
           ],
           "limitation": "API-04 remains waiting_dependency on contract owner correction, deployed ABI/revision evidence, and a clean API local-fork rerun."
+        },
+        {
+          "contractRepo": "chefbc2k/CONTRACTS",
+          "contractCommit": "2b19d9d730e49fc482398d7439fcfa041757bf35",
+          "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "result": "Prepared a contract-side ProposalFacet expiry fix on current Main. The expiry comparison now uses the same block-number boundary as prState; the new regression passes before expiry, at the exact expiry block, and reverts on the following block. API-04 remains waiting_dependency pending contract-owner review/deployment and a fresh API fork rerun.",
+          "checks": [
+            "forge test --match-path test/foundry/governance/ProposalFacet.t.sol -vv: 56 passed, including the new expiry boundary regression.",
+            "forge test --match-path test/foundry/governance/dao/ProposalFacetTest.t.sol -vv: 21 passed.",
+            "forge fmt --check contracts/governance/dao/ProposalFacet.sol test/foundry/governance/ProposalFacet.t.sol: passed.",
+            "Hosted Foundry workflow 47066471447 failed at repository-wide lint before build/tests. Reproduced exit 1 on both the PR branch and a clean worktree at current Main; emitted findings are existing warnings and no new ProposalFacet finding.",
+            "Hosted Security workflow 47066471471: Slither analysis ran, but SARIF upload failed; Aderyn failed during setup."
+          ],
+          "limitation": "The PR is draft and not deployed. No live contract changes have been made; API safe-read 445/446 evidence is unchanged until the contract owner deploys and the API fork suite is rerun."
         }
       ],
       "deliveredCommit": null,
