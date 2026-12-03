@@ -8,7 +8,7 @@ import { buildGapBuilderPlan, main, renderGapBuilderPlanMarkdown } from "./gap-b
 
 const temporaryDirectories: string[] = [];
 
-function item(id: string, classification: "needs fixture" | "needs indexer proof" | "unsafe on live network", facetName = "PaymentFacet") {
+function item(id: string, classification: "ready" | "needs fixture" | "needs indexer proof" | "unsafe on live network" | "needs contract change" | "needs API guard", facetName = "PaymentFacet") {
   return {
     id,
     kind: id.includes(".Event") ? "event" as const : "function" as const,
@@ -103,6 +103,37 @@ describe("gap-builder plan", () => {
     ]);
   });
 
+  it("builds required work and verification for every blocker class and gap signal",()=>{
+    const data=report();
+    data.facets[0].functions.push(
+      {...item("PaymentFacet.guarded","needs API guard"),gaps:["verify-artifact missing","workflow gap","negative-path gap"]},
+      {...item("PaymentFacet.contract","needs contract change"),gaps:[]},
+      {...item("PaymentFacet.read","needs fixture"),category:"read",gaps:[]},
+    );
+    const plan=buildGapBuilderPlan(data,{maxItems:20,minBatchItems:1,focus:"paymentfacet"});
+    const byId=new Map(plan.batches.flatMap(batch=>batch.items).map(entry=>[entry.id,entry]));
+    expect(byId.get("PaymentFacet.guarded")?.requiredWork).toEqual([
+      "Add or restore the reviewed HTTP/API guard for this ABI surface.",
+      "Add or refresh local-fork/Base Sepolia verification artifact evidence for the mounted route.",
+      "Route the proof through an executable workflow or route-level integration test.",
+      "Add explicit unauthorized, stale-state, or replay rejection coverage.",
+    ]);
+    expect(byId.get("PaymentFacet.read")?.requiredWork).toContain("Add a direct unit or workflow fixture that exercises the read with realistic state.");
+    expect(byId.get("PaymentFacet.contract")?.requiredWork).toEqual([]);
+    expect(plan.batches.flatMap(batch=>batch.verification)).toContain("pnpm run test:indexer:assurance");
+    expect(plan.batches.flatMap(batch=>batch.verification)).toContain("pnpm run test:actor-negative-paths");
+  });
+
+  it("uses read fixtures without requesting write actor checks and renders ABI-only singleton batches",()=>{
+    const data=report();
+    data.facets=[{facetName:"ReadFacet",functions:[{...item("ReadFacet.lookup","needs fixture"),category:"read",endpoint:null}],events:[]}];
+    const plan=buildGapBuilderPlan(data,{maxItems:1,minBatchItems:1});
+    expect(plan.batches[0].objective).toContain("1 gap item.");
+    expect(plan.batches[0].verification).not.toContain("pnpm run test:actor-negative-paths");
+    const markdown=renderGapBuilderPlanMarkdown(plan);
+    expect(markdown).toContain("`ABI-only`");
+  });
+
   it("uses the percentage target instead of the fixed item limit", () => {
     const plan = buildGapBuilderPlan(report(), { maxItems: 1, minBatchItems: 1, targetPercent: 100 });
 
@@ -150,6 +181,20 @@ describe("gap-builder plan", () => {
       totals: { selected: 4 },
     });
     expect(markdown).toContain("Selected this run: `4`");
+  });
+
+  it("uses CLI defaults when main receives the process arguments",async()=>{
+    const tempDir=await mkdtemp(path.join(os.tmpdir(),"gap-builder-plan-defaults-"));
+    temporaryDirectories.push(tempDir);
+    const originalArgv=process.argv;
+    process.argv=["node","scripts/gap-builder-plan.ts","--output-dir",tempDir,"--report"];
+    try {
+      await main();
+      const plan=JSON.parse(await readFile(path.join(tempDir,"gap-builder-plan.json"),"utf8"));
+      expect(plan.totals).toMatchObject({nonReady:0,selected:0});
+    } finally {
+      process.argv=originalArgv;
+    }
   });
 
   it("writes a percent-targeted plan from the CLI", async () => {
