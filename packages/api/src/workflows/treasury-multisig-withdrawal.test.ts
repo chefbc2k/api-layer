@@ -1,5 +1,6 @@
 import { Interface } from "ethers";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { HttpError } from "../shared/errors.js";
 
 const mocks = vi.hoisted(() => ({
   createMarketplacePrimitiveService: vi.fn(),
@@ -14,7 +15,7 @@ vi.mock("./wait-for-write.js", () => ({
   waitForWorkflowWriteReceipt: mocks.waitForWorkflowWriteReceipt,
 }));
 
-import { runTreasuryMultisigWithdrawalWorkflow } from "./treasury-multisig-withdrawal.js";
+import { runTreasuryMultisigWithdrawalWorkflow, treasuryMultisigWithdrawalSchema } from "./treasury-multisig-withdrawal.js";
 
 const paymentToken = "0x00000000000000000000000000000000000000cc";
 const custody = "0x0000000000000000000000000000000000000ddd";
@@ -101,6 +102,33 @@ function requestBody(overrides: Record<string, unknown> = {}) {
 describe("runTreasuryMultisigWithdrawalWorkflow", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  it("validates positive amounts and a minimum two-approval threshold", () => {
+    const valid = requestBody();
+    expect(treasuryMultisigWithdrawalSchema.safeParse(valid).success).toBe(true);
+    expect(treasuryMultisigWithdrawalSchema.safeParse({ ...valid, amount: "0" }).success).toBe(false);
+    expect(treasuryMultisigWithdrawalSchema.safeParse({ ...valid, requiredApprovals: "1" }).success).toBe(false);
+  });
+
+  it.each([
+    ["payments", (service: ReturnType<typeof createFixture>["service"]) => service.paymentPaused.mockResolvedValueOnce({ statusCode: 200, body: true })],
+    ["marketplace", (service: ReturnType<typeof createFixture>["service"]) => service.isPaused.mockResolvedValueOnce({ statusCode: 200, body: true })],
+  ])("blocks a withdrawal while %s payments are paused", async (_label, pause) => {
+    const { context, service } = createFixture(); pause(service);
+    await expect(runTreasuryMultisigWithdrawalWorkflow(context, auth, treasury, requestBody()))
+      .rejects.toMatchObject({ statusCode: 409, message: "treasury-multisig-withdrawal requires marketplace payments to be unpaused" });
+    expect(service.approveMultisigWithdrawal).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["payment token", (service: ReturnType<typeof createFixture>["service"]) => service.getUsdcToken.mockResolvedValueOnce({ statusCode: 200, body: null })],
+    ["treasury", (service: ReturnType<typeof createFixture>["service"]) => service.getTreasuryAddress.mockResolvedValueOnce({ statusCode: 200, body: null })],
+  ])("blocks a withdrawal without configured %s", async (_label, unset) => {
+    const { context, service } = createFixture(); unset(service);
+    await expect(runTreasuryMultisigWithdrawalWorkflow(context, auth, treasury, requestBody()))
+      .rejects.toMatchObject({ statusCode: 409, message: "treasury-multisig-withdrawal requires configured payment-token and treasury addresses" });
+    expect(service.approveMultisigWithdrawal).not.toHaveBeenCalled();
   });
 
   it("proves approval neutrality and exact treasury custody movement", async () => {
@@ -230,5 +258,51 @@ describe("runTreasuryMultisigWithdrawalWorkflow", () => {
       requestBody(),
     )).rejects.toMatchObject({ statusCode: 409 });
     expect(wrongExecutor.service.approveMultisigWithdrawal).not.toHaveBeenCalled();
+  });
+
+  it("rejects custody recipients, unknown approvers, and an unattainable approval count before writes", async () => {
+    const custodyRecipient = createFixture();
+    await expect(runTreasuryMultisigWithdrawalWorkflow(custodyRecipient.context, auth, treasury, requestBody({ recipient: custody })))
+      .rejects.toMatchObject({ statusCode: 400, message: "treasury-multisig-withdrawal recipient cannot be protocol custody" });
+    const unknownApprover = createFixture();
+    await expect(runTreasuryMultisigWithdrawalWorkflow(unknownApprover.context, auth, treasury, requestBody({
+      approvers: [{ apiKey: "missing" }, { apiKey: "approver-two-key" }],
+    }))).rejects.toMatchObject({ statusCode: 400, message: expect.stringContaining("unknown apiKey") });
+    const excessive = createFixture();
+    await expect(runTreasuryMultisigWithdrawalWorkflow(excessive.context, auth, treasury, requestBody({ requiredApprovals: "3" })))
+      .rejects.toMatchObject({ statusCode: 400, message: "treasury-multisig-withdrawal requires enough supplied approvers" });
+    expect(custodyRecipient.service.approveMultisigWithdrawal).not.toHaveBeenCalled();
+    expect(unknownApprover.service.approveMultisigWithdrawal).not.toHaveBeenCalled();
+    expect(excessive.service.approveMultisigWithdrawal).not.toHaveBeenCalled();
+  });
+
+  it("fails closed when pending liability readback is missing", async () => {
+    const { context, service } = createFixture();
+    service.getPendingPayments.mockResolvedValue({ statusCode: 200, body: null });
+    await expect(runTreasuryMultisigWithdrawalWorkflow(context, auth, treasury, requestBody()))
+      .rejects.toThrow("treasuryMultisigWithdrawal.pending is missing");
+    expect(service.approveMultisigWithdrawal).not.toHaveBeenCalled();
+  });
+
+  it("reports an approval receipt without a transaction hash as a partial failure", async () => {
+    const { context, service } = createFixture({ pending: [100n, 100n], balances: [1000n, 10n, 1000n, 10n] });
+    mocks.waitForWorkflowWriteReceipt.mockResolvedValueOnce(undefined);
+    await expect(runTreasuryMultisigWithdrawalWorkflow(context, auth, treasury, requestBody()))
+      .rejects.toMatchObject({ statusCode: 500, message: "treasury-multisig-withdrawal approval failed", diagnostics: {
+        confirmedApprovalTxHashes: [], economicStateUnchanged: true,
+      } });
+    expect(service.executeMultisigWithdrawal).not.toHaveBeenCalled();
+  });
+
+  it("preserves HTTP status and safely formats non-Error approval failures", async () => {
+    const rateLimited = createFixture({ pending: [100n, 100n], balances: [1000n, 10n, 1000n, 10n] });
+    rateLimited.service.approveMultisigWithdrawal.mockReset().mockRejectedValueOnce(new HttpError(429, "approval rate limited"));
+    await expect(runTreasuryMultisigWithdrawalWorkflow(rateLimited.context, auth, treasury, requestBody()))
+      .rejects.toMatchObject({ statusCode: 429, diagnostics: { cause: "approval rate limited", economicStateUnchanged: true } });
+
+    const unknown = createFixture({ pending: [100n, 100n], balances: [1000n, 10n, 1000n, 10n] });
+    unknown.service.approveMultisigWithdrawal.mockReset().mockRejectedValueOnce("opaque provider failure");
+    await expect(runTreasuryMultisigWithdrawalWorkflow(unknown.context, auth, treasury, requestBody()))
+      .rejects.toMatchObject({ statusCode: 500, diagnostics: { cause: "opaque provider failure", economicStateUnchanged: true } });
   });
 });
