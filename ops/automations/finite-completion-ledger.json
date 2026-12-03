@@ -1469,6 +1469,23 @@
             "No .env or output env file contained the required configuration keys"
           ],
           "limitation": "API-07 remains waiting_dependency. The two fixture-backed workflows were authorized by the user, but execution still needs approved direct RPC endpoints, deliberate promotion-ready opt-in, funded test actors, and API-04 correction."
+        },
+        {
+          "sourceCommit": "0b4e15715f82fe0e66a6fc3656b5fac5d35e6439",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47177425290",
+          "result": "Closed the locally actionable Base Sepolia promotion-runner coverage gap and passed exact-source API quality CI. The runner now proves readiness gating, freshness requirements, sanitized provider failures, dual-scenario success aggregation, and safe CLI defaults. API-07 remains waiting_dependency because approved direct RPC configuration, funded/authorized actors, and the API-04 deployment prerequisite are still absent; no RPC call or testnet transaction was made.",
+          "coveragePercent": {
+            "runnerStatements": 100,
+            "runnerBranches": 100,
+            "runnerFunctions": 100,
+            "runnerLines": 100
+          },
+          "checks": [
+            "Focused promotion-runner suite: 45 passed; focused Istanbul coverage: 199/199 statements, 223/223 branches, 35/35 functions, 189/189 lines.",
+            "TypeScript, focused ESLint, and git diff --check passed.",
+            "Exact-source API quality workflow 47177425290 passed dependency audit, selector bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, canonical coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "No live RPC request or Base Sepolia transaction was made."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -2081,6 +2098,31 @@
             "Downloaded exact-source coverage/coverage-summary.json and verified SHA-256 4502ce9148665d1a21e9d00cab60fabbb22faa265d64153654d80e17ba7b0bf7."
           ],
           "limitation": "Whole-repository coverage remains below the frozen 100% target; interval-wide meaningful test-gap review and release dependencies remain open."
+        },
+        {
+          "sourceCommit": "0b4e15715f82fe0e66a6fc3656b5fac5d35e6439",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47177425290",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "e0edb0ce2cfc4d32f5a89a1bb533a76199fcb4110ecad4e2444bdf3a68251a6f",
+          "result": "Exact-source hosted API quality CI passed all gates. Whole-repository coverage is 99.42% statements, 98.77% branches, 99.57% functions, and 99.57% lines. The Base Sepolia promotion runner is now 100% covered across all metrics. The frozen whole-repository 100% target remains unmet.",
+          "coveragePercent": {
+            "statements": 99.42,
+            "branches": 98.77,
+            "functions": 99.57,
+            "lines": 99.57
+          },
+          "coverageCounts": {
+            "statements": "7300/7342",
+            "branches": "6269/6347",
+            "functions": "1637/1644",
+            "lines": "6834/6863"
+          },
+          "checks": [
+            "Added release-scope promotion-runner tests for provider defaults, readiness aliases, fixture/report freshness, safe CLI dispatch/errors, and accepted dual-scenario evidence. Focused promotion file coverage: 100% statements, branches, functions, and lines.",
+            "Downloaded exact-source coverage/coverage-summary.json; SHA-256 e0edb0ce2cfc4d32f5a89a1bb533a76199fcb4110ecad4e2444bdf3a68251a6f.",
+            "Exact-source API quality workflow 47177425290 passed every configured gate."
+          ],
+          "limitation": "Whole-repository coverage remains below the frozen 100% requirement and the interval-wide behavior-gap audit remains incomplete."
         }
       ],
       "deliveredCommit": null,
@@ -3928,6 +3970,31 @@
             "Downloaded exact-source coverage/coverage-summary.json and verified SHA-256 4502ce9148665d1a21e9d00cab60fabbb22faa265d64153654d80e17ba7b0bf7."
           ],
           "limitation": "Whole-repository coverage remains below the frozen 100% target; interval-wide meaningful test-gap review and release dependencies remain open."
+        },
+        {
+          "sourceCommit": "0b4e15715f82fe0e66a6fc3656b5fac5d35e6439",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47177425290",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "e0edb0ce2cfc4d32f5a89a1bb533a76199fcb4110ecad4e2444bdf3a68251a6f",
+          "result": "Exact-source hosted API quality CI passed all gates. Whole-repository coverage is 99.42% statements, 98.77% branches, 99.57% functions, and 99.57% lines. The Base Sepolia promotion runner is now 100% covered across all metrics. The frozen whole-repository 100% target remains unmet.",
+          "coveragePercent": {
+            "statements": 99.42,
+            "branches": 98.77,
+            "functions": 99.57,
+            "lines": 99.57
+          },
+          "coverageCounts": {
+            "statements": "7300/7342",
+            "branches": "6269/6347",
+            "functions": "1637/1644",
+            "lines": "6834/6863"
+          },
+          "checks": [
+            "Added release-scope promotion-runner tests for provider defaults, readiness aliases, fixture/report freshness, safe CLI dispatch/errors, and accepted dual-scenario evidence. Focused promotion file coverage: 100% statements, branches, functions, and lines.",
+            "Downloaded exact-source coverage/coverage-summary.json; SHA-256 e0edb0ce2cfc4d32f5a89a1bb533a76199fcb4110ecad4e2444bdf3a68251a6f.",
+            "Exact-source API quality workflow 47177425290 passed every configured gate."
+          ],
+          "limitation": "Whole-repository coverage remains below the frozen 100% requirement and the interval-wide behavior-gap audit remains incomplete."
         }
       ],
       "deliveredCommit": null,
