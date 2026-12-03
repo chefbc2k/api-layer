@@ -1961,6 +1961,33 @@
             "Canonical coverage remains below the frozen 100% threshold. This ledger-only head change does not alter the measured source coverage."
           ],
           "limitation": "The 100% whole-repository coverage requirement and deployed backend privacy/release acceptance remain open."
+        },
+        {
+          "sourceCommit": "37d7a6e56b786e3f6010513d814152ace710ff3f",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47033758617",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "2c520afe7d1e7e585bd6fbdd50865a74e896c201ed52eac62b97895bbe5c64f4",
+          "result": "Exact-source hosted API quality workflow passed all configured gates. Canonical whole-repository coverage improved to 99.25% statements, 97.95% branches, 99.33% functions, and 99.46% lines; the frozen 100% target remains unmet.",
+          "coveragePercent": {
+            "statements": 99.25,
+            "branches": 97.95,
+            "functions": 99.33,
+            "lines": 99.46
+          },
+          "coverageCounts": {
+            "statements": "7280/7335",
+            "branches": "6220/6350",
+            "functions": "1632/1643",
+            "lines": "6819/6856"
+          },
+          "checks": [
+            "Commit 37d7a6e added funding options, provider quote-limit, default inspect-chain path, Base mainnet fixture, and zero amount guard regressions.",
+            "Focused funding test suite: 84 passed; funding routes.ts focused Istanbul coverage: 100% statements (all), 94.94% branches, 100% functions and lines.",
+            "TypeScript, focused ESLint, and git diff --check passed locally.",
+            "Exact-source hosted workflow 47033758617 passed dependency audit, selector bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded artifact 15684642762 and verified archive SHA-256."
+          ],
+          "limitation": "Whole-repository coverage remains below the frozen 100% requirement. Backend privacy/deployed release acceptance and dependent API criteria remain open."
         }
       ],
       "deliveredCommit": null,
@@ -3702,6 +3729,33 @@
             "Canonical coverage remains below the frozen 100% threshold. This ledger-only head change does not alter the measured source coverage."
           ],
           "limitation": "The frozen 100% whole-repository coverage target and interval-wide meaningful test-gap review remain incomplete."
+        },
+        {
+          "sourceCommit": "37d7a6e56b786e3f6010513d814152ace710ff3f",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47033758617",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "2c520afe7d1e7e585bd6fbdd50865a74e896c201ed52eac62b97895bbe5c64f4",
+          "result": "Exact-source canonical hosted coverage rose to 99.25% statements, 97.95% branches, 99.33% functions, and 99.46% lines after expanded funding-route tests. The exact-source CI passed; whole-repository 100% and interval-wide meaningful test-gap review remain incomplete.",
+          "coveragePercent": {
+            "statements": 99.25,
+            "branches": 97.95,
+            "functions": 99.33,
+            "lines": 99.46
+          },
+          "coverageCounts": {
+            "statements": "7280/7335",
+            "branches": "6220/6350",
+            "functions": "1632/1643",
+            "lines": "6819/6856"
+          },
+          "checks": [
+            "Commit 37d7a6e added funding options, provider quote-limit, default inspect-chain path, Base mainnet fixture, and zero amount guard regressions.",
+            "Focused funding test suite: 84 passed; funding routes.ts focused Istanbul coverage: 100% statements (all), 94.94% branches, 100% functions and lines.",
+            "TypeScript, focused ESLint, and git diff --check passed locally.",
+            "Exact-source hosted workflow 47033758617 passed dependency audit, selector bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded artifact 15684642762 and verified archive SHA-256."
+          ],
+          "limitation": "Frozen 100% coverage threshold and interval-wide meaningful behavior-gap review remain incomplete."
         }
       ],
       "deliveredCommit": null,
