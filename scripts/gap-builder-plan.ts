@@ -85,7 +85,7 @@ function compareGapItems(left: GapItem, right: GapItem): number {
   );
 }
 
-function selectGroupedItems(items: GapItem[], maxItems: number, allowSmallOverage = false): GapItem[] {
+function selectGroupedItems(items: GapItem[], maxItems: number, allowSmallOverage: boolean): GapItem[] {
   const byFacet = new Map<string, GapItem[]>();
   for (const item of items) {
     byFacet.set(item.facetName, [...(byFacet.get(item.facetName) ?? []), item]);
@@ -282,10 +282,21 @@ export async function main(args = process.argv.slice(2)): Promise<void> {
   }
 }
 
-const invokedPath = process.argv[1] ? path.resolve(process.argv[1]) : "";
-if (invokedPath === fileURLToPath(import.meta.url)) {
-  main().catch((error) => {
+export async function invokeCliIfEntrypoint(
+  invokedPath: string | undefined,
+  moduleUrl: string,
+  run: () => Promise<void> = main,
+): Promise<boolean> {
+  if (!invokedPath || path.resolve(invokedPath) !== fileURLToPath(moduleUrl)) {
+    return false;
+  }
+  try {
+    await run();
+  } catch (error) {
     console.error(error);
     process.exitCode = 1;
-  });
+  }
+  return true;
 }
+
+void invokeCliIfEntrypoint(process.argv[1], import.meta.url);

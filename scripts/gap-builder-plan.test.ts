@@ -1,10 +1,11 @@
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { buildGapBuilderPlan, main, renderGapBuilderPlanMarkdown } from "./gap-builder-plan.js";
+import { buildGapBuilderPlan, invokeCliIfEntrypoint, main, renderGapBuilderPlanMarkdown } from "./gap-builder-plan.js";
 
 const temporaryDirectories: string[] = [];
 
@@ -194,6 +195,27 @@ describe("gap-builder plan", () => {
       expect(plan.totals).toMatchObject({nonReady:0,selected:0});
     } finally {
       process.argv=originalArgv;
+    }
+  });
+
+  it("dispatches only the matching CLI entrypoint and reports rejected runs",async()=>{
+    const entry="/tmp/gap-builder-plan-cli.ts";
+    const moduleUrl=pathToFileURL(entry).href;
+    const run=vi.fn().mockResolvedValue(undefined);
+    expect(await invokeCliIfEntrypoint(undefined,moduleUrl,run)).toBe(false);
+    expect(await invokeCliIfEntrypoint("/tmp/another-script.ts",moduleUrl,run)).toBe(false);
+    expect(await invokeCliIfEntrypoint(entry,moduleUrl,run)).toBe(true);
+    expect(run).toHaveBeenCalledOnce();
+
+    const previousExitCode=process.exitCode;
+    const error=vi.spyOn(console,"error").mockImplementation(()=>undefined);
+    try {
+      expect(await invokeCliIfEntrypoint(entry,moduleUrl,vi.fn().mockRejectedValue(new Error("invalid CLI input")))).toBe(true);
+      expect(error).toHaveBeenCalledWith(expect.objectContaining({message:"invalid CLI input"}));
+      expect(process.exitCode).toBe(1);
+    } finally {
+      process.exitCode=previousExitCode;
+      error.mockRestore();
     }
   });
 
