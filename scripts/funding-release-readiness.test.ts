@@ -82,6 +82,20 @@ describe("funding database rollout inspection",()=>{
    await rm(directory,{recursive:true,force:true});
   }
  });
+ it("uses the supplied process environment when no env file is configured",async()=>{
+  const directory=await mkdtemp(path.join(os.tmpdir(),"funding-release-readiness-process-env-"));
+  const output=path.join(directory,"report.json"),previousExitCode=process.exitCode;
+  try{
+   process.exitCode=undefined;
+   await fundingReleaseMain({API_LAYER_FUNDING_ENABLED:"true",API_LAYER_FUNDING_CHECKOUT_ENABLED:"false"},output);
+   const report=JSON.parse(await readFile(output,"utf8"));
+   expect(report).toMatchObject({database:{status:"unconfigured"},configured:{fundingEnabled:true,checkoutEnabled:false},productionReleaseAccepted:false,productionWrites:0});
+   expect(process.exitCode).toBe(2);
+  }finally{
+   process.exitCode=previousExitCode;
+   await rm(directory,{recursive:true,force:true});
+  }
+ });
  it("starts an explicit read-only transaction, rolls back errors and sanitizes diagnostics",async()=>{
   const query=vi.fn(async(sql:string)=>{if(sql.startsWith("SELECT")||sql==="ROLLBACK")throw new Error("postgres://private-key@private-host secret");return {rows:[],rowCount:0};}),release=vi.fn();
   const pool={connect:async()=>({query,release})};await expect(inspectFundingReleaseDatabase(pool as unknown as Pool,{one:"checksum"})).rejects.toThrow("Funding database release inspection unavailable");
