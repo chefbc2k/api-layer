@@ -33,6 +33,14 @@ describe("checkout encryption and enablement", () => {
   it("requires a valid encryption key and approved fixed redirect when checkout is enabled", () => {
     const env = { API_LAYER_FUNDING_ENABLED: "true", CDP_API_KEY_ID: "test", CDP_API_KEY_SECRET: "secret", SUPABASE_DB_URL: "postgresql://localhost/test", API_LAYER_FUNDING_ORIGINS_JSON: '["https://app.example"]', API_LAYER_FUNDING_CHECKOUT_ENABLED: "true", API_LAYER_FUNDING_ENCRYPTION_KEY: key, API_LAYER_FUNDING_REDIRECT_URL: "https://app.example/funded" };
     expect(readFundingConfig(env)?.checkoutEnabled).toBe(true);
+    expect(readFundingConfig({ ...env, API_LAYER_FUNDING_ENCRYPTION_KEY: Buffer.alloc(32).toString("base64") })?.checkoutEnabled).toBe(true);
+    const withoutKey = { ...env } as Record<string, string | undefined>;
+    delete withoutKey.API_LAYER_FUNDING_ENCRYPTION_KEY;
+    expect(() => readFundingConfig(withoutKey as NodeJS.ProcessEnv)).toThrow("Funding configuration requires");
+    expect(readFundingConfig({ ...env, API_LAYER_FUNDING_REDIRECT_URL: "https://app.example" })?.redirectUrl).toBe("https://app.example/");
+    const withoutRedirect = { ...env } as Record<string, string | undefined>;
+    delete withoutRedirect.API_LAYER_FUNDING_REDIRECT_URL;
+    expect(() => readFundingConfig(withoutRedirect as NodeJS.ProcessEnv)).toThrow("Funding configuration requires");
     expect(() => readFundingConfig({ ...env, API_LAYER_FUNDING_ENCRYPTION_KEY: "bad" })).toThrow("Funding configuration");
     expect(() => readFundingConfig({ ...env, API_LAYER_FUNDING_REDIRECT_URL: "https://evil.example" })).toThrow("Funding configuration");
     expect(() => readFundingConfig({ ...env, API_LAYER_FUNDING_CHECKOUT_ENABLED: "yes" })).toThrow("Funding configuration");

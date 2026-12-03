@@ -21,6 +21,7 @@ describe("funding configuration and decimal validation", () => {
     expect(readFundingConfig({ API_LAYER_FUNDING_ENABLED: "false" })).toBeNull();
     expect(readFundingConfig(env)).toEqual(config);
     expect(readFundingConfig({ ...env, API_LAYER_FUNDING_MODE: "live" })?.mode).toBe("live");
+    expect(readFundingConfig()).toBeNull();
   });
   it.each([
     { API_LAYER_FUNDING_MODE: "unexpected" }, { CDP_API_KEY_SECRET: "" }, { CDP_API_KEY_ID: "" },
@@ -32,7 +33,13 @@ describe("funding configuration and decimal validation", () => {
   });
   it("supports local browser testing and rejects misspelled enable flags", () => {
     expect(readFundingConfig({ ...env, API_LAYER_FUNDING_ORIGINS_JSON: '["http://localhost:3000"]' })?.origins).toEqual(["http://localhost:3000"]);
+    expect(readFundingConfig({ ...env, API_LAYER_FUNDING_ORIGINS_JSON: '["https://app.example"]', API_LAYER_FUNDING_CHECKOUT_ENABLED: "false" })).toMatchObject(config);
     expect(() => readFundingConfig({ API_LAYER_FUNDING_ENABLED: "yes" })).toThrow("must be true or false");
+  });
+  it("uses default funding origins when the environment override is absent", () => {
+    const input = { ...env } as Record<string, string | undefined>;
+    delete input.API_LAYER_FUNDING_ORIGINS_JSON;
+    expect(() => readFundingConfig(input as NodeJS.ProcessEnv)).toThrow("Funding configuration requires");
   });
   it("preserves micro-USDC exactly without floating-point arithmetic", () => {
     expect(decimalUnits("999999999999.999999", 6)).toBe(999999999999999999n);

@@ -2235,8 +2235,18 @@
           "artifact": "coverage/coverage-summary.json",
           "artifactSha256": "c62f6a4a4ea1c6c5b916b1c4a082475b742fbf06ee7b3c0de68410894af7d308",
           "result": "Added regression coverage for funding settlement and persistence edge cases. Exact-source hosted API quality CI passed. The canonical coverage artifact reports 99.71% statements, 99.11% branches, 99.81% functions, and 99.81% lines; the frozen 100% repository-wide criterion and complete interval-wide gap review remain unmet.",
-          "coveragePercent": {"statements": 99.71, "branches": 99.11, "functions": 99.81, "lines": 99.81},
-          "coverageCounts": {"statements": "7320/7341", "branches": "6287/6343", "functions": "1641/1644", "lines": "6849/6862"},
+          "coveragePercent": {
+            "statements": 99.71,
+            "branches": 99.11,
+            "functions": 99.81,
+            "lines": 99.81
+          },
+          "coverageCounts": {
+            "statements": "7320/7341",
+            "branches": "6287/6343",
+            "functions": "1641/1644",
+            "lines": "6849/6862"
+          },
           "checks": [
             "Hosted API quality workflow 47200182680 passed on exact source commit 9508c66cc9a711ca6b74b164106b1ce4ea7bf52b.",
             "Canonical coverage artifact SHA-256 c62f6a4a4ea1c6c5b916b1c4a082475b742fbf06ee7b3c0de68410894af7d308 was downloaded and verified.",
@@ -2245,6 +2255,30 @@
             "Focused settlement suite: 21 passed; focused store suite: 8 passed; focused TypeScript, ESLint, and git diff --check passed."
           ],
           "limitation": "API-08 and TEST-01 remain open: whole-repository coverage is below 100%, the interval-wide meaningful-gap review is incomplete, and external release acceptance evidence remains outstanding."
+        },
+        {
+          "sourceCommit": "f8f6968a7496a30fd8f8cf48584d1cf1c50e8991",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47202232067",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "c62f6a4a4ea1c6c5b916b1c4a082475b742fbf06ee7b3c0de68410894af7d308",
+          "result": "The exact ledger-head API quality workflow passed on commit f8f6968. Its canonical coverage artifact matches the preceding exact-source run at 99.71% statements, 99.11% branches, 99.81% functions, and 99.81% lines. The frozen 100% whole-repository requirement and backend deployed-release acceptance remain unmet.",
+          "coveragePercent": {
+            "statements": 99.71,
+            "branches": 99.11,
+            "functions": 99.81,
+            "lines": 99.81
+          },
+          "coverageCounts": {
+            "statements": "7320/7341",
+            "branches": "6287/6343",
+            "functions": "1641/1644",
+            "lines": "6849/6862"
+          },
+          "checks": [
+            "Ledger commit f8f6968a7496a30fd8f8cf48584d1cf1c50e8991 passed hosted API quality workflow 47202232067.",
+            "Exact-run coverage artifact SHA-256 verified: c62f6a4a4ea1c6c5b916b1c4a082475b742fbf06ee7b3c0de68410894af7d308."
+          ],
+          "resultLimitation": "This confirms the ledger commit and configured gates only. API-08 remains open because whole-repository coverage is below 100% and privacy/deployment acceptance and dependent release items remain open."
         }
       ],
       "deliveredCommit": null,
@@ -4174,6 +4208,30 @@
             "Canonical coverage SHA-256 c62f6a4a4ea1c6c5b916b1c4a082475b742fbf06ee7b3c0de68410894af7d308: 7320/7341 statements, 6287/6343 branches, 1641/1644 functions, 6849/6862 lines."
           ],
           "limitation": "TEST-01 remains open: the frozen 100% whole-repository target and complete interval-wide meaningful-gap review are unmet."
+        },
+        {
+          "sourceCommit": "f8f6968a7496a30fd8f8cf48584d1cf1c50e8991",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47202232067",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "c62f6a4a4ea1c6c5b916b1c4a082475b742fbf06ee7b3c0de68410894af7d308",
+          "result": "The ledger-head full API quality run passed and preserves the 99.71% statements, 99.11% branches, 99.81% functions, and 99.81% lines canonical measurement. It does not close the frozen repository-wide threshold or complete interval-wide behavior-gap review.",
+          "checks": [
+            "Exact ledger-head hosted API quality run 47202232067 passed on f8f6968a7496a30fd8f8cf48584d1cf1c50e8991.",
+            "Coverage artifact SHA-256 c62f6a4a4ea1c6c5b916b1c4a082475b742fbf06ee7b3c0de68410894af7d308 verified.",
+            "The latest artifact still identifies uncovered behavior in 21 files; follow-up review remains in progress."
+          ],
+          "limitation": "TEST-01 remains open: all repository coverage metrics are below 100% and the interval-wide meaningful-gap audit is incomplete."
+        },
+        {
+          "sourceCommit": "pending",
+          "result": "Added behavior cases for every funding configuration branch, including default/disabled flags, absent origins, absent or invalid encryption key, approved and absent redirect, and local-origin handling. The focused config source is fully covered.",
+          "checks": [
+            "pnpm exec vitest run packages/api/src/funding/funding.test.ts packages/api/src/funding/checkout.test.ts --coverage.enabled --coverage.provider=istanbul --coverage.include=packages/api/src/funding/config.ts --coverage.reporter=json --coverage.reporter=text --coverage.reporter=json-summary --maxWorkers 1: 134 passed; config.ts 100% statements, branches, functions, and lines (31/31, 37/37, 4/4, 27/27).",
+            "pnpm exec tsc -p tsconfig.json --noEmit: passed.",
+            "pnpm exec eslint packages/api/src/funding/funding.test.ts packages/api/src/funding/checkout.test.ts: passed.",
+            "git diff --check: passed."
+          ],
+          "limitation": "TEST-01 repository-wide coverage and interval-wide behavior-gap review remain incomplete."
         }
       ],
       "deliveredCommit": null,
