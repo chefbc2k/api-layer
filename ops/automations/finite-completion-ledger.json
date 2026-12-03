@@ -2379,6 +2379,32 @@
             "The canonical coverage map shows 20 files with remaining counters; intervals remain under review."
           ],
           "resultLimitation": "API-08 remains open because every repository metric remains below the frozen 100% criterion and deployed privacy/runtime and dependent API release items are unverified."
+        },
+        {
+          "sourceCommit": "8bb176fabd159fa16c9ce6969e23c68049ee8afc",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47220241891",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "d521ce55972a8551b1ff6eef641e494e320dcbc0479948d2cbbd71176f742432",
+          "result": "Exact-source API quality CI passed every configured gate on 8bb176f. Canonical coverage is 99.76% statements, 99.27% branches, 99.81% functions, and 99.83% lines. The rights-group fixture-hash fallback test file is 100% covered across all file metrics; the repository-wide 100% criterion and deployed release/privacy acceptance remain open.",
+          "coveragePercent": {
+            "statements": 99.76,
+            "branches": 99.27,
+            "functions": 99.81,
+            "lines": 99.83
+          },
+          "coverageCounts": {
+            "statements": "7323/7340",
+            "branches": "6299/6345",
+            "functions": "1641/1644",
+            "lines": "6850/6861"
+          },
+          "checks": [
+            "Focused scripts/local-fork-read-fixture.test.ts Istanbul suite: 5 passed; local-fork-read-fixture.ts reached 100% statements (11/11), branches (8/8), functions (1/1), and lines (10/10).",
+            "TypeScript, focused ESLint, and git diff --check passed for the source change.",
+            "Hosted API quality workflow 47220241891 passed on exact source commit 8bb176fabd159fa16c9ce6969e23c68049ee8afc, including dependency audit, generated-source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Canonical coverage artifact SHA-256 d521ce55972a8551b1ff6eef641e494e320dcbc0479948d2cbbd71176f742432 downloaded and verified."
+          ],
+          "limitation": "API-08 remains open because repository coverage is below the frozen 100% requirement and deployed privacy/runtime and dependent API release items are unverified."
         }
       ],
       "deliveredCommit": null,
@@ -4422,6 +4448,32 @@
             "Interval-wide meaningful behavior-gap review remains incomplete."
           ],
           "limitation": "TEST-01 remains open because repository coverage is below the frozen 100% requirement, 19 files retain uncovered counters, and interval-wide behavior-gap review is incomplete."
+        },
+        {
+          "sourceCommit": "8bb176fabd159fa16c9ce6969e23c68049ee8afc",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47220241891",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "d521ce55972a8551b1ff6eef641e494e320dcbc0479948d2cbbd71176f742432",
+          "result": "Added the missing rights-group fixture-hash fallback regression, bringing local-fork-read-fixture.ts to 100% focused coverage. Exact-source API quality CI passed; repository coverage improved to 99.76% statements, 99.27% branches, 99.81% functions, and 99.83% lines. Whole-repository 100% coverage and interval-wide meaningful-gap review remain incomplete.",
+          "coveragePercent": {
+            "statements": 99.76,
+            "branches": 99.27,
+            "functions": 99.81,
+            "lines": 99.83
+          },
+          "coverageCounts": {
+            "statements": "7323/7340",
+            "branches": "6299/6345",
+            "functions": "1641/1644",
+            "lines": "6850/6861"
+          },
+          "checks": [
+            "Focused scripts/local-fork-read-fixture.test.ts Istanbul suite: 5 passed; local-fork-read-fixture.ts reached 100% statements (11/11), branches (8/8), functions (1/1), and lines (10/10).",
+            "TypeScript, focused ESLint, and git diff --check passed for the source change.",
+            "Hosted API quality workflow 47220241891 passed on exact source commit 8bb176fabd159fa16c9ce6969e23c68049ee8afc.",
+            "Exact-run coverage artifact SHA-256 verified: d521ce55972a8551b1ff6eef641e494e320dcbc0479948d2cbbd71176f742432."
+          ],
+          "limitation": "TEST-01 remains open because repository coverage is below the frozen 100% requirement and the interval-wide meaningful behavior-gap review is incomplete."
         }
       ],
       "deliveredCommit": null,
@@ -4481,7 +4533,7 @@
         {
           "sourceCommit": "de30173757e86a81193d99c2d817c34e6553fe34",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/46583971262",
-          "result": "Resolved the newly surfaced critical cross-spawn advisory with a pnpm override to 7.1.0 and passed the exact-source critical dependency audit in hosted CI. This does not satisfy C20’s existing compatible SDK/Zod backport review or integrated migration/runtime release acceptance; C20 remains blocked_external.",
+          "result": "Resolved the newly surfaced critical cross-spawn advisory with a pnpm override to 7.1.0 and passed the exact-source critical dependency audit in hosted CI. This does not satisfy C20\u2019s existing compatible SDK/Zod backport review or integrated migration/runtime release acceptance; C20 remains blocked_external.",
           "advisory": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
           "checks": [
             "Critical audit: 0 critical advisories after remediation.",
@@ -6487,7 +6539,7 @@
           },
           {
             "identifier": "OPS-29",
-            "title": "Wave 1 – Low-risk cron batch (draft)",
+            "title": "Wave 1 \u2013 Low-risk cron batch (draft)",
             "status": "blocked"
           }
         ]
