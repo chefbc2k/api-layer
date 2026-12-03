@@ -4386,6 +4386,18 @@
           "limitation": "TEST-01 remains open because repository coverage is below the frozen 100% requirement, 19 files retain uncovered counters, and interval-wide behavior-gap review is incomplete."
         },
         {
+          "sourceCommit": "740e1b9f5a4df16a574a82afe942555859e78175",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47215502315",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "1d91dc52a07cf3175eb9745980ec4acf6bc42e308a9b1857ef24e85265e7375e",
+          "result": "The exact ledger-head API quality workflow passed every configured gate on 740e1b9. Its canonical artifact matches the prior source run: 99.76% statements, 99.24% branches, 99.81% functions, and 99.83% lines; 19 files retain uncovered counters.",
+          "checks": [
+            "Hosted API quality workflow 47215502315 passed on exact ledger commit 740e1b9f5a4df16a574a82afe942555859e78175, including dependency audit, generated-source bootstrap, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Exact-run canonical coverage artifact SHA-256 verified: 1d91dc52a07cf3175eb9745980ec4acf6bc42e308a9b1857ef24e85265e7375e."
+          ],
+          "limitation": "TEST-01 remains open because repository coverage is below the frozen 100% requirement, 19 files retain uncovered counters, and interval-wide behavior-gap review is incomplete."
+        },
+        {
           "sourceCommit": "f86cdc5e1fed4d262827500241ed3cc91d47d5db",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47213093246",
           "artifact": "coverage/coverage-summary.json",
