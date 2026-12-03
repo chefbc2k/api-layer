@@ -4283,6 +4283,18 @@
             "Canonical artifact SHA-256 ca98cb9cc6a197334b0c90868524e0ff8a3795a9609c9efac90007fb03eff19a verified."
           ],
           "limitation": "TEST-01 stays open: 20 files still contain uncovered counters and the frozen 100% whole-repository target and complete interval-wide meaningful-gap review remain unmet."
+        },
+        {
+          "sourceCommit": "95633c2057dc81c00ef3c36db88d09270f967915",
+          "url": "https://github.com/chefbc2k/api-layer/commit/95633c2057dc81c00ef3c36db88d09270f967915",
+          "result": "Added meaningful route-level regressions for default funding router wiring and generic error redaction on unexpected Coinbase provider failures. The route module now reaches 100% focused file coverage.",
+          "checks": [
+            "pnpm exec vitest run packages/api/src/funding/funding.test.ts --coverage.enabled --coverage.provider=istanbul --coverage.include=packages/api/src/funding/routes.ts --coverage.reporter=json --coverage.reporter=text --maxWorkers 1: 87 passed; routes.ts 100% statements, branches, functions, and lines.",
+            "pnpm exec tsc -p tsconfig.json --noEmit: passed.",
+            "pnpm exec eslint packages/api/src/funding/funding.test.ts: passed.",
+            "git diff --check: passed."
+          ],
+          "limitation": "Focused coverage is not a canonical whole-repository result. Exact-source hosted CI and the interval-wide test-gap review remain pending."
         }
       ],
       "deliveredCommit": null,
