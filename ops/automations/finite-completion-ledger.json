@@ -1198,6 +1198,18 @@
             "The suite includes the new funding reconciliation pagination unit and PostgreSQL integration regressions."
           ],
           "limitation": "CI passage validates the added regression coverage but does not add exact mounted contract transaction receipts. API-05 remains in progress with cumulative 126/260 method receipts and 134 method keys unproven."
+        },
+        {
+          "sourceCommit": "d287a3c3c0540e3ffa96d2c2f9c9080ff9fdca46",
+          "url": "https://github.com/chefbc2k/api-layer/commit/d287a3c3c0540e3ffa96d2c2f9c9080ff9fdca46",
+          "artifact": "packages/api/src/funding/reconciliation.test.ts",
+          "result": "Added focused regressions for successful canonical provider-order reconciliation, wrong-wallet order rejection, headless quote-amount mismatch, and non-USD payment-total rejection. All 30 reconciliation unit tests pass. This improves worker behavior coverage but does not add contract receipt/indexer evidence.",
+          "checks": [
+            "Focused reconciliation unit suite with Istanbul coverage: 30 passed. Focused source metrics: 92.38% statements, 81.74% branches, 83.33% functions, and 100% lines.",
+            "pnpm exec tsc -p tsconfig.json --noEmit passed.",
+            "Focused ESLint and git diff --check passed."
+          ],
+          "limitation": "Cumulative exact-method receipt evidence remains 126/260 with 134 method keys unproven; API-05 remains in progress. Hosted full-workflow verification for this source commit is pending."
         }
       ],
       "deliveredCommit": null,
@@ -4681,6 +4693,24 @@
             "Regression, coverage, API surface, actor-boundary, red-team, indexer-assurance, and evidence-preservation gates passed."
           ],
           "limitation": "TEST-01 remains open: repository coverage is below the frozen 100% target and 17 files have uncovered counters; interval-wide meaningful behavior-gap review remains incomplete."
+        },
+        {
+          "sourceCommit": "d287a3c3c0540e3ffa96d2c2f9c9080ff9fdca46",
+          "url": "https://github.com/chefbc2k/api-layer/commit/d287a3c3c0540e3ffa96d2c2f9c9080ff9fdca46",
+          "artifact": "packages/api/src/funding/reconciliation.test.ts",
+          "result": "The focused funding-reconciliation unit suite now passes 30 tests. Added cases cover canonical provider-order success and fail-closed identity, amount, and currency checks. TypeScript, focused ESLint, and diff checks pass.",
+          "coveragePercent": {
+            "statements": 92.38,
+            "branches": 81.74,
+            "functions": 83.33,
+            "lines": 100
+          },
+          "checks": [
+            "pnpm exec vitest run packages/api/src/funding/reconciliation.test.ts with Istanbul coverage: 30 passed.",
+            "Focused reconciliation.ts metrics are from the unit test module only; repository-wide acceptance metrics are unchanged pending the hosted canonical coverage artifact.",
+            "pnpm exec tsc -p tsconfig.json --noEmit, focused ESLint, and git diff --check passed."
+          ],
+          "limitation": "TEST-01 remains open until the frozen interval-wide meaningful behavior-gap review is complete and repository coverage meets its 100% criterion. The focused module-only coverage result is not repository-wide acceptance."
         }
       ],
       "deliveredCommit": null,
