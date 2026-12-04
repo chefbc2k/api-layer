@@ -2819,6 +2819,47 @@
             "Canonical summary SHA-256 08e1954bd581626990976bb437e1ee7f553a075711a5f9bbc3fd9003c2463692; saved with coverage-final.json under /tmp/api05-coverage-canonical-20261204-final for this session."
           ],
           "limitation": "Local verification only until exact-head hosted CI completes; 11 statement, 35 branch, and 2 function counters remain uncovered. API-08 remains open."
+        },
+        {
+          "sourceCommit": "e5bded54004ae8bc57af3e19dac928b6b999cba3",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47267296201",
+          "ciCommit": "e5bded54004ae8bc57af3e19dac928b6b999cba3",
+          "ciRun": 47267296201,
+          "artifact": "GitHub Actions artifact 15810400595 (api-quality-c6ffd025f77c348a09e3642c29efc7c935cb7d50)",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47267296201/artifacts/15810400595",
+          "artifactZipSha256": "27ab2afc825a33b66a5465edac009f123dc03270a15d1ee54f500a161a0358e7",
+          "result": "Exact-head hosted API quality workflow succeeded on e5bded5. Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence upload all passed.",
+          "checks": [
+            "GitHub verify job 144821059784 completed successfully on exact head e5bded54004ae8bc57af3e19dac928b6b999cba3.",
+            "Coverage and all remaining quality-gate steps completed successfully; artifact 15810400595 is retained through 2026-12-18.",
+            "Hosted workflow archive digest verified by GitHub: sha256:27ab2afc825a33b66a5465edac009f123dc03270a15d1ee54f500a161a0358e7."
+          ],
+          "limitation": "This hosted run includes the checkout coverage normalizer but predates the additional event-route collision regression committed as c3eec59. The next exact-head workflow must verify that new test."
+        },
+        {
+          "sourceCommit": "c3eec59e927003249af921fd26c2a1d74903d559",
+          "url": "https://github.com/chefbc2k/api-layer/commit/c3eec59e927003249af921fd26c2a1d74903d559",
+          "artifact": "coverage/coverage-summary.json (local canonical output; generated, not committed)",
+          "artifactSha256": "a86e0645467f831ea1462d37feffc3276c803a35859ce4bbf0db06a9e86781ae",
+          "coveragePercent": {
+            "statements": 99.86,
+            "branches": 99.49,
+            "functions": 99.87,
+            "lines": 99.89
+          },
+          "coverageCounts": {
+            "statements": "7330/7340",
+            "branches": "6321/6353",
+            "functions": "1642/1644",
+            "lines": "6854/6861"
+          },
+          "result": "Added explicit behavior tests for event-route overload-name fallback selection and unresolved route collision failure. Canonical coverage passed with three additional branch outcomes covered; coverage denominators remain unchanged.",
+          "checks": [
+            "pnpm exec vitest run scripts/api-surface-lib.test.ts --maxWorkers 1: 12/12 passed; eslint passed.",
+            "Focused Istanbul instrumentation confirms route fallback branch counters [2,5], empty-overload suffix branch [7,3], and unresolved-collision conditional [1,2], covering both outcomes for each.",
+            "pnpm run test:coverage: exit 0; canonical summary SHA-256 a86e0645467f831ea1462d37feffc3276c803a35859ce4bbf0db06a9e86781ae."
+          ],
+          "limitation": "Local evidence only until the exact-head hosted workflow includes c3eec59. API-08 remains open with 10 statements, 32 branches, and 2 functions uncovered."
         }
       ],
       "deliveredCommit": null,
@@ -5338,6 +5379,16 @@
             "Hosted workflow coverage step and evidence-preservation step completed successfully; artifact 15807103768 was downloaded and coverage-summary.json SHA-256 verified as db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32."
           ],
           "limitation": "The frozen 100% coverage threshold and interval-wide meaningful-gap review are not proven complete by the green workflow status. TEST-01 remains open."
+        },
+        {
+          "sourceCommit": "c3eec59e927003249af921fd26c2a1d74903d559",
+          "url": "https://github.com/chefbc2k/api-layer/commit/c3eec59e927003249af921fd26c2a1d74903d559",
+          "result": "Closed three behavior-test branch gaps in the event route collision resolver: non-prefixed overload naming, empty-suffix fallback, and fail-closed unresolved collisions. The exact release-interval-wide gap audit is still open.",
+          "checks": [
+            "scripts/api-surface-lib.test.ts: 12/12 passed.",
+            "Full canonical coverage command passed; no denominator adjustment."
+          ],
+          "limitation": "This is a focused test-gap closure only; TEST-01 remains open pending the frozen interval-wide review."
         }
       ],
       "deliveredCommit": null,
