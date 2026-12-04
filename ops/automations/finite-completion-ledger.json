@@ -3,7 +3,7 @@
   "createdOn": "2026-11-15",
   "timezone": "America/Chicago",
   "releaseBaselineCommit": "e7dab3b4639ea971a6d7c5d42cc205f31ebc3b65",
-  "releaseCandidateCommit": null,
+  "releaseCandidateCommit": "e1543f1e0c5e786ad00b64333ddf37135e504b16",
   "percentagePolicy": "Only evidence-accepted items count; nested fixed method/project criteria retain their original denominators. Ticket closure is not product acceptance. Do not average heterogeneous criteria into production readiness.",
   "allowedItemStatuses": [
     "open",
@@ -2885,6 +2885,20 @@
             "pnpm run test:coverage: exit 0; 99.87% statements, 99.51% branches, 99.87% functions, 99.91% lines; canonical summary SHA-256 90edfa0caea020ffced31c58390795a5567a00d1c51bb2db0e834af9f49e36b20."
           ],
           "limitation": "Local evidence only until exact-head hosted CI completes on this change. API-08 and TEST-01 remain open: 9 statements, 32 branches, and 2 functions remain uncovered, and the frozen interval-wide meaningful-gap review is incomplete."
+        },
+        {
+          "sourceCommit": "e1543f1e0c5e786ad00b64333ddf37135e504b16",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47271453674",
+          "artifact": "GitHub Actions artifact 15811387437 (api-quality-73f330e62d74cfefb0f7e858d772ed844dd477f3)",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47271453674/artifacts/15811387437",
+          "artifactZipSha256": "9eaf0aa095ce3ba09018b697d3c7c8151a4bc5ac47d468b04719cca062760d29",
+          "result": "Exact-head hosted API quality workflow succeeded on e1543f1. The verify job completed every configured gate, including dependency audit, pinned selector bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, canonical coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+          "checks": [
+            "GitHub verify job 144834895685 completed with conclusion success on exact head e1543f1e0c5e786ad00b64333ddf37135e504b16.",
+            "GitHub retained artifact 15811387437; archive digest sha256:9eaf0aa095ce3ba09018b697d3c7c8151a4bc5ac47d468b04719cca062760d29.",
+            "Focused workflow tests added on this head: 30/30 passed; canonical local coverage passed with 99.87% statements, 99.51% branches, 99.87% functions, 99.91% lines (local summary sha256 90edfa0caea020ffced31c58390795a5567a00d1c51bb2db0e834af9f49e36b20)."
+          ],
+          "limitation": "The hosted workflow success verifies configured release gates but does not meet the frozen 100% whole-repository coverage requirement or complete the frozen interval-wide meaningful-gap review. API-08 and TEST-01 remain open."
         }
       ],
       "deliveredCommit": null,
@@ -5414,6 +5428,20 @@
             "Full canonical coverage command passed; no denominator adjustment."
           ],
           "limitation": "This is a focused test-gap closure only; TEST-01 remains open pending the frozen interval-wide review."
+        },
+        {
+          "sourceCommit": "e1543f1e0c5e786ad00b64333ddf37135e504b16",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47271453674",
+          "artifact": "GitHub Actions artifact 15811387437 (api-quality-73f330e62d74cfefb0f7e858d772ed844dd477f3)",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47271453674/artifacts/15811387437",
+          "artifactZipSha256": "9eaf0aa095ce3ba09018b697d3c7c8151a4bc5ac47d468b04719cca062760d29",
+          "result": "Exact-head hosted API quality workflow succeeded on e1543f1. The verify job completed every configured gate, including dependency audit, pinned selector bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, canonical coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+          "checks": [
+            "GitHub verify job 144834895685 completed with conclusion success on exact head e1543f1e0c5e786ad00b64333ddf37135e504b16.",
+            "GitHub retained artifact 15811387437; archive digest sha256:9eaf0aa095ce3ba09018b697d3c7c8151a4bc5ac47d468b04719cca062760d29.",
+            "Focused workflow tests added on this head: 30/30 passed; canonical local coverage passed with 99.87% statements, 99.51% branches, 99.87% functions, 99.91% lines (local summary sha256 90edfa0caea020ffced31c58390795a5567a00d1c51bb2db0e834af9f49e36b20)."
+          ],
+          "limitation": "The hosted workflow success verifies configured release gates but does not meet the frozen 100% whole-repository coverage requirement or complete the frozen interval-wide meaningful-gap review. API-08 and TEST-01 remain open."
         }
       ],
       "deliveredCommit": null,
