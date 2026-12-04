@@ -933,6 +933,31 @@ describe("api surface helpers", () => {
       .toBe(Object.keys(events).length);
   });
 
+  it("uses fallback overload names and rejects unresolved event route collisions", () => {
+    const collisionEvent = (wrapperKey: string, operationId: string) => ({
+      ...buildEventSurface(event({
+        facetName: "TimelockFacet",
+        wrapperKey,
+        eventName: "OperationExecuted",
+      })),
+      operationId,
+    });
+    const events = ensureUniqueEventPaths({
+      "operation-unrelated": collisionEvent("OperationExecuted(bytes32)", "UnrelatedEventQuery"),
+      "operation-empty-overload": collisionEvent("OperationExecuted(uint256)", "EventQuery"),
+      "operation-prefixed-overload": collisionEvent("OperationExecuted(bytes4)", "OperationExecutedBytes32EventQuery"),
+    });
+
+    expect(events["operation-unrelated"].path).toMatch(/\/unrelated$/u);
+    expect(events["operation-empty-overload"].path).toMatch(/\/event-query$/u);
+    expect(events["operation-prefixed-overload"].path).toMatch(/\/operation-executed-bytes32$/u);
+
+    expect(() => ensureUniqueEventPaths({
+      "operation-collision-a": collisionEvent("OperationExecuted(bytes32)", "EventQuery"),
+      "operation-collision-b": collisionEvent("OperationExecuted(uint256)", "EventQuery"),
+    })).toThrow("could not derive unique event paths");
+  });
+
   it("throws for unmapped method or event facets", () => {
     expect(() => buildMethodSurface(method({ facetName: "UnknownFacet" }))).toThrow("missing domain mapping for UnknownFacet");
     expect(() => buildEventSurface(event({ facetName: "UnknownFacet" }))).toThrow("missing domain mapping for UnknownFacet");
