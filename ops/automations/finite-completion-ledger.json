@@ -2751,6 +2751,19 @@
           "Downloaded artifact 15807976681; coverage-summary.json SHA-256 db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32."
         ],
         "limitation": "The frozen 100% whole-repository coverage requirement remains unmet and the interval-wide meaningful-gap review remains open; TEST-01 is not accepted. API-08 remains open pending TEST-01 and dependent privacy/runtime/release acceptance."
+      },
+      {
+        "sourceCommit": "a6cca435eab06caf535745ac71792466b32f98d8",
+        "url": "https://github.com/chefbc2k/api-layer/commit/a6cca435eab06caf535745ac71792466b32f98d8",
+        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47263050459",
+        "artifact": "API quality artifact 15807103768; coverage summary uploaded, download currently unavailable due GitHub API rate limit",
+        "result": "Exact-head API quality check completed successfully on a6cca43 in 7m51s. CI log confirms the coverage summary, dependency audit, and funding fork proof were uploaded as artifact 15807103768. Coverage values are not restated until the exact artifact can be downloaded and hashed.",
+        "checks": [
+          "PR verify check 144806981711 passed on exact head a6cca435eab06caf535745ac71792466b32f98d8.",
+          "Workflow log shows all configured gates completed, including dependency audit, selector bootstrap, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+          "Workflow uploaded artifact 15807103768 containing coverage/coverage-summary.json, .runtime/dependency-audit.json, and .runtime/funding-fork-proof.json."
+        ],
+        "limitation": "This CI result validates configured gates but does not by itself meet the frozen 100% coverage requirement, complete the interval-wide meaningful-gap review, or accept dependent privacy/runtime/release criteria. TEST-01 and API-08 remain open."
         }
       ],
       "deliveredCommit": null,
@@ -5236,6 +5249,18 @@
           "Downloaded artifact 15807976681; coverage-summary.json SHA-256 db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32."
         ],
         "limitation": "TEST-01 remains open because the frozen coverage requirement is 100%, and privacy/runtime/release acceptance plus dependent checklist items remain outstanding."
+      },
+      {
+        "sourceCommit": "a6cca435eab06caf535745ac71792466b32f98d8",
+        "url": "https://github.com/chefbc2k/api-layer/commit/a6cca435eab06caf535745ac71792466b32f98d8",
+        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47263050459",
+        "artifact": "API quality artifact 15807103768; coverage summary uploaded, download currently unavailable due GitHub API rate limit",
+        "result": "Exact-head API quality check completed successfully on a6cca43 in 7m51s. CI log confirms the coverage summary was uploaded. The summary has not yet been retrieved for current exact-head percentages/counts.",
+        "checks": [
+          "PR verify check 144806981711 passed on exact head a6cca435eab06caf535745ac71792466b32f98d8.",
+          "Hosted workflow coverage step and evidence-preservation step completed successfully; artifact 15807103768 was uploaded."
+        ],
+        "limitation": "The frozen 100% coverage threshold and interval-wide meaningful-gap review are not proven complete by the green workflow status. TEST-01 remains open."
         }
       ],
       "deliveredCommit": null,
