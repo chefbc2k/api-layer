@@ -2618,6 +2618,32 @@
             "Downloaded artifact 15801915677; coverage-summary.json SHA-256 3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750."
           ],
           "limitation": "API-08 remains open: actual backend privacy/deployment acceptance and dependent API release criteria remain unverified."
+        },
+        {
+          "sourceCommit": "c9780b22f0be05a69653cc0c206ff19121147dbb",
+          "url": "https://github.com/chefbc2k/api-layer/commit/c9780b22f0be05a69653cc0c206ff19121147dbb",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47251447300",
+          "artifact": "coverage/coverage-summary.json (GitHub Actions artifact 15801432435)",
+          "artifactSha256": "3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750",
+          "result": "The exact-head API quality workflow passed all configured gates on c9780b2. Hosted coverage is 99.82% statements, 99.37% branches, 99.87% functions, and 99.88% lines; sixteen files retain uncovered counters.",
+          "coveragePercent": {
+            "statements": 99.82,
+            "branches": 99.37,
+            "functions": 99.87,
+            "lines": 99.88
+          },
+          "coverageCounts": {
+            "statements": "7327/7340",
+            "branches": "6313/6353",
+            "functions": "1642/1644",
+            "lines": "6853/6861"
+          },
+          "checks": [
+            "GitHub Actions workflow 47251447300 completed successfully on exact head c9780b22f0be05a69653cc0c206ff19121147dbb.",
+            "Passed dependency audit, generated-source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded artifact 15801432435; coverage-summary.json SHA-256 3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750."
+          ],
+          "limitation": "Repository coverage is still below the frozen 100% requirement and the interval-wide meaningful-gap review is incomplete; TEST-01 and API-08 remain open."
         }
       ],
       "deliveredCommit": null,
@@ -4998,6 +5024,32 @@
             "Downloaded artifact 15801915677; coverage-summary.json SHA-256 3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750."
           ],
           "limitation": "TEST-01 remains open: the frozen repository-wide 100% coverage requirement and interval-wide meaningful-gap review are incomplete."
+        },
+        {
+          "sourceCommit": "c9780b22f0be05a69653cc0c206ff19121147dbb",
+          "url": "https://github.com/chefbc2k/api-layer/commit/c9780b22f0be05a69653cc0c206ff19121147dbb",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47251447300",
+          "artifact": "coverage/coverage-summary.json (GitHub Actions artifact 15801432435)",
+          "artifactSha256": "3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750",
+          "result": "The exact-head API quality workflow passed all configured gates on c9780b2. Hosted coverage is 99.82% statements, 99.37% branches, 99.87% functions, and 99.88% lines; sixteen files retain uncovered counters.",
+          "coveragePercent": {
+            "statements": 99.82,
+            "branches": 99.37,
+            "functions": 99.87,
+            "lines": 99.88
+          },
+          "coverageCounts": {
+            "statements": "7327/7340",
+            "branches": "6313/6353",
+            "functions": "1642/1644",
+            "lines": "6853/6861"
+          },
+          "checks": [
+            "GitHub Actions workflow 47251447300 completed successfully on exact head c9780b22f0be05a69653cc0c206ff19121147dbb.",
+            "Passed dependency audit, generated-source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded artifact 15801432435; coverage-summary.json SHA-256 3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750."
+          ],
+          "limitation": "Repository coverage is still below the frozen 100% requirement and the interval-wide meaningful-gap review is incomplete; TEST-01 and API-08 remain open."
         }
       ],
       "deliveredCommit": null,
