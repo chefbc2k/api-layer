@@ -4810,6 +4810,24 @@
             "Exact-source API quality workflow 47243147472 was dispatched on ccad789 and had not concluded at ledger update time."
           ],
           "limitation": "TEST-01 remains open: repository-wide coverage is below the frozen 100% criterion, meaningful behavior-gap review is incomplete, and exact-source hosted workflow 47243147472 has not concluded."
+      },
+      {
+        "sourceCommit": "5c878204e9b6eb04ed74f6a670fb580d0636d6b7",
+        "url": "https://github.com/chefbc2k/api-layer/commit/5c878204e9b6eb04ed74f6a670fb580d0636d6b7",
+        "artifact": "packages/api/src/funding/reconciliation.test.ts",
+        "result": "Added six focused reconciliation regressions for multiple matching transactions, absent legacy customer identity, provider orders missing updatedAt, repeated completed-state refresh, repeated pagination cursor, and the cursor-count limit. The suite now passes 36 tests.",
+        "coveragePercent": {
+          "statements": 94.28,
+          "branches": 85.71,
+          "functions": 83.33,
+          "lines": 100
+        },
+        "checks": [
+          "Focused Istanbul reconciliation suite: pnpm exec vitest run packages/api/src/funding/reconciliation.test.ts --coverage.enabled --coverage.provider=istanbul --coverage.include=packages/api/src/funding/reconciliation.ts --coverage.reporter=text --maxWorkers 1; 36 passed.",
+          "Focused reconciliation.ts coverage: 94.28% statements, 85.71% branches, 83.33% functions, 100% lines; this is module-only coverage and not the repository acceptance result.",
+          "pnpm exec tsc -p tsconfig.json --noEmit, focused ESLint, and git diff --check passed."
+        ],
+        "limitation": "TEST-01 remains open: repository-wide coverage is below the frozen 100% criterion and the interval-wide meaningful behavior-gap review is incomplete. Exact-source hosted CI for commit 5c87820 is not yet available."
         }
       ],
       "deliveredCommit": null,
