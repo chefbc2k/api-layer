@@ -54,6 +54,46 @@ describe("reconciliation provider boundary",()=>{
     await expect(h.worker.runOne()).resolves.toBe("idle");
     expect(h.client.query).toHaveBeenCalledWith("COMMIT");expect(h.client.release).toHaveBeenCalledOnce();
   });
+  it("continues provider pagination while retaining the candidate and seen cursor",async()=>{
+    const h=workerHarness(attempt({reconcile_page_key:"page-1",reconcile_seen_keys:[]}),{
+      transactions:vi.fn().mockResolvedValue({transactions:[transaction],next_page_key:"page-2"}),
+    });
+    await expect(h.worker.runOne()).resolves.toBe("page");
+    const paginationUpdate=h.queries.find(q=>q.sql.includes("SET reconcile_page_key=$2"))?.values;
+    expect(paginationUpdate?.slice(0,2)).toEqual([id,"page-2"]);
+    expect(JSON.parse(String(paginationUpdate?.[2]))).toMatchObject([{transaction_id:transaction.transaction_id,status:transaction.status}]);
+    expect(JSON.parse(String(paginationUpdate?.[3]))).toEqual(["page-2"]);
+    expect(h.queries.at(-1)?.sql).toBe("COMMIT");
+  });
+  it("flags an overdue provider-visibility gap for operator attention",async()=>{
+    const h=workerHarness(attempt({created_at:new Date(Date.now()-25*60*60_000)}),{
+      transactions:vi.fn().mockResolvedValue({transactions:[]}),
+    });
+    await expect(h.worker.runOne()).resolves.toBe("attention");
+    expect(h.queries.find(q=>q.sql.includes("reconcile_next_at=now()+($2::text||' seconds')"))?.values).toEqual([
+      id,3600,"provider_visibility_overdue",
+    ]);
+  });
+  it("marks invalid pagination cycles for operator attention",async()=>{
+    const h=workerHarness(attempt({reconcile_page_key:"page-2",reconcile_seen_keys:["page-1","page-2"]}),{
+      transactions:vi.fn().mockResolvedValue({transactions:[],next_page_key:"page-1"}),
+    });
+    await expect(h.worker.runOne()).resolves.toBe("attention");
+    expect(h.queries.find(q=>q.sql.includes("SET reconcile_attempts=$2"))?.values?.[2]).toBe("pagination_cycle");
+  });
+  it("uses bounded exponential retry then escalates repeated provider outages",async()=>{
+    const h=workerHarness(attempt({reconcile_attempts:7}),{transactions:vi.fn().mockRejectedValue(new Error("temporary outage"))});
+    await expect(h.worker.runOne()).resolves.toBe("attention");
+    expect(h.queries.find(q=>q.sql.includes("SET reconcile_attempts=$2"))?.values).toEqual([
+      id,8,"provider_unavailable",256,
+    ]);
+  });
+  it("does not regress a newer provider status when an older update arrives",async()=>{
+    const row=attempt({kind:"widget",provider_status:"ONRAMP_ORDER_STATUS_PROCESSING",provider_updated_at:new Date(Date.now()+60_000),settlement_status:"unverified"});
+    const h=workerHarness(row,{transactions:vi.fn().mockResolvedValue({transactions:[{...transaction,status:"ONRAMP_TRANSACTION_STATUS_CREATED",completed_at:new Date(Date.now()-60_000).toISOString()}]})});
+    await expect(h.worker.runOne()).resolves.toBe("updated");
+    expect(h.queries.some(q=>q.sql.includes("SET provider_status=$2"))).toBe(false);
+  });
   it("maps provider transaction states and ignores malformed optional hashes",async()=>{
     const h=workerHarness(attempt(),{transactions:vi.fn().mockResolvedValue({transactions:[{...transaction,status:"ONRAMP_TRANSACTION_STATUS_CREATED",tx_hash:"bad-hash"}]})});
     await expect(h.worker.runOne()).resolves.toBe("updated");
