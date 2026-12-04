@@ -491,6 +491,18 @@
             "Read-only inspection of deployment paths found no deployed facet transaction/block or revision attestation; no contract file, environment, or transaction was changed."
           ],
           "limitation": "API-04 remains waiting_dependency until contract owner review/deployment and an exact-source API fork aggregate accepts the deployed behavior."
+        },
+        {
+          "contractRepo": "chefbc2k/CONTRACTS",
+          "contractCommit": "2b19d9d730e49fc482398d7439fcfa041757bf35",
+          "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "result": "Verified the block-based ProposalFacet expiry change with the focused expiry-boundary test and the complete ProposalFacet Foundry test file on the exact PR head. All 56 tests passed. Contract hosted CI remains red before providing a clean all-green acceptance result; deployment and API aggregate proof remain absent.",
+          "checks": [
+            "In isolated worktree at contract commit 2b19d9d730e49fc482398d7439fcfa041757bf35: forge test --match-path test/foundry/governance/ProposalFacet.t.sol --match-test test_QueueViewFunction_UsesBlockBasedExpiryWindow \u2014 1 passed.",
+            "In the same exact-source worktree: forge test --match-path test/foundry/governance/ProposalFacet.t.sol \u2014 56 passed, 0 failed.",
+            "Hosted Foundry Tests run 47066471447 failed at repository-wide lint before the test gate. Hosted Security run 47066471471 failed at Aderyn setup and SARIF upload. No hosted successful complete workflow is evidenced."
+          ],
+          "limitation": "Source-level Foundry tests do not prove contract review/merge, deployed ABI or revision, deployment transaction/block, or the API-04 safe-read aggregate against the deployed fix. API-04 remains waiting_dependency."
         }
       ],
       "deliveredCommit": null,
