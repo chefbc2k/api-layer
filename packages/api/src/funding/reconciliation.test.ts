@@ -100,6 +100,52 @@ describe("reconciliation provider boundary",()=>{
     expect(h.queries.some(q=>q.values?.includes("ONRAMP_ORDER_STATUS_PENDING_PAYMENT"))).toBe(true);
     expect(h.queries.some(q=>q.values?.includes(null))).toBe(true);
   });
+  it("reconciles canonical provider-order responses against the saved identity and quote",async()=>{
+    const orderId="44444444-4444-4444-8444-444444444444";
+    const row=attempt({provider_order_id:orderId});
+    const order={paymentTotal:"10.000000",paymentSubtotal:"10.000000",paymentCurrency:"USD" as const,
+      purchaseAmount:"10.000000",purchaseCurrency:"USDC" as const,destinationAddress:row.wallet_address,
+      destinationNetwork:"base" as const,fees:[],updatedAt:new Date(Date.now()-1_000).toISOString(),
+      txHash:`0x${"2".repeat(64)}`,orderId,partnerUserRef:"provider-ref",status:"ONRAMP_ORDER_STATUS_PROCESSING" as const};
+    const h=workerHarness(row,{getOrder:vi.fn().mockResolvedValue(order)});
+
+    await expect(h.worker.runOne()).resolves.toBe("updated");
+
+    expect(h.source.getOrder).toHaveBeenCalledWith(orderId);
+    expect(h.queries.some(q=>q.values?.includes("ONRAMP_ORDER_STATUS_PROCESSING"))).toBe(true);
+    expect(h.queries.some(q=>q.values?.includes(order.txHash))).toBe(true);
+  });
+  it("escalates canonical order identity mismatches instead of reconciling another wallet",async()=>{
+    const orderId="44444444-4444-4444-8444-444444444444";
+    const row=attempt({provider_order_id:orderId});
+    const order={paymentTotal:"10.000000",paymentSubtotal:"10.000000",paymentCurrency:"USD" as const,
+      purchaseAmount:"10.000000",purchaseCurrency:"USDC" as const,destinationAddress:"0x00000000000000000000000000000000000000bb",
+      destinationNetwork:"base" as const,fees:[],updatedAt:new Date(Date.now()-1_000).toISOString(),
+      orderId,partnerUserRef:"provider-ref",status:"ONRAMP_ORDER_STATUS_PROCESSING" as const};
+    const h=workerHarness(row,{getOrder:vi.fn().mockResolvedValue(order)});
+
+    await expect(h.worker.runOne()).resolves.toBe("attention");
+
+    expect(h.queries.find(q=>q.sql.includes("SET reconcile_attempts=$2"))?.values?.[2]).toBe("identity_mismatch");
+  });
+  it("escalates a provider transaction that no longer matches the headless quote",async()=>{
+    const h=workerHarness(attempt(),{transactions:vi.fn().mockResolvedValue({transactions:[{
+      ...transaction,purchase_amount:{currency:"USDC",value:"9.000000"},payment_total:{currency:"USD",value:"9.00"},
+    }]})});
+
+    await expect(h.worker.runOne()).resolves.toBe("attention");
+
+    expect(h.queries.find(q=>q.sql.includes("SET reconcile_attempts=$2"))?.values?.[2]).toBe("invalid_amount");
+  });
+  it("rejects provider transactions paid in a non-USD currency",async()=>{
+    const h=workerHarness(attempt(),{transactions:vi.fn().mockResolvedValue({transactions:[{
+      ...transaction,payment_total:{currency:"EUR",value:"10.00"},
+    }]})});
+
+    await expect(h.worker.runOne()).resolves.toBe("attention");
+
+    expect(h.queries.find(q=>q.sql.includes("SET reconcile_attempts=$2"))?.values?.[2]).toBe("identity_mismatch");
+  });
   it("uses the payment quote amount when validating a headless transaction",async()=>{
     const row=attempt({quote_amount_kind:"payment",quote_request_amount:"10.00"});
     const h=workerHarness(row);
