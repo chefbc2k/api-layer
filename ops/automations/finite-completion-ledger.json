@@ -2860,6 +2860,31 @@
             "pnpm run test:coverage: exit 0; canonical summary SHA-256 a86e0645467f831ea1462d37feffc3276c803a35859ce4bbf0db06a9e86781ae."
           ],
           "limitation": "Local evidence only until the exact-head hosted workflow includes c3eec59. API-08 remains open with 10 statements, 32 branches, and 2 functions uncovered."
+        },
+        {
+          "sourceCommit": "604d107cb64c3a6af7231a4944bfaca00011c2d0",
+          "url": "https://github.com/chefbc2k/api-layer/commit/604d107cb64c3a6af7231a4944bfaca00011c2d0",
+          "artifact": "coverage/coverage-summary.json (local canonical output; generated, not committed)",
+          "artifactSha256": "90edfa0caea020ffced31c58390795a5567a00d1c51bb2db0e834af9f49e36b20",
+          "coveragePercent": {
+            "statements": 99.87,
+            "branches": 99.51,
+            "functions": 99.87,
+            "lines": 99.91
+          },
+          "coverageCounts": {
+            "statements": "7331/7340",
+            "branches": "6321/6353",
+            "functions": "1642/1644",
+            "lines": "6855/6861"
+          },
+          "result": "Closed two meaningful workflow behavior gaps: a claim that resolves to zero fails the positive-amount invariant, and a primitive provider failure is preserved unchanged by marketplace error normalization. Canonical coverage passed after the added tests and improved on c3eec59 without changing denominators.",
+          "checks": [
+            "pnpm exec vitest run packages/api/src/workflows/claim-reward-campaign.test.ts packages/api/src/workflows/withdraw-marketplace-payments.test.ts --maxWorkers 1: 30/30 passed.",
+            "pnpm exec eslint packages/api/src/workflows/claim-reward-campaign.test.ts packages/api/src/workflows/withdraw-marketplace-payments.test.ts: passed.",
+            "pnpm run test:coverage: exit 0; 99.87% statements, 99.51% branches, 99.87% functions, 99.91% lines; canonical summary SHA-256 90edfa0caea020ffced31c58390795a5567a00d1c51bb2db0e834af9f49e36b20."
+          ],
+          "limitation": "Local evidence only until exact-head hosted CI completes on this change. API-08 and TEST-01 remain open: 9 statements, 32 branches, and 2 functions remain uncovered, and the frozen interval-wide meaningful-gap review is incomplete."
         }
       ],
       "deliveredCommit": null,
