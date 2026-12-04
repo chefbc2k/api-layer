@@ -279,6 +279,13 @@ describe("checkout HTTP and idempotency", () => {
     provider.getOrder.mockResolvedValue({ ...order, status: "ONRAMP_ORDER_STATUS_COMPLETED" });
     expect(await call(`orders/${id}`)).toMatchObject({ status: 200, body: { status: "provider_completed", settlementStatus: "unverified" } });
   });
+  it("returns a hosted session status without looking up a missing provider order", async () => {
+    const { call, provider, getAttempt } = await setup();
+    await call("sessions", {});
+    expect(getAttempt()?.provider_order_id).toBeNull();
+    expect(await call(`orders/${id}`)).toMatchObject({ status: 200, body: { status: "checkout_created", settlementStatus: "unverified" } });
+    expect(provider.getOrder).not.toHaveBeenCalled();
+  });
   it.each([
     ["provider order ID", { orderId: quoteId }],
     ["destination wallet", { destinationAddress: "0x00000000000000000000000000000000000000bb" }],
