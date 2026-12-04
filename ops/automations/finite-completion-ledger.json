@@ -2726,6 +2726,31 @@
           "git diff --check: passed."
         ],
         "limitation": "Local run only; coverage output was overwritten by the focused harness unit test fixture and canonical aggregate could not be preserved. Do not use these percentages as acceptance evidence. TEST-01 remains open pending a preserved exact-source hosted artifact, 100% frozen coverage, and interval-wide meaningful-gap review."
+      },
+      {
+        "sourceCommit": "454ccce58a30e57ef0281d2f88146f46244ef3af",
+        "url": "https://github.com/chefbc2k/api-layer/commit/454ccce58a30e57ef0281d2f88146f46244ef3af",
+        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47261733030",
+        "artifact": "coverage/coverage-summary.json (GitHub Actions artifact 15807976681)",
+        "artifactSha256": "db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32",
+        "result": "Exact-source API quality workflow passed every configured gate on 454ccce. The hosted coverage artifact confirms 99.83% statements, 99.43% branches, 99.87% functions, and 99.88% lines after narrowly normalizing only mapped lines beyond current source file lengths.",
+        "coveragePercent": {
+          "statements": 99.83,
+          "branches": 99.43,
+          "functions": 99.87,
+          "lines": 99.88
+        },
+        "coverageCounts": {
+          "statements": "7328/7340",
+          "branches": "6317/6353",
+          "functions": "1642/1644",
+          "lines": "6853/6861"
+        },
+        "checks": [
+          "Hosted API quality workflow 47261733030 passed dependency audit, pinned-selector source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+          "Downloaded artifact 15807976681; coverage-summary.json SHA-256 db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32."
+        ],
+        "limitation": "The frozen 100% whole-repository coverage requirement remains unmet and the interval-wide meaningful-gap review remains open; TEST-01 is not accepted. API-08 remains open pending TEST-01 and dependent privacy/runtime/release acceptance."
         }
       ],
       "deliveredCommit": null,
@@ -5186,6 +5211,31 @@
           "git diff --check: passed."
         ],
         "limitation": "Local run only; coverage output was overwritten by the focused harness unit test fixture and canonical aggregate could not be preserved. Do not use these percentages as acceptance evidence. API-08 remains open pending TEST-01 and all dependent release/privacy acceptance."
+      },
+      {
+        "sourceCommit": "454ccce58a30e57ef0281d2f88146f46244ef3af",
+        "url": "https://github.com/chefbc2k/api-layer/commit/454ccce58a30e57ef0281d2f88146f46244ef3af",
+        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47261733030",
+        "artifact": "coverage/coverage-summary.json (GitHub Actions artifact 15807976681)",
+        "artifactSha256": "db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32",
+        "result": "Exact-source API quality workflow passed every configured gate on 454ccce. The hosted coverage artifact confirms 99.83% statements, 99.43% branches, 99.87% functions, and 99.88% lines after narrowly normalizing only mapped lines beyond current source file lengths.",
+        "coveragePercent": {
+          "statements": 99.83,
+          "branches": 99.43,
+          "functions": 99.87,
+          "lines": 99.88
+        },
+        "coverageCounts": {
+          "statements": "7328/7340",
+          "branches": "6317/6353",
+          "functions": "1642/1644",
+          "lines": "6853/6861"
+        },
+        "checks": [
+          "Hosted API quality workflow 47261733030 passed dependency audit, pinned-selector source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+          "Downloaded artifact 15807976681; coverage-summary.json SHA-256 db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32."
+        ],
+        "limitation": "TEST-01 remains open because the frozen coverage requirement is 100%, and privacy/runtime/release acceptance plus dependent checklist items remain outstanding."
         }
       ],
       "deliveredCommit": null,
