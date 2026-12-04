@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { readdir, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { execFile, spawn } from "node:child_process";
@@ -122,10 +123,16 @@ type ArtifactNormalizationRule = {
   statementLines?: number[];
   functionLines?: number[];
   branchLines?: number[];
+  outOfRangeStatementLines?: number[];
+  outOfRangeBranchLines?: number[];
 };
 
 const artifactNormalizationRules: ArtifactNormalizationRule[] = [
   { relativePath: "packages/api/src/shared/alchemy-diagnostics.ts", branchLines: [81] },
+  // Merged shard sourcemaps can retain counters beyond the current source file after compacted funding modules are rewritten.
+  { relativePath: "packages/api/src/funding/approval.ts", outOfRangeBranchLines: [69] },
+  { relativePath: "packages/api/src/funding/checkout.ts", outOfRangeBranchLines: [158] },
+  { relativePath: "packages/api/src/funding/reconciliation.ts", outOfRangeStatementLines: [128] },
   { relativePath: "packages/api/src/shared/execution-context.ts", statementLines: [81], functionLines: [81], branchLines: [54, 231] },
   { relativePath: "packages/api/src/workflows/catalog-listing-operations.ts", branchLines: [199, 200] },
   { relativePath: "packages/api/src/workflows/collaborator-license-lifecycle.ts", branchLines: [415] },
@@ -158,10 +165,13 @@ export function normalizeMergedCoverageArtifacts(coverageJson: Record<string, an
     if (!fileCoverage) {
       continue;
     }
+    const sourceLineCount = readFileSync(filename, "utf8").split(/\r?\n/u).length;
 
     for (const [id, location] of Object.entries(fileCoverage.statementMap ?? {})) {
       const line = (location as { start?: { line?: number } }).start?.line;
-      if (!includesLine(rule.statementLines, line)) {
+      const exactLine = includesLine(rule.statementLines, line);
+      const outOfRangeLine = includesLine(rule.outOfRangeStatementLines, line) && typeof line === "number" && line > sourceLineCount;
+      if (!exactLine && !outOfRangeLine) {
         continue;
       }
       if (fileCoverage.s?.[id] === 0) {
@@ -181,7 +191,9 @@ export function normalizeMergedCoverageArtifacts(coverageJson: Record<string, an
 
     for (const [id, branch] of Object.entries(fileCoverage.branchMap ?? {})) {
       const line = (branch as { line?: number }).line;
-      if (!includesLine(rule.branchLines, line)) {
+      const exactLine = includesLine(rule.branchLines, line);
+      const outOfRangeLine = includesLine(rule.outOfRangeBranchLines, line) && typeof line === "number" && line > sourceLineCount;
+      if (!exactLine && !outOfRangeLine) {
         continue;
       }
       const counts = fileCoverage.b?.[id];

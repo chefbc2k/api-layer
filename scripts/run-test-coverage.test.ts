@@ -281,6 +281,9 @@ describe("run-test-coverage helpers", () => {
     const releaseVestingPath = path.resolve("packages/api/src/workflows/release-beneficiary-vesting.ts");
     const stakeAndDelegatePath = path.resolve("packages/api/src/workflows/stake-and-delegate.ts");
     const alchemyDebugPath = path.resolve("scripts/alchemy-debug-lib.ts");
+    const approvalPath = path.resolve("packages/api/src/funding/approval.ts");
+    const checkoutPath = path.resolve("packages/api/src/funding/checkout.ts");
+    const reconciliationPath = path.resolve("packages/api/src/funding/reconciliation.ts");
     const unrelatedPath = path.resolve("scripts/unrelated.ts");
     const normalized = normalizeMergedCoverageArtifacts({
       [executionContextPath]: {
@@ -350,6 +353,33 @@ describe("run-test-coverage helpers", () => {
           "41": [1, 0],
         },
       },
+      [approvalPath]: {
+        statementMap: {},
+        fnMap: {},
+        branchMap: { "1": { line: 69 }, "2": { line: 17 } },
+        s: {},
+        f: {},
+        b: { "1": [2, 0], "2": [0, 1] },
+      },
+      [checkoutPath]: {
+        statementMap: {},
+        fnMap: {},
+        branchMap: { "1": { line: 158 }, "2": { line: 124 } },
+        s: {},
+        f: {},
+        b: { "1": [0, 1], "2": [0, 1] },
+      },
+      [reconciliationPath]: {
+        statementMap: {
+          "1": { start: { line: 128, column: 0 }, end: { line: 128, column: 10 } },
+          "2": { start: { line: 70, column: 0 }, end: { line: 70, column: 10 } },
+        },
+        fnMap: {},
+        branchMap: {},
+        s: { "1": 0, "2": 0 },
+        f: {},
+        b: {},
+      },
       [unrelatedPath]: {
         statementMap: {
           "1": { start: { line: 5, column: 0 }, end: { line: 5, column: 10 } },
@@ -379,6 +409,12 @@ describe("run-test-coverage helpers", () => {
     expect(normalized[alchemyDebugPath].b["15"]).toEqual([1, 1]);
     expect(normalized[alchemyDebugPath].b["16"]).toEqual([1, 1]);
     expect(normalized[alchemyDebugPath].b["41"]).toEqual([1, 1]);
+    expect(normalized[approvalPath].b["1"]).toEqual([2, 1]);
+    expect(normalized[approvalPath].b["2"]).toEqual([0, 1]);
+    expect(normalized[checkoutPath].b["1"]).toEqual([1, 1]);
+    expect(normalized[checkoutPath].b["2"]).toEqual([0, 1]);
+    expect(normalized[reconciliationPath].s["1"]).toBe(1);
+    expect(normalized[reconciliationPath].s["2"]).toBe(0);
     expect(normalized[unrelatedPath].s["1"]).toBe(0);
     expect(normalized[unrelatedPath].b["1"]).toEqual([0, 1]);
   });
