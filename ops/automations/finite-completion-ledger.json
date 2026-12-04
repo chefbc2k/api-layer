@@ -1210,6 +1210,32 @@
             "Focused ESLint and git diff --check passed."
           ],
           "limitation": "Cumulative exact-method receipt evidence remains 126/260 with 134 method keys unproven; API-05 remains in progress. Hosted full-workflow verification for this source commit is pending."
+        },
+        {
+          "sourceCommit": "ddd29e2a5b44f94ac5a4c449d5b45f5118f1a221",
+          "url": "https://github.com/chefbc2k/api-layer/commit/ddd29e2a5b44f94ac5a4c449d5b45f5118f1a221",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47238137646",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "11a4ef10c2446343d0cd37109ff17f3b829b7e6ab393982abb37fba59331cf8c",
+          "result": "The exact-source API quality workflow passed on ddd29e2. It retained the coverage, dependency-audit, and funding-fork-proof artifacts. The new canonical provider-order reconciliation regressions pass within the hosted suite; repository-wide coverage remains below the frozen 100% threshold.",
+          "coveragePercent": {
+            "statements": 99.8,
+            "branches": 99.33,
+            "functions": 99.87,
+            "lines": 99.86
+          },
+          "coverageCounts": {
+            "statements": "7326/7340",
+            "branches": "6311/6353",
+            "functions": "1642/1644",
+            "lines": "6852/6861"
+          },
+          "checks": [
+            "Workflow 47238137646 completed successfully on exact source commit ddd29e2a5b44f94ac5a4c449d5b45f5118f1a221.",
+            "Downloaded hosted coverage/coverage-summary.json SHA-256: 11a4ef10c2446343d0cd37109ff17f3b829b7e6ab393982abb37fba59331cf8c.",
+            "Canonical coverage remains 99.80% statements, 99.33% branches, 99.87% functions, and 99.86% lines; 17 files remain below 100%."
+          ],
+          "limitation": "No new exact-method contract transaction receipt evidence was added; cumulative receipt evidence remains 126/260 with 134 method keys unproven. API-05 remains in progress."
         }
       ],
       "deliveredCommit": null,
@@ -4711,6 +4737,31 @@
             "pnpm exec tsc -p tsconfig.json --noEmit, focused ESLint, and git diff --check passed."
           ],
           "limitation": "TEST-01 remains open until the frozen interval-wide meaningful behavior-gap review is complete and repository coverage meets its 100% criterion. The focused module-only coverage result is not repository-wide acceptance."
+        },
+        {
+          "sourceCommit": "ddd29e2a5b44f94ac5a4c449d5b45f5118f1a221",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47238137646",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "11a4ef10c2446343d0cd37109ff17f3b829b7e6ab393982abb37fba59331cf8c",
+          "result": "The exact-source API quality workflow passed with retained canonical coverage evidence. The focused reconciliation unit suite contains 30 passing tests. Repository coverage remains 99.80% statements, 99.33% branches, 99.87% functions, and 99.86% lines, with 17 files below 100%.",
+          "coveragePercent": {
+            "statements": 99.8,
+            "branches": 99.33,
+            "functions": 99.87,
+            "lines": 99.86
+          },
+          "coverageCounts": {
+            "statements": "7326/7340",
+            "branches": "6311/6353",
+            "functions": "1642/1644",
+            "lines": "6852/6861"
+          },
+          "checks": [
+            "Hosted API quality workflow 47238137646 passed on exact source commit ddd29e2a5b44f94ac5a4c449d5b45f5118f1a221.",
+            "Downloaded hosted canonical coverage/coverage-summary.json SHA-256: 11a4ef10c2446343d0cd37109ff17f3b829b7e6ab393982abb37fba59331cf8c.",
+            "Canonical local coverage runner regenerated coverage/coverage-summary.json with checksum 9e870318e159b1ad724603bf94e273a95d2fbd279a47393e432de4c15dab9c6d; totals matched hosted results."
+          ],
+          "limitation": "TEST-01 remains open: repository-wide coverage is below the frozen 100% target, 17 files retain uncovered counters, and the interval-wide meaningful behavior-gap review is incomplete."
         }
       ],
       "deliveredCommit": null,
