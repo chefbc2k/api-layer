@@ -10,7 +10,7 @@ const cjs = sdkRequire("zod").z;
 const zodRoot = dirname(sdkRequire.resolve("zod/package.json"));
 const sdkRoot = dirname(sdkRequire.resolve("@coinbase/cdp-sdk"));
 
-describe("SDK Zod 3 upper-bound security backport", () => {
+describe("SDK Zod upper-bound security protection", () => {
   for (const dialect of ["cjs", "esm"] as const) {
     async function schemaLibrary() {
       return dialect === "cjs" ? cjs : (await import(pathToFileURL(join(zodRoot, "index.js")).href)).z;
@@ -78,8 +78,9 @@ describe("SDK Zod 3 upper-bound security backport", () => {
       expect(lib.array(lib.number()).overwrite((a: number[]) => a.slice(0, 2)).max(2).parse([1, 2, 3])).toEqual([1, 2]);
     });
   }
-  it("uses patched Zod 3 below the real SDK and bounds create/update policy traversal", () => {
-    expect(sdkRequire("zod/package.json").version).toBe("3.25.76");
+  it("uses an advisory-fixed Zod below the real SDK and bounds create/update policy traversal", () => {
+    const [major, minor, patch] = String(sdkRequire("zod/package.json").version).split(".").map(Number);
+    expect(major > 4 || (major === 4 && (minor > 6 || (minor === 6 && patch >= 6)))).toBe(true);
     const sdk = sdkRequire("@coinbase/cdp-sdk");
     const policy = { scope: "account", rules: [{ operation: "signEvmHash", action: "reject" }] };
     expect(sdk.CreatePolicyBodySchema.parse(policy)).toEqual(policy);
@@ -87,7 +88,7 @@ describe("SDK Zod 3 upper-bound security backport", () => {
     for (const schema of [sdk.CreatePolicyBodySchema, sdk.UpdatePolicyBodySchema]) {
       const result = schema.safeParse({ ...policy, rules: new Array(500).fill(null) });
       expect(result.success).toBe(false);
-      expect(result.error.issues).toMatchObject([{ code: "too_big", path: ["rules"], maximum: 10 }]);
+      expect(result.error.issues).toMatchObject([{ code: "too_big", path: ["rules"], maximum: 100 }]);
       expect(result.error.issues).toHaveLength(1);
     }
     const evm = sdkRequire(join(sdkRoot, "policies/evmSchema.js"));

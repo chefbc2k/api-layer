@@ -1,3 +1,5 @@
+// eslint-disable-next-line @typescript-eslint/triple-slash-reference -- Vercel compiles app.ts without discovering the ambient SDK export type.
+/// <reference path="./cdp-sdk-auth.d.ts" />
 import { generateJwt } from "@coinbase/cdp-sdk/auth";
 import { z } from "zod";
 import { HttpError } from "../shared/errors.js";

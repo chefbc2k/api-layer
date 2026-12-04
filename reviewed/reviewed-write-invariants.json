@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedAt": "2026-11-24",
+  "reviewedAt": "2026-12-01",
   "methods": {
     "AccessControlFacet.configureRole": {
       "abiSignature": "configureRole(bytes32,(uint256,uint256,uint256,uint256,uint256,bytes32,bool,bool,bool,bool))",
@@ -595,24 +595,23 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "ADMIN_ROLE_FOR_TARGET_ROLE",
-          "TIMELOCK_ROLE",
-          "FOUNDER_ROLE"
+          "FOUNDER_ROLE",
+          "TIMELOCK_ROLE"
         ],
-        "description": "The signer must hold the applicable ADMIN_ROLE_FOR_TARGET_ROLE or TIMELOCK_ROLE or FOUNDER_ROLE privilege for AccessControlFacet."
+        "description": "Before founder sunset, the signer must hold FOUNDER_ROLE; after founder sunset, the signer must hold TIMELOCK_ROLE."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable ADMIN_ROLE_FOR_TARGET_ROLE or TIMELOCK_ROLE or FOUNDER_ROLE privilege for AccessControlFacet."
+          "description": "Before founder sunset, the signer must hold FOUNDER_ROLE; after founder sunset, the signer must hold TIMELOCK_ROLE."
         }
       ],
       "postStateReadbacks": {
         "mode": "required",
         "checks": [
           {
-            "method": "AccessControlFacet.getQuorum",
-            "assertion": "AccessControlFacet.getQuorum reflects the receipt-confirmed AccessControlFacet.setPaused transition for the affected identifiers and actor."
+            "method": "EmergencyFacet.getEmergencyState",
+            "assertion": "EmergencyFacet.getEmergencyState reflects the receipt-confirmed AccessControlFacet.setPaused transition for the affected identifiers and actor."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
@@ -620,7 +619,7 @@
       "emittedEvents": {
         "mode": "all",
         "events": [
-          "AccessControlFacet.SecurityAction"
+          "EmergencyFacet.EmergencyStateChanged"
         ],
         "rationale": "Every listed canonical transition event must be present in the successful receipt."
       },
@@ -642,12 +641,14 @@
         "rationale": "This privileged or protocol-wide mutation is destructive to shared state and is permitted only on an isolated fork by default."
       },
       "indexerExpectations": {
-        "mode": "raw-event-only",
+        "mode": "required",
         "events": [
-          "AccessControlFacet.SecurityAction"
+          "EmergencyFacet.EmergencyStateChanged"
         ],
-        "projections": [],
-        "assertion": "The raw log is decoded, deduplicated by chain/log identity, and remains replay-safe."
+        "projections": [
+          "emergency_incidents:ledger"
+        ],
+        "assertion": "Every expected log is decoded and projected once; duplicate ingestion is idempotent and the current/ledger projection matches post-state readbacks."
       }
     },
     "AccessControlFacet.setRecoveryActive": {

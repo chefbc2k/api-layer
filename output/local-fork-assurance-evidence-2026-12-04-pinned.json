@@ -1,0 +1,32 @@
+{
+  "source": {
+    "commit": "ea4f174aee5c7b1ffbd4dece299857370a32eb15",
+    "branch": "codex/api05-release-current-20261130"
+  },
+  "ci": {
+    "run": "https://github.com/chefbc2k/api-layer/actions/runs/47253685092",
+    "conclusion": "success"
+  },
+  "fork": {
+    "reportSha256": "09dfc2cd04e36e5cd1d7fb22c7f3abaeb0a241762d4a39927a8c28db78406cff",
+    "reportLocation": "local-fork-assurance-report-ea4f174.json (retained in release operator workspace)",
+    "network": "Base Sepolia fork, chain 84532, pinned at block 67138176, diamond 0xa14088AcbF0639EF1C3655768a3001E6B8DC9669",
+    "result": "failed aggregate; 40 gaps",
+    "stages": {
+      "generate-inventory": "passed; 492 methods, 214 events, 260/260 write invariants, pinned reviewed selector manifest",
+      "provision-fixtures": "passed",
+      "http-contract-proof": "failed after two attempts; owner/role/fixture and contract precondition failures",
+      "control-plane-admin-proof": "failed: fork signer is not diamond owner",
+      "layer1-core-proof": "failed; core proof reports deeper issues remain",
+      "layer1-completion-proof": "passed",
+      "layer1-remaining-proof": "failed: signer lacks WhisperBlock audit authorization",
+      "marketplace-purchase-proof": "failed: required oracle signer credentials absent and marketplace fixture missing",
+      "governance-proof": "failed: governance signer/voting setup absent",
+      "event-indexer-proof": "failed because no workflow transaction hashes were produced by preceding writes",
+      "provision-read-fixtures": "failed; deployed fixture state unavailable",
+      "probe-safe-reads": "passed execution; 414/446 passed, 32 gaps"
+    },
+    "transactionSafety": "All writes were directed to the disposable loopback Anvil fork. No Base Sepolia transactions were sent."
+  },
+  "interpretation": "Pinned selector generation now matches the deployed diamond and resolves the prior inventory mismatch. Aggregate acceptance remains open pending deployed ProposalFacet.queue evidence, authorized fork actors/roles and fixtures, and a green rerun."
+}

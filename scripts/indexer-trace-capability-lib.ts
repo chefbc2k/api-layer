@@ -16,12 +16,18 @@ type TraceProvider = {
 };
 
 function isLoopbackRpcUrl(rpcUrl: string): boolean {
+  const hostname = new URL(rpcUrl).hostname.toLowerCase();
+  return hostname === "127.0.0.1" || hostname === "localhost" || hostname === "::1";
+}
+
+function assertHttpRpcUrl(rpcUrl: string): void {
   try {
-    const hostname = new URL(rpcUrl).hostname.toLowerCase();
-    return hostname === "127.0.0.1" || hostname === "localhost" || hostname === "::1";
+    const parsed = new URL(rpcUrl);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") return;
   } catch {
-    return false;
+    // Keep endpoint credentials and malformed input out of diagnostics.
   }
+  throw new Error("trace RPC URL must be a valid HTTP(S) endpoint");
 }
 
 function envValue(env: NodeJS.ProcessEnv, key: string): string | null {
@@ -32,13 +38,17 @@ function envValue(env: NodeJS.ProcessEnv, key: string): string | null {
 export function selectTraceRpcUrl(env: NodeJS.ProcessEnv): TraceRpcSelection {
   const explicit = envValue(env, "API_LAYER_INDEXER_TRACE_RPC_URL");
   if (explicit) {
+    assertHttpRpcUrl(explicit);
     return { rpcUrl: explicit, source: "explicit" };
   }
 
   for (const key of ["ALCHEMY_RPC_URL", "RPC_URL", "CBDP_RPC_URL"]) {
     const configured = envValue(env, key);
-    if (configured && !isLoopbackRpcUrl(configured)) {
-      return { rpcUrl: configured, source: "configured" };
+    if (configured) {
+      assertHttpRpcUrl(configured);
+      if (!isLoopbackRpcUrl(configured)) {
+        return { rpcUrl: configured, source: "configured" };
+      }
     }
   }
 

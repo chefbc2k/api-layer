@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-05T19:30:42.123Z",
+  "generatedAt": "2026-12-01T21:54:02.331Z",
   "methods": {
     "AccessControlFacet.configureRole": {
       "facetName": "AccessControlFacet",
@@ -606,32 +606,6 @@
       "rateLimitKind": "write",
       "supportsGasless": false,
       "notes": "AccessControlFacet.setMinValidations"
-    },
-    "AccessControlFacet.setPaused": {
-      "facetName": "AccessControlFacet",
-      "wrapperKey": "setPaused",
-      "domain": "access-control",
-      "resource": "access-control",
-      "classification": "admin",
-      "httpMethod": "POST",
-      "path": "/v1/access-control/admin/set-paused",
-      "inputShape": {
-        "kind": "body",
-        "bindings": [
-          {
-            "name": "paused",
-            "source": "body",
-            "field": "paused"
-          }
-        ]
-      },
-      "outputShape": {
-        "kind": "void"
-      },
-      "operationId": "setPaused",
-      "rateLimitKind": "write",
-      "supportsGasless": false,
-      "notes": "AccessControlFacet.setPaused"
     },
     "AccessControlFacet.setRecoveryActive": {
       "facetName": "AccessControlFacet",

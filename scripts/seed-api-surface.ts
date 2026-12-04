@@ -4,6 +4,7 @@ import { buildEventSurface, buildMethodSurface, ensureUniqueEventPaths, loadAbiR
 import { writeJson } from "./utils.js";
 
 const EXCLUDED_METHOD_KEYS = new Set([
+  "AccessControlFacet.setPaused",
   "ProposalFacet.propose(string,string,address[],uint256[],bytes[],uint8)",
 ]);
 

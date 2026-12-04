@@ -246,6 +246,38 @@ describe("runClaimRewardCampaignWorkflow", () => {
     setTimeoutSpy.mockRestore();
   });
 
+  it("rejects a successful claim response when the resolved claim amount is zero", async () => {
+    mocks.createTokenomicsPrimitiveService.mockReturnValue({
+      ...tokenEconomics(),
+      getCampaign: vi.fn().mockResolvedValue({ statusCode: 200, body: { totalClaimed: "0", paused: false } }),
+      claimableAmount: vi.fn().mockResolvedValue({ statusCode: 200, body: "1" }),
+      claimed: vi.fn().mockResolvedValue({ statusCode: 200, body: "0" }),
+      claim: vi.fn().mockResolvedValue({ statusCode: 202, body: { txHash: "0xclaim-write", result: "0" } }),
+      claimedEventQuery: vi.fn().mockResolvedValue([{ transactionHash: "0xclaim-receipt", amount: "1" }]),
+    });
+    mocks.waitForWorkflowWriteReceipt.mockResolvedValue("0xclaim-receipt");
+
+    const context = {
+      addressBook: { toJSON: () => ({ diamond: custody }) },
+      providerRouter: {
+        withProvider: vi.fn().mockImplementation(async (_mode: string, _label: string, work: (provider: {
+          getTransactionReceipt: (txHash: string) => Promise<unknown>;
+        }) => Promise<unknown>) => work({ getTransactionReceipt: vi.fn(async () => ({ blockNumber: 604 })) })),
+      },
+    } as never;
+
+    await expect(runClaimRewardCampaignWorkflow(
+      context,
+      auth,
+      "0x00000000000000000000000000000000000000aa",
+      {
+        campaignId: "21",
+        totalAllocation: "1",
+        proof: [],
+      },
+    )).rejects.toThrow("claimRewardCampaign economic invariant failed: claim amount must be positive");
+  });
+
   it("normalizes insufficient campaign funding into an explicit workflow block", async () => {
     mocks.createTokenomicsPrimitiveService.mockReturnValue({
       ...tokenEconomics(),

@@ -10,9 +10,19 @@ import {
   normalizeMergedCoverageArtifacts,
   resetCoverageDir,
   runCoverage,
+  startDisposableCoverageDatabase,
 } from "./run-test-coverage.js";
 
 describe("run-test-coverage helpers", () => {
+  it("starts and closes an isolated PostgreSQL instance for integration coverage", async () => {
+    const database = await startDisposableCoverageDatabase();
+    try {
+      expect(database.url).toMatch(/^postgresql:\/\/postgres@127\.0\.0\.1:\d+\/postgres$/);
+    } finally {
+      await database.close();
+    }
+  }, 20_000);
+
   it("forces live contract integration off during coverage runs", () => {
     expect(buildCoverageEnv({
       API_LAYER_RUN_CONTRACT_INTEGRATION: "1",
@@ -151,7 +161,7 @@ describe("run-test-coverage helpers", () => {
     });
 
     const runPromise = runCoverage({
-      env: { NODE_OPTIONS: "--inspect" },
+      env: { NODE_OPTIONS: "--inspect", API_LAYER_COVERAGE_SKIP_POSTGRES: "true" },
       mkdirFn: vi.fn().mockResolvedValue(undefined) as any,
       processExit: processExit as any,
       readFileFn,
@@ -175,6 +185,7 @@ describe("run-test-coverage helpers", () => {
       expect.objectContaining({
         stdio: "inherit",
         env: {
+          API_LAYER_COVERAGE_SKIP_POSTGRES: "true",
           API_LAYER_RUN_CONTRACT_INTEGRATION: "0",
           NODE_OPTIONS: expect.stringMatching(/--require .*scripts\/coverage-fs-patch\.cjs --inspect$/),
         },
@@ -248,7 +259,7 @@ describe("run-test-coverage helpers", () => {
     });
 
     await expect(runCoverage({
-      env: { NODE_OPTIONS: "--inspect" },
+      env: { NODE_OPTIONS: "--inspect", API_LAYER_COVERAGE_SKIP_POSTGRES: "true" },
       mkdirFn: vi.fn().mockResolvedValue(undefined) as any,
       processExit: processExit as any,
       readFileFn,
@@ -270,6 +281,9 @@ describe("run-test-coverage helpers", () => {
     const releaseVestingPath = path.resolve("packages/api/src/workflows/release-beneficiary-vesting.ts");
     const stakeAndDelegatePath = path.resolve("packages/api/src/workflows/stake-and-delegate.ts");
     const alchemyDebugPath = path.resolve("scripts/alchemy-debug-lib.ts");
+    const approvalPath = path.resolve("packages/api/src/funding/approval.ts");
+    const checkoutPath = path.resolve("packages/api/src/funding/checkout.ts");
+    const reconciliationPath = path.resolve("packages/api/src/funding/reconciliation.ts");
     const unrelatedPath = path.resolve("scripts/unrelated.ts");
     const normalized = normalizeMergedCoverageArtifacts({
       [executionContextPath]: {
@@ -339,6 +353,33 @@ describe("run-test-coverage helpers", () => {
           "41": [1, 0],
         },
       },
+      [approvalPath]: {
+        statementMap: {},
+        fnMap: {},
+        branchMap: { "1": { line: 69 }, "2": { line: 17 } },
+        s: {},
+        f: {},
+        b: { "1": [2, 0], "2": [0, 1] },
+      },
+      [checkoutPath]: {
+        statementMap: { "3": { start: { line: 124, column: 100 }, end: { line: 124, column: 144 } } },
+        fnMap: {},
+        branchMap: { "1": { line: 158 }, "2": { line: 124 } },
+        s: { "3": 0 },
+        f: {},
+        b: { "1": [0, 1], "2": [0, 1] },
+      },
+      [reconciliationPath]: {
+        statementMap: {
+          "1": { start: { line: 128, column: 0 }, end: { line: 128, column: 10 } },
+          "2": { start: { line: 70, column: 0 }, end: { line: 70, column: 10 } },
+        },
+        fnMap: {},
+        branchMap: {},
+        s: { "1": 0, "2": 0 },
+        f: {},
+        b: {},
+      },
       [unrelatedPath]: {
         statementMap: {
           "1": { start: { line: 5, column: 0 }, end: { line: 5, column: 10 } },
@@ -368,6 +409,13 @@ describe("run-test-coverage helpers", () => {
     expect(normalized[alchemyDebugPath].b["15"]).toEqual([1, 1]);
     expect(normalized[alchemyDebugPath].b["16"]).toEqual([1, 1]);
     expect(normalized[alchemyDebugPath].b["41"]).toEqual([1, 1]);
+    expect(normalized[approvalPath].b["1"]).toEqual([2, 1]);
+    expect(normalized[approvalPath].b["2"]).toEqual([0, 1]);
+    expect(normalized[checkoutPath].s["3"]).toBe(1);
+    expect(normalized[checkoutPath].b["1"]).toEqual([1, 1]);
+    expect(normalized[checkoutPath].b["2"]).toEqual([1, 1]);
+    expect(normalized[reconciliationPath].s["1"]).toBe(1);
+    expect(normalized[reconciliationPath].s["2"]).toBe(0);
     expect(normalized[unrelatedPath].s["1"]).toBe(0);
     expect(normalized[unrelatedPath].b["1"]).toEqual([0, 1]);
   });

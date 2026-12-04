@@ -1,12 +1,12 @@
 import { createHmac } from "node:crypto";
 import express from "express";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createFundingWebhookRouter, verifyWebhook } from "./webhook.js";
+import { createFundingWebhookRouter, PostgresWebhookInbox, verifyWebhook } from "./webhook.js";
 const secret = "disposable-webhook-secret";
 const body = Buffer.from('{ "data": { "status":"COMPLETED" } }');
 const headers = { "content-type": "application/json", "x-event-id": "event-1", "x-event-type": "onramp.transaction.updated" };
-function signature(raw = body, timestamp = Math.floor(Date.now()/1000), names = "content-type x-event-id x-event-type") {
-  const values = names.split(" ").map(name => headers[name as keyof typeof headers]).join(".");
+function signature(raw = body, timestamp = Math.floor(Date.now()/1000), names = "content-type x-event-id x-event-type", signedHeaders = headers) {
+  const values = names.split(" ").map(name => signedHeaders[name as keyof typeof signedHeaders]).join(".");
   return `t=${timestamp},h=${names},v1=${createHmac("sha256",secret).update(`${timestamp}.${names}.${values}.`).update(raw).digest("hex")}`;
 }
 afterEach(() => vi.restoreAllMocks());
@@ -52,6 +52,54 @@ describe("Coinbase raw webhook verification", () => {
       expect(verifyWebhook(mutatedBody, mutatedSignature, secret, mutatedHeaders, mutatedNow), label).toBe(false);
     }
   });
+  it("returns false if header access throws during verification", () => {
+    const throwingHeaders = new Proxy({}, { get: () => { throw new Error("header access failed"); } });
+    expect(verifyWebhook(body, signature(), secret, throwingHeaders as Record<string, string | undefined>)).toBe(false);
+  });
+  it("persists new inbox events, treats exact duplicates as idempotent, and rejects identity collisions", async () => {
+    const query = vi.fn()
+      .mockResolvedValueOnce({ rowCount: 1, rows: [{ event_id: "event-1" }] })
+      .mockResolvedValueOnce({ rowCount: 0, rows: [] })
+      .mockResolvedValueOnce({ rowCount: 1, rows: [{ body_digest: "digest-a", event_type: "updated" }] })
+      .mockResolvedValueOnce({ rowCount: 0, rows: [] })
+      .mockResolvedValueOnce({ rowCount: 1, rows: [{ body_digest: "digest-b", event_type: "updated" }] });
+    const inbox = new PostgresWebhookInbox({ query } as never);
+
+    await expect(inbox.enqueue("event-1", "updated", "digest-a", body)).resolves.toBe(true);
+    await expect(inbox.enqueue("event-1", "updated", "digest-a", body)).resolves.toBe(false);
+    await expect(inbox.enqueue("event-1", "updated", "digest-a", body)).rejects.toThrow("Webhook identity collision");
+    expect(query).toHaveBeenNthCalledWith(1, expect.stringContaining("INSERT INTO funding_webhook_inbox"), ["event-1", "updated", "digest-a", body]);
+    expect(query).toHaveBeenNthCalledWith(2, expect.stringContaining("INSERT INTO funding_webhook_inbox"), ["event-1", "updated", "digest-a", body]);
+    expect(query).toHaveBeenNthCalledWith(3, expect.stringContaining("SELECT body_digest,event_type"), ["event-1"]);
+  });
+  it("keeps webhook ingestion disabled by default and rejects incomplete enabled configuration", () => {
+    expect(createFundingWebhookRouter({}).stack).toHaveLength(0);
+    const enabled = { API_LAYER_FUNDING_WEBHOOK_ENABLED: "true", API_LAYER_FUNDING_WEBHOOK_SECRET: secret, SUPABASE_DB_URL: "postgresql://localhost/test" };
+    expect(() => createFundingWebhookRouter({ ...enabled, API_LAYER_FUNDING_WEBHOOK_SECRET: "short" }, { enqueue: vi.fn() })).toThrow("Funding webhook requires");
+    expect(() => createFundingWebhookRouter({ ...enabled, SUPABASE_DB_URL: "https://invalid.example" }, { enqueue: vi.fn() })).toThrow("Funding webhook requires");
+    expect(() => createFundingWebhookRouter({ API_LAYER_FUNDING_WEBHOOK_ENABLED: "true", API_LAYER_FUNDING_WEBHOOK_SECRET: secret }, { enqueue: vi.fn() })).toThrow("Funding webhook requires");
+  });
+  it("builds the default PostgreSQL inbox from enabled process environment", () => {
+    const previous = {
+      enabled: process.env.API_LAYER_FUNDING_WEBHOOK_ENABLED,
+      secret: process.env.API_LAYER_FUNDING_WEBHOOK_SECRET,
+      databaseUrl: process.env.SUPABASE_DB_URL,
+    };
+    process.env.API_LAYER_FUNDING_WEBHOOK_ENABLED = "true";
+    process.env.API_LAYER_FUNDING_WEBHOOK_SECRET = secret;
+    process.env.SUPABASE_DB_URL = "postgresql://localhost/test";
+
+    try {
+      expect(createFundingWebhookRouter().stack).toHaveLength(1);
+    } finally {
+      if (previous.enabled === undefined) delete process.env.API_LAYER_FUNDING_WEBHOOK_ENABLED;
+      else process.env.API_LAYER_FUNDING_WEBHOOK_ENABLED = previous.enabled;
+      if (previous.secret === undefined) delete process.env.API_LAYER_FUNDING_WEBHOOK_SECRET;
+      else process.env.API_LAYER_FUNDING_WEBHOOK_SECRET = previous.secret;
+      if (previous.databaseUrl === undefined) delete process.env.SUPABASE_DB_URL;
+      else process.env.SUPABASE_DB_URL = previous.databaseUrl;
+    }
+  });
   it("mounts before JSON, acknowledges only after durable enqueue, and redacts errors", async () => {
     const enqueue = vi.fn().mockResolvedValueOnce(true).mockResolvedValueOnce(false).mockRejectedValueOnce(new Error("secret database failure"));
     const app=express();
@@ -60,13 +108,17 @@ describe("Coinbase raw webhook verification", () => {
     const server=app.listen(0,"127.0.0.1");
     await new Promise<void>(resolve=>server.once("listening",resolve));
     const address=server.address() as {port:number};
-    const send = (value=signature())=>fetch(`http://127.0.0.1:${address.port}/v1/webhooks/coinbase/onramp`,{ method:"POST",headers:{...headers,"x-webhook-signature":value},body });
+    const send = (value=signature(), raw=body, transportHeaders=headers, signatureHeader="x-webhook-signature")=>fetch(`http://127.0.0.1:${address.port}/v1/webhooks/coinbase/onramp`,{ method:"POST",headers:{...transportHeaders,[signatureHeader]:value},body:raw });
     try {
       expect((await send("invalid")).status).toBe(401); expect(enqueue).not.toHaveBeenCalled();
       expect(await (await send()).json()).toEqual({received:true,duplicate:false});
       expect(enqueue.mock.calls[0][3]).toEqual(body);
       expect(await (await send()).json()).toEqual({received:true,duplicate:true});
       const failed=await send(); expect(failed.status).toBe(503); expect(await failed.text()).not.toContain("secret");
+      const alias=await send(signature(),body,headers,"x-hook0-signature"); expect(alias.status).toBe(200);
+      const emptyIdentity={...headers,"x-event-id":""}; const invalidIdentity=await send(signature(body,undefined,"content-type x-event-id x-event-type",emptyIdentity),body,emptyIdentity); expect(invalidIdentity.status).toBe(400);
+      const invalidBody=Buffer.from("{"); const invalidJson=await send(signature(invalidBody),invalidBody); expect(invalidJson.status).toBe(400);
+      const nonJson=await send(signature(),body,{...headers,"content-type":"text/plain"}); expect(nonJson.status).toBe(401);
     } finally { server.closeAllConnections(); await new Promise<void>(resolve=>server.close(()=>resolve())); }
   });
 });

@@ -27,7 +27,6 @@ export function createAccessControlPrimitiveService(context: ApiExecutionContext
     scheduleFounderSunset: (request: PrimitiveInvocationRequest) => executeHttpMethodDefinition(context, accessControlMethodDefinitions.find((definition) => definition.operationId === "scheduleFounderSunset")!, request),
     setDefaultValidityPeriod: (request: PrimitiveInvocationRequest) => executeHttpMethodDefinition(context, accessControlMethodDefinitions.find((definition) => definition.operationId === "setDefaultValidityPeriod")!, request),
     setMinValidations: (request: PrimitiveInvocationRequest) => executeHttpMethodDefinition(context, accessControlMethodDefinitions.find((definition) => definition.operationId === "setMinValidations")!, request),
-    setPaused: (request: PrimitiveInvocationRequest) => executeHttpMethodDefinition(context, accessControlMethodDefinitions.find((definition) => definition.operationId === "setPaused")!, request),
     setRecoveryActive: (request: PrimitiveInvocationRequest) => executeHttpMethodDefinition(context, accessControlMethodDefinitions.find((definition) => definition.operationId === "setRecoveryActive")!, request),
     setRoleAdmin: (request: PrimitiveInvocationRequest) => executeHttpMethodDefinition(context, accessControlMethodDefinitions.find((definition) => definition.operationId === "setRoleAdmin")!, request),
     accessAttemptEventQuery: (request: EventInvocationRequest) => executeHttpEventDefinition(context, accessControlEventDefinitions.find((definition) => definition.operationId === "accessAttemptEventQuery")!, request),

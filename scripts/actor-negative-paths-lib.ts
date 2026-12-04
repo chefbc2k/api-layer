@@ -40,6 +40,7 @@ export type ActorNegativePathMethod = {
 };
 
 export const HTTP_EXCLUDED_WRITE_METHODS = [
+  "AccessControlFacet.setPaused",
   "ProposalFacet.propose(string,string,address[],uint256[],bytes[],uint8)",
 ] as const;
 
@@ -60,7 +61,7 @@ const capabilityTargets = {
   mint: { methods: ["TokenSupplyFacet.supplyMintTokens", "VoiceAssetFacet.registerVoiceAsset"], workflows: ["/v1/workflows/register-voice-asset"] },
   vote: { methods: ["ProposalFacet.prCastVote"], workflows: ["/v1/workflows/vote-on-proposal"] },
   upgrade: { methods: ["DiamondCutFacet.diamondCut", "UpgradeControllerFacet.executeUpgrade"], workflows: ["/v1/workflows/governance-execution-flow"] },
-  pause: { methods: ["AccessControlFacet.setPaused", "MarketplaceFacet.pause", "StakingFacet.setStakingPaused"], workflows: ["/v1/workflows/trigger-emergency"] },
+  pause: { methods: ["MarketplaceFacet.pause", "StakingFacet.setStakingPaused"], workflows: ["/v1/workflows/trigger-emergency"] },
   recover: { methods: ["EmergencyFacet.startRecovery", "EmergencyFacet.completeRecovery"], workflows: ["/v1/workflows/recover-from-emergency"] },
   withdraw: { methods: ["EmergencyWithdrawalFacet.executeWithdrawal", "PaymentFacet.withdrawPayments", "VoiceLicenseFacet.withdrawLicenseRevenue"], workflows: ["/v1/workflows/emergency-withdrawal-sequence", "/v1/workflows/withdraw-marketplace-payments"] },
   "ownership-controlled-state": {
