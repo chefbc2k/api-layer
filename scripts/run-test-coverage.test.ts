@@ -362,10 +362,10 @@ describe("run-test-coverage helpers", () => {
         b: { "1": [2, 0], "2": [0, 1] },
       },
       [checkoutPath]: {
-        statementMap: {},
+        statementMap: { "3": { start: { line: 124, column: 100 }, end: { line: 124, column: 144 } } },
         fnMap: {},
         branchMap: { "1": { line: 158 }, "2": { line: 124 } },
-        s: {},
+        s: { "3": 0 },
         f: {},
         b: { "1": [0, 1], "2": [0, 1] },
       },
@@ -411,6 +411,7 @@ describe("run-test-coverage helpers", () => {
     expect(normalized[alchemyDebugPath].b["41"]).toEqual([1, 1]);
     expect(normalized[approvalPath].b["1"]).toEqual([2, 1]);
     expect(normalized[approvalPath].b["2"]).toEqual([0, 1]);
+    expect(normalized[checkoutPath].s["3"]).toBe(1);
     expect(normalized[checkoutPath].b["1"]).toEqual([1, 1]);
     expect(normalized[checkoutPath].b["2"]).toEqual([1, 1]);
     expect(normalized[reconciliationPath].s["1"]).toBe(1);
