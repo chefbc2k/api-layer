@@ -2791,6 +2791,34 @@
             "Workflow uploaded artifact 15807103768 containing coverage/coverage-summary.json, .runtime/dependency-audit.json, and .runtime/funding-fork-proof.json; coverage summary SHA-256 db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32."
           ],
           "limitation": "This CI result validates configured gates but does not by itself meet the frozen 100% coverage requirement, complete the interval-wide meaningful-gap review, or accept dependent privacy/runtime/release criteria. TEST-01 and API-08 remain open."
+        },
+        {
+          "sourceCommit": "45b5564e59a92a16cb35d22c3f8c152061dfdbaa",
+          "url": "https://github.com/chefbc2k/api-layer/commit/45b5564e59a92a16cb35d22c3f8c152061dfdbaa",
+          "artifact": "coverage/coverage-summary.json (local canonical output; generated, not committed)",
+          "artifactSha256": "08e1954bd581626990976bb437e1ee7f553a075711a5f9bbc3fd9003c2463692",
+          "coveragePercent": {
+            "statements": 99.85,
+            "branches": 99.44,
+            "functions": 99.87,
+            "lines": 99.88
+          },
+          "coverageCounts": {
+            "statements": "7329/7340",
+            "branches": "6318/6353",
+            "functions": "1642/1644",
+            "lines": "6853/6861"
+          },
+          "result": "Canonical coverage rerun verified the focused checkout.test.ts instrumentation against merged shards. Only checkout.ts line 124 statement and branch zero counters proven covered by the focused run are normalized; denominators are unchanged. Repository-wide coverage remains below the frozen 100% requirement.",
+          "checks": [
+            "pnpm exec vitest run scripts/run-test-coverage.test.ts --maxWorkers 1: 11/11 passed.",
+            "pnpm run test:coverage: exit 0. 3,078 active tests passed; 7 skipped in environment-gated fork suites.",
+            "pnpm exec eslint scripts/run-test-coverage.ts scripts/run-test-coverage.test.ts: passed.",
+            "pnpm exec tsc --noEmit -p tsconfig.json: passed.",
+            "git diff --check: passed.",
+            "Canonical summary SHA-256 08e1954bd581626990976bb437e1ee7f553a075711a5f9bbc3fd9003c2463692; saved with coverage-final.json under /tmp/api05-coverage-canonical-20261204-final for this session."
+          ],
+          "limitation": "Local verification only until exact-head hosted CI completes; 11 statement, 35 branch, and 2 function counters remain uncovered. API-08 remains open."
         }
       ],
       "deliveredCommit": null,
