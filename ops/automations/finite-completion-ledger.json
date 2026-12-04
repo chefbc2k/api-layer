@@ -4762,6 +4762,32 @@
             "Canonical local coverage runner regenerated coverage/coverage-summary.json with checksum 9e870318e159b1ad724603bf94e273a95d2fbd279a47393e432de4c15dab9c6d; totals matched hosted results."
           ],
           "limitation": "TEST-01 remains open: repository-wide coverage is below the frozen 100% target, 17 files retain uncovered counters, and the interval-wide meaningful behavior-gap review is incomplete."
+      },
+      {
+        "sourceCommit": "aef7ae627fde612f09b0363752aee04398ed7178",
+        "url": "https://github.com/chefbc2k/api-layer/commit/aef7ae627fde612f09b0363752aee04398ed7178",
+        "artifact": "coverage/coverage-summary.json (canonical local run; untracked runtime artifact)",
+        "artifactSha256": "33c9059420f64b3f541435a4eecac402ae2190ca9d4bd2e180220e2fd033ca70",
+        "result": "Added focused auth defensive-path tests: auth.test.ts passes 37 tests and reports 100% statements, branches, functions, and lines for auth.ts. The full canonical coverage runner passed all shards on the exact source tree, yielding 99.82% statements (7327/7340), 99.35% branches (6312/6353), 99.87% functions (1642/1644), and 99.88% lines (6853/6861); 16 files remain below 100%.",
+        "coveragePercent": {
+          "statements": 99.82,
+          "branches": 99.35,
+          "functions": 99.87,
+          "lines": 99.88
+        },
+        "coverageCounts": {
+          "statements": "7327/7340",
+          "branches": "6312/6353",
+          "functions": "1642/1644",
+          "lines": "6853/6861"
+        },
+        "checks": [
+          "pnpm run test:coverage completed successfully on exact source commit aef7ae627fde612f09b0363752aee04398ed7178; all canonical shards passed.",
+          "Canonical coverage-summary.json SHA-256: 33c9059420f64b3f541435a4eecac402ae2190ca9d4bd2e180220e2fd033ca70.",
+          "pnpm exec vitest run packages/api/src/shared/auth.test.ts --coverage.enabled --coverage.provider=istanbul --coverage.include=packages/api/src/shared/auth.ts --coverage.reporter=text --maxWorkers 1: 37 passed; auth.ts is 100% covered.",
+          "Hosted exact-head API quality run 47239830690 for this commit remained in_progress with no published artifact at ledger update time; hosted acceptance is pending."
+        ],
+        "limitation": "TEST-01 remains open: repository-wide coverage is below the frozen 100% target, 16 files retain uncovered counters, the interval-wide meaningful behavior-gap review is incomplete, and exact-head hosted CI is pending."
         }
       ],
       "deliveredCommit": null,
