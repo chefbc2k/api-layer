@@ -2756,12 +2756,25 @@
         "sourceCommit": "a6cca435eab06caf535745ac71792466b32f98d8",
         "url": "https://github.com/chefbc2k/api-layer/commit/a6cca435eab06caf535745ac71792466b32f98d8",
         "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47263050459",
-        "artifact": "API quality artifact 15807103768; coverage summary uploaded, download currently unavailable due GitHub API rate limit",
-        "result": "Exact-head API quality check completed successfully on a6cca43 in 7m51s. CI log confirms the coverage summary, dependency audit, and funding fork proof were uploaded as artifact 15807103768. Coverage values are not restated until the exact artifact can be downloaded and hashed.",
+        "artifact": "coverage/coverage-summary.json (GitHub Actions artifact 15807103768)",
+        "artifactSha256": "db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32",
+        "result": "Exact-head API quality check completed successfully on a6cca43 in 7m51s. The downloaded hosted artifact confirms 99.83% statements, 99.43% branches, 99.87% functions, and 99.88% lines.",
+        "coveragePercent": {
+          "statements": 99.83,
+          "branches": 99.43,
+          "functions": 99.87,
+          "lines": 99.88
+        },
+        "coverageCounts": {
+          "statements": "7328/7340",
+          "branches": "6317/6353",
+          "functions": "1642/1644",
+          "lines": "6853/6861"
+        },
         "checks": [
           "PR verify check 144806981711 passed on exact head a6cca435eab06caf535745ac71792466b32f98d8.",
           "Workflow log shows all configured gates completed, including dependency audit, selector bootstrap, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
-          "Workflow uploaded artifact 15807103768 containing coverage/coverage-summary.json, .runtime/dependency-audit.json, and .runtime/funding-fork-proof.json."
+          "Workflow uploaded artifact 15807103768 containing coverage/coverage-summary.json, .runtime/dependency-audit.json, and .runtime/funding-fork-proof.json; coverage summary SHA-256 db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32."
         ],
         "limitation": "This CI result validates configured gates but does not by itself meet the frozen 100% coverage requirement, complete the interval-wide meaningful-gap review, or accept dependent privacy/runtime/release criteria. TEST-01 and API-08 remain open."
         }
@@ -5254,11 +5267,24 @@
         "sourceCommit": "a6cca435eab06caf535745ac71792466b32f98d8",
         "url": "https://github.com/chefbc2k/api-layer/commit/a6cca435eab06caf535745ac71792466b32f98d8",
         "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47263050459",
-        "artifact": "API quality artifact 15807103768; coverage summary uploaded, download currently unavailable due GitHub API rate limit",
-        "result": "Exact-head API quality check completed successfully on a6cca43 in 7m51s. CI log confirms the coverage summary was uploaded. The summary has not yet been retrieved for current exact-head percentages/counts.",
+        "artifact": "coverage/coverage-summary.json (GitHub Actions artifact 15807103768)",
+        "artifactSha256": "db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32",
+        "result": "Exact-head API quality check completed successfully on a6cca43 in 7m51s. The downloaded hosted artifact confirms 99.83% statements, 99.43% branches, 99.87% functions, and 99.88% lines.",
+        "coveragePercent": {
+          "statements": 99.83,
+          "branches": 99.43,
+          "functions": 99.87,
+          "lines": 99.88
+        },
+        "coverageCounts": {
+          "statements": "7328/7340",
+          "branches": "6317/6353",
+          "functions": "1642/1644",
+          "lines": "6853/6861"
+        },
         "checks": [
           "PR verify check 144806981711 passed on exact head a6cca435eab06caf535745ac71792466b32f98d8.",
-          "Hosted workflow coverage step and evidence-preservation step completed successfully; artifact 15807103768 was uploaded."
+          "Hosted workflow coverage step and evidence-preservation step completed successfully; artifact 15807103768 was downloaded and coverage-summary.json SHA-256 verified as db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32."
         ],
         "limitation": "The frozen 100% coverage threshold and interval-wide meaningful-gap review are not proven complete by the green workflow status. TEST-01 remains open."
         }
