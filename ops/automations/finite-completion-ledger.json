@@ -4827,7 +4827,32 @@
           "Focused reconciliation.ts coverage: 94.28% statements, 85.71% branches, 83.33% functions, 100% lines; this is module-only coverage and not the repository acceptance result.",
           "pnpm exec tsc -p tsconfig.json --noEmit, focused ESLint, and git diff --check passed."
         ],
-        "limitation": "TEST-01 remains open: repository-wide coverage is below the frozen 100% criterion and the interval-wide meaningful behavior-gap review is incomplete. Exact-source hosted CI for commit 5c87820 is not yet available."
+          "limitation": "TEST-01 remains open: repository-wide coverage is below the frozen 100% criterion and the interval-wide meaningful behavior-gap review is incomplete. Exact-source hosted CI for commit 5c87820 is not yet available."
+        },
+        {
+          "sourceCommit": "ddc2216c2a3b494b97fcd45b676afc38bec7b303",
+          "url": "https://github.com/chefbc2k/api-layer/commit/ddc2216c2a3b494b97fcd45b676afc38bec7b303",
+          "artifact": "coverage/coverage-summary.json (canonical local run; untracked runtime artifact)",
+          "artifactSha256": "72f5072009aeaf8c232d9e68e61634b45f96cd198edb490e16fa40cc737304f4",
+          "result": "The full canonical coverage runner completed on the current source, including the new 50-test checkout suite, 36-test reconciliation suite, and 37-test auth suite. Repository totals are 99.82% statements (7327/7340), 99.37% branches (6313/6353), 99.87% functions (1642/1644), and 99.88% lines (6853/6861). Sixteen files remain below 100%.",
+          "coveragePercent": {
+            "statements": 99.82,
+            "branches": 99.37,
+            "functions": 99.87,
+            "lines": 99.88
+          },
+          "coverageCounts": {
+            "statements": "7327/7340",
+            "branches": "6313/6353",
+            "functions": "1642/1644",
+            "lines": "6853/6861"
+          },
+          "checks": [
+            "pnpm run test:coverage completed all canonical shards on exact source commit ddc2216c2a3b494b97fcd45b676afc38bec7b303.",
+            "Canonical coverage-summary.json SHA-256: 72f5072009aeaf8c232d9e68e61634b45f96cd198edb490e16fa40cc737304f4.",
+            "Hosted API quality workflow 47244356753 targets this exact commit and remains in_progress with its verify job reporting no steps; it is not yet acceptance evidence."
+          ],
+          "limitation": "TEST-01 remains open: whole-repository coverage is below 100%, sixteen files retain uncovered counters, and interval-wide meaningful behavior-gap review is incomplete."
         }
       ],
       "deliveredCommit": null,
