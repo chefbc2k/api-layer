@@ -1470,12 +1470,26 @@
             "No RPC query or transaction was performed during this folder evidence search."
           ],
           "limitation": "API-06 remains in_progress pending authorized deployed-role/admin evidence, approval observability, and deployed vesting payout proof."
+        },
+        {
+          "contractRepo": "chefbc2k/CONTRACTS",
+          "contractCommit": "c87228dc21e0b1859c1be4c77eda901bd05a8c54",
+          "contractBranch": "codex/api06-treasury-approval-event-20261125 (local checkout only)",
+          "artifact": "contracts/marketplace/facets/PaymentFacet.sol and test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol",
+          "result": "A local contract source candidate exists that emits MultisigWithdrawalApprovalRecorded with approvalId, approver, token, amount, recipient, and approvalCount; its Foundry regression expects counts 1 and 2. This corrects the earlier source-search statement that no approval-event addition existed. It is not present on the remote branch refs and has no PR; no hosted test, deployment, ABI/API integration, signer administration, or payout receipt is evidenced.",
+          "checks": [
+            "Read-only inspection of local commit c87228dc and its two-file diff in /Users/chef/Public/CONTRACTS.",
+            "GitHub PR search for head codex/api06-treasury-approval-event-20261125 returned no PR.",
+            "Remote contract repository branch refs do not include this branch/commit.",
+            "The contracts checkout contains pre-existing modified .codex/AGENTS.md and untracked api-layer/ paths; both were preserved."
+          ],
+          "limitation": "API-06 remains in_progress pending contract owner review and hosted tests, merge/deployment, generated/mounted ABI observability, authorized treasury role admin and two provisioned signers, and deployed vesting beneficiary payout proof."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "Contract release owner and deployed treasury role admin",
-        "action": "Identify the authorized holder of the recorded treasury signer admin role for the verified deployment, provision two distinct test signers via supported role administration, and supply an approval-count read or approval event in the mounted Payment ABI. Supply a deployed contract version and payout proof for the vesting beneficiary-credit gap documented in the roadmap."
+        "action": "Review/publish and run hosted tests for local API-06 event candidate c87228dc (or equivalent); merge and deploy it, regenerate/mount its ABI and provide deployed revision/transaction evidence. Identify the authorized TREASURY_ROLE admin, provision two distinct TREASURY_SIGNER_ROLE test signers through supported administration, and provide deployed vesting beneficiary-credit proof."
       }
     },
     {
