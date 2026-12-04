@@ -65,6 +65,18 @@ describe("reconciliation provider boundary",()=>{
     expect(JSON.parse(String(paginationUpdate?.[3]))).toEqual(["page-2"]);
     expect(h.queries.at(-1)?.sql).toBe("COMMIT");
   });
+  it("escalates ambiguous provider visibility when multiple transactions match",async()=>{
+    const second={...transaction,transaction_id:"55555555-5555-4555-8555-555555555555"};
+    const h=workerHarness(attempt(),{transactions:vi.fn().mockResolvedValue({transactions:[transaction,second]})});
+    await expect(h.worker.runOne()).resolves.toBe("attention");
+    expect(h.queries.find(q=>q.sql.includes("SET reconcile_attempts=$2"))?.values?.[2]).toBe("multiple_transactions");
+  });
+  it("does not query provider transactions for a legacy attempt without its customer identity",async()=>{
+    const h=workerHarness(attempt({provider_user_ref:null}));
+    await expect(h.worker.runOne()).resolves.toBe("attention");
+    expect(h.source.transactions).not.toHaveBeenCalled();
+    expect(h.queries.find(q=>q.sql.includes("SET reconcile_attempts=$2"))?.values?.[2]).toBe("legacy_identity_required");
+  });
   it("flags an overdue provider-visibility gap for operator attention",async()=>{
     const h=workerHarness(attempt({created_at:new Date(Date.now()-25*60*60_000)}),{
       transactions:vi.fn().mockResolvedValue({transactions:[]}),
@@ -78,6 +90,14 @@ describe("reconciliation provider boundary",()=>{
     const h=workerHarness(attempt({reconcile_page_key:"page-2",reconcile_seen_keys:["page-1","page-2"]}),{
       transactions:vi.fn().mockResolvedValue({transactions:[],next_page_key:"page-1"}),
     });
+    await expect(h.worker.runOne()).resolves.toBe("attention");
+    expect(h.queries.find(q=>q.sql.includes("SET reconcile_attempts=$2"))?.values?.[2]).toBe("pagination_cycle");
+  });
+  it.each([
+    [attempt({reconcile_page_key:"page-2",reconcile_seen_keys:["page-1"]}),"page-2"],
+    [attempt({reconcile_seen_keys:Array.from({length:100},(_,i)=>`page-${i}`)}),"page-100"],
+  ])("rejects a repeated or exhausted provider cursor",async(row,nextPageKey)=>{
+    const h=workerHarness(row,{transactions:vi.fn().mockResolvedValue({transactions:[],next_page_key:nextPageKey})});
     await expect(h.worker.runOne()).resolves.toBe("attention");
     expect(h.queries.find(q=>q.sql.includes("SET reconcile_attempts=$2"))?.values?.[2]).toBe("pagination_cycle");
   });
@@ -114,6 +134,17 @@ describe("reconciliation provider boundary",()=>{
     expect(h.source.getOrder).toHaveBeenCalledWith(orderId);
     expect(h.queries.some(q=>q.values?.includes("ONRAMP_ORDER_STATUS_PROCESSING"))).toBe(true);
     expect(h.queries.some(q=>q.values?.includes(order.txHash))).toBe(true);
+  });
+  it("escalates a provider order without an observation timestamp",async()=>{
+    const orderId="44444444-4444-4444-8444-444444444444";
+    const row=attempt({provider_order_id:orderId});
+    const order={paymentTotal:"10.000000",paymentSubtotal:"10.000000",paymentCurrency:"USD" as const,
+      purchaseAmount:"10.000000",purchaseCurrency:"USDC" as const,destinationAddress:row.wallet_address,
+      destinationNetwork:"base" as const,fees:[],txHash:`0x${"2".repeat(64)}`,orderId,
+      partnerUserRef:"provider-ref",status:"ONRAMP_ORDER_STATUS_PROCESSING" as const};
+    const h=workerHarness(row,{getOrder:vi.fn().mockResolvedValue(order)});
+    await expect(h.worker.runOne()).resolves.toBe("attention");
+    expect(h.queries.find(q=>q.sql.includes("SET reconcile_attempts=$2"))?.values?.[2]).toBe("identity_mismatch");
   });
   it("escalates canonical order identity mismatches instead of reconciling another wallet",async()=>{
     const orderId="44444444-4444-4444-8444-444444444444";
@@ -156,6 +187,13 @@ describe("reconciliation provider boundary",()=>{
     const h=workerHarness(row,{transactions:vi.fn().mockResolvedValue({transactions:[{...transaction,status:"ONRAMP_TRANSACTION_STATUS_FAILED"}]})});
     await expect(h.worker.runOne()).resolves.toBe("updated");
     expect(h.queries.some(q=>q.sql.includes("SET provider_status=$2"))).toBe(false);
+  });
+  it("refreshes a repeated completed status without regressing settlement state",async()=>{
+    const row=attempt({provider_status:"ONRAMP_ORDER_STATUS_COMPLETED",provider_updated_at:new Date(Date.now()-60_000),settlement_status:"unverified"});
+    const h=workerHarness(row,{transactions:vi.fn().mockResolvedValue({transactions:[transaction]})});
+    await expect(h.worker.runOne()).resolves.toBe("updated");
+    expect(h.queries.some(q=>q.sql.includes("SET provider_status=$2"))).toBe(true);
+    expect(h.queries.some(q=>q.values?.includes("ONRAMP_ORDER_STATUS_COMPLETED"))).toBe(true);
   });
   it("retries provider outages and releases the claimed connection",async()=>{
     const h=workerHarness(attempt(),{transactions:vi.fn().mockRejectedValue(new Error("private provider detail"))});
