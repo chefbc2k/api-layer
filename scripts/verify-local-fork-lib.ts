@@ -88,6 +88,11 @@ type SafeReadArtifact = {
 
 const DEFAULT_OUTPUT_PATH = path.join(".runtime", "local-fork-assurance-report.json");
 const PROOF_DIR = path.join(".runtime", "local-fork-proofs");
+export const LOCAL_FORK_DEPLOYMENT_MANIFEST = path.join(rootDir, "reviewed", "ci-deployment-selectors.json");
+
+export function pinLocalForkDeploymentManifest(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  return { ...env, API_LAYER_DEPLOYMENT_MANIFEST: LOCAL_FORK_DEPLOYMENT_MANIFEST };
+}
 
 function defaultProcessAlive(pid: number): boolean {
   try {
