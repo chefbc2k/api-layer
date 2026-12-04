@@ -2697,6 +2697,21 @@
             "Downloaded artifact 15804740050; coverage-summary.json SHA-256 3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750."
           ],
           "limitation": "This run establishes current hosted CI and coverage only. TEST-01 remains open pending the frozen 100% threshold and interval-wide meaningful-gap review; API-08 also remains open pending privacy/runtime acceptance and other API release criteria."
+        },
+        {
+          "sourceCommit": "6ca787bd74fe996d9c7dd7121b3a3dace6a51876",
+          "url": "https://github.com/chefbc2k/api-layer/commit/6ca787bd74fe996d9c7dd7121b3a3dace6a51876",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47257826827",
+          "artifact": "output/coinbase-usdc/2026-12-04-upstream-cdp-sdk-security.json",
+          "artifactSha256": "fb2649d3179b462d62f24589056c0dbd7a3604ffd2ad115e72a872e70c5af410",
+          "result": "Replaced the local SDK Zod 3 backport with upstream @coinbase/cdp-sdk 1.64.0, which uses Zod 4.6.7, and raised ws overrides to patched releases. Production audit now has 0 high and 0 critical findings; 9 moderate and 1 low remain.",
+          "checks": [
+            "Focused SDK/funding/wallet security tests: 125 passed; full red-team/funding security suite: 328 passed.",
+            "TypeScript build, Vercel entrypoint types, focused lint, and diff check passed.",
+            "Exact-source API Quality workflow 47257826827 passed every configured gate on 6ca787bd74fe996d9c7dd7121b3a3dace6a51876.",
+            "Coverage artifact 15805975040 SHA-256 3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750; 99.82% statements, 99.37% branches, 99.87% functions, 99.88% lines."
+          ],
+          "limitation": "No findings were ignored or suppressed. C20 remains blocked_external pending security/release-owner review plus authorized integrated migration/runtime/release acceptance; no production change was performed. TEST-01 remains open because coverage is below the frozen 100% requirement."
         }
       ],
       "deliveredCommit": null,
@@ -5128,6 +5143,21 @@
             "Downloaded artifact 15804740050; coverage-summary.json SHA-256 3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750."
           ],
           "limitation": "This run establishes current hosted CI and coverage only. TEST-01 remains open pending the frozen 100% threshold and interval-wide meaningful-gap review; API-08 also remains open pending privacy/runtime acceptance and other API release criteria."
+        },
+        {
+          "sourceCommit": "6ca787bd74fe996d9c7dd7121b3a3dace6a51876",
+          "url": "https://github.com/chefbc2k/api-layer/commit/6ca787bd74fe996d9c7dd7121b3a3dace6a51876",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47257826827",
+          "artifact": "output/coinbase-usdc/2026-12-04-upstream-cdp-sdk-security.json",
+          "artifactSha256": "fb2649d3179b462d62f24589056c0dbd7a3604ffd2ad115e72a872e70c5af410",
+          "result": "Replaced the local SDK Zod 3 backport with upstream @coinbase/cdp-sdk 1.64.0, which uses Zod 4.6.7, and raised ws overrides to patched releases. Production audit now has 0 high and 0 critical findings; 9 moderate and 1 low remain.",
+          "checks": [
+            "Focused SDK/funding/wallet security tests: 125 passed; full red-team/funding security suite: 328 passed.",
+            "TypeScript build, Vercel entrypoint types, focused lint, and diff check passed.",
+            "Exact-source API Quality workflow 47257826827 passed every configured gate on 6ca787bd74fe996d9c7dd7121b3a3dace6a51876.",
+            "Coverage artifact 15805975040 SHA-256 3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750; 99.82% statements, 99.37% branches, 99.87% functions, 99.88% lines."
+          ],
+          "limitation": "No findings were ignored or suppressed. C20 remains blocked_external pending security/release-owner review plus authorized integrated migration/runtime/release acceptance; no production change was performed. TEST-01 remains open because coverage is below the frozen 100% requirement."
         }
       ],
       "deliveredCommit": null,
@@ -5194,13 +5224,28 @@
             "Hosted workflow 46583971262: success."
           ],
           "resultLimitation": "The previously recorded C20 security/backport and rollout blockers remain unresolved; no production migration or release was performed."
+        },
+        {
+          "sourceCommit": "6ca787bd74fe996d9c7dd7121b3a3dace6a51876",
+          "url": "https://github.com/chefbc2k/api-layer/commit/6ca787bd74fe996d9c7dd7121b3a3dace6a51876",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47257826827",
+          "artifact": "output/coinbase-usdc/2026-12-04-upstream-cdp-sdk-security.json",
+          "artifactSha256": "fb2649d3179b462d62f24589056c0dbd7a3604ffd2ad115e72a872e70c5af410",
+          "result": "Replaced the local SDK Zod 3 backport with upstream @coinbase/cdp-sdk 1.64.0, which uses Zod 4.6.7, and raised ws overrides to patched releases. Production audit now has 0 high and 0 critical findings; 9 moderate and 1 low remain.",
+          "checks": [
+            "Focused SDK/funding/wallet security tests: 125 passed; full red-team/funding security suite: 328 passed.",
+            "TypeScript build, Vercel entrypoint types, focused lint, and diff check passed.",
+            "Exact-source API Quality workflow 47257826827 passed every configured gate on 6ca787bd74fe996d9c7dd7121b3a3dace6a51876.",
+            "Coverage artifact 15805975040 SHA-256 3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750; 99.82% statements, 99.37% branches, 99.87% functions, 99.88% lines."
+          ],
+          "limitation": "No findings were ignored or suppressed. C20 remains blocked_external pending security/release-owner review plus authorized integrated migration/runtime/release acceptance; no production change was performed. TEST-01 remains open because coverage is below the frozen 100% requirement."
         }
       ],
       "deliveredCommit": "9daadafc021b8f9c102308cd044e1b5dfdefa671",
       "blocker": {
         "unit": "C20",
         "owner": "API security/release owner and API release completion coordinator",
-        "action": "Review checksummed tested backport and still-reported advisory without masking/ignoring it, or provide verified compatible upstream remediation. Supply authorized migration/runtime/release environment and integrated backend acceptance evidence; production execution stays a separate authorized operation."
+        "action": "API security/release owner: review and accept the upstream CDP SDK/Zod remediation documented in the latest evidence; provide authorized migration/runtime/release environment and integrated backend acceptance evidence. Production execution remains a separate authorized operation."
       },
       "automationDisposition": {
         "state": "waiting_external",
