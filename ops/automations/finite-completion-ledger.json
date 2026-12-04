@@ -4877,9 +4877,9 @@
             "pnpm exec tsc -p packages/api/tsconfig.json --noEmit passed.",
             "Focused ESLint and git diff --check passed.",
             "pnpm run test:coverage completed all canonical shards; artifact SHA-256 recorded above.",
-            "Exact-source hosted API quality CI is pending."
+            "Exact-source workflow 47246538983 was cancelled before any steps ran. Push-triggered workflow 47246626806 and manual workflow 47246740945 targeted the ledger HEAD; the manual duplicate was cancelled, and the push-triggered run remains in_progress with zero steps."
           ],
-          "limitation": "TEST-01 remains open: whole-repository coverage is below the frozen 100% threshold, sixteen files retain uncovered counters, interval-wide meaningful behavior-gap review is incomplete, and exact-source hosted CI has not concluded."
+          "limitation": "TEST-01 remains open: repository coverage below 100%, sixteen files retain uncovered counters, interval-wide behavior-gap review is incomplete, and the exact-head hosted runner is stalled before executing steps."
         },
         {
           "sourceCommit": "ab78978d615b9322f2dbc6e1841fee0f22f3fac8",
