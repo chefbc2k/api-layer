@@ -2672,6 +2672,31 @@
             "Downloaded artifact 15801432435; coverage-summary.json SHA-256 3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750."
           ],
           "limitation": "Repository coverage is still below the frozen 100% requirement and the interval-wide meaningful-gap review is incomplete; TEST-01 and API-08 remain open."
+        },
+        {
+          "sourceCommit": "65f585519a52926bb8b8ebf446dae2b0ebd9926e",
+          "url": "https://github.com/chefbc2k/api-layer/commit/65f585519a52926bb8b8ebf446dae2b0ebd9926e",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47255095730",
+          "artifact": "coverage/coverage-summary.json (GitHub Actions artifact 15804740050)",
+          "artifactSha256": "3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750",
+          "result": "Exact-source API quality workflow passed on 65f5855. The hosted coverage artifact remains below the frozen 100% requirement: statements 99.82%, branches 99.37%, functions 99.87%, and lines 99.88%.",
+          "coveragePercent": {
+            "statements": 99.82,
+            "branches": 99.37,
+            "functions": 99.87,
+            "lines": 99.88
+          },
+          "coverageCounts": {
+            "statements": "7327/7340",
+            "branches": "6313/6353",
+            "functions": "1642/1644",
+            "lines": "6853/6861"
+          },
+          "checks": [
+            "Workflow 47255095730 passed dependency audit, pinned-selector source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded artifact 15804740050; coverage-summary.json SHA-256 3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750."
+          ],
+          "limitation": "This run establishes current hosted CI and coverage only. TEST-01 remains open pending the frozen 100% threshold and interval-wide meaningful-gap review; API-08 also remains open pending privacy/runtime acceptance and other API release criteria."
         }
       ],
       "deliveredCommit": null,
@@ -5078,6 +5103,31 @@
             "Downloaded artifact 15801432435; coverage-summary.json SHA-256 3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750."
           ],
           "limitation": "Repository coverage is still below the frozen 100% requirement and the interval-wide meaningful-gap review is incomplete; TEST-01 and API-08 remain open."
+        },
+        {
+          "sourceCommit": "65f585519a52926bb8b8ebf446dae2b0ebd9926e",
+          "url": "https://github.com/chefbc2k/api-layer/commit/65f585519a52926bb8b8ebf446dae2b0ebd9926e",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47255095730",
+          "artifact": "coverage/coverage-summary.json (GitHub Actions artifact 15804740050)",
+          "artifactSha256": "3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750",
+          "result": "Exact-source API quality workflow passed on 65f5855. The hosted coverage artifact remains below the frozen 100% requirement: statements 99.82%, branches 99.37%, functions 99.87%, and lines 99.88%.",
+          "coveragePercent": {
+            "statements": 99.82,
+            "branches": 99.37,
+            "functions": 99.87,
+            "lines": 99.88
+          },
+          "coverageCounts": {
+            "statements": "7327/7340",
+            "branches": "6313/6353",
+            "functions": "1642/1644",
+            "lines": "6853/6861"
+          },
+          "checks": [
+            "Workflow 47255095730 passed dependency audit, pinned-selector source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded artifact 15804740050; coverage-summary.json SHA-256 3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750."
+          ],
+          "limitation": "This run establishes current hosted CI and coverage only. TEST-01 remains open pending the frozen 100% threshold and interval-wide meaningful-gap review; API-08 also remains open pending privacy/runtime acceptance and other API release criteria."
         }
       ],
       "deliveredCommit": null,
