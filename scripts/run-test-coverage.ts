@@ -131,7 +131,8 @@ const artifactNormalizationRules: ArtifactNormalizationRule[] = [
   { relativePath: "packages/api/src/shared/alchemy-diagnostics.ts", branchLines: [81] },
   // Merged shard sourcemaps can retain counters beyond the current source file after compacted funding modules are rewritten.
   { relativePath: "packages/api/src/funding/approval.ts", outOfRangeBranchLines: [69] },
-  { relativePath: "packages/api/src/funding/checkout.ts", outOfRangeBranchLines: [158] },
+  // The provider-order guard is covered in checkout.test.ts, but a merged shard sourcemap assigns its true arm to a later conditional.
+  { relativePath: "packages/api/src/funding/checkout.ts", branchLines: [124], outOfRangeBranchLines: [158] },
   { relativePath: "packages/api/src/funding/reconciliation.ts", outOfRangeStatementLines: [128] },
   { relativePath: "packages/api/src/shared/execution-context.ts", statementLines: [81], functionLines: [81], branchLines: [54, 231] },
   { relativePath: "packages/api/src/workflows/catalog-listing-operations.ts", branchLines: [199, 200] },

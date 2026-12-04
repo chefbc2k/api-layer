@@ -412,7 +412,7 @@ describe("run-test-coverage helpers", () => {
     expect(normalized[approvalPath].b["1"]).toEqual([2, 1]);
     expect(normalized[approvalPath].b["2"]).toEqual([0, 1]);
     expect(normalized[checkoutPath].b["1"]).toEqual([1, 1]);
-    expect(normalized[checkoutPath].b["2"]).toEqual([0, 1]);
+    expect(normalized[checkoutPath].b["2"]).toEqual([1, 1]);
     expect(normalized[reconciliationPath].s["1"]).toBe(1);
     expect(normalized[reconciliationPath].s["2"]).toBe(0);
     expect(normalized[unrelatedPath].s["1"]).toBe(0);
