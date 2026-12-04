@@ -4762,35 +4762,35 @@
             "Canonical local coverage runner regenerated coverage/coverage-summary.json with checksum 9e870318e159b1ad724603bf94e273a95d2fbd279a47393e432de4c15dab9c6d; totals matched hosted results."
           ],
           "limitation": "TEST-01 remains open: repository-wide coverage is below the frozen 100% target, 17 files retain uncovered counters, and the interval-wide meaningful behavior-gap review is incomplete."
-      },
-      {
-        "sourceCommit": "aef7ae627fde612f09b0363752aee04398ed7178",
-        "url": "https://github.com/chefbc2k/api-layer/commit/aef7ae627fde612f09b0363752aee04398ed7178",
-        "artifact": "coverage/coverage-summary.json (canonical local run; untracked runtime artifact)",
-        "artifactSha256": "33c9059420f64b3f541435a4eecac402ae2190ca9d4bd2e180220e2fd033ca70",
-        "hostedArtifact": "workflow 47239830690 / coverage/coverage-summary.json",
-        "hostedArtifactSha256": "a8ab72199a6502ab842343dba9b7ac530e5304deccadfee0cd5532f7b5594e71",
-        "result": "Added focused auth defensive-path tests: auth.test.ts passes 37 tests and reports 100% statements, branches, functions, and lines for auth.ts. The full canonical coverage runner passed all shards on the exact source tree, yielding 99.82% statements (7327/7340), 99.35% branches (6312/6353), 99.87% functions (1642/1644), and 99.88% lines (6853/6861); 16 files remain below 100%.",
-        "coveragePercent": {
-          "statements": 99.82,
-          "branches": 99.35,
-          "functions": 99.87,
-          "lines": 99.88
         },
-        "coverageCounts": {
-          "statements": "7327/7340",
-          "branches": "6312/6353",
-          "functions": "1642/1644",
-          "lines": "6853/6861"
-        },
-        "checks": [
-          "pnpm run test:coverage completed successfully on exact source commit aef7ae627fde612f09b0363752aee04398ed7178; all canonical shards passed.",
-          "Canonical coverage-summary.json SHA-256: 33c9059420f64b3f541435a4eecac402ae2190ca9d4bd2e180220e2fd033ca70.",
-          "pnpm exec vitest run packages/api/src/shared/auth.test.ts --coverage.enabled --coverage.provider=istanbul --coverage.include=packages/api/src/shared/auth.ts --coverage.reporter=text --maxWorkers 1: 37 passed; auth.ts is 100% covered.",
-          "Downloaded the hosted exact-source coverage artifact from run 47239830690 for commit aef7ae627fde612f09b0363752aee04398ed7178; artifact SHA-256 a8ab72199a6502ab842343dba9b7ac530e5304deccadfee0cd5532f7b5594e71 and coverage totals match the local canonical result.",
-          "GitHub still reports workflow 47239830690 as in_progress with its verify job running; overall hosted workflow acceptance is pending."
-        ],
-        "limitation": "TEST-01 remains open: repository-wide coverage is below the frozen 100% target, 16 files retain uncovered counters, the interval-wide meaningful behavior-gap review is incomplete, and exact-head hosted CI is pending."
+        {
+          "sourceCommit": "aef7ae627fde612f09b0363752aee04398ed7178",
+          "url": "https://github.com/chefbc2k/api-layer/commit/aef7ae627fde612f09b0363752aee04398ed7178",
+          "artifact": "coverage/coverage-summary.json (canonical local run; untracked runtime artifact)",
+          "artifactSha256": "33c9059420f64b3f541435a4eecac402ae2190ca9d4bd2e180220e2fd033ca70",
+          "hostedArtifact": "workflow 47239830690 / coverage/coverage-summary.json",
+          "hostedArtifactSha256": "a8ab72199a6502ab842343dba9b7ac530e5304deccadfee0cd5532f7b5594e71",
+          "result": "Added focused auth defensive-path tests: auth.test.ts passes 37 tests and reports 100% statements, branches, functions, and lines for auth.ts. The full canonical coverage runner passed all shards on the exact source tree, yielding 99.82% statements (7327/7340), 99.35% branches (6312/6353), 99.87% functions (1642/1644), and 99.88% lines (6853/6861); 16 files remain below 100%.",
+          "coveragePercent": {
+            "statements": 99.82,
+            "branches": 99.35,
+            "functions": 99.87,
+            "lines": 99.88
+          },
+          "coverageCounts": {
+            "statements": "7327/7340",
+            "branches": "6312/6353",
+            "functions": "1642/1644",
+            "lines": "6853/6861"
+          },
+          "checks": [
+            "pnpm run test:coverage completed successfully on exact source commit aef7ae627fde612f09b0363752aee04398ed7178; all canonical shards passed.",
+            "Canonical coverage-summary.json SHA-256: 33c9059420f64b3f541435a4eecac402ae2190ca9d4bd2e180220e2fd033ca70.",
+            "pnpm exec vitest run packages/api/src/shared/auth.test.ts --coverage.enabled --coverage.provider=istanbul --coverage.include=packages/api/src/shared/auth.ts --coverage.reporter=text --maxWorkers 1: 37 passed; auth.ts is 100% covered.",
+            "Downloaded the hosted exact-source coverage artifact from run 47239830690 for commit aef7ae627fde612f09b0363752aee04398ed7178; artifact SHA-256 a8ab72199a6502ab842343dba9b7ac530e5304deccadfee0cd5532f7b5594e71 and coverage totals match the local canonical result.",
+            "GitHub still reports workflow 47239830690 as in_progress with its verify job running; overall hosted workflow acceptance is pending."
+          ],
+          "limitation": "TEST-01 remains open: repository-wide coverage is below the frozen 100% target, 16 files retain uncovered counters, the interval-wide meaningful behavior-gap review is incomplete, and exact-head hosted CI is pending."
         },
         {
           "sourceCommit": "ccad78938de8479abfc1702247bc964eeb7534a2",
@@ -4810,23 +4810,23 @@
             "Exact-source API quality workflow 47243147472 was dispatched on ccad789 and had not concluded at ledger update time."
           ],
           "limitation": "TEST-01 remains open: repository-wide coverage is below the frozen 100% criterion, meaningful behavior-gap review is incomplete, and exact-source hosted workflow 47243147472 has not concluded."
-      },
-      {
-        "sourceCommit": "5c878204e9b6eb04ed74f6a670fb580d0636d6b7",
-        "url": "https://github.com/chefbc2k/api-layer/commit/5c878204e9b6eb04ed74f6a670fb580d0636d6b7",
-        "artifact": "packages/api/src/funding/reconciliation.test.ts",
-        "result": "Added six focused reconciliation regressions for multiple matching transactions, absent legacy customer identity, provider orders missing updatedAt, repeated completed-state refresh, repeated pagination cursor, and the cursor-count limit. The suite now passes 36 tests.",
-        "coveragePercent": {
-          "statements": 94.28,
-          "branches": 85.71,
-          "functions": 83.33,
-          "lines": 100
         },
-        "checks": [
-          "Focused Istanbul reconciliation suite: pnpm exec vitest run packages/api/src/funding/reconciliation.test.ts --coverage.enabled --coverage.provider=istanbul --coverage.include=packages/api/src/funding/reconciliation.ts --coverage.reporter=text --maxWorkers 1; 36 passed.",
-          "Focused reconciliation.ts coverage: 94.28% statements, 85.71% branches, 83.33% functions, 100% lines; this is module-only coverage and not the repository acceptance result.",
-          "pnpm exec tsc -p tsconfig.json --noEmit, focused ESLint, and git diff --check passed."
-        ],
+        {
+          "sourceCommit": "5c878204e9b6eb04ed74f6a670fb580d0636d6b7",
+          "url": "https://github.com/chefbc2k/api-layer/commit/5c878204e9b6eb04ed74f6a670fb580d0636d6b7",
+          "artifact": "packages/api/src/funding/reconciliation.test.ts",
+          "result": "Added six focused reconciliation regressions for multiple matching transactions, absent legacy customer identity, provider orders missing updatedAt, repeated completed-state refresh, repeated pagination cursor, and the cursor-count limit. The suite now passes 36 tests.",
+          "coveragePercent": {
+            "statements": 94.28,
+            "branches": 85.71,
+            "functions": 83.33,
+            "lines": 100
+          },
+          "checks": [
+            "Focused Istanbul reconciliation suite: pnpm exec vitest run packages/api/src/funding/reconciliation.test.ts --coverage.enabled --coverage.provider=istanbul --coverage.include=packages/api/src/funding/reconciliation.ts --coverage.reporter=text --maxWorkers 1; 36 passed.",
+            "Focused reconciliation.ts coverage: 94.28% statements, 85.71% branches, 83.33% functions, 100% lines; this is module-only coverage and not the repository acceptance result.",
+            "pnpm exec tsc -p tsconfig.json --noEmit, focused ESLint, and git diff --check passed."
+          ],
           "limitation": "TEST-01 remains open: repository-wide coverage is below the frozen 100% criterion and the interval-wide meaningful behavior-gap review is incomplete. Exact-source hosted CI for commit 5c87820 is not yet available."
         },
         {
@@ -4853,6 +4853,33 @@
             "Hosted API quality workflow 47244356753 targets this exact commit and remains in_progress with its verify job reporting no steps; it is not yet acceptance evidence."
           ],
           "limitation": "TEST-01 remains open: whole-repository coverage is below 100%, sixteen files retain uncovered counters, and interval-wide meaningful behavior-gap review is incomplete."
+        },
+        {
+          "sourceCommit": "pending",
+          "url": "pending",
+          "artifact": "coverage/coverage-summary.json (canonical local run; untracked runtime artifact)",
+          "artifactSha256": "72f5072009aeaf8c232d9e68e61634b45f96cd198edb490e16fa40cc737304f4",
+          "result": "Added three behavior regressions: malformed provider amount never retries order creation; failed marketplace withdrawal fails closed when pending-liability readback is missing; release-log parser skips unsupported amount types and continues to a valid matching log. Canonical repository coverage is unchanged at 99.82% statements, 99.37% branches, 99.87% functions, and 99.88% lines; sixteen files retain uncovered counters.",
+          "coveragePercent": {
+            "statements": 99.82,
+            "branches": 99.37,
+            "functions": 99.87,
+            "lines": 99.88
+          },
+          "coverageCounts": {
+            "statements": "7327/7340",
+            "branches": "6313/6353",
+            "functions": "1642/1644",
+            "lines": "6853/6861"
+          },
+          "checks": [
+            "Focused Vitest: checkout.test.ts, withdraw-marketplace-payments.test.ts, and vesting-helpers.test.ts; 82 tests passed.",
+            "pnpm exec tsc -p packages/api/tsconfig.json --noEmit passed.",
+            "Focused ESLint and git diff --check passed.",
+            "pnpm run test:coverage completed all canonical shards; artifact SHA-256 recorded above.",
+            "Exact-source hosted API quality CI is pending."
+          ],
+          "limitation": "TEST-01 remains open: whole-repository coverage is below the frozen 100% threshold, sixteen files retain uncovered counters, interval-wide meaningful behavior-gap review is incomplete, and exact-source hosted CI has not concluded."
         }
       ],
       "deliveredCommit": null,

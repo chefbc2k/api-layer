@@ -208,6 +208,22 @@ describe("checkout HTTP and idempotency", () => {
     expect((await call("orders", { quoteId }, { "x-api-key": "deputy" })).status).toBe(409);
     expect(provider.createOrder).toHaveBeenCalledTimes(1);
   });
+  it("rejects a provider order whose quote amount is malformed without retrying creation", async () => {
+    const { call, provider, getAttempt } = await setup();
+    provider.createOrder.mockResolvedValueOnce({
+      order: { ...structuredClone(order), purchaseAmount: "NaN" },
+      paymentLink: { url: "https://pay.coinbase.com/checkout" },
+      userAuthToken: "must-not-leak",
+    });
+
+    expect(await call("orders", { quoteId })).toMatchObject({
+      status: 202,
+      body: { id, status: "outcome_unknown", retryCreation: false },
+    });
+    expect(getAttempt()?.state).toBe("uncertain");
+    expect((await call("orders", { quoteId })).status).toBe(202);
+    expect(provider.createOrder).toHaveBeenCalledTimes(1);
+  });
   it.each([
     ["destination", { destinationAddress: "0x00000000000000000000000000000000000000bb" }],
     ["customer", { partnerUserRef: "sandbox-confused-deputy" }],

@@ -49,6 +49,13 @@ describe("vesting helpers", () => {
     expect(extractRevokedAmountFromLogs([{ transactionHash: "0xaaa" }], "0xaaa")).toBeNull();
   });
 
+  it("skips a matching release log whose amount has an unsupported type", () => {
+    expect(extractReleasedAmountFromLogs([
+      { transactionHash: "0xaaa", amount: false },
+      { transactionHash: "0xaaa", amount: "12" },
+    ], "0xaaa")).toBe("12");
+  });
+
   it("recognizes AlreadyRevoked errors", () => {
     expect(isAlreadyRevokedError(new Error("execution reverted: AlreadyRevoked(bytes32)"))).toBe(true);
     expect(isAlreadyRevokedError(new Error("execution reverted (unknown custom error) data=\"0x90315de1\""))).toBe(true);
