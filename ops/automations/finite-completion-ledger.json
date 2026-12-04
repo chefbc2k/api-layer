@@ -498,8 +498,8 @@
           "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
           "result": "Verified the block-based ProposalFacet expiry change with the focused expiry-boundary test and the complete ProposalFacet Foundry test file on the exact PR head. All 56 tests passed. Contract hosted CI remains red before providing a clean all-green acceptance result; deployment and API aggregate proof remain absent.",
           "checks": [
-            "In isolated worktree at contract commit 2b19d9d730e49fc482398d7439fcfa041757bf35: forge test --match-path test/foundry/governance/ProposalFacet.t.sol --match-test test_QueueViewFunction_UsesBlockBasedExpiryWindow — 1 passed.",
-            "In the same exact-source worktree: forge test --match-path test/foundry/governance/ProposalFacet.t.sol — 56 passed, 0 failed.",
+            "In isolated worktree at contract commit 2b19d9d730e49fc482398d7439fcfa041757bf35: forge test --match-path test/foundry/governance/ProposalFacet.t.sol --match-test test_QueueViewFunction_UsesBlockBasedExpiryWindow \u2014 1 passed.",
+            "In the same exact-source worktree: forge test --match-path test/foundry/governance/ProposalFacet.t.sol \u2014 56 passed, 0 failed.",
             "Hosted Foundry Tests run 47066471447 failed at repository-wide lint before the test gate. Hosted Security run 47066471471 failed at Aderyn setup and SARIF upload. No hosted successful complete workflow is evidenced."
           ],
           "limitation": "Source-level Foundry tests do not prove contract review/merge, deployed ABI or revision, deployment transaction/block, or the API-04 safe-read aggregate against the deployed fix. API-04 remains waiting_dependency."
@@ -517,6 +517,20 @@
             "Exact run report is preserved outside the tracked summary at .runtime/local-fork-assurance-report-20261204-run-generated.json; tracked concise report summarizes all 41 gaps."
           ],
           "limitation": "This is gap evidence only. API-04 remains waiting_dependency pending contract owner review/deployment evidence for ProposalFacet.queue and a green aggregate rerun."
+        },
+        {
+          "sourceCommit": "ea4f174aee5c7b1ffbd4dece299857370a32eb15",
+          "url": "https://github.com/chefbc2k/api-layer/commit/ea4f174aee5c7b1ffbd4dece299857370a32eb15",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47253685092",
+          "artifact": "output/local-fork-assurance-evidence-2026-12-04-pinned.json",
+          "artifactSha256": "09dfc2cd04e36e5cd1d7fb22c7f3abaeb0a241762d4a39927a8c28db78406cff",
+          "result": "Exact-source local fork at block 67138176 passed pinned inventory generation (492 methods, 214 events, 260/260 write invariants), fixture setup, and safe-read execution (414/446). Aggregate remained failed with 40 gaps; only layer1 completion also passed.",
+          "checks": [
+            "GitHub API Quality run 47253685092 passed on exact source ea4f174aee5c7b1ffbd4dece299857370a32eb15.",
+            "Pinned deployment selector manifest matched the live DiamondLoupe selector inventory; codegen no longer includes unmounted overloads.",
+            "Safe reads/events: 414/446 passed, 32 gaps. Full aggregate report SHA-256 09dfc2cd04e36e5cd1d7fb22c7f3abaeb0a241762d4a39927a8c28db78406cff; report retained in the release operator workspace."
+          ],
+          "limitation": "The fork signer is not diamond owner and lacks WhisperBlock authorization; governance and marketplace actors/fixtures and oracle signer credentials are missing. Event indexer proof had no produced transaction hashes. No Base Sepolia writes were sent. ProposalFacet.queue deployed evidence remains absent, so API-04 is still waiting_dependency."
         }
       ],
       "deliveredCommit": null,
@@ -1262,6 +1276,20 @@
             "Workflow results are recorded in the attached summary, including signer/role/owner and fixture blockers."
           ],
           "limitation": "Do not increase the 126/260 count from method attempts or failed local-fork stages. API-05 remains in progress."
+        },
+        {
+          "sourceCommit": "ea4f174aee5c7b1ffbd4dece299857370a32eb15",
+          "url": "https://github.com/chefbc2k/api-layer/commit/ea4f174aee5c7b1ffbd4dece299857370a32eb15",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47253685092",
+          "artifact": "output/local-fork-assurance-evidence-2026-12-04-pinned.json",
+          "artifactSha256": "09dfc2cd04e36e5cd1d7fb22c7f3abaeb0a241762d4a39927a8c28db78406cff",
+          "result": "Exact-source local fork at block 67138176 passed pinned inventory generation (492 methods, 214 events, 260/260 write invariants), fixture setup, and safe-read execution (414/446). Aggregate remained failed with 40 gaps; only layer1 completion also passed.",
+          "checks": [
+            "GitHub API Quality run 47253685092 passed on exact source ea4f174aee5c7b1ffbd4dece299857370a32eb15.",
+            "Pinned deployment selector manifest matched the live DiamondLoupe selector inventory; codegen no longer includes unmounted overloads.",
+            "Safe reads/events: 414/446 passed, 32 gaps. Full aggregate report SHA-256 09dfc2cd04e36e5cd1d7fb22c7f3abaeb0a241762d4a39927a8c28db78406cff; report retained in the release operator workspace."
+          ],
+          "limitation": "The fork signer is not diamond owner and lacks WhisperBlock authorization; governance and marketplace actors/fixtures and oracle signer credentials are missing. Event indexer proof had no produced transaction hashes. No Base Sepolia writes were sent. ProposalFacet.queue deployed evidence remains absent, so API-04 is still waiting_dependency."
         }
       ],
       "deliveredCommit": null,
@@ -4997,7 +5025,7 @@
             "https://github.com/chefbc2k/api-layer/actions/runs/47247261299",
             "Pinned local-fork run: safe reads/events 414/446 passed, 32 gaps; aggregate failed with 41 gaps."
           ],
-          "limitation": "Hosted quality gates passing does not meet TEST-01’s frozen 100% coverage requirement or interval-wide meaningful-gap review. TEST-01 remains open."
+          "limitation": "Hosted quality gates passing does not meet TEST-01\u2019s frozen 100% coverage requirement or interval-wide meaningful-gap review. TEST-01 remains open."
         },
         {
           "sourceCommit": "5f6f8b0fab46b72e5f40973421ce27f24d0748a5",
@@ -5109,7 +5137,7 @@
         {
           "sourceCommit": "de30173757e86a81193d99c2d817c34e6553fe34",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/46583971262",
-          "result": "Resolved the newly surfaced critical cross-spawn advisory with a pnpm override to 7.1.0 and passed the exact-source critical dependency audit in hosted CI. This does not satisfy C20’s existing compatible SDK/Zod backport review or integrated migration/runtime release acceptance; C20 remains blocked_external.",
+          "result": "Resolved the newly surfaced critical cross-spawn advisory with a pnpm override to 7.1.0 and passed the exact-source critical dependency audit in hosted CI. This does not satisfy C20\u2019s existing compatible SDK/Zod backport review or integrated migration/runtime release acceptance; C20 remains blocked_external.",
           "advisory": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
           "checks": [
             "Critical audit: 0 critical advisories after remediation.",
@@ -7115,7 +7143,7 @@
           },
           {
             "identifier": "OPS-29",
-            "title": "Wave 1 – Low-risk cron batch (draft)",
+            "title": "Wave 1 \u2013 Low-risk cron batch (draft)",
             "status": "blocked"
           }
         ]
