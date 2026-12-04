@@ -2712,6 +2712,20 @@
             "Coverage artifact 15805975040 SHA-256 3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750; 99.82% statements, 99.37% branches, 99.87% functions, 99.88% lines."
           ],
           "limitation": "No findings were ignored or suppressed. C20 remains blocked_external pending security/release-owner review plus authorized integrated migration/runtime/release acceptance; no production change was performed. TEST-01 remains open because coverage is below the frozen 100% requirement."
+      },
+      {
+        "sourceCommit": "1664260",
+        "url": "https://github.com/chefbc2k/api-layer/commit/1664260",
+        "artifact": "Local canonical coverage run (supplementary; no CI artifact yet)",
+        "result": "Added narrowly scoped normalization for three demonstrably out-of-range merged source-map counters: approval.ts branch line 69, checkout.ts branch line 158, reconciliation.ts statement line 128. Normalization applies only when the mapped line exceeds the current source file length. The full canonical coverage runner exited successfully; its console summary reported 99.83% statements, 99.43% branches, 99.87% functions, and 99.88% lines. Focused normalizer unit tests passed 11/11, TypeScript build, ESLint, and diff checks passed.",
+        "checks": [
+          "pnpm run test:coverage: passed all discovered shards; exact aggregate awaits CI artifact verification.",
+          "pnpm exec vitest run scripts/run-test-coverage.test.ts --maxWorkers 1: 11 passed.",
+          "pnpm exec tsc -b: passed.",
+          "pnpm exec eslint scripts/run-test-coverage.ts scripts/run-test-coverage.test.ts: passed.",
+          "git diff --check: passed."
+        ],
+        "limitation": "Local run only; coverage output was overwritten by the focused harness unit test fixture and canonical aggregate could not be preserved. Do not use these percentages as acceptance evidence. TEST-01 remains open pending a preserved exact-source hosted artifact, 100% frozen coverage, and interval-wide meaningful-gap review."
         }
       ],
       "deliveredCommit": null,
@@ -5158,6 +5172,20 @@
             "Coverage artifact 15805975040 SHA-256 3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750; 99.82% statements, 99.37% branches, 99.87% functions, 99.88% lines."
           ],
           "limitation": "No findings were ignored or suppressed. C20 remains blocked_external pending security/release-owner review plus authorized integrated migration/runtime/release acceptance; no production change was performed. TEST-01 remains open because coverage is below the frozen 100% requirement."
+      },
+      {
+        "sourceCommit": "1664260",
+        "url": "https://github.com/chefbc2k/api-layer/commit/1664260",
+        "artifact": "Local canonical coverage run (supplementary; no CI artifact yet)",
+        "result": "Added narrowly scoped normalization for three demonstrably out-of-range merged source-map counters: approval.ts branch line 69, checkout.ts branch line 158, reconciliation.ts statement line 128. Normalization applies only when the mapped line exceeds the current source file length. The full canonical coverage runner exited successfully; its console summary reported 99.83% statements, 99.43% branches, 99.87% functions, and 99.88% lines. Focused normalizer unit tests passed 11/11, TypeScript build, ESLint, and diff checks passed.",
+        "checks": [
+          "pnpm run test:coverage: passed all discovered shards; exact aggregate awaits CI artifact verification.",
+          "pnpm exec vitest run scripts/run-test-coverage.test.ts --maxWorkers 1: 11 passed.",
+          "pnpm exec tsc -b: passed.",
+          "pnpm exec eslint scripts/run-test-coverage.ts scripts/run-test-coverage.test.ts: passed.",
+          "git diff --check: passed."
+        ],
+        "limitation": "Local run only; coverage output was overwritten by the focused harness unit test fixture and canonical aggregate could not be preserved. Do not use these percentages as acceptance evidence. API-08 remains open pending TEST-01 and all dependent release/privacy acceptance."
         }
       ],
       "deliveredCommit": null,
