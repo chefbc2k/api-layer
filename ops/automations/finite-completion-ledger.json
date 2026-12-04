@@ -5309,6 +5309,20 @@
           "artifact": "output/coinbase-usdc/2026-11-16-am-verification.json",
           "result": "Verified backend security increment and exact-source full local/GitHub CI; whole unit remains blocked_external, not accepted",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/43883645807"
+      },
+      {
+        "sourceCommit": "a6cca435eab06caf535745ac71792466b32f98d8",
+        "url": "https://github.com/chefbc2k/api-layer/actions/runs/47263050459",
+        "artifact": ".runtime/funding-fork-proof.json (GitHub Actions artifact 15807103768)",
+        "artifactSha256": "6131e78b1fd2156bf1a7c8e81ca4b7e6ef96b084bb1ee9428a97ec6d951e790b",
+        "result": "Exact-source hosted disposable Base Sepolia fork validated native-USDC test settlement and a fixture-backed signed marketplace purchase: private lookup, changed-price rejection, replay, and indexer proof passed; production transfers were zero. The artifact explicitly records providerSandbox=false, so this is not actual Coinbase sandbox acceptance.",
+        "checks": [
+          "Fork source chain 84532, block 67174567; native USDC code was not replaced.",
+          "Marketplace purchase tx 0x7988188db39ae46e5dbf5b27a9b63e200d4de0e84ec975c8b9884a296e1dd0f2, finalized at block 67174772; buyer signed and price-change rejection, private lookup, and replay checks passed.",
+          "Sandbox settlement receipt 0xc524869ac66560b81870a7581ecc1cf80a84dfc55d1bbcffb59de49e0d47bce0 finalized at block 67174634; recipient balance remained 0 in the fixture scenario.",
+          "Exact-source API quality workflow 47263050459 passed on a6cca435eab06caf535745ac71792466b32f98d8."
+        ],
+        "limitation": "This is fork/fixture evidence only. No approved Coinbase sandbox provider call or deployed provider integration was exercised; C19 remains blocked_external."
         }
       ],
       "deliveredCommit": "9daadafc021b8f9c102308cd044e1b5dfdefa671",
