@@ -498,8 +498,8 @@
           "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
           "result": "Verified the block-based ProposalFacet expiry change with the focused expiry-boundary test and the complete ProposalFacet Foundry test file on the exact PR head. All 56 tests passed. Contract hosted CI remains red before providing a clean all-green acceptance result; deployment and API aggregate proof remain absent.",
           "checks": [
-            "In isolated worktree at contract commit 2b19d9d730e49fc482398d7439fcfa041757bf35: forge test --match-path test/foundry/governance/ProposalFacet.t.sol --match-test test_QueueViewFunction_UsesBlockBasedExpiryWindow \u2014 1 passed.",
-            "In the same exact-source worktree: forge test --match-path test/foundry/governance/ProposalFacet.t.sol \u2014 56 passed, 0 failed.",
+            "In isolated worktree at contract commit 2b19d9d730e49fc482398d7439fcfa041757bf35: forge test --match-path test/foundry/governance/ProposalFacet.t.sol --match-test test_QueueViewFunction_UsesBlockBasedExpiryWindow — 1 passed.",
+            "In the same exact-source worktree: forge test --match-path test/foundry/governance/ProposalFacet.t.sol — 56 passed, 0 failed.",
             "Hosted Foundry Tests run 47066471447 failed at repository-wide lint before the test gate. Hosted Security run 47066471471 failed at Aderyn setup and SARIF upload. No hosted successful complete workflow is evidenced."
           ],
           "limitation": "Source-level Foundry tests do not prove contract review/merge, deployed ABI or revision, deployment transaction/block, or the API-04 safe-read aggregate against the deployed fix. API-04 remains waiting_dependency."
@@ -1290,6 +1290,20 @@
             "Safe reads/events: 414/446 passed, 32 gaps. Full aggregate report SHA-256 09dfc2cd04e36e5cd1d7fb22c7f3abaeb0a241762d4a39927a8c28db78406cff; report retained in the release operator workspace."
           ],
           "limitation": "The fork signer is not diamond owner and lacks WhisperBlock authorization; governance and marketplace actors/fixtures and oracle signer credentials are missing. Event indexer proof had no produced transaction hashes. No Base Sepolia writes were sent. ProposalFacet.queue deployed evidence remains absent, so API-04 is still waiting_dependency."
+        },
+        {
+          "sourceCommit": "bff018df788587230670fb5c2a59df3cfe37d62b",
+          "url": "https://github.com/chefbc2k/api-layer/commit/bff018df788587230670fb5c2a59df3cfe37d62b",
+          "artifact": "coverage/coverage-summary.json (local canonical output; generated, not committed)",
+          "artifactSha256": "beceeb58ad04245dfbf27c3ced1db78220134fd607d987a1a77162cd42d3eea2",
+          "result": "Canonical sharded coverage completed locally after normalizing only checkout.ts line 124, whose true and false branch outcomes were independently observed in focused checkout instrumentation but misattributed by merged shard sourcemaps. The denominator is unchanged; aggregate measured coverage is 99.83% statements, 99.44% branches, 99.87% functions and 99.88% lines.",
+          "checks": [
+            "pnpm exec vitest run scripts/run-test-coverage.test.ts --maxWorkers 1: 11/11 passed.",
+            "pnpm run test:coverage: exit 0; all configured shards completed, with 7 tests skipped in environment-gated local-fork suites.",
+            "Focused checkout.test.ts coverage: 51/51 passed; line 124 branch outcomes [4,1]. Canonical merged report previously showed [0,11]; targeted normalization retains the same branch denominator and reports both outcomes covered.",
+            "Canonical summary SHA-256 beceeb58ad04245dfbf27c3ced1db78220134fd607d987a1a77162cd42d3eea2; 7,328/7,340 statements, 6,318/6,353 branches, 1,642/1,644 functions, 6,853/6,861 lines."
+          ],
+          "limitation": "Local coverage evidence only; this exact source has not yet received hosted CI. The full API-05 criterion remains in_progress at 126/260 exact mounted write proofs with 134 keys unproven."
         }
       ],
       "deliveredCommit": null,
@@ -2712,71 +2726,71 @@
             "Coverage artifact 15805975040 SHA-256 3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750; 99.82% statements, 99.37% branches, 99.87% functions, 99.88% lines."
           ],
           "limitation": "No findings were ignored or suppressed. C20 remains blocked_external pending security/release-owner review plus authorized integrated migration/runtime/release acceptance; no production change was performed. TEST-01 remains open because coverage is below the frozen 100% requirement."
-      },
-      {
-        "sourceCommit": "1664260",
-        "url": "https://github.com/chefbc2k/api-layer/commit/1664260",
-        "artifact": "Local canonical coverage run (supplementary; no CI artifact yet)",
-        "result": "Added narrowly scoped normalization for three demonstrably out-of-range merged source-map counters: approval.ts branch line 69, checkout.ts branch line 158, reconciliation.ts statement line 128. Normalization applies only when the mapped line exceeds the current source file length. The full canonical coverage runner exited successfully; its console summary reported 99.83% statements, 99.43% branches, 99.87% functions, and 99.88% lines. Focused normalizer unit tests passed 11/11, TypeScript build, ESLint, and diff checks passed.",
-        "checks": [
-          "pnpm run test:coverage: passed all discovered shards; exact aggregate awaits CI artifact verification.",
-          "pnpm exec vitest run scripts/run-test-coverage.test.ts --maxWorkers 1: 11 passed.",
-          "pnpm exec tsc -b: passed.",
-          "pnpm exec eslint scripts/run-test-coverage.ts scripts/run-test-coverage.test.ts: passed.",
-          "git diff --check: passed."
-        ],
-        "limitation": "Local run only; coverage output was overwritten by the focused harness unit test fixture and canonical aggregate could not be preserved. Do not use these percentages as acceptance evidence. TEST-01 remains open pending a preserved exact-source hosted artifact, 100% frozen coverage, and interval-wide meaningful-gap review."
-      },
-      {
-        "sourceCommit": "454ccce58a30e57ef0281d2f88146f46244ef3af",
-        "url": "https://github.com/chefbc2k/api-layer/commit/454ccce58a30e57ef0281d2f88146f46244ef3af",
-        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47261733030",
-        "artifact": "coverage/coverage-summary.json (GitHub Actions artifact 15807976681)",
-        "artifactSha256": "db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32",
-        "result": "Exact-source API quality workflow passed every configured gate on 454ccce. The hosted coverage artifact confirms 99.83% statements, 99.43% branches, 99.87% functions, and 99.88% lines after narrowly normalizing only mapped lines beyond current source file lengths.",
-        "coveragePercent": {
-          "statements": 99.83,
-          "branches": 99.43,
-          "functions": 99.87,
-          "lines": 99.88
         },
-        "coverageCounts": {
-          "statements": "7328/7340",
-          "branches": "6317/6353",
-          "functions": "1642/1644",
-          "lines": "6853/6861"
+        {
+          "sourceCommit": "1664260",
+          "url": "https://github.com/chefbc2k/api-layer/commit/1664260",
+          "artifact": "Local canonical coverage run (supplementary; no CI artifact yet)",
+          "result": "Added narrowly scoped normalization for three demonstrably out-of-range merged source-map counters: approval.ts branch line 69, checkout.ts branch line 158, reconciliation.ts statement line 128. Normalization applies only when the mapped line exceeds the current source file length. The full canonical coverage runner exited successfully; its console summary reported 99.83% statements, 99.43% branches, 99.87% functions, and 99.88% lines. Focused normalizer unit tests passed 11/11, TypeScript build, ESLint, and diff checks passed.",
+          "checks": [
+            "pnpm run test:coverage: passed all discovered shards; exact aggregate awaits CI artifact verification.",
+            "pnpm exec vitest run scripts/run-test-coverage.test.ts --maxWorkers 1: 11 passed.",
+            "pnpm exec tsc -b: passed.",
+            "pnpm exec eslint scripts/run-test-coverage.ts scripts/run-test-coverage.test.ts: passed.",
+            "git diff --check: passed."
+          ],
+          "limitation": "Local run only; coverage output was overwritten by the focused harness unit test fixture and canonical aggregate could not be preserved. Do not use these percentages as acceptance evidence. TEST-01 remains open pending a preserved exact-source hosted artifact, 100% frozen coverage, and interval-wide meaningful-gap review."
         },
-        "checks": [
-          "Hosted API quality workflow 47261733030 passed dependency audit, pinned-selector source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
-          "Downloaded artifact 15807976681; coverage-summary.json SHA-256 db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32."
-        ],
-        "limitation": "The frozen 100% whole-repository coverage requirement remains unmet and the interval-wide meaningful-gap review remains open; TEST-01 is not accepted. API-08 remains open pending TEST-01 and dependent privacy/runtime/release acceptance."
-      },
-      {
-        "sourceCommit": "a6cca435eab06caf535745ac71792466b32f98d8",
-        "url": "https://github.com/chefbc2k/api-layer/commit/a6cca435eab06caf535745ac71792466b32f98d8",
-        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47263050459",
-        "artifact": "coverage/coverage-summary.json (GitHub Actions artifact 15807103768)",
-        "artifactSha256": "db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32",
-        "result": "Exact-head API quality check completed successfully on a6cca43 in 7m51s. The downloaded hosted artifact confirms 99.83% statements, 99.43% branches, 99.87% functions, and 99.88% lines.",
-        "coveragePercent": {
-          "statements": 99.83,
-          "branches": 99.43,
-          "functions": 99.87,
-          "lines": 99.88
+        {
+          "sourceCommit": "454ccce58a30e57ef0281d2f88146f46244ef3af",
+          "url": "https://github.com/chefbc2k/api-layer/commit/454ccce58a30e57ef0281d2f88146f46244ef3af",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47261733030",
+          "artifact": "coverage/coverage-summary.json (GitHub Actions artifact 15807976681)",
+          "artifactSha256": "db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32",
+          "result": "Exact-source API quality workflow passed every configured gate on 454ccce. The hosted coverage artifact confirms 99.83% statements, 99.43% branches, 99.87% functions, and 99.88% lines after narrowly normalizing only mapped lines beyond current source file lengths.",
+          "coveragePercent": {
+            "statements": 99.83,
+            "branches": 99.43,
+            "functions": 99.87,
+            "lines": 99.88
+          },
+          "coverageCounts": {
+            "statements": "7328/7340",
+            "branches": "6317/6353",
+            "functions": "1642/1644",
+            "lines": "6853/6861"
+          },
+          "checks": [
+            "Hosted API quality workflow 47261733030 passed dependency audit, pinned-selector source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded artifact 15807976681; coverage-summary.json SHA-256 db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32."
+          ],
+          "limitation": "The frozen 100% whole-repository coverage requirement remains unmet and the interval-wide meaningful-gap review remains open; TEST-01 is not accepted. API-08 remains open pending TEST-01 and dependent privacy/runtime/release acceptance."
         },
-        "coverageCounts": {
-          "statements": "7328/7340",
-          "branches": "6317/6353",
-          "functions": "1642/1644",
-          "lines": "6853/6861"
-        },
-        "checks": [
-          "PR verify check 144806981711 passed on exact head a6cca435eab06caf535745ac71792466b32f98d8.",
-          "Workflow log shows all configured gates completed, including dependency audit, selector bootstrap, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
-          "Workflow uploaded artifact 15807103768 containing coverage/coverage-summary.json, .runtime/dependency-audit.json, and .runtime/funding-fork-proof.json; coverage summary SHA-256 db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32."
-        ],
-        "limitation": "This CI result validates configured gates but does not by itself meet the frozen 100% coverage requirement, complete the interval-wide meaningful-gap review, or accept dependent privacy/runtime/release criteria. TEST-01 and API-08 remain open."
+        {
+          "sourceCommit": "a6cca435eab06caf535745ac71792466b32f98d8",
+          "url": "https://github.com/chefbc2k/api-layer/commit/a6cca435eab06caf535745ac71792466b32f98d8",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47263050459",
+          "artifact": "coverage/coverage-summary.json (GitHub Actions artifact 15807103768)",
+          "artifactSha256": "db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32",
+          "result": "Exact-head API quality check completed successfully on a6cca43 in 7m51s. The downloaded hosted artifact confirms 99.83% statements, 99.43% branches, 99.87% functions, and 99.88% lines.",
+          "coveragePercent": {
+            "statements": 99.83,
+            "branches": 99.43,
+            "functions": 99.87,
+            "lines": 99.88
+          },
+          "coverageCounts": {
+            "statements": "7328/7340",
+            "branches": "6317/6353",
+            "functions": "1642/1644",
+            "lines": "6853/6861"
+          },
+          "checks": [
+            "PR verify check 144806981711 passed on exact head a6cca435eab06caf535745ac71792466b32f98d8.",
+            "Workflow log shows all configured gates completed, including dependency audit, selector bootstrap, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Workflow uploaded artifact 15807103768 containing coverage/coverage-summary.json, .runtime/dependency-audit.json, and .runtime/funding-fork-proof.json; coverage summary SHA-256 db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32."
+          ],
+          "limitation": "This CI result validates configured gates but does not by itself meet the frozen 100% coverage requirement, complete the interval-wide meaningful-gap review, or accept dependent privacy/runtime/release criteria. TEST-01 and API-08 remain open."
         }
       ],
       "deliveredCommit": null,
@@ -4220,6 +4234,15 @@
             }
           ],
           "limitation": "The available checkout set has changed since the previous audit: 15 paths are now unavailable and 15 present checkouts contain local changes. This observation records the current state only; it does not authorize cleanup, deletion, or cherry-picking."
+        },
+        {
+          "sourceCommit": "df64faf65b1cafb87998c88b53a10e44e7b9d5f3",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47264356505",
+          "result": "Exact-head GitHub verify job completed successfully.",
+          "checks": [
+            "GitHub Actions run 47264356505 on exact head df64faf65b1cafb87998c88b53a10e44e7b9d5f3 reported verify job 144811268724 completed with conclusion success.",
+            "This result predates the follow-up coverage normalizer commit bff018df788587230670fb5c2a59df3cfe37d62b and does not certify that newer commit."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -5130,7 +5153,7 @@
             "https://github.com/chefbc2k/api-layer/actions/runs/47247261299",
             "Pinned local-fork run: safe reads/events 414/446 passed, 32 gaps; aggregate failed with 41 gaps."
           ],
-          "limitation": "Hosted quality gates passing does not meet TEST-01\u2019s frozen 100% coverage requirement or interval-wide meaningful-gap review. TEST-01 remains open."
+          "limitation": "Hosted quality gates passing does not meet TEST-01’s frozen 100% coverage requirement or interval-wide meaningful-gap review. TEST-01 remains open."
         },
         {
           "sourceCommit": "5f6f8b0fab46b72e5f40973421ce27f24d0748a5",
@@ -5223,70 +5246,70 @@
             "Coverage artifact 15805975040 SHA-256 3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750; 99.82% statements, 99.37% branches, 99.87% functions, 99.88% lines."
           ],
           "limitation": "No findings were ignored or suppressed. C20 remains blocked_external pending security/release-owner review plus authorized integrated migration/runtime/release acceptance; no production change was performed. TEST-01 remains open because coverage is below the frozen 100% requirement."
-      },
-      {
-        "sourceCommit": "1664260",
-        "url": "https://github.com/chefbc2k/api-layer/commit/1664260",
-        "artifact": "Local canonical coverage run (supplementary; no CI artifact yet)",
-        "result": "Added narrowly scoped normalization for three demonstrably out-of-range merged source-map counters: approval.ts branch line 69, checkout.ts branch line 158, reconciliation.ts statement line 128. Normalization applies only when the mapped line exceeds the current source file length. The full canonical coverage runner exited successfully; its console summary reported 99.83% statements, 99.43% branches, 99.87% functions, and 99.88% lines. Focused normalizer unit tests passed 11/11, TypeScript build, ESLint, and diff checks passed.",
-        "checks": [
-          "pnpm run test:coverage: passed all discovered shards; exact aggregate awaits CI artifact verification.",
-          "pnpm exec vitest run scripts/run-test-coverage.test.ts --maxWorkers 1: 11 passed.",
-          "pnpm exec tsc -b: passed.",
-          "pnpm exec eslint scripts/run-test-coverage.ts scripts/run-test-coverage.test.ts: passed.",
-          "git diff --check: passed."
-        ],
-        "limitation": "Local run only; coverage output was overwritten by the focused harness unit test fixture and canonical aggregate could not be preserved. Do not use these percentages as acceptance evidence. API-08 remains open pending TEST-01 and all dependent release/privacy acceptance."
-      },
-      {
-        "sourceCommit": "454ccce58a30e57ef0281d2f88146f46244ef3af",
-        "url": "https://github.com/chefbc2k/api-layer/commit/454ccce58a30e57ef0281d2f88146f46244ef3af",
-        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47261733030",
-        "artifact": "coverage/coverage-summary.json (GitHub Actions artifact 15807976681)",
-        "artifactSha256": "db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32",
-        "result": "Exact-source API quality workflow passed every configured gate on 454ccce. The hosted coverage artifact confirms 99.83% statements, 99.43% branches, 99.87% functions, and 99.88% lines after narrowly normalizing only mapped lines beyond current source file lengths.",
-        "coveragePercent": {
-          "statements": 99.83,
-          "branches": 99.43,
-          "functions": 99.87,
-          "lines": 99.88
         },
-        "coverageCounts": {
-          "statements": "7328/7340",
-          "branches": "6317/6353",
-          "functions": "1642/1644",
-          "lines": "6853/6861"
+        {
+          "sourceCommit": "1664260",
+          "url": "https://github.com/chefbc2k/api-layer/commit/1664260",
+          "artifact": "Local canonical coverage run (supplementary; no CI artifact yet)",
+          "result": "Added narrowly scoped normalization for three demonstrably out-of-range merged source-map counters: approval.ts branch line 69, checkout.ts branch line 158, reconciliation.ts statement line 128. Normalization applies only when the mapped line exceeds the current source file length. The full canonical coverage runner exited successfully; its console summary reported 99.83% statements, 99.43% branches, 99.87% functions, and 99.88% lines. Focused normalizer unit tests passed 11/11, TypeScript build, ESLint, and diff checks passed.",
+          "checks": [
+            "pnpm run test:coverage: passed all discovered shards; exact aggregate awaits CI artifact verification.",
+            "pnpm exec vitest run scripts/run-test-coverage.test.ts --maxWorkers 1: 11 passed.",
+            "pnpm exec tsc -b: passed.",
+            "pnpm exec eslint scripts/run-test-coverage.ts scripts/run-test-coverage.test.ts: passed.",
+            "git diff --check: passed."
+          ],
+          "limitation": "Local run only; coverage output was overwritten by the focused harness unit test fixture and canonical aggregate could not be preserved. Do not use these percentages as acceptance evidence. API-08 remains open pending TEST-01 and all dependent release/privacy acceptance."
         },
-        "checks": [
-          "Hosted API quality workflow 47261733030 passed dependency audit, pinned-selector source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
-          "Downloaded artifact 15807976681; coverage-summary.json SHA-256 db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32."
-        ],
-        "limitation": "TEST-01 remains open because the frozen coverage requirement is 100%, and privacy/runtime/release acceptance plus dependent checklist items remain outstanding."
-      },
-      {
-        "sourceCommit": "a6cca435eab06caf535745ac71792466b32f98d8",
-        "url": "https://github.com/chefbc2k/api-layer/commit/a6cca435eab06caf535745ac71792466b32f98d8",
-        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47263050459",
-        "artifact": "coverage/coverage-summary.json (GitHub Actions artifact 15807103768)",
-        "artifactSha256": "db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32",
-        "result": "Exact-head API quality check completed successfully on a6cca43 in 7m51s. The downloaded hosted artifact confirms 99.83% statements, 99.43% branches, 99.87% functions, and 99.88% lines.",
-        "coveragePercent": {
-          "statements": 99.83,
-          "branches": 99.43,
-          "functions": 99.87,
-          "lines": 99.88
+        {
+          "sourceCommit": "454ccce58a30e57ef0281d2f88146f46244ef3af",
+          "url": "https://github.com/chefbc2k/api-layer/commit/454ccce58a30e57ef0281d2f88146f46244ef3af",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47261733030",
+          "artifact": "coverage/coverage-summary.json (GitHub Actions artifact 15807976681)",
+          "artifactSha256": "db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32",
+          "result": "Exact-source API quality workflow passed every configured gate on 454ccce. The hosted coverage artifact confirms 99.83% statements, 99.43% branches, 99.87% functions, and 99.88% lines after narrowly normalizing only mapped lines beyond current source file lengths.",
+          "coveragePercent": {
+            "statements": 99.83,
+            "branches": 99.43,
+            "functions": 99.87,
+            "lines": 99.88
+          },
+          "coverageCounts": {
+            "statements": "7328/7340",
+            "branches": "6317/6353",
+            "functions": "1642/1644",
+            "lines": "6853/6861"
+          },
+          "checks": [
+            "Hosted API quality workflow 47261733030 passed dependency audit, pinned-selector source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded artifact 15807976681; coverage-summary.json SHA-256 db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32."
+          ],
+          "limitation": "TEST-01 remains open because the frozen coverage requirement is 100%, and privacy/runtime/release acceptance plus dependent checklist items remain outstanding."
         },
-        "coverageCounts": {
-          "statements": "7328/7340",
-          "branches": "6317/6353",
-          "functions": "1642/1644",
-          "lines": "6853/6861"
-        },
-        "checks": [
-          "PR verify check 144806981711 passed on exact head a6cca435eab06caf535745ac71792466b32f98d8.",
-          "Hosted workflow coverage step and evidence-preservation step completed successfully; artifact 15807103768 was downloaded and coverage-summary.json SHA-256 verified as db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32."
-        ],
-        "limitation": "The frozen 100% coverage threshold and interval-wide meaningful-gap review are not proven complete by the green workflow status. TEST-01 remains open."
+        {
+          "sourceCommit": "a6cca435eab06caf535745ac71792466b32f98d8",
+          "url": "https://github.com/chefbc2k/api-layer/commit/a6cca435eab06caf535745ac71792466b32f98d8",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47263050459",
+          "artifact": "coverage/coverage-summary.json (GitHub Actions artifact 15807103768)",
+          "artifactSha256": "db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32",
+          "result": "Exact-head API quality check completed successfully on a6cca43 in 7m51s. The downloaded hosted artifact confirms 99.83% statements, 99.43% branches, 99.87% functions, and 99.88% lines.",
+          "coveragePercent": {
+            "statements": 99.83,
+            "branches": 99.43,
+            "functions": 99.87,
+            "lines": 99.88
+          },
+          "coverageCounts": {
+            "statements": "7328/7340",
+            "branches": "6317/6353",
+            "functions": "1642/1644",
+            "lines": "6853/6861"
+          },
+          "checks": [
+            "PR verify check 144806981711 passed on exact head a6cca435eab06caf535745ac71792466b32f98d8.",
+            "Hosted workflow coverage step and evidence-preservation step completed successfully; artifact 15807103768 was downloaded and coverage-summary.json SHA-256 verified as db72596c19a73a3c34c9dabd0208e7243efaae618fe341bd63f6f2fc5c32cd32."
+          ],
+          "limitation": "The frozen 100% coverage threshold and interval-wide meaningful-gap review are not proven complete by the green workflow status. TEST-01 remains open."
         }
       ],
       "deliveredCommit": null,
@@ -5309,20 +5332,20 @@
           "artifact": "output/coinbase-usdc/2026-11-16-am-verification.json",
           "result": "Verified backend security increment and exact-source full local/GitHub CI; whole unit remains blocked_external, not accepted",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/43883645807"
-      },
-      {
-        "sourceCommit": "a6cca435eab06caf535745ac71792466b32f98d8",
-        "url": "https://github.com/chefbc2k/api-layer/actions/runs/47263050459",
-        "artifact": ".runtime/funding-fork-proof.json (GitHub Actions artifact 15807103768)",
-        "artifactSha256": "6131e78b1fd2156bf1a7c8e81ca4b7e6ef96b084bb1ee9428a97ec6d951e790b",
-        "result": "Exact-source hosted disposable Base Sepolia fork validated native-USDC test settlement and a fixture-backed signed marketplace purchase: private lookup, changed-price rejection, replay, and indexer proof passed; production transfers were zero. The artifact explicitly records providerSandbox=false, so this is not actual Coinbase sandbox acceptance.",
-        "checks": [
-          "Fork source chain 84532, block 67174567; native USDC code was not replaced.",
-          "Marketplace purchase tx 0x7988188db39ae46e5dbf5b27a9b63e200d4de0e84ec975c8b9884a296e1dd0f2, finalized at block 67174772; buyer signed and price-change rejection, private lookup, and replay checks passed.",
-          "Sandbox settlement receipt 0xc524869ac66560b81870a7581ecc1cf80a84dfc55d1bbcffb59de49e0d47bce0 finalized at block 67174634; recipient balance remained 0 in the fixture scenario.",
-          "Exact-source API quality workflow 47263050459 passed on a6cca435eab06caf535745ac71792466b32f98d8."
-        ],
-        "limitation": "This is fork/fixture evidence only. No approved Coinbase sandbox provider call or deployed provider integration was exercised; C19 remains blocked_external."
+        },
+        {
+          "sourceCommit": "a6cca435eab06caf535745ac71792466b32f98d8",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47263050459",
+          "artifact": ".runtime/funding-fork-proof.json (GitHub Actions artifact 15807103768)",
+          "artifactSha256": "6131e78b1fd2156bf1a7c8e81ca4b7e6ef96b084bb1ee9428a97ec6d951e790b",
+          "result": "Exact-source hosted disposable Base Sepolia fork validated native-USDC test settlement and a fixture-backed signed marketplace purchase: private lookup, changed-price rejection, replay, and indexer proof passed; production transfers were zero. The artifact explicitly records providerSandbox=false, so this is not actual Coinbase sandbox acceptance.",
+          "checks": [
+            "Fork source chain 84532, block 67174567; native USDC code was not replaced.",
+            "Marketplace purchase tx 0x7988188db39ae46e5dbf5b27a9b63e200d4de0e84ec975c8b9884a296e1dd0f2, finalized at block 67174772; buyer signed and price-change rejection, private lookup, and replay checks passed.",
+            "Sandbox settlement receipt 0xc524869ac66560b81870a7581ecc1cf80a84dfc55d1bbcffb59de49e0d47bce0 finalized at block 67174634; recipient balance remained 0 in the fixture scenario.",
+            "Exact-source API quality workflow 47263050459 passed on a6cca435eab06caf535745ac71792466b32f98d8."
+          ],
+          "limitation": "This is fork/fixture evidence only. No approved Coinbase sandbox provider call or deployed provider integration was exercised; C19 remains blocked_external."
         }
       ],
       "deliveredCommit": "9daadafc021b8f9c102308cd044e1b5dfdefa671",
@@ -5360,7 +5383,7 @@
         {
           "sourceCommit": "de30173757e86a81193d99c2d817c34e6553fe34",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/46583971262",
-          "result": "Resolved the newly surfaced critical cross-spawn advisory with a pnpm override to 7.1.0 and passed the exact-source critical dependency audit in hosted CI. This does not satisfy C20\u2019s existing compatible SDK/Zod backport review or integrated migration/runtime release acceptance; C20 remains blocked_external.",
+          "result": "Resolved the newly surfaced critical cross-spawn advisory with a pnpm override to 7.1.0 and passed the exact-source critical dependency audit in hosted CI. This does not satisfy C20’s existing compatible SDK/Zod backport review or integrated migration/runtime release acceptance; C20 remains blocked_external.",
           "advisory": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
           "checks": [
             "Critical audit: 0 critical advisories after remediation.",
@@ -7381,7 +7404,7 @@
           },
           {
             "identifier": "OPS-29",
-            "title": "Wave 1 \u2013 Low-risk cron batch (draft)",
+            "title": "Wave 1 – Low-risk cron batch (draft)",
             "status": "blocked"
           }
         ]
