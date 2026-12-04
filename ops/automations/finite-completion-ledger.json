@@ -498,11 +498,25 @@
           "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
           "result": "Verified the block-based ProposalFacet expiry change with the focused expiry-boundary test and the complete ProposalFacet Foundry test file on the exact PR head. All 56 tests passed. Contract hosted CI remains red before providing a clean all-green acceptance result; deployment and API aggregate proof remain absent.",
           "checks": [
-            "In isolated worktree at contract commit 2b19d9d730e49fc482398d7439fcfa041757bf35: forge test --match-path test/foundry/governance/ProposalFacet.t.sol --match-test test_QueueViewFunction_UsesBlockBasedExpiryWindow \u2014 1 passed.",
-            "In the same exact-source worktree: forge test --match-path test/foundry/governance/ProposalFacet.t.sol \u2014 56 passed, 0 failed.",
+            "In isolated worktree at contract commit 2b19d9d730e49fc482398d7439fcfa041757bf35: forge test --match-path test/foundry/governance/ProposalFacet.t.sol --match-test test_QueueViewFunction_UsesBlockBasedExpiryWindow — 1 passed.",
+            "In the same exact-source worktree: forge test --match-path test/foundry/governance/ProposalFacet.t.sol — 56 passed, 0 failed.",
             "Hosted Foundry Tests run 47066471447 failed at repository-wide lint before the test gate. Hosted Security run 47066471471 failed at Aderyn setup and SARIF upload. No hosted successful complete workflow is evidenced."
           ],
           "limitation": "Source-level Foundry tests do not prove contract review/merge, deployed ABI or revision, deployment transaction/block, or the API-04 safe-read aggregate against the deployed fix. API-04 remains waiting_dependency."
+        },
+        {
+          "sourceCommit": "0b2e5bbbd1994b8fe3e1c987c62fa2a5d605530e",
+          "url": "https://github.com/chefbc2k/api-layer/commit/0b2e5bbbd1994b8fe3e1c987c62fa2a5d605530e",
+          "artifact": "output/local-fork-assurance-evidence-2026-12-04.json",
+          "artifactSha256": "899ffd97be818a58c37fb28327e39a86c1d2398bd15c99e866ee4337df4e6aed",
+          "result": "Exact-source disposable Base Sepolia fork at block 67138176 completed with failed aggregate status. Fixture provisioning and layer1 completion passed, safe-read probing passed 414/446 with 32 gaps, and 41 total stage/read gaps were recorded. The corrected ProposalFacet.queue deployment proof and green aggregate acceptance are still absent.",
+          "checks": [
+            "Runner forked from https://sepolia.base.org on chain 84532 against diamond 0xa14088AcbF0639EF1C3655768a3001E6B8DC9669; no transactions were sent to Base Sepolia.",
+            "generate-inventory failed because reviewed write-invariant metadata is missing/stale for exact PaymentFacet overloads, VoiceAssetFacet.approve/transferFrom, and VoiceLicenseFacet.recordUsage.",
+            "HTTP/admin/workflow stages failed on caller-not-owner or missing roles, signer variables, voting power, and marketplace asset fixtures.",
+            "Exact run report is preserved outside the tracked summary at .runtime/local-fork-assurance-report-20261204-run-generated.json; tracked concise report summarizes all 41 gaps."
+          ],
+          "limitation": "This is gap evidence only. API-04 remains waiting_dependency pending contract owner review/deployment evidence for ProposalFacet.queue and a green aggregate rerun."
         }
       ],
       "deliveredCommit": null,
@@ -1236,6 +1250,18 @@
             "Canonical coverage remains 99.80% statements, 99.33% branches, 99.87% functions, and 99.86% lines; 17 files remain below 100%."
           ],
           "limitation": "No new exact-method contract transaction receipt evidence was added; cumulative receipt evidence remains 126/260 with 134 method keys unproven. API-05 remains in progress."
+        },
+        {
+          "sourceCommit": "0b2e5bbbd1994b8fe3e1c987c62fa2a5d605530e",
+          "url": "https://github.com/chefbc2k/api-layer/commit/0b2e5bbbd1994b8fe3e1c987c62fa2a5d605530e",
+          "artifact": "output/local-fork-assurance-evidence-2026-12-04.json",
+          "artifactSha256": "899ffd97be818a58c37fb28327e39a86c1d2398bd15c99e866ee4337df4e6aed",
+          "result": "The exact-source local fork exercised workflow and read paths, but aggregate execution did not produce qualifying new exact-method receipt/event/post-state/indexer evidence. The prior accepted-method count remains 126/260.",
+          "checks": [
+            "All attempted writes ran only on the disposable local fork; no public testnet transactions were sent.",
+            "Workflow results are recorded in the attached summary, including signer/role/owner and fixture blockers."
+          ],
+          "limitation": "Do not increase the 126/260 count from method attempts or failed local-fork stages. API-05 remains in progress."
         }
       ],
       "deliveredCommit": null,
@@ -4906,6 +4932,20 @@
             "Exact-source workflow 47246538983 for 7e6faa7 is in progress."
           ],
           "limitation": "TEST-01 remains open: canonical repository coverage is below the frozen 100% threshold, sixteen files retain uncovered counters, interval-wide behavior-gap review is incomplete, and exact-source CI for 7e6faa7 is pending."
+        },
+        {
+          "sourceCommit": "0b2e5bbbd1994b8fe3e1c987c62fa2a5d605530e",
+          "url": "https://github.com/chefbc2k/api-layer/commit/0b2e5bbbd1994b8fe3e1c987c62fa2a5d605530e",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47247261299",
+          "artifact": "output/local-fork-assurance-evidence-2026-12-04.json",
+          "artifactSha256": "899ffd97be818a58c37fb28327e39a86c1d2398bd15c99e866ee4337df4e6aed",
+          "result": "Exact-source hosted API quality workflow passed all configured gates on 0b2e5bb. The independent canonical local coverage report remains 99.82% statements, 99.37% branches, 99.87% functions, and 99.88% lines. The separate pinned local-fork aggregate failed and documented 41 gaps.",
+          "checks": [
+            "GitHub Actions run 47247261299 completed with success on exact head 0b2e5bbbd1994b8fe3e1c987c62fa2a5d605530e.",
+            "https://github.com/chefbc2k/api-layer/actions/runs/47247261299",
+            "Pinned local-fork run: safe reads/events 414/446 passed, 32 gaps; aggregate failed with 41 gaps."
+          ],
+          "limitation": "Hosted quality gates passing does not meet TEST-01’s frozen 100% coverage requirement or interval-wide meaningful-gap review. TEST-01 remains open."
         }
       ],
       "deliveredCommit": null,
@@ -4965,7 +5005,7 @@
         {
           "sourceCommit": "de30173757e86a81193d99c2d817c34e6553fe34",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/46583971262",
-          "result": "Resolved the newly surfaced critical cross-spawn advisory with a pnpm override to 7.1.0 and passed the exact-source critical dependency audit in hosted CI. This does not satisfy C20\u2019s existing compatible SDK/Zod backport review or integrated migration/runtime release acceptance; C20 remains blocked_external.",
+          "result": "Resolved the newly surfaced critical cross-spawn advisory with a pnpm override to 7.1.0 and passed the exact-source critical dependency audit in hosted CI. This does not satisfy C20’s existing compatible SDK/Zod backport review or integrated migration/runtime release acceptance; C20 remains blocked_external.",
           "advisory": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
           "checks": [
             "Critical audit: 0 critical advisories after remediation.",
@@ -6971,7 +7011,7 @@
           },
           {
             "identifier": "OPS-29",
-            "title": "Wave 1 \u2013 Low-risk cron batch (draft)",
+            "title": "Wave 1 – Low-risk cron batch (draft)",
             "status": "blocked"
           }
         ]
