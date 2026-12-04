@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   assertAdminAuthorized,
@@ -11,6 +11,15 @@ import {
 describe("auth", () => {
   it("returns an empty api key map when the environment is unset", () => {
     expect(loadApiKeys({})).toEqual({});
+  });
+
+  it("uses process.env when no environment is supplied", () => {
+    vi.stubEnv("API_LAYER_KEYS_JSON", "");
+    try {
+      expect(loadApiKeys()).toEqual({});
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("parses api keys and applies schema defaults", () => {
@@ -65,6 +74,10 @@ describe("auth", () => {
         "reader-key",
       ),
     ).toThrow("invalid x-api-key");
+  });
+
+  it("rejects a malformed api key map with no authenticated context", () => {
+    expect(() => authenticate({ "broken-key": undefined as never }, "broken-key")).toThrow("invalid x-api-key");
   });
 
   it("returns the authenticated context for a known api key", () => {
