@@ -4855,8 +4855,8 @@
           "limitation": "TEST-01 remains open: whole-repository coverage is below 100%, sixteen files retain uncovered counters, and interval-wide meaningful behavior-gap review is incomplete."
         },
         {
-          "sourceCommit": "pending",
-          "url": "pending",
+          "sourceCommit": "7e6faa70fcef942926f9641ef3cbcb5ad2b7d0d0",
+          "url": "https://github.com/chefbc2k/api-layer/commit/7e6faa70fcef942926f9641ef3cbcb5ad2b7d0d0",
           "artifact": "coverage/coverage-summary.json (canonical local run; untracked runtime artifact)",
           "artifactSha256": "72f5072009aeaf8c232d9e68e61634b45f96cd198edb490e16fa40cc737304f4",
           "result": "Added three behavior regressions: malformed provider amount never retries order creation; failed marketplace withdrawal fails closed when pending-liability readback is missing; release-log parser skips unsupported amount types and continues to a valid matching log. Canonical repository coverage is unchanged at 99.82% statements, 99.37% branches, 99.87% functions, and 99.88% lines; sixteen files retain uncovered counters.",
@@ -4880,6 +4880,18 @@
             "Exact-source hosted API quality CI is pending."
           ],
           "limitation": "TEST-01 remains open: whole-repository coverage is below the frozen 100% threshold, sixteen files retain uncovered counters, interval-wide meaningful behavior-gap review is incomplete, and exact-source hosted CI has not concluded."
+        },
+        {
+          "sourceCommit": "ab78978d615b9322f2dbc6e1841fee0f22f3fac8",
+          "url": "https://github.com/chefbc2k/api-layer/commit/ab78978d615b9322f2dbc6e1841fee0f22f3fac8",
+          "artifact": "GitHub Actions API quality workflow 47245277549",
+          "result": "Exact-source hosted API quality workflow passed all configured gates on ab78978, including regression, canonical coverage, API surface, actor boundaries, red-team, indexer assurance, and evidence preservation. The run uploaded canonical API quality artifact 15792649188.",
+          "checks": [
+            "https://github.com/chefbc2k/api-layer/actions/runs/47245277549 completed with success.",
+            "The workflow tested ab78978; it predates source commit 7e6faa7 and does not verify the new regression commit.",
+            "Exact-source workflow 47246538983 for 7e6faa7 is in progress."
+          ],
+          "limitation": "TEST-01 remains open: canonical repository coverage is below the frozen 100% threshold, sixteen files retain uncovered counters, interval-wide behavior-gap review is incomplete, and exact-source CI for 7e6faa7 is pending."
         }
       ],
       "deliveredCommit": null,
