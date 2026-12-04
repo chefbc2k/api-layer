@@ -4791,6 +4791,25 @@
           "GitHub still reports workflow 47239830690 as in_progress with its verify job running; overall hosted workflow acceptance is pending."
         ],
         "limitation": "TEST-01 remains open: repository-wide coverage is below the frozen 100% target, 16 files retain uncovered counters, the interval-wide meaningful behavior-gap review is incomplete, and exact-head hosted CI is pending."
+        },
+        {
+          "sourceCommit": "ccad78938de8479abfc1702247bc964eeb7534a2",
+          "url": "https://github.com/chefbc2k/api-layer/commit/ccad78938de8479abfc1702247bc964eeb7534a2",
+          "artifact": "packages/api/src/funding/checkout.test.ts",
+          "result": "Added a mounted-route regression for hosted checkout attempts with no provider order ID. It verifies status readback returns checkout_created with settlement still unverified and does not call Coinbase getOrder.",
+          "coveragePercent": {
+            "statements": 99.04,
+            "branches": 93.61,
+            "functions": 100,
+            "lines": 100
+          },
+          "checks": [
+            "Focused Istanbul run: pnpm exec vitest run packages/api/src/funding/checkout.test.ts --coverage.enabled --coverage.provider=istanbul --coverage.include=packages/api/src/funding/checkout.ts --coverage.reporter=text --maxWorkers 1; 50 passed.",
+            "Focused checkout.ts coverage: 99.04% statements, 93.61% branches, 100% functions, 100% lines.",
+            "pnpm exec tsc -p tsconfig.json --noEmit, focused ESLint, and git diff --check passed.",
+            "Exact-source API quality workflow 47243147472 was dispatched on ccad789 and had not concluded at ledger update time."
+          ],
+          "limitation": "TEST-01 remains open: repository-wide coverage is below the frozen 100% criterion, meaningful behavior-gap review is incomplete, and exact-source hosted workflow 47243147472 has not concluded."
         }
       ],
       "deliveredCommit": null,
