@@ -1674,9 +1674,11 @@
             "Safe-read sweep attempted 446 reviewed reads/events; 445 passed. Remaining gap: GET /v1/governance/queries/queue (ProposalFacet.queue) returned HTTP 500.",
             "Event indexer run observed 222 receipts across 7 artifacts, 326 raw events, 217 projection rows; replay passed. Cumulative artifact totals: 2,634 receipts, 3,980 raw events, 2,639 projection rows; 126 proven methods and 134 remaining. Comparison against the prior cumulative method set found no new distinct method credit.",
             "Focused launcher tests: pnpm exec vitest run scripts/alchemy-debug-lib.test.ts \u2014 54 passed.",
-            "Exact-head API quality CI run 47668739681 is running on 209eec8630b661609e0da1c6a6576a2e8c645d10."
+            "Exact-head API quality CI run 47668815002 passed on ledger commit 8447e6ed7c69c75539feed8bff843d63312389b9; retained artifact 15996830989."
           ],
-          "limitation": "API-05 remains in_progress: 134 exact mounted-write keys lack proof and the bounded new-method target was not met. API-04 remains waiting_dependency on corrected deployed ProposalFacet.queue evidence."
+          "limitation": "API-05 remains in_progress: 134 exact mounted-write keys lack proof and the bounded new-method target was not met. API-04 remains waiting_dependency on corrected deployed ProposalFacet.queue evidence.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47668815002",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47668815002/artifacts/15996830989"
         }
       ],
       "deliveredCommit": null,
