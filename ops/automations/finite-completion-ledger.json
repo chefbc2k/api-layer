@@ -3986,6 +3986,16 @@
             "Artifact coverage/coverage-summary.json was downloaded and totals independently confirmed.",
             "No coverage thresholds, exclusions, or counters were waived."
           ]
+        },
+        {
+          "sourceCommit": "5848c2c43cce461cd20a592e21a5d68357c9888d",
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47701715477/artifacts/16010100055",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47701715477",
+          "result": "Exact-head API quality CI passed. Coverage remains below the frozen 100% criterion: lines 6858/6863 (99.92%), statements 7334/7342 (99.89%), functions 1643/1645 (99.87%), branches 6329/6356 (99.57%). API-08 remains open.",
+          "checks": [
+            "Full hosted coverage stage passed without changing thresholds or exclusions.",
+            "Totals confirmed from coverage/coverage-summary.json in the preserved CI artifact."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -5959,6 +5969,17 @@
             "Compared the frozen branch delta against origin/master 67feb5d path by path.",
             "pnpm exec vitest run packages/api/src/funding/webhook.test.ts --maxWorkers 1: 13 passed.",
             "No branch merge, default-branch delivery, or API acceptance credit is claimed."
+          ]
+        },
+        {
+          "sourceCommit": "5848c2c43cce461cd20a592e21a5d68357c9888d",
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47701715477/artifacts/16010100055",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47701715477",
+          "result": "Exact-head API quality CI passed after adding the API-key-only webhook denial test and branch review record. The frozen actor-negative-path branch remains unresolved pending delivery to actual default.",
+          "checks": [
+            "pnpm exec vitest run packages/api/src/funding/webhook.test.ts --maxWorkers 1: 13 passed on implementation commit f365a4d.",
+            "Hosted CI 47701715477 passed on 5848c2c: dependency audit, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Coverage artifact remains 99.92% lines, 99.89% statements, 99.87% functions, and 99.57% branches; API-08 remains open."
           ]
         }
       ],
