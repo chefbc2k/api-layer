@@ -643,6 +643,18 @@
             "Retained artifact 15988808861 (api-quality-76b155e539bb412ac9ad26104b91d943b495d197) is linked."
           ],
           "limitation": "Configured CI passing does not satisfy the corrected contract deployment and green safe-read aggregate required to accept API-04."
+        },
+        {
+          "sourceCommit": "2af65803b6e569552fbfa0414ed130957e1532e0",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47652783903",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47652783903/artifacts/15989760661",
+          "result": "Exact current PR-head API quality CI passed on 2af65803b6e569552fbfa0414ed130957e1532e0 after the ledger update. Every configured quality gate passed and the artifact is retained. This does not close API-04 because the corrected contract deployment and green safe-read aggregate are still absent.",
+          "checks": [
+            "GitHub Actions run 47652783903 completed successfully on exact PR head 2af65803b6e569552fbfa0414ed130957e1532e0.",
+            "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed.",
+            "Retained artifact 15989760661 (api-quality-3e894a0ef5c13ba2f0331597baf3785c1a2be8a0) is linked."
+          ],
+          "limitation": "Configured CI success does not establish corrected ProposalFacet.queue deployment or acceptance aggregate."
         }
       ],
       "deliveredCommit": null,
