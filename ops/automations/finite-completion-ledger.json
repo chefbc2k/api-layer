@@ -3865,6 +3865,21 @@
             "pnpm run test:coverage \u2014 passed; final totals lines 6858/6863 (99.92%), statements 7334/7342 (99.89%), functions 1643/1645 (99.87%), branches 6329/6356 (99.57%).",
             "The test proves the post-write readback predicate waits for convergence instead of treating stale state as accepted."
           ]
+        },
+        {
+          "sourceCommit": "83321517f414a7c49ff15ed6f4d86b32561c1d89",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47694513487",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47694513487",
+          "ciRunId": 47694513487,
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47694513487/artifacts/16006458113",
+          "artifactId": 16006458113,
+          "ciConclusion": "success",
+          "result": "Exact-head API quality CI passed after the vesting readback regression was added. Hosted coverage remains below the frozen 100% whole-repository criterion: lines 6858/6863 (99.92%), statements 7334/7342 (99.89%), functions 1643/1645 (99.87%), branches 6329/6356 (99.57%). API-08 remains open.",
+          "checks": [
+            "Run 47694513487 completed successfully on exact commit 83321517f414a7c49ff15ed6f4d86b32561c1d89.",
+            "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed.",
+            "Artifact 16006458113 contains coverage/coverage-summary.json with the recorded totals."
+          ]
         }
       ],
       "deliveredCommit": null,
