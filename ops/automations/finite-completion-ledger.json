@@ -611,6 +611,26 @@
             "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
           ],
           "limitation": "This is configured CI evidence only. It does not close the frozen 100% coverage requirement, exact-method proof gap, local-fork ProposalFacet.queue defect, deployment-dependent economic/privacy acceptance, or PR delivery to default."
+        },
+        {
+          "contractRepo": "chefbc2k/CONTRACTS",
+          "contractCommit": "dda484e5568db61fa96bd10e6837614b7aa9bd1c",
+          "url": "https://github.com/chefbc2k/CONTRACTS/commit/dda484e5568db61fa96bd10e6837614b7aa9bd1c",
+          "result": "Fresh read-only inspection of current remote default-head source confirms ProposalFacet.queue still passes block.timestamp to expiry validation against proposal.endBlock. No corrected deployment/ABI evidence or deployment transaction was found. API-04 remains waiting_dependency.",
+          "checks": [
+            "Inspected contracts/governance/dao/ProposalFacet.sol at remote default head dda484e5568db61fa96bd10e6837614b7aa9bd1c.",
+            "No public RPC query or transaction was performed."
+          ],
+          "limitation": "Source inspection does not establish deployed bytecode or deployment identity; corrected deployment evidence and a green API fork aggregate remain required."
+        },
+        {
+          "sourceCommit": "30e0abb0f0215abc18c7df30ff178670dd43dc3a",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47651625307",
+          "result": "Exact-head hosted API quality CI run was started on 30e0abb0f0215abc18c7df30ff178670dd43dc3a and remained in progress at this ledger update.",
+          "checks": [
+            "GitHub Actions run 47651625307 identifies exact head 30e0abb0f0215abc18c7df30ff178670dd43dc3a."
+          ],
+          "limitation": "Pending CI is not a green result and does not close API-04."
         }
       ],
       "deliveredCommit": null,
@@ -1784,6 +1804,18 @@
             "All configured API quality gates passed, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
           ],
           "limitation": "This green workflow does not change the acceptance result: the local-fork aggregate remains failed, API-05 is 126/260, coverage is below 100%, and the external deployment/owner evidence remains open."
+        },
+        {
+          "contractRepo": "chefbc2k/CONTRACTS",
+          "contractCommit": "dda484e5568db61fa96bd10e6837614b7aa9bd1c",
+          "url": "https://github.com/chefbc2k/CONTRACTS/commit/dda484e5568db61fa96bd10e6837614b7aa9bd1c",
+          "result": "Fresh read-only inspection of the current remote contract tree and release paths found no deployed treasury-role admin identity, approval observability deployment, or vesting beneficiary payout proof. API-local fork evidence still detects a vesting custody deficit. API-06 remains in_progress.",
+          "checks": [
+            "Inspected current remote contract default head and release/deployment path inventory.",
+            "API-local report output/api-release-local-fork-assurance-2026-12-06.json (SHA-256 bcd604ebd5c1fe8827b4cccd62a9fab5dda02ce54f51544cf3da781cbc2f9bdd) detects the custody deficit rather than a successful beneficiary payout.",
+            "No public RPC query or transaction was performed."
+          ],
+          "limitation": "API-06 still requires authorized role administration and signers, deployed approval observability, and deployed vesting beneficiary credit proof."
         }
       ],
       "deliveredCommit": null,
