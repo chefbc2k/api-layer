@@ -244,15 +244,14 @@ function extractUint256Words(text: string): string[] {
     if (hex.length < 8 + 64) {
       continue;
     }
+    // The length check guarantees at least one complete uint256 word.
     const payload = hex.slice(8);
     const words: string[] = [];
     for (let index = 0; index + 64 <= payload.length; index += 64) {
       const word = payload.slice(index, index + 64);
       words.push(BigInt(`0x${word}`).toString());
     }
-    if (words.length > 0) {
-      return words;
-    }
+    return words;
   }
   return [];
 }
