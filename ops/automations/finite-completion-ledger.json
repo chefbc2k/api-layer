@@ -2048,6 +2048,19 @@
       },
       "evidence": [
         {
+          "sourceCommit": "5ea35ab5f62cac94d0a7b6818a6c789d6496b33c",
+          "url": "https://github.com/chefbc2k/CONTRACTS/commit/5ea35ab5f62cac94d0a7b6818a6c789d6496b33c",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "result": "Added a treasury multisig approval event and a read-only getter returning approval count and signer status; regression assertions verify emitted fields, count progression, signer state, and reset after execution. This closes the contract-source approval-observability gap but not deployed API-06 acceptance.",
+          "checks": [
+            "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol --match-test test_TreasuryWithdrawal_MultisigApproval -vv: 2 passed, 0 failed.",
+            "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol: 36 passed, 0 failed.",
+            "forge fmt --check on all four changed Solidity files: passed.",
+            "git diff --check: passed."
+          ],
+          "limitation": "Hosted contract Foundry/security checks are still running. No deployment, live-chain transaction, role provisioning, deployed payout proof, or API/PostgreSQL/replay evidence is claimed; API-06 remains in_progress."
+        },
+        {
           "sourceCommit": "3114992c21bf553e86505c90a1c76e5bdc6816c7",
           "url": "https://github.com/chefbc2k/api-layer/blob/52aa54d3bcf8ee0eae5d6f2f0651c9ee678d9560/docs/API_TESTING_AND_RED_TEAM_ROADMAP.md#economic-invariants-automation-run--2026-10-16",
           "result": "Froze nine economic criteria against the current 260-write inventory. Six focused local test files passed 26 assertions covering vesting, economic invariants and treasury workflows. The treasury role and approval read-only snapshot identified unresolved deployment prerequisites.",
