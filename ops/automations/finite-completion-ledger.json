@@ -5917,16 +5917,16 @@
           ]
         },
         {
-          "sourceCommit": "e978b680b95f8501e0d0a9b25cd8a9ec3c21d24c",
+          "sourceCommit": "d55dc96551d70b78ccbc28143a6785ec6f8044c9",
           "artifact": "output/delivery-01-clean-worktree-duplicates-2026-12-06.json",
-          "result": "Dispositioned 10 clean worktrees as exact duplicates of separately inventoried branch refs. No branch records or source changes were accepted. DELIVERY-01 remains in_progress; all other unresolved worktrees and every unresolved branch remain open.",
+          "result": "Disposed 10 clean duplicate worktree entries. Exact-head API quality CI passed on d55dc96551d70b78ccbc28143a6785ec6f8044c9. API-08 remains open because measured coverage remains below its frozen 100% acceptance criterion; DELIVERY-01 remains in_progress.",
           "checks": [
-            "All 10 worktrees matched frozen path, branch, and commit; each had empty git status.",
-            "The ten corresponding branch records remain independently open or superseded; this disposition closes only duplicate worktree entries.",
-            "The superseded exact-head run 47697603958 on 7adf032c82ed875b1ee896e091e4c97538b0d853 was cancelled by GitHub after the next PR commit; run 47697916930 remains active for the tested source head e978b680b95f8501e0d0a9b25cd8a9ec3c21d24c.",
-            "Exact-head API quality CI 47697916930 on e978b680b95f8501e0d0a9b25cd8a9ec3c21d24c was cancelled after regression started; it did not complete the suite. GitHub queued replacement exact-head run 47698349897 for current PR head 040dbd4339c497bc438d4f1fda357b3117db9bec."
+            "The ten worktrees matched their frozen path, branch, and commit; each had empty git status. Branch records remain independently open or superseded; no branch content was accepted.",
+            "Exact-head API quality workflow 47698385251 succeeded: https://github.com/chefbc2k/api-layer/actions/runs/47698385251. Dependency audit, pinned generation, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed.",
+            "Preserved artifact coverage/coverage-summary.json reports 6858/6863 lines (99.92%), 7334/7342 statements (99.89%), 1643/1645 functions (99.87%), and 6329/6356 branches (99.57%); the frozen 100% API-08 criterion remains unmet.",
+            "GitHub cancelled exact-head runs 47697603958 (7adf032c82ed875b1ee896e091e4c97538b0d853), 47697916930 (e978b680b95f8501e0d0a9b25cd8a9ec3c21d24c), and 47698349897 (040dbd4339c497bc438d4f1fda357b3117db9bec) after newer pushes. Run 47698385251 completed successfully on d55dc96551d70b78ccbc28143a6785ec6f8044c9."
           ],
-          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47698349897"
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47698385251"
         }
       ],
       "deliveredCommit": null,
