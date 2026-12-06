@@ -3839,7 +3839,8 @@
           {
             "name": "codex/autosave-20261017-local-fork-automation",
             "commit": "1b2039e6956425e00d82316be5e8d352eac37ab5",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Reviewed at output/delivery-01-local-fork-branch-review-2026-12-06.json. All 107 historical proof-method keys are present in the current cumulative report; old ephemeral local-fork tx hashes do not overlap the current run. The current report has 126 proven methods and 134 remaining, so this only dispositions the frozen branch and does not accept API-05."
           },
           {
             "name": "codex/autosave-20261018-api-assurance-gap-completion",
