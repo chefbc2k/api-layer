@@ -1619,6 +1619,21 @@
             "Artifact 15990803719 (api-quality-51243d22af421eb461aab8efba14589e2281db0c) is retained."
           ],
           "limitation": "Configured CI does not close exact-method evidence, the frozen 100% coverage threshold, full interval review, deployment-dependent acceptance, or delivery requirements."
+        },
+        {
+          "sourceCommit": "8d548fb7bd5f7bb1d65ca9a58fd08c3346e22396",
+          "url": "https://github.com/chefbc2k/api-layer/commit/8d548fb7bd5f7bb1d65ca9a58fd08c3346e22396",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47659710645",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47659710645/artifacts/15992506575",
+          "result": "Added API-key configured-wallet versus x-wallet-address enforcement before write parameter decoding, provider access, and transaction persistence/submission. Expanded the actor-negative-path report to schema v4 with 1,032 contract-write API-boundary cases, including the new wallet-mismatch denial.",
+          "checks": [
+            "Focused comprehensive command `pnpm run test:actor-negative-paths`: 30 test files and 1,073 tests passed, including the all-258-mounted-write mismatch check.",
+            "`pnpm exec tsc -b` passed.",
+            "ESLint passed for all seven modified TypeScript source/test files.",
+            "`pnpm run report:actor-negative-paths` regenerated the artifact and reported 1,806 actor/method cases across 264 mounted writes (258 contract-backed).",
+            "Exact-head hosted API quality run 47659710645 passed on 8d548fb; retained artifact 15992506575."
+          ],
+          "limitation": "This closes the recovered API-key/wallet-boundary behavior for mounted contract writes. API-05 remains in_progress because exact write lifecycle/indexer evidence is still incomplete; TEST-01 remains open pending the full frozen-interval review and other unresolved meaningful gaps."
         }
       ],
       "deliveredCommit": null,
@@ -3526,7 +3541,8 @@
           {
             "name": "codex/actor-negative-paths-20260926",
             "commit": "08aa029aa417a2df4c1650ae17be4c01b1ceab1c",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by replacement commit 8d548fb on PR #16. The frozen branch delta had nine API/auth/actor-report files; the replacement implements the configured API-key wallet comparison, applies it to every mounted write before decoding/provider access, updates actor inventory to schema v4, and regenerates the report. Focused actor/API tests, typecheck, lint, and exact-head hosted CI passed. No branch merge is needed."
           },
           {
             "name": "codex/actor-negative-paths-20261104",
@@ -5099,6 +5115,23 @@
             "Kept the dirty 66bf worktree and unavailable paths unmodified and undisposed."
           ],
           "limitation": "This dispositions one deduplicated commit group only. DELIVERY-01 still has other branch/worktree records requiring content review and approved passenger delivery."
+        },
+        {
+          "sourceCommit": "8d548fb7bd5f7bb1d65ca9a58fd08c3346e22396",
+          "url": "https://github.com/chefbc2k/api-layer/commit/8d548fb7bd5f7bb1d65ca9a58fd08c3346e22396",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47659710645",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47659710645/artifacts/15992506575",
+          "artifact": "output/delivery-01-current-state-2026-12-06.json",
+          "artifactSha256": "27ea71126965fd41bc6845a79ca2337ae9a38264ab4535c40c4fee7712574c47",
+          "result": "Reviewed and dispositioned frozen actor-negative-path branch 08aa029 as superseded by verified replacement 8d548fb. Its wallet-binding enforcement and actor inventory behavior are now in the API candidate; there are no frozen worktree records for this commit.",
+          "checks": [
+            "Focused comprehensive command `pnpm run test:actor-negative-paths`: 30 test files and 1,073 tests passed, including the all-258-mounted-write mismatch check.",
+            "`pnpm exec tsc -b` passed.",
+            "ESLint passed for all seven modified TypeScript source/test files.",
+            "`pnpm run report:actor-negative-paths` regenerated the artifact and reported 1,806 actor/method cases across 264 mounted writes (258 contract-backed).",
+            "Exact-head hosted API quality run 47659710645 passed on 8d548fb; retained artifact 15992506575."
+          ],
+          "limitation": "Only this branch commit was dispositioned. Remaining frozen candidates still need review; API-05 and TEST-01 remain open."
         }
       ],
       "deliveredCommit": null,
@@ -6477,6 +6510,21 @@
             "The configured coverage gate passed; the release requirement is a distinct 100% threshold."
           ],
           "limitation": "The exact 100% repository coverage criterion is not met. TEST-01 also still requires the frozen interval-wide meaningful behavior-gap review."
+        },
+        {
+          "sourceCommit": "8d548fb7bd5f7bb1d65ca9a58fd08c3346e22396",
+          "url": "https://github.com/chefbc2k/api-layer/commit/8d548fb7bd5f7bb1d65ca9a58fd08c3346e22396",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47659710645",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47659710645/artifacts/15992506575",
+          "result": "Added API-key configured-wallet versus x-wallet-address enforcement before write parameter decoding, provider access, and transaction persistence/submission. Expanded the actor-negative-path report to schema v4 with 1,032 contract-write API-boundary cases, including the new wallet-mismatch denial.",
+          "checks": [
+            "Focused comprehensive command `pnpm run test:actor-negative-paths`: 30 test files and 1,073 tests passed, including the all-258-mounted-write mismatch check.",
+            "`pnpm exec tsc -b` passed.",
+            "ESLint passed for all seven modified TypeScript source/test files.",
+            "`pnpm run report:actor-negative-paths` regenerated the artifact and reported 1,806 actor/method cases across 264 mounted writes (258 contract-backed).",
+            "Exact-head hosted API quality run 47659710645 passed on 8d548fb; retained artifact 15992506575."
+          ],
+          "limitation": "This closes the recovered API-key/wallet-boundary behavior for mounted contract writes. API-05 remains in_progress because exact write lifecycle/indexer evidence is still incomplete; TEST-01 remains open pending the full frozen-interval review and other unresolved meaningful gaps."
         }
       ],
       "deliveredCommit": null,

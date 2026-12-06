@@ -83,7 +83,7 @@
         "scripts/actor-negative-paths-lib.ts",
         "scripts/generate-actor-negative-path-report.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_verified_replacement_8d548fb",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "all_changed_paths_differ_from_frozen_candidate",
@@ -5360,6 +5360,25 @@
         "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47655666072",
         "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47655666072/artifacts/15990716560",
         "ciSourceCommit": "967c5240ca74dab49e037d1b5ee61b4bd69d8a4b"
+      }
+    },
+    {
+      "commit": "08aa029aa417a2df4c1650ae17be4c01b1ceab1c",
+      "replacementCommit": "8d548fb7bd5f7bb1d65ca9a58fd08c3346e22396",
+      "replacementPr": "https://github.com/chefbc2k/api-layer/pull/16",
+      "branchRecordCount": 1,
+      "worktreeRecordCount": 0,
+      "disposition": "superseded",
+      "rationale": "Superseded by replacement commit 8d548fb on PR #16. The frozen branch delta had nine API/auth/actor-report files; the replacement implements the configured API-key wallet comparison, applies it to every mounted write before decoding/provider access, updates actor inventory to schema v4, and regenerates the report. Focused actor/API tests, typecheck, lint, and exact-head hosted CI passed. No branch merge is needed.",
+      "validation": {
+        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47659710645",
+        "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47659710645/artifacts/15992506575",
+        "localCommand": "pnpm run test:actor-negative-paths",
+        "testsPassed": 1073,
+        "testFilesPassed": 30,
+        "typecheck": "pnpm exec tsc -b",
+        "typecheckPassed": true,
+        "eslintPassed": true
       }
     }
   ]
