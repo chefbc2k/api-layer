@@ -1568,6 +1568,18 @@
             "Artifact 15989264250 (api-quality-5a985d6e56974547bd12648306f86df0da31f6a9) is retained."
           ],
           "limitation": "Configured CI does not close the exact-method, frozen 100% coverage, full interval review, deployment-dependent acceptance, or delivery requirements."
+    },
+    {
+      "sourceCommit": "2e7c724c2f854516f9cf013d2121ec33854c6f3e",
+      "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47654659230",
+      "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47654659230/artifacts/15989758081",
+      "result": "Exact-head API quality CI passed on ledger commit 2e7c724c. All configured gates passed and the evidence artifact is retained.",
+      "checks": [
+        "Run 47654659230 completed successfully on exact head 2e7c724c2f854516f9cf013d2121ec33854c6f3e.",
+        "Dependency audit, codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed.",
+        "Artifact 15989758081 (api-quality-cf2be2bd4455294a6f641582e2d7f9ffc3798765) is retained."
+      ],
+      "limitation": "Configured CI does not close exact-method evidence, the frozen 100% coverage threshold, full interval review, deployment-dependent acceptance, or delivery requirements."
         }
       ],
       "deliveredCommit": null,
