@@ -730,6 +730,20 @@
             "Exact-head GitHub API quality CI succeeded on 4d010241cd44591d86ca666f567391ea3e063498.",
             "Pinned codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
           ]
+        },
+        {
+          "sourceCommit": "a415807d01e0da3f07dc11ba7eceffe2f58e1524",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197",
+          "ciRunId": 47692139197,
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197/artifacts/16006315045",
+          "artifactId": 16006315045,
+          "ciConclusion": "success",
+          "checks": [
+            "Exact-head API quality workflow completed successfully on the PR head.",
+            "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
+          ],
+          "result": "Exact-head API quality gates passed. This does not close the separately observed ProposalFacet.queue HTTP 500 on local fork or provide the corrected deployed facet revision/transaction evidence; API-04 remains waiting_dependency."
         }
       ],
       "deliveredCommit": null,
@@ -1787,6 +1801,20 @@
             "Exact-head GitHub API quality CI succeeded on 4d010241cd44591d86ca666f567391ea3e063498.",
             "Pinned codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
           ]
+        },
+        {
+          "sourceCommit": "a415807d01e0da3f07dc11ba7eceffe2f58e1524",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197",
+          "ciRunId": 47692139197,
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197/artifacts/16006315045",
+          "artifactId": 16006315045,
+          "ciConclusion": "success",
+          "checks": [
+            "Exact-head API quality workflow completed successfully on the PR head.",
+            "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
+          ],
+          "result": "Exact-head configured indexer assurance passed. The latest cumulative durable proof remains 127/260 mounted write methods, with 133 exact-method proofs outstanding; CI does not add method-level receipt/post-state/PostgreSQL/replay evidence."
         }
       ],
       "deliveredCommit": null,
@@ -2111,6 +2139,20 @@
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47675689577",
           "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47675689577/artifacts/15998832968",
           "ciConclusion": "success on 428ed54a980cca96e497a6b19f179e18c041ab5f"
+        },
+        {
+          "sourceCommit": "a415807d01e0da3f07dc11ba7eceffe2f58e1524",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197",
+          "ciRunId": 47692139197,
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197/artifacts/16006315045",
+          "artifactId": 16006315045,
+          "ciConclusion": "success",
+          "checks": [
+            "Exact-head API quality workflow completed successfully on the PR head.",
+            "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
+          ],
+          "result": "Exact-head API quality gates passed, but no deployed treasury approval observability, authorized treasury-role administration/signers, or beneficiary vesting payout proof is provided by this API CI run. API-06 remains in_progress."
         }
       ],
       "deliveredCommit": null,
@@ -2262,6 +2304,20 @@
             "The user authorized only the two fixture-backed workflows, conditional on API-04 completion.",
             "No RPC request, testnet transaction, or output-artifact overwrite was performed."
           ]
+        },
+        {
+          "sourceCommit": "a415807d01e0da3f07dc11ba7eceffe2f58e1524",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197",
+          "ciRunId": 47692139197,
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197/artifacts/16006315045",
+          "artifactId": 16006315045,
+          "ciConclusion": "success",
+          "checks": [
+            "Exact-head API quality workflow completed successfully on the PR head.",
+            "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
+          ],
+          "result": "Exact-head API quality gates passed. This run did not contact the live Base Sepolia target or submit transactions; explicit promotion opt-in and actor funding proof remain outstanding after API-04."
         }
       ],
       "deliveredCommit": null,
@@ -3785,6 +3841,20 @@
             "Exact-head run 47691234468 completed successfully; pinned codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed.",
             "Coverage totals were read from artifact 16005641086 coverage/coverage-summary.json. The 100% criterion remains unmet."
           ]
+        },
+        {
+          "sourceCommit": "a415807d01e0da3f07dc11ba7eceffe2f58e1524",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197",
+          "ciRunId": 47692139197,
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197/artifacts/16006315045",
+          "artifactId": 16006315045,
+          "ciConclusion": "success",
+          "checks": [
+            "Exact-head API quality workflow completed successfully on the PR head.",
+            "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
+          ],
+          "result": "Exact-head API quality CI passed. Artifact coverage totals remain below frozen 100%: lines 6858/6863 (99.92%), statements 7334/7342 (99.89%), functions 1643/1645 (99.87%), branches 6329/6356 (99.57%). Production privacy/runtime release acceptance remains open."
         }
       ],
       "deliveredCommit": null,
@@ -5666,6 +5736,20 @@
             "Exact-head GitHub API quality CI succeeded on 4d010241cd44591d86ca666f567391ea3e063498.",
             "Pinned codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
           ]
+        },
+        {
+          "sourceCommit": "a415807d01e0da3f07dc11ba7eceffe2f58e1524",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197",
+          "ciRunId": 47692139197,
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197/artifacts/16006315045",
+          "artifactId": 16006315045,
+          "ciConclusion": "success",
+          "checks": [
+            "Exact-head API quality workflow completed successfully on the PR head.",
+            "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
+          ],
+          "result": "Exact-head API quality CI passed. No additional frozen branch/worktree dispositions were made in this run; 46 branch records and 40 worktree records remain unresolved, so DELIVERY-01 stays in_progress."
         }
       ],
       "deliveredCommit": null,
@@ -7376,6 +7460,20 @@
             "Exact-head GitHub API quality CI succeeded on 4d010241cd44591d86ca666f567391ea3e063498.",
             "Pinned codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
           ]
+        },
+        {
+          "sourceCommit": "a415807d01e0da3f07dc11ba7eceffe2f58e1524",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197",
+          "ciRunId": 47692139197,
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47692139197/artifacts/16006315045",
+          "artifactId": 16006315045,
+          "ciConclusion": "success",
+          "checks": [
+            "Exact-head API quality workflow completed successfully on the PR head.",
+            "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
+          ],
+          "result": "Exact-head API quality CI passed. Release coordination remains open for unfinished ledger items; no active automation eligibility changed in this run."
         }
       ],
       "deliveredCommit": null,
