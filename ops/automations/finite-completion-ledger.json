@@ -1543,6 +1543,19 @@
             "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
           ],
           "limitation": "This is configured CI evidence only. It does not close the frozen 100% coverage requirement, exact-method proof gap, local-fork ProposalFacet.queue defect, deployment-dependent economic/privacy acceptance, or PR delivery to default."
+        },
+        {
+          "sourceCommit": "d111b94ce034eb53ff0ef49bc6c1bee6cf04941d",
+          "artifact": "output/api-test-gap-report.json",
+          "result": "Regenerated the static API gap evidence inventory from current manifests and test evidence. It now records 341 workflow, 355 negative-path, and 202 economic proof references. Reconciled its 140 local-fork-marked items against the durable indexer artifact: 14 are reads/events; exact write-method execution/indexing remains 126/260, with 134 open. No API-05 write method was newly accepted.",
+          "checks": [
+            "pnpm run report:test-gaps: generated report for 33 facets, 492 functions, and 218 events.",
+            "pnpm run test:gap-report: 41 tests passed.",
+            "output/api-test-gap-report.json totals: 710 catalog items, 341 workflow, 140 localFork, 355 negativePath, 202 economic, 272 redTeam, and 218 indexer proof references.",
+            "verify-local-fork-indexer-output.json totals: 126 of 260 exact write methods, 134 remaining; comparison shows the 14 localFork inventory-only extras are reads/events.",
+            "git diff --check passed."
+          ],
+          "limitation": "The report is static evidence attribution and its “ready” classification is not execution acceptance. API-05 still requires full exact write-method execution, post-state, PostgreSQL, and replay evidence, plus delivery."
         }
       ],
       "deliveredCommit": null,
@@ -3367,6 +3380,17 @@
             "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
           ],
           "limitation": "This is configured CI evidence only. It does not close the frozen 100% coverage requirement, exact-method proof gap, local-fork ProposalFacet.queue defect, deployment-dependent economic/privacy acceptance, or PR delivery to default."
+        },
+        {
+          "sourceCommit": "d111b94ce034eb53ff0ef49bc6c1bee6cf04941d",
+          "artifact": "output/api-test-gap-report.json",
+          "result": "Refreshed the broad API evidence inventory and validated its generator tests. This does not meet the frozen 100% canonical coverage requirement: the last exact detailed coverage review remains 7,331/7,339 statements, 6,326/6,351 branches, 1,642/1,644 functions, and 6,855/6,860 lines.",
+          "checks": [
+            "pnpm run test:gap-report: 41 tests passed.",
+            "Regenerated evidence counts increased workflow 335→341, negativePath 348→355, and economic 201→202.",
+            "The current exact detailed coverage artifact remains below 100% and the refreshed gap report does not alter coverage counters."
+          ],
+          "limitation": "API-08 remains open pending complete current-source canonical coverage and backend privacy/release acceptance evidence."
         }
       ],
       "deliveredCommit": null,
@@ -6220,6 +6244,17 @@
             "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
           ],
           "limitation": "This is configured CI evidence only. It does not close the frozen 100% coverage requirement, exact-method proof gap, local-fork ProposalFacet.queue defect, deployment-dependent economic/privacy acceptance, or PR delivery to default."
+        },
+        {
+          "sourceCommit": "d111b94ce034eb53ff0ef49bc6c1bee6cf04941d",
+          "artifact": "output/api-test-gap-report.md",
+          "result": "Refreshed generated API test evidence inventory for 33 facets, 492 functions, and 218 events and verified the generator suite (41/41). This broadens static attribution only; it is not the required interval-wide review of all 141 files changed from the frozen baseline.",
+          "checks": [
+            "pnpm run report:test-gaps generated JSON and Markdown outputs.",
+            "pnpm run test:gap-report: 41 passed.",
+            "Frozen baseline e7dab3b4639ea971a6d7c5d42cc205f31ebc3b65 to release candidate aed982360edf1de7fc03ee363c6579616c36313e spans 141 changed paths."
+          ],
+          "limitation": "TEST-01 remains open until every meaningful behavior change in the frozen interval has reviewed source/test evidence and all release-scope gaps are resolved."
         }
       ],
       "deliveredCommit": null,

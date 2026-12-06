@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T21:54:44.840Z",
+  "generatedAt": "2026-12-06T13:13:27.345Z",
   "methodology": {
     "testAttribution": "A protocol test is attributed by a bounded facet-qualified ABI key, an exact generated HTTP path (optionally followed by a query or fragment), or a unique signature/name/wrapper/operation id used as an invoked function, invoked member, mock-invocation assertion target, invoked computed member, or non-assertion call argument. Ambiguous cross-facet names and overloaded signatures require qualified evidence. Passive result and DTO member reads, assertion values, incidental variable names, object fields, prose, and metadata literals do not count. Tests that declare known ABI keys in key, methodKey, or eventKey properties are scoped to those keys. Negative/economic/red-team depth additionally requires a nearby proof keyword. Inventory-only reporter, registry, API-surface, verification-report, and fixture-planner tests are excluded to avoid self-attribution.",
     "liveAttribution": "A proven verify domain is attributed only by an exact generated HTTP method/path match. Evidence may be successful route execution or an explicit fail-closed-before-provider live-network guard outcome. Guard outcomes count only for admin endpoints with route-scoped 403 evidence naming the exact ABI key and Base Sepolia guard context. Fork markers and nested loopback RPC URLs classify local-fork proof; other tracked verify artifacts classify Base Sepolia proof.",
@@ -23,15 +23,18 @@
       "packages/api/src/funding/http-dependencies.test.ts",
       "packages/api/src/funding/postgres.integration.test.ts",
       "packages/api/src/funding/processor.test.ts",
+      "packages/api/src/funding/provider.test.ts",
       "packages/api/src/funding/proxy-ip.test.ts",
       "packages/api/src/funding/purchase.postgres.integration.test.ts",
       "packages/api/src/funding/purchase.test.ts",
+      "packages/api/src/funding/readiness.router.test.ts",
       "packages/api/src/funding/readiness.test.ts",
       "packages/api/src/funding/reconciliation.postgres.integration.test.ts",
       "packages/api/src/funding/reconciliation.test.ts",
       "packages/api/src/funding/sdk-zod-backport.test.ts",
       "packages/api/src/funding/settlement.postgres.integration.test.ts",
       "packages/api/src/funding/settlement.test.ts",
+      "packages/api/src/funding/store.test.ts",
       "packages/api/src/funding/webhook.test.ts",
       "packages/api/src/modules/access-control/primitives/access-control-reads.test.ts",
       "packages/api/src/modules/governance/primitives/proposal-reads.test.ts",
@@ -230,11 +233,11 @@
       "httpRegistry": 708,
       "reviewedApiSurface": 708,
       "unit": 710,
-      "workflow": 335,
+      "workflow": 341,
       "localFork": 140,
       "baseSepolia": 83,
-      "negativePath": 348,
-      "economic": 201,
+      "negativePath": 355,
+      "economic": 202,
       "redTeam": 272,
       "indexer": 218
     },
@@ -3172,6 +3175,7 @@
               "packages/api/src/workflows/claim-reward-campaign.test.ts"
             ],
             "negativePathTests": [
+              "scripts/indexer-receipt-proof-lib.test.ts",
               "scripts/red-team-reward-campaign.test.ts"
             ],
             "economicTests": [
@@ -3349,7 +3353,8 @@
               "packages/api/src/workflows/rewards-delegation-vesting-command-safety.integration.test.ts"
             ],
             "negativePathTests": [
-              "packages/api/src/workflows/rewards-delegation-vesting-command-safety.integration.test.ts"
+              "packages/api/src/workflows/rewards-delegation-vesting-command-safety.integration.test.ts",
+              "scripts/indexer-receipt-proof-lib.test.ts"
             ],
             "economicTests": [
               "packages/api/src/workflows/rewards-delegation-vesting-command-safety.integration.test.ts"
@@ -10221,7 +10226,7 @@
         "proofDepth": {
           "minimumLevel": "adversarial",
           "maximumLevel": "indexer",
-          "averageScore": 3.6,
+          "averageScore": 3.8,
           "maximumScore": 8
         }
       },
@@ -10360,14 +10365,14 @@
             "workflow": true,
             "localFork": false,
             "baseSepolia": false,
-            "negativePath": false,
+            "negativePath": true,
             "economic": true,
             "redTeam": false,
             "indexer": false
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 3,
+            "score": 4,
             "maximumScore": 8
           },
           "classification": "ready",
@@ -10376,14 +10381,19 @@
           ],
           "evidence": {
             "tests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts",
               "packages/api/src/workflows/selected-gap-read-fixtures.test.ts"
             ],
             "workflowTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/workflows/selected-gap-read-fixtures.test.ts"
             ],
-            "negativePathTests": [],
+            "negativePathTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts"
+            ],
             "economicTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts"
             ],
             "redTeamTests": [],
@@ -10415,28 +10425,33 @@
             "workflow": true,
             "localFork": false,
             "baseSepolia": true,
-            "negativePath": false,
+            "negativePath": true,
             "economic": true,
             "redTeam": false,
             "indexer": false
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 4,
+            "score": 5,
             "maximumScore": 8
           },
           "classification": "ready",
           "gaps": [],
           "evidence": {
             "tests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts",
               "packages/api/src/workflows/selected-gap-read-fixtures.test.ts"
             ],
             "workflowTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/workflows/selected-gap-read-fixtures.test.ts"
             ],
-            "negativePathTests": [],
+            "negativePathTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts"
+            ],
             "economicTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts"
             ],
             "redTeamTests": [],
@@ -12778,7 +12793,7 @@
         "proofDepth": {
           "minimumLevel": "adversarial",
           "maximumLevel": "indexer",
-          "averageScore": 4.4,
+          "averageScore": 4.6,
           "maximumScore": 8
         }
       },
@@ -12889,7 +12904,9 @@
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
               "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts",
+              "packages/api/src/funding/readiness.router.test.ts",
               "packages/api/src/funding/readiness.test.ts",
               "packages/api/src/workflows/create-dataset-and-list-for-sale.test.ts",
               "packages/api/src/workflows/create-marketplace-listing.test.ts",
@@ -12899,6 +12916,7 @@
               "scripts/base-sepolia-operator-setup.test.ts"
             ],
             "workflowTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/workflows/create-dataset-and-list-for-sale.test.ts",
               "packages/api/src/workflows/create-marketplace-listing.test.ts",
               "packages/api/src/workflows/marketplace-listing-helpers.test.ts",
@@ -12906,6 +12924,7 @@
               "packages/api/src/workflows/update-marketplace-listing-price.test.ts"
             ],
             "negativePathTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/workflows/create-marketplace-listing.test.ts",
               "packages/api/src/workflows/marketplace-listing-helpers.test.ts",
               "scripts/base-sepolia-operator-setup.test.ts"
@@ -12913,7 +12932,9 @@
             "economicTests": [
               "packages/api/src/app.contract-integration.test.ts",
               "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts",
+              "packages/api/src/funding/readiness.router.test.ts",
               "packages/api/src/funding/readiness.test.ts"
             ],
             "redTeamTests": [
@@ -12959,17 +12980,17 @@
             "httpRegistry": true,
             "reviewedApiSurface": true,
             "unit": true,
-            "workflow": false,
+            "workflow": true,
             "localFork": false,
             "baseSepolia": false,
-            "negativePath": false,
+            "negativePath": true,
             "economic": true,
             "redTeam": false,
             "indexer": false
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 2,
+            "score": 4,
             "maximumScore": 8
           },
           "classification": "ready",
@@ -12979,11 +13000,20 @@
           "evidence": {
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
-              "packages/api/src/funding/purchase.test.ts"
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
+              "packages/api/src/funding/purchase.test.ts",
+              "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts"
             ],
-            "workflowTests": [],
-            "negativePathTests": [],
+            "workflowTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
+              "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts"
+            ],
+            "negativePathTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
+              "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts"
+            ],
             "economicTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts"
             ],
             "redTeamTests": [],
@@ -13101,13 +13131,16 @@
           "gaps": [],
           "evidence": {
             "tests": [
-              "packages/api/src/workflows/legacy-marketplace-command-safety.integration.test.ts"
+              "packages/api/src/workflows/legacy-marketplace-command-safety.integration.test.ts",
+              "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts"
             ],
             "workflowTests": [
-              "packages/api/src/workflows/legacy-marketplace-command-safety.integration.test.ts"
+              "packages/api/src/workflows/legacy-marketplace-command-safety.integration.test.ts",
+              "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts"
             ],
             "negativePathTests": [
-              "packages/api/src/workflows/legacy-marketplace-command-safety.integration.test.ts"
+              "packages/api/src/workflows/legacy-marketplace-command-safety.integration.test.ts",
+              "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts"
             ],
             "economicTests": [],
             "redTeamTests": [
@@ -13150,13 +13183,13 @@
             "localFork": true,
             "baseSepolia": false,
             "negativePath": true,
-            "economic": false,
+            "economic": true,
             "redTeam": true,
             "indexer": false
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 5,
+            "score": 6,
             "maximumScore": 8
           },
           "classification": "ready",
@@ -13164,18 +13197,23 @@
           "evidence": {
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/workflows/legacy-marketplace-command-safety.integration.test.ts",
               "scripts/indexer-receipt-proof-lib.test.ts",
               "scripts/sync-reviewed-metadata.test.ts"
             ],
             "workflowTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/workflows/legacy-marketplace-command-safety.integration.test.ts"
             ],
             "negativePathTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/workflows/legacy-marketplace-command-safety.integration.test.ts",
               "scripts/indexer-receipt-proof-lib.test.ts"
             ],
-            "economicTests": [],
+            "economicTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts"
+            ],
             "redTeamTests": [
               "packages/api/src/workflows/legacy-marketplace-command-safety.integration.test.ts"
             ],
@@ -13487,11 +13525,13 @@
           "gaps": [],
           "evidence": {
             "tests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts",
               "packages/api/src/workflows/purchase-marketplace-asset.test.ts",
               "packages/indexer/src/event-assurance.test.ts"
             ],
             "workflowTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/workflows/purchase-marketplace-asset.test.ts"
             ],
             "negativePathTests": [
@@ -13499,6 +13539,7 @@
               "packages/api/src/workflows/purchase-marketplace-asset.test.ts"
             ],
             "economicTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts"
             ],
             "redTeamTests": [],
@@ -15379,6 +15420,7 @@
           ],
           "evidence": {
             "tests": [
+              "packages/api/src/funding/store.test.ts",
               "packages/api/src/transaction-request-privacy.test.ts",
               "packages/api/src/workflows/multisig-protocol-change-helpers.test.ts"
             ],
@@ -15386,6 +15428,7 @@
               "packages/api/src/workflows/multisig-protocol-change-helpers.test.ts"
             ],
             "negativePathTests": [
+              "packages/api/src/funding/store.test.ts",
               "packages/api/src/transaction-request-privacy.test.ts",
               "packages/api/src/workflows/multisig-protocol-change-helpers.test.ts"
             ],
@@ -15955,7 +15998,7 @@
         "proofDepth": {
           "minimumLevel": "unit",
           "maximumLevel": "indexer",
-          "averageScore": 3.55,
+          "averageScore": 3.66,
           "maximumScore": 8
         }
       },
@@ -16831,17 +16874,21 @@
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
               "packages/api/src/workflows/marketplace-payment-helpers.test.ts",
+              "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts",
               "packages/api/src/workflows/withdraw-marketplace-payments.test.ts"
             ],
             "workflowTests": [
               "packages/api/src/workflows/marketplace-payment-helpers.test.ts",
+              "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts",
               "packages/api/src/workflows/withdraw-marketplace-payments.test.ts"
             ],
             "negativePathTests": [
+              "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts",
               "packages/api/src/workflows/withdraw-marketplace-payments.test.ts"
             ],
             "economicTests": [
-              "packages/api/src/app.contract-integration.test.ts"
+              "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts"
             ],
             "redTeamTests": [],
             "indexerTests": [],
@@ -16974,17 +17021,17 @@
             "httpRegistry": true,
             "reviewedApiSurface": true,
             "unit": true,
-            "workflow": false,
+            "workflow": true,
             "localFork": false,
             "baseSepolia": false,
-            "negativePath": false,
+            "negativePath": true,
             "economic": true,
             "redTeam": false,
             "indexer": false
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 2,
+            "score": 4,
             "maximumScore": 8
           },
           "classification": "ready",
@@ -16993,10 +17040,15 @@
           ],
           "evidence": {
             "tests": [
-              "packages/api/src/app.contract-integration.test.ts"
+              "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts"
             ],
-            "workflowTests": [],
-            "negativePathTests": [],
+            "workflowTests": [
+              "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts"
+            ],
+            "negativePathTests": [
+              "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts"
+            ],
             "economicTests": [
               "packages/api/src/app.contract-integration.test.ts"
             ],
@@ -17134,17 +17186,17 @@
             "httpRegistry": true,
             "reviewedApiSurface": true,
             "unit": true,
-            "workflow": false,
+            "workflow": true,
             "localFork": false,
             "baseSepolia": false,
-            "negativePath": false,
+            "negativePath": true,
             "economic": true,
             "redTeam": false,
             "indexer": false
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 2,
+            "score": 4,
             "maximumScore": 8
           },
           "classification": "ready",
@@ -17155,15 +17207,26 @@
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
               "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts",
-              "packages/api/src/funding/readiness.test.ts"
+              "packages/api/src/funding/readiness.router.test.ts",
+              "packages/api/src/funding/readiness.test.ts",
+              "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts"
             ],
-            "workflowTests": [],
-            "negativePathTests": [],
+            "workflowTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
+              "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts"
+            ],
+            "negativePathTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
+              "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts"
+            ],
             "economicTests": [
               "packages/api/src/app.contract-integration.test.ts",
               "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts",
+              "packages/api/src/funding/readiness.router.test.ts",
               "packages/api/src/funding/readiness.test.ts"
             ],
             "redTeamTests": [],
@@ -17257,17 +17320,17 @@
             "httpRegistry": true,
             "reviewedApiSurface": true,
             "unit": true,
-            "workflow": false,
+            "workflow": true,
             "localFork": false,
             "baseSepolia": false,
-            "negativePath": false,
+            "negativePath": true,
             "economic": true,
             "redTeam": false,
             "indexer": false
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 2,
+            "score": 4,
             "maximumScore": 8
           },
           "classification": "ready",
@@ -17277,12 +17340,21 @@
           "evidence": {
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
-              "packages/api/src/funding/purchase.test.ts"
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
+              "packages/api/src/funding/purchase.test.ts",
+              "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts"
             ],
-            "workflowTests": [],
-            "negativePathTests": [],
+            "workflowTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
+              "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts"
+            ],
+            "negativePathTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
+              "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts"
+            ],
             "economicTests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts"
             ],
             "redTeamTests": [],
@@ -18211,7 +18283,8 @@
           "gaps": [],
           "evidence": {
             "tests": [
-              "packages/api/src/workflows/payment-command-safety.integration.test.ts"
+              "packages/api/src/workflows/payment-command-safety.integration.test.ts",
+              "scripts/indexer-receipt-proof-lib.test.ts"
             ],
             "workflowTests": [
               "packages/api/src/workflows/payment-command-safety.integration.test.ts"
@@ -26298,7 +26371,7 @@
         "proofDepth": {
           "minimumLevel": "adversarial",
           "maximumLevel": "indexer",
-          "averageScore": 3.96,
+          "averageScore": 4.08,
           "maximumScore": 8
         }
       },
@@ -26324,7 +26397,7 @@
             "httpRegistry": true,
             "reviewedApiSurface": true,
             "unit": true,
-            "workflow": false,
+            "workflow": true,
             "localFork": false,
             "baseSepolia": false,
             "negativePath": true,
@@ -26334,7 +26407,7 @@
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 3,
+            "score": 4,
             "maximumScore": 8
           },
           "classification": "ready",
@@ -26345,19 +26418,26 @@
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
               "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts",
+              "packages/api/src/funding/readiness.router.test.ts",
               "packages/api/src/funding/readiness.test.ts",
               "scripts/base-sepolia-operator-setup.main.test.ts",
               "scripts/base-sepolia-operator-setup.test.ts"
             ],
-            "workflowTests": [],
+            "workflowTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts"
+            ],
             "negativePathTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "scripts/base-sepolia-operator-setup.test.ts"
             ],
             "economicTests": [
               "packages/api/src/app.contract-integration.test.ts",
               "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts",
+              "packages/api/src/funding/readiness.router.test.ts",
               "packages/api/src/funding/readiness.test.ts",
               "scripts/base-sepolia-operator-setup.main.test.ts",
               "scripts/base-sepolia-operator-setup.test.ts"
@@ -26479,7 +26559,9 @@
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
               "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts",
+              "packages/api/src/funding/readiness.router.test.ts",
               "packages/api/src/funding/readiness.test.ts",
               "packages/api/src/workflows/marketplace-purchase.integration.test.ts",
               "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts",
@@ -26488,19 +26570,23 @@
               "scripts/base-sepolia-operator-setup.test.ts"
             ],
             "workflowTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/workflows/marketplace-purchase.integration.test.ts",
               "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts",
               "packages/api/src/workflows/withdraw-marketplace-payments.test.ts"
             ],
             "negativePathTests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts",
               "scripts/base-sepolia-operator-setup.test.ts"
             ],
             "economicTests": [
               "packages/api/src/app.contract-integration.test.ts",
               "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts",
+              "packages/api/src/funding/readiness.router.test.ts",
               "packages/api/src/funding/readiness.test.ts",
               "packages/api/src/workflows/marketplace-purchase.integration.test.ts",
               "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts",
@@ -26660,17 +26746,17 @@
             "httpRegistry": true,
             "reviewedApiSurface": true,
             "unit": true,
-            "workflow": false,
+            "workflow": true,
             "localFork": false,
             "baseSepolia": false,
-            "negativePath": false,
+            "negativePath": true,
             "economic": true,
             "redTeam": false,
             "indexer": false
           },
           "proofDepth": {
             "level": "adversarial",
-            "score": 2,
+            "score": 4,
             "maximumScore": 8
           },
           "classification": "ready",
@@ -26681,15 +26767,23 @@
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
               "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts",
+              "packages/api/src/funding/readiness.router.test.ts",
               "packages/api/src/funding/readiness.test.ts"
             ],
-            "workflowTests": [],
-            "negativePathTests": [],
+            "workflowTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts"
+            ],
+            "negativePathTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts"
+            ],
             "economicTests": [
               "packages/api/src/app.contract-integration.test.ts",
               "packages/api/src/funding/approval.test.ts",
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts",
+              "packages/api/src/funding/readiness.router.test.ts",
               "packages/api/src/funding/readiness.test.ts"
             ],
             "redTeamTests": [],
@@ -32256,18 +32350,22 @@
           "evidence": {
             "tests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts",
               "packages/api/src/modules/voice-assets/workflows/transfer-rights.test.ts"
             ],
             "workflowTests": [
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/modules/voice-assets/workflows/transfer-rights.test.ts"
             ],
             "negativePathTests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/modules/voice-assets/workflows/transfer-rights.test.ts"
             ],
             "economicTests": [
               "packages/api/src/app.contract-integration.test.ts",
+              "packages/api/src/funding/purchase.postgres.integration.test.ts",
               "packages/api/src/funding/purchase.test.ts"
             ],
             "redTeamTests": [],

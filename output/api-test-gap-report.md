@@ -1,6 +1,6 @@
 # API Test Gap Report
 
-Generated: `2026-12-01T21:54:44.840Z`
+Generated: `2026-12-06T13:13:27.345Z`
 
 This report is an evidence inventory, not a claim that generated parity alone proves protocol safety. Test attribution is static and conservative; inspect the linked evidence arrays in the JSON artifact before promoting an item.
 
@@ -27,11 +27,11 @@ This report is an evidence inventory, not a claim that generated parity alone pr
 | httpRegistry | 708 |
 | reviewedApiSurface | 708 |
 | unit | 710 |
-| workflow | 335 |
+| workflow | 341 |
 | localFork | 140 |
 | baseSepolia | 83 |
-| negativePath | 348 |
-| economic | 201 |
+| negativePath | 355 |
+| economic | 202 |
 | redTeam | 272 |
 | indexer | 218 |
 
@@ -343,7 +343,7 @@ Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an a
 
 ## EscrowFacet
 
-Facet classification: **ready**. Proof depth spans `adversarial` to `indexer` with an average score of `3.6/8`.
+Facet classification: **ready**. Proof depth spans `adversarial` to `indexer` with an average score of `3.8/8`.
 
 ### Functions
 
@@ -351,8 +351,8 @@ Facet classification: **ready**. Proof depth spans `adversarial` to `indexer` wi
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `escrowAsset` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
 | `getAssetState` | read | yes | yes | — | — | yes | — | — | adversarial 3/8 | ready |
-| `getOriginalOwner` | read | yes | yes | — | — | — | yes | — | adversarial 3/8 | ready |
-| `isInEscrow` | read | yes | yes | — | yes | — | yes | — | adversarial 4/8 | ready |
+| `getOriginalOwner` | read | yes | yes | — | — | yes | yes | — | adversarial 4/8 | ready |
+| `isInEscrow` | read | yes | yes | — | yes | yes | yes | — | adversarial 5/8 | ready |
 | `onERC721Received` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
 | `releaseAsset` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
 | `updateAssetState` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
@@ -458,7 +458,7 @@ Facet classification: **ready**. Proof depth spans `unit` to `live` with an aver
 
 ## MarketplaceFacet
 
-Facet classification: **ready**. Proof depth spans `adversarial` to `indexer` with an average score of `4.4/8`.
+Facet classification: **ready**. Proof depth spans `adversarial` to `indexer` with an average score of `4.6/8`.
 
 ### Functions
 
@@ -466,10 +466,10 @@ Facet classification: **ready**. Proof depth spans `adversarial` to `indexer` wi
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cancelListing` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
 | `getListing` | read | yes | yes | yes | yes | yes | yes | yes | adversarial 7/8 | ready |
-| `isPaused` | read | yes | — | — | — | — | yes | — | adversarial 2/8 | ready |
+| `isPaused` | read | yes | yes | — | — | yes | yes | — | adversarial 4/8 | ready |
 | `listAsset` | write | yes | yes | yes | yes | yes | yes | yes | adversarial 7/8 | ready |
 | `pause` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
-| `purchaseAsset` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
+| `purchaseAsset` | write | yes | yes | yes | — | yes | yes | yes | adversarial 6/8 | ready |
 | `unpause` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
 | `updateListingPrice` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
 
@@ -554,7 +554,7 @@ Facet classification: **ready**. Proof depth spans `workflow` to `indexer` with 
 
 ## PaymentFacet
 
-Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an average score of `3.55/8`.
+Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an average score of `3.66/8`.
 
 ### Functions
 
@@ -577,12 +577,12 @@ Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an a
 | `getPendingPayments` | read | yes | yes | — | — | yes | yes | — | adversarial 4/8 | ready |
 | `getPendingTimewaveGift` | read | yes | — | — | — | — | yes | — | adversarial 2/8 | ready |
 | `getRevenueMetrics` | read | yes | — | — | — | — | yes | — | adversarial 2/8 | ready |
-| `getTreasuryAddress` | read | yes | — | — | — | — | yes | — | adversarial 2/8 | ready |
+| `getTreasuryAddress` | read | yes | yes | — | — | yes | yes | — | adversarial 4/8 | ready |
 | `getTreasuryWithdrawalLimit` | read | yes | yes | — | — | — | yes | — | adversarial 3/8 | ready |
 | `getUnionTreasuryAddress` | read | yes | — | — | — | — | yes | — | adversarial 2/8 | ready |
-| `getUsdcToken` | read | yes | — | — | — | — | yes | — | adversarial 2/8 | ready |
+| `getUsdcToken` | read | yes | yes | — | — | yes | yes | — | adversarial 4/8 | ready |
 | `pauseBuybacks` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
-| `paymentPaused` | read | yes | — | — | — | — | yes | — | adversarial 2/8 | ready |
+| `paymentPaused` | read | yes | yes | — | — | yes | yes | — | adversarial 4/8 | ready |
 | `revealDistribution` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
 | `revealDistributionStruct` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
 | `revealWithdraw` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
@@ -819,18 +819,18 @@ Facet classification: **ready**. Proof depth spans `adversarial` to `indexer` wi
 
 ## TokenSupplyFacet
 
-Facet classification: **ready**. Proof depth spans `adversarial` to `indexer` with an average score of `3.96/8`.
+Facet classification: **ready**. Proof depth spans `adversarial` to `indexer` with an average score of `4.08/8`.
 
 ### Functions
 
 | Function | Kind | Unit | Workflow | Fork | Sepolia | Negative | Economic | Red-team | Depth | Classification |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `allowance` | read | yes | — | — | — | yes | yes | — | adversarial 3/8 | ready |
+| `allowance` | read | yes | yes | — | — | yes | yes | — | adversarial 4/8 | ready |
 | `approve` | write | yes | yes | yes | — | yes | yes | — | adversarial 5/8 | ready |
 | `balanceOf` | read | yes | yes | — | — | yes | yes | — | adversarial 4/8 | ready |
 | `burn` | write | yes | yes | — | — | yes | yes | yes | adversarial 5/8 | ready |
 | `burnFrom` | write | yes | yes | — | — | yes | yes | yes | adversarial 5/8 | ready |
-| `decimals` | read | yes | — | — | — | — | yes | — | adversarial 2/8 | ready |
+| `decimals` | read | yes | yes | — | — | yes | yes | — | adversarial 4/8 | ready |
 | `initializeToken` | write | yes | yes | — | — | yes | yes | yes | adversarial 5/8 | ready |
 | `supplyFinishMinting` | write | yes | yes | — | — | yes | yes | yes | adversarial 5/8 | ready |
 | `supplyGetMaximum` | read | yes | — | — | — | — | yes | — | adversarial 2/8 | ready |
