@@ -3975,6 +3975,17 @@
             "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed.",
             "Coverage totals read from artifact 16007528879 coverage/coverage-summary.json."
           ]
+        },
+        {
+          "sourceCommit": "b17c7b7fa0f482a2db2bc9449c2e86adf78d5ba8",
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47699266612/artifacts/16008911202",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47699266612",
+          "result": "Exact-head API quality CI passed. Coverage summary artifact reports lines 6858/6863 (99.92%), statements 7334/7342 (99.89%), functions 1643/1645 (99.87%), and branches 6329/6356 (99.57%). This verifies current measured results but does not meet the frozen 100% API-08 criterion; API-08 remains open.",
+          "checks": [
+            "pnpm run test:coverage completed in hosted API quality CI 47699266612.",
+            "Artifact coverage/coverage-summary.json was downloaded and totals independently confirmed.",
+            "No coverage thresholds, exclusions, or counters were waived."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -5927,6 +5938,16 @@
             "GitHub cancelled exact-head runs 47697603958 (7adf032c82ed875b1ee896e091e4c97538b0d853), 47697916930 (e978b680b95f8501e0d0a9b25cd8a9ec3c21d24c), and 47698349897 (040dbd4339c497bc438d4f1fda357b3117db9bec) after newer pushes. Run 47698385251 completed successfully on d55dc96551d70b78ccbc28143a6785ec6f8044c9."
           ],
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/47698385251"
+        },
+        {
+          "sourceCommit": "b17c7b7fa0f482a2db2bc9449c2e86adf78d5ba8",
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47699266612/artifacts/16008911202",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47699266612",
+          "result": "Exact-head API quality CI passed on b17c7b7fa0f482a2db2bc9449c2e86adf78d5ba8; delivery disposition work remains in_progress.",
+          "checks": [
+            "Hosted workflow 47699266612 passed dependency audit, generated-source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "The coverage artifact was downloaded and measured totals were recorded under API-08."
+          ]
         }
       ],
       "deliveredCommit": null,
