@@ -5923,10 +5923,10 @@
           "checks": [
             "All 10 worktrees matched frozen path, branch, and commit; each had empty git status.",
             "The ten corresponding branch records remain independently open or superseded; this disposition closes only duplicate worktree entries.",
-            "Exact-head API quality CI 47697916930 is running on e978b680b95f8501e0d0a9b25cd8a9ec3c21d24c; dependency audit, pinned generation, TypeScript, Vercel types, lint, build, and disposable PostgreSQL/native-USDC fork passed; regression is in progress and remaining gates are pending.",
-            "The superseded exact-head run 47697603958 on 7adf032c82ed875b1ee896e091e4c97538b0d853 was cancelled by GitHub after the next PR commit; run 47697916930 remains active for the tested source head e978b680b95f8501e0d0a9b25cd8a9ec3c21d24c."
+            "The superseded exact-head run 47697603958 on 7adf032c82ed875b1ee896e091e4c97538b0d853 was cancelled by GitHub after the next PR commit; run 47697916930 remains active for the tested source head e978b680b95f8501e0d0a9b25cd8a9ec3c21d24c.",
+            "Exact-head API quality CI 47697916930 on e978b680b95f8501e0d0a9b25cd8a9ec3c21d24c was cancelled after regression started; it did not complete the suite. GitHub queued replacement exact-head run 47698349897 for current PR head 040dbd4339c497bc438d4f1fda357b3117db9bec."
           ],
-          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47697916930"
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47698349897"
         }
       ],
       "deliveredCommit": null,
