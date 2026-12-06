@@ -1304,6 +1304,18 @@
             "Canonical summary SHA-256 beceeb58ad04245dfbf27c3ced1db78220134fd607d987a1a77162cd42d3eea2; 7,328/7,340 statements, 6,318/6,353 branches, 1,642/1,644 functions, 6,853/6,861 lines."
           ],
           "limitation": "Local coverage evidence only; this exact source has not yet received hosted CI. The full API-05 criterion remains in_progress at 126/260 exact mounted write proofs with 134 keys unproven."
+        },
+        {
+          "sourceCommit": "51271afc57066e05166a9bb863030d320e68158b",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47606609331",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47606609331/artifacts/15969995294",
+          "result": "Exact-head hosted API quality CI succeeded on 51271af. The retained canonical coverage artifact measures 99.87% statements, 99.51% branches, 99.87% functions, and 99.91% lines.",
+          "checks": [
+            "GitHub Actions verify job 145946528098 completed with conclusion success on exact head 51271afc57066e05166a9bb863030d320e68158b.",
+            "Retained artifact 15969995294 (api-quality-c5065b4b134e195d548e7263d1645d1e0b970462) reports 7,331/7,340 statements (99.87%), 6,322/6,353 branches (99.51%), 1,642/1,644 functions (99.87%), and 6,855/6,861 lines (99.91%).",
+            "The configured regression, coverage, API surface, actor-boundary, red-team, indexer assurance, dependency audit, and evidence-preservation workflow gates passed."
+          ],
+          "limitation": "API-05 remains in_progress: the full exact-method criterion still has 134 of 260 mounted write keys without receipt/post-state/PostgreSQL/replay proof. Coverage is below the frozen 100% requirement; TEST-01 and API-08 remain open."
         }
       ],
       "deliveredCommit": null,
@@ -2971,6 +2983,18 @@
             "The corresponding local canonical merge-tree run reported 99.87% statements, 99.51% branches, 99.87% functions and 99.91% lines; summary SHA-256 37bde0d1c0d894bd22051d61d5f6a616421b320258e463230a547eb602f970f1."
           ],
           "limitation": "The frozen 100% coverage criterion and interval-wide meaningful-gap review remain unmet. API-08 and TEST-01 stay open."
+        },
+        {
+          "sourceCommit": "51271afc57066e05166a9bb863030d320e68158b",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47606609331",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47606609331/artifacts/15969995294",
+          "result": "Exact-head hosted API quality CI succeeded on 51271af and retained current canonical coverage evidence.",
+          "checks": [
+            "GitHub Actions verify job 145946528098 completed with conclusion success on exact head 51271afc57066e05166a9bb863030d320e68158b.",
+            "Retained artifact 15969995294 (api-quality-c5065b4b134e195d548e7263d1645d1e0b970462) reports 7,331/7,340 statements (99.87%), 6,322/6,353 branches (99.51%), 1,642/1,644 functions (99.87%), and 6,855/6,861 lines (99.91%).",
+            "The configured regression, coverage, API surface, actor-boundary, red-team, indexer assurance, dependency audit, and evidence-preservation workflow gates passed."
+          ],
+          "limitation": "API-08 remains open. Whole-repository coverage is below the frozen 100% target; interval-wide meaningful-gap review and privacy/deployment release acceptance remain incomplete."
         }
       ],
       "deliveredCommit": null,
@@ -4423,6 +4447,19 @@
             "GitHub Actions run 47264356505 on exact head df64faf65b1cafb87998c88b53a10e44e7b9d5f3 reported verify job 144811268724 completed with conclusion success.",
             "This result predates the follow-up coverage normalizer commit bff018df788587230670fb5c2a59df3cfe37d62b and does not certify that newer commit."
           ]
+        },
+        {
+          "sourceCommit": "51271afc57066e05166a9bb863030d320e68158b",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47606609331",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47606609331/artifacts/15969995294",
+          "result": "The API release candidate head passed the exact-head hosted verify workflow.",
+          "checks": [
+            "GitHub Actions verify job 145946528098 completed with conclusion success on exact head 51271afc57066e05166a9bb863030d320e68158b.",
+            "Retained artifact 15969995294 (api-quality-c5065b4b134e195d548e7263d1645d1e0b970462) reports 7,331/7,340 statements (99.87%), 6,322/6,353 branches (99.51%), 1,642/1,644 functions (99.87%), and 6,855/6,861 lines (99.91%).",
+            "The configured regression, coverage, API surface, actor-boundary, red-team, indexer assurance, dependency audit, and evidence-preservation workflow gates passed.",
+            "Candidate PR #16 remains open and draft; API acceptance and default-branch delivery are not complete."
+          ],
+          "limitation": "This verifies configured CI gates only. Unaccepted API items remain open, so the release candidate has not been merged to the default branch."
         }
       ],
       "deliveredCommit": null,
@@ -5553,6 +5590,18 @@
             "The corresponding local canonical merge-tree run reported 99.87% statements, 99.51% branches, 99.87% functions and 99.91% lines; summary SHA-256 37bde0d1c0d894bd22051d61d5f6a616421b320258e463230a547eb602f970f1."
           ],
           "limitation": "The frozen 100% coverage criterion and interval-wide meaningful-gap review remain unmet. API-08 and TEST-01 stay open."
+        },
+        {
+          "sourceCommit": "51271afc57066e05166a9bb863030d320e68158b",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47606609331",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47606609331/artifacts/15969995294",
+          "result": "Exact-head hosted API quality CI succeeded on 51271af. The retained canonical coverage artifact measures 99.87% statements, 99.51% branches, 99.87% functions, and 99.91% lines.",
+          "checks": [
+            "GitHub Actions verify job 145946528098 completed with conclusion success on exact head 51271afc57066e05166a9bb863030d320e68158b.",
+            "Retained artifact 15969995294 (api-quality-c5065b4b134e195d548e7263d1645d1e0b970462) reports 7,331/7,340 statements (99.87%), 6,322/6,353 branches (99.51%), 1,642/1,644 functions (99.87%), and 6,855/6,861 lines (99.91%).",
+            "The configured regression, coverage, API surface, actor-boundary, red-team, indexer assurance, dependency audit, and evidence-preservation workflow gates passed."
+          ],
+          "limitation": "TEST-01 remains open: coverage is below the frozen 100% criterion and the complete interval-wide meaningful-gap review remains unverified."
         }
       ],
       "deliveredCommit": null,
