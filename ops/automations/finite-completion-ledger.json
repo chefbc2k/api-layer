@@ -2267,9 +2267,9 @@
       "deliveredCommit": null,
       "blocker": {
         "owner": "API release operator",
-        "action": "Set API_LAYER_BASE_SEPOLIA_PROMOTION_READY=true and replace both loopback RPC endpoints with approved direct Base Sepolia RPC_URL and ALCHEMY_RPC_URL endpoints. Fund the approved fixture actors. The user has already authorized only the two fixture-backed workflows, conditional on API-04 completion; no scenario transaction has been sent. Resolve API-04 first."
+        "action": "Resolve API-04 first. Then explicitly enable API_LAYER_BASE_SEPOLIA_PROMOTION_READY in the approved secure profile and establish fixture funding before executing the two previously authorized workflows. The latest read-only preflight confirms direct non-loopback RPC configuration and distinct valid test identities, but its only failed readiness check is explicit opt-in; it did not query the live target or prove actor funding. No scenario transaction has been sent."
       },
-      "handoffNote": "Do not change local .env or send testnet transactions until the live endpoint, explicit promotion opt-in, and testnet-write authorization are supplied."
+      "handoffNote": "Do not change local .env or send testnet transactions until API-04 is accepted, the approved secure profile explicitly opts in, and fixture funding is verified. The two fixture-backed workflows have already been authorized by the user."
     },
     {
       "id": "API-08",
