@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "disposition": "retained_user_work",
+  "frozenRecord": {
+    "path": "/Users/chef/Public/api-layer",
+    "branch": "refs/heads/codex/autosave-20261114-root-assurance",
+    "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876"
+  },
+  "observedCurrentState": {
+    "path": "/Users/chef/Public/api-layer",
+    "branch": "master",
+    "head": "74f8da9762125d858b7d37c0e13a3bd2c09f6c8b",
+    "status": [
+      " M reviewed/reviewed-write-invariants.json"
+    ]
+  },
+  "decision": "This frozen path is now the primary master checkout and contains an unrelated user modification to reviewed/reviewed-write-invariants.json. Preserve the current checkout as retained user work; do not restore the historical branch, overwrite the modification, or credit the frozen branch passenger as delivered. The frozen branch ref remains separately unresolved in the branch inventory.",
+  "verification": [
+    "git -C /Users/chef/Public/api-layer status --short",
+    "git -C /Users/chef/Public/api-layer rev-parse HEAD",
+    "git -C /Users/chef/Public/api-layer branch --show-current"
+  ]
+}

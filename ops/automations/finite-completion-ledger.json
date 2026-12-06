@@ -744,6 +744,19 @@
             "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
           ],
           "result": "Exact-head API quality gates passed. This does not close the separately observed ProposalFacet.queue HTTP 500 on local fork or provide the corrected deployed facet revision/transaction evidence; API-04 remains waiting_dependency."
+        },
+        {
+          "sourceCommit": "1a12442c9800a3b632b32c6651f19845947a21ad",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "artifact": "output/contracts-pr-189-status-review-2026-12-06.json",
+          "result": "Fresh read-only contract release check confirms PR #189 is still an open draft and not deployed. Foundry, Slither, and Aderyn checks fail; Halmos is skipped. No corrected deployed ProposalFacet.queue revision or transaction/block evidence is available. API-04 remains waiting_dependency.",
+          "checks": [
+            "Contract PR #189 head 2b19d9d730e49fc482398d7439fcfa041757bf35 remains open and unmerged.",
+            "Foundry failure: https://github.com/chefbc2k/CONTRACTS/actions/runs/47066471447/job/144114636103",
+            "Slither failure: https://github.com/chefbc2k/CONTRACTS/actions/runs/47066471471/job/144114952784",
+            "Aderyn failure: https://github.com/chefbc2k/CONTRACTS/actions/runs/47066471471/job/144114952434; Halmos skipped: https://github.com/chefbc2k/CONTRACTS/actions/runs/47066471471/job/144114955180",
+            "The exact-head API quality run passed independently: https://github.com/chefbc2k/api-layer/actions/runs/47695403025"
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -2153,6 +2166,17 @@
             "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
           ],
           "result": "Exact-head API quality gates passed, but no deployed treasury approval observability, authorized treasury-role administration/signers, or beneficiary vesting payout proof is provided by this API CI run. API-06 remains in_progress."
+        },
+        {
+          "sourceCommit": "1a12442c9800a3b632b32c6651f19845947a21ad",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "artifact": "output/contracts-pr-189-status-review-2026-12-06.json",
+          "result": "Fresh read-only contract check confirms no merge/deployment of the approval-observability candidate and no deployed treasury-role administration, distinct signer provisioning, or beneficiary payout proof. Contract PR #189 remains draft with failed Foundry, Slither, and Aderyn gates and skipped Halmos. API-06 remains in_progress.",
+          "checks": [
+            "Contract PR #189 is open, draft, unmerged at 2b19d9d730e49fc482398d7439fcfa041757bf35.",
+            "The local contract approval-event candidate c87228dc remains unpublished per the existing contracts-folder review; no deployment proof is present.",
+            "API exact-head CI passed: https://github.com/chefbc2k/api-layer/actions/runs/47695403025"
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -4649,7 +4673,8 @@
             "path": "/Users/chef/Public/api-layer",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
             "branch": "refs/heads/codex/autosave-20261114-root-assurance",
-            "disposition": null
+            "disposition": "retained_user_work",
+            "dispositionEvidence": "output/delivery-01-primary-worktree-retention-2026-12-06.json records that this frozen path is now the primary master checkout at 74f8da9 and contains the unrelated user modification reviewed/reviewed-write-invariants.json. Preserved without restoring the old branch or touching the dirty file. The frozen branch commit remains separately unresolved in the branch inventory."
           },
           {
             "path": "/private/tmp/api-assurance-gap-20261115",
@@ -5775,6 +5800,16 @@
             "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
           ],
           "result": "Exact-head API quality CI passed. No additional frozen branch/worktree dispositions were made in this run; 46 branch records and 40 worktree records remain unresolved, so DELIVERY-01 stays in_progress."
+        },
+        {
+          "sourceCommit": "1a12442c9800a3b632b32c6651f19845947a21ad",
+          "artifact": "output/delivery-01-primary-worktree-retention-2026-12-06.json",
+          "result": "Dispositioned one frozen worktree path as retained_user_work. The path now hosts the dirty primary master checkout, so its unrelated reviewed-invariants edit was preserved. DELIVERY-01 remains in_progress with 39 unresolved worktree records and 46 unresolved branch records.",
+          "checks": [
+            "Read-only git status, HEAD, and branch checks matched the frozen inventory path to the current primary master checkout.",
+            "No files in /Users/chef/Public/api-layer were changed.",
+            "The frozen branch reference is still unresolved separately; this record closes only the frozen worktree entry."
+          ]
         }
       ],
       "deliveredCommit": null,
