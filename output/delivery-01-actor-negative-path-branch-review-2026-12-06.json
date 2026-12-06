@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "frozenBranch": "codex/autosave-20261027-actor-negative-paths",
+  "frozenCommit": "823fdcaba61a629b042ae633b5fd557e41d9661d",
+  "mergeBase": "3abb8ba274e4c87881d63eb1c0c59fea373627df",
+  "reviewedPaths": [
+    {
+      "path": "packages/api/src/funding/checkout.ts",
+      "passenger": "write authorization guard",
+      "replacement": "origin/master@67feb5d720f24c8519d326eb29bae24c257d0503 has assertWriteAuthorized for checkout writes."
+    },
+    {
+      "path": "packages/api/src/funding/routes.ts",
+      "passenger": "quote write authorization guard",
+      "replacement": "origin/master@67feb5d720f24c8519d326eb29bae24c257d0503 rejects unauthorized quote writes before provider or persistence access."
+    },
+    {
+      "path": "packages/api/src/funding/funding.test.ts",
+      "passenger": "funding quote role and provisioning denial tests",
+      "replacement": "origin/master@67feb5d720f24c8519d326eb29bae24c257d0503 has explicit role-only, read-only, unknown identity, and no-side-effect checks."
+    },
+    {
+      "path": "packages/api/src/funding/checkout.test.ts",
+      "passenger": "checkout write denial tests",
+      "replacement": "origin/master@67feb5d720f24c8519d326eb29bae24c257d0503 covers read-only keys, unknown keys, and wallet mismatch before provider creation."
+    },
+    {
+      "path": "packages/api/src/shared/execution-context.test.ts",
+      "passenger": "stale, revoked, and expired role checks across role-gated writes",
+      "replacement": "origin/master@67feb5d720f24c8519d326eb29bae24c257d0503 contains the exhaustive role lifecycle test, updated for the current 147 role-gated methods."
+    },
+    {
+      "path": "packages/api/src/funding/webhook.test.ts",
+      "passenger": "an API-key header must not bypass webhook signature verification",
+      "replacement": "This explicit HTTP no-signature/API-key case was absent from origin/master and was added to PR #16 at f365a4d2bffa007ef584e121f5b232b5bc15a85e."
+    }
+  ],
+  "focusedVerification": {
+    "command": "pnpm exec vitest run packages/api/src/funding/webhook.test.ts --maxWorkers 1",
+    "result": "passed",
+    "testFiles": "1/1",
+    "tests": "13/13"
+  },
+  "sourceCommit": "f365a4d2bffa007ef584e121f5b232b5bc15a85e",
+  "ci": "pending exact-head CI after delivery commit",
+  "disposition": "reviewed_unique_passenger_in_release_candidate_pending_default_delivery",
+  "acceptanceEffect": "No DELIVERY-01 frozen branch disposition is closed yet. Five path behaviors are already present on origin/master; the unique webhook assertion is implemented on the release candidate. Keep the branch record unresolved until the release candidate is delivered to actual default and exact-head CI passes."
+}

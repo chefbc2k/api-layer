@@ -4382,7 +4382,8 @@
           {
             "name": "codex/autosave-20261027-actor-negative-paths",
             "commit": "823fdcaba61a629b042ae633b5fd557e41d9661d",
-            "disposition": null
+            "disposition": null,
+            "reviewNote": "Reviewed against origin/master 67feb5d and release candidate f365a4d. Five of six path behaviors already exist on origin/master. The unique API-key-only webhook denial test is on PR #16 but awaits delivery to actual default; keep disposition null until default delivery and exact-head CI. See output/delivery-01-actor-negative-path-branch-review-2026-12-06.json."
           },
           {
             "name": "codex/autosave-20261027-gap-completion-daily",
@@ -5947,6 +5948,17 @@
           "checks": [
             "Hosted workflow 47699266612 passed dependency audit, generated-source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
             "The coverage artifact was downloaded and measured totals were recorded under API-08."
+          ]
+        },
+        {
+          "sourceCommit": "f365a4d2bffa007ef584e121f5b232b5bc15a85e",
+          "artifact": "output/delivery-01-actor-negative-path-branch-review-2026-12-06.json",
+          "url": "https://github.com/chefbc2k/api-layer/commit/f365a4d2bffa007ef584e121f5b232b5bc15a85e",
+          "result": "Reviewed frozen six-path actor-negative-path branch. Five source/test passengers are already present on origin/master; its unique HTTP test proving API-key headers cannot bypass Coinbase webhook signature verification was added to the release candidate and passed 13/13 focused tests. The branch remains unresolved until this passenger reaches actual default and exact-head CI.",
+          "checks": [
+            "Compared the frozen branch delta against origin/master 67feb5d path by path.",
+            "pnpm exec vitest run packages/api/src/funding/webhook.test.ts --maxWorkers 1: 13 passed.",
+            "No branch merge, default-branch delivery, or API acceptance credit is claimed."
           ]
         }
       ],
