@@ -3828,7 +3828,8 @@
           {
             "name": "codex/autosave-20261013-base-sepolia-promotion",
             "commit": "c88bfcf109e6575c17ff007b73b4f75dabe23430",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Reviewed in output/delivery-01-historical-docs-branches-2026-12-06.json. The only generated artifact changes are timestamps; its narrative is non-live promotion preflight with live opt-in disabled. Current API-07 ledger remains waiting on API-04/configured safe workflows, and no source/test passenger is present."
           },
           {
             "name": "codex/autosave-20261013-local-fork-automation",
@@ -3859,7 +3860,8 @@
           {
             "name": "codex/autosave-20261016-base-sepolia-conflict-preserved",
             "commit": "53085a13ab80c6094a488834d93d434881cd99b4",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Reviewed in output/delivery-01-historical-docs-branches-2026-12-06.json. The actor report, reviewed surface, and promotion artifact change only generatedAt timestamps; the narrative preserves failed/non-live promotion context. Current actor report, API-07 ledger, and paused promotion automation preserve the active gate. No source/test passenger is present."
           },
           {
             "name": "codex/autosave-20261017-api-assurance-gap-completion",
@@ -3952,7 +3954,8 @@
           {
             "name": "codex/autosave-20261022-local-fork-automation",
             "commit": "36c85d77bdb9c5bfb9edd800527f7a3ec9b7cd9f",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Reviewed in output/delivery-01-historical-docs-branches-2026-12-06.json. The branch adds a historical narrative of a failed 2026-10-20 fork run and changes only the reviewed-surface generatedAt timestamp. Current assurance later passed all 12 stages with 445/446 safe reads; ProposalFacet.queue remains explicitly open in API-04. No source or test passenger is present."
           },
           {
             "name": "codex/autosave-20261022-production-worktree",
@@ -3982,7 +3985,8 @@
           {
             "name": "codex/autosave-20261024-local-fork-automation",
             "commit": "61e4a3c683c7c2aec93e69f47e7247db95e6d195",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Reviewed in output/delivery-01-local-fork-nonce-branch-review-2026-12-06.json. Its nonce/loopback implementation and focused tests are present in the current candidate with additional safety coverage; only generated timestamp churn remains."
           },
           {
             "name": "codex/autosave-20261025-api-assurance-gap-completion",
@@ -4139,7 +4143,8 @@
           {
             "name": "codex/base-sepolia-promotion-20261010",
             "commit": "603a65bee04327a1605dde1bcfaf190c2dd16bf8",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Reviewed in output/delivery-01-historical-docs-branches-2026-12-06.json. The promotion artifact records non-live preflight with opt-in disabled and loopback RPCs; no transactions or scenario evidence. Current API-07 ledger and promotion gate retain the dependency and no-live-transaction state. No source/test passenger is present."
           },
           {
             "name": "codex/base-sepolia-promotion-20261025",
@@ -4206,12 +4211,14 @@
           {
             "name": "codex/local-fork-automation-20261024",
             "commit": "ebb3b9aa9e4e3af32c1b24c3bfad74acf1f8a15e",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Reviewed in output/delivery-01-local-fork-nonce-branch-review-2026-12-06.json. The source/test delta is the same loopback-fork nonce rewind feature reviewed on codex/autosave-20261024-local-fork-automation: a loopback-only chain nonce path and tests. The current candidate retains the feature and nonce reconciliation tests; only the historical docs differ."
           },
           {
             "name": "codex/local-fork-automation-20261026",
             "commit": "63f051a5f743d584bde906b954318af101cc5e66",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Reviewed in output/delivery-01-local-fork-nonce-branch-review-2026-12-06.json. The source/test delta contains loopback fork nonce recovery plus exhaustive stale/revoked/expired role-denial tests. The current candidate preserves equivalent nonce recovery and lifecycle-denial cases; expected totals differ because the current generated write surface has fewer routes. Exact-head regression and actor-boundary CI passed on the current source lineage."
           },
           {
             "name": "codex/office-gap-build-20261109",
@@ -5415,6 +5422,27 @@
           "sourceCommit": "293af63d6fcf1e427e1b2dc10b90317fad0b73d4",
           "artifact": "output/delivery-01-duplicate-worktree-review-2026-12-06.json",
           "result": "Verified five worktrees are clean and have exact frozen commit identity with already-dispositioned branch representatives; marked them superseded. Dirty/unavailable worktrees remain preserved. DELIVERY-01 remains in progress."
+        },
+        {
+          "sourceCommit": "cd1120cbfa070f28be0d146adea4e383ae45859c",
+          "artifact": "output/delivery-01-historical-docs-branches-2026-12-06.json",
+          "result": "Reviewed 4 historical docs/evidence-only promotion/local-fork branches. Generated artifacts change timestamps only; newer local-fork assurance and current API-04/API-07 gate records supersede their findings. DELIVERY-01 remains in progress."
+        },
+        {
+          "sourceCommit": "cd1120cbfa070f28be0d146adea4e383ae45859c",
+          "artifact": "output/delivery-01-local-fork-nonce-branch-review-2026-12-06.json",
+          "result": "Reviewed four historical promotion/local-fork reports and three local-fork nonce implementation branches; all relevant source/tests are present in current candidate or the reports are superseded by current evidence. Exact-head API quality CI passed. 51 branch records and 40 worktrees remain unresolved.",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47682150551",
+          "ciRunId": 47682150551,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47682150551/artifacts/16001438117"
+        },
+        {
+          "sourceCommit": "cd1120cbfa070f28be0d146adea4e383ae45859c",
+          "artifact": "output/delivery-01-local-fork-nonce-branch-review-2026-12-06.json",
+          "result": "Reviewed current promotion/local-fork evidence branches against current ledger evidence. No source/test passenger was dropped. Exact-head API quality CI passed; 51 branch and 40 worktree records remain open.",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47682150551",
+          "ciRunId": 47682150551,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47682150551/artifacts/16001438117"
         }
       ],
       "deliveredCommit": null,
@@ -7017,10 +7045,10 @@
         {
           "sourceCommit": "fd6bb66b8387ea8eb290a37583bd08412e634ebe",
           "artifact": "output/api-automation-status-review-2026-12-06.json",
-          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47680950982",
-          "ciRunId": 47680950982,
-          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47680950982/artifacts/16001346167",
-          "result": "Refreshed automation ownership after TEST-01 acceptance and DELIVERY-01 duplicate dispositions. The completed test-gap-detection automation was paused. The four remaining active API automations use gpt-6-luna with low reasoning and still own unfinished acceptance. Base Sepolia promotion remains paused. Exact-head API quality CI passed; COORD-01 remains open until the API release work completes."
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47682150551",
+          "ciRunId": 47682150551,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47682150551/artifacts/16001438117",
+          "result": "The active API automations remain aligned to unfinished acceptance, except the completed TEST-01 owner which is paused. Daily consolidation now tracks 51 branch and 40 worktree records. The four remaining active API automations use gpt-6-luna/low. Exact-head API quality CI passed; COORD-01 remains open."
         }
       ],
       "deliveredCommit": null,

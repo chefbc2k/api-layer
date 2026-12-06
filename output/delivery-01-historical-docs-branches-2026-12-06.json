@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "sourceDefaultBranchCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "reviews": [
+    {
+      "branch": "codex/autosave-20261022-local-fork-automation",
+      "commit": "36c85d77bdb9c5bfb9edd800527f7a3ec9b7cd9f",
+      "url": "https://github.com/chefbc2k/api-layer/commit/36c85d77bdb9c5bfb9edd800527f7a3ec9b7cd9f",
+      "changedPaths": [
+        "CHANGELOG.md",
+        "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md",
+        "reviewed/reviewed-api-surface.json"
+      ],
+      "changedPathClass": "docs_or_evidence_only",
+      "disposition": "superseded",
+      "review": "The branch adds a historical narrative of a failed 2026-10-20 fork run and changes only the reviewed-surface generatedAt timestamp. Current assurance later passed all 12 stages with 445/446 safe reads; ProposalFacet.queue remains explicitly open in API-04. No source or test passenger is present."
+    },
+    {
+      "branch": "codex/base-sepolia-promotion-20261010",
+      "commit": "603a65bee04327a1605dde1bcfaf190c2dd16bf8",
+      "url": "https://github.com/chefbc2k/api-layer/commit/603a65bee04327a1605dde1bcfaf190c2dd16bf8",
+      "changedPaths": [
+        "CHANGELOG.md",
+        "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md",
+        "verify-base-sepolia-promotion-output.json"
+      ],
+      "changedPathClass": "docs_or_evidence_only",
+      "disposition": "superseded",
+      "review": "The promotion artifact records non-live preflight with opt-in disabled and loopback RPCs; no transactions or scenario evidence. Current API-07 ledger and promotion gate retain the dependency and no-live-transaction state. No source/test passenger is present."
+    },
+    {
+      "branch": "codex/autosave-20261013-base-sepolia-promotion",
+      "commit": "c88bfcf109e6575c17ff007b73b4f75dabe23430",
+      "url": "https://github.com/chefbc2k/api-layer/commit/c88bfcf109e6575c17ff007b73b4f75dabe23430",
+      "changedPaths": [
+        "CHANGELOG.md",
+        "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md",
+        "reviewed/reviewed-api-surface.json",
+        "verify-base-sepolia-promotion-output.json"
+      ],
+      "changedPathClass": "docs_or_evidence_only",
+      "disposition": "superseded",
+      "review": "The only generated artifact changes are timestamps; its narrative is non-live promotion preflight with live opt-in disabled. Current API-07 ledger remains waiting on API-04/configured safe workflows, and no source/test passenger is present."
+    },
+    {
+      "branch": "codex/autosave-20261016-base-sepolia-conflict-preserved",
+      "commit": "53085a13ab80c6094a488834d93d434881cd99b4",
+      "url": "https://github.com/chefbc2k/api-layer/commit/53085a13ab80c6094a488834d93d434881cd99b4",
+      "changedPaths": [
+        "CHANGELOG.md",
+        "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md",
+        "output/actor-negative-path-report.json",
+        "output/actor-negative-path-report.md",
+        "reviewed/reviewed-api-surface.json",
+        "verify-base-sepolia-promotion-output.json"
+      ],
+      "changedPathClass": "docs_or_evidence_only",
+      "disposition": "superseded",
+      "review": "The actor report, reviewed surface, and promotion artifact change only generatedAt timestamps; the narrative preserves failed/non-live promotion context. Current actor report, API-07 ledger, and paused promotion automation preserve the active gate. No source/test passenger is present."
+    }
+  ],
+  "acceptanceEffect": "Historical docs/evidence branches only; API-04/API-07 acceptance remains open.",
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47682150551",
+  "ciRunId": 47682150551,
+  "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47682150551/artifacts/16001438117",
+  "ciConclusion": "success"
+}
