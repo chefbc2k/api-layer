@@ -3855,6 +3855,16 @@
             "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
           ],
           "result": "Exact-head API quality CI passed. Artifact coverage totals remain below frozen 100%: lines 6858/6863 (99.92%), statements 7334/7342 (99.89%), functions 1643/1645 (99.87%), branches 6329/6356 (99.57%). Production privacy/runtime release acceptance remains open."
+        },
+        {
+          "sourceCommit": "ffd6916ed2a07c034e8c11f9d8fd1cbb5f07189e",
+          "url": "https://github.com/chefbc2k/api-layer/commit/ffd6916ed2a07c034e8c11f9d8fd1cbb5f07189e",
+          "result": "Added a workflow-level regression that supplies a stale first vesting readback (released amount unchanged, releasable unchanged) and verifies the workflow retries until both values reflect the release. Focused test passed 6/6 and the canonical full coverage run completed successfully. The global coverage totals remain below 100%, so API-08 remains open.",
+          "checks": [
+            "pnpm exec vitest run packages/api/src/workflows/release-beneficiary-vesting.test.ts --maxWorkers 1 \u2014 passed 6/6.",
+            "pnpm run test:coverage \u2014 passed; final totals lines 6858/6863 (99.92%), statements 7334/7342 (99.89%), functions 1643/1645 (99.87%), branches 6329/6356 (99.57%).",
+            "The test proves the post-write readback predicate waits for convergence instead of treating stale state as accepted."
+          ]
         }
       ],
       "deliveredCommit": null,
