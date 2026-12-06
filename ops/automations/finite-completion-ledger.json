@@ -4513,7 +4513,8 @@
             "path": "/Users/chef/.codex/worktrees/abi-gap-report-20261028/api-layer",
             "commit": "7b777570e9e592c2b05e850c45015fca2b773271",
             "branch": "refs/heads/codex/autosave-20261029-abi-gap-report-revalidation",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Clean worktree duplicate of the frozen commit recorded as codex/autosave-20261029-abi-gap-report-revalidation; observed HEAD 7b777570e9e592c2b05e850c45015fca2b773271 matches the frozen commit exactly, and git status --porcelain is empty. The branch representative already carries the content review/disposition, so no worktree-specific passenger exists."
           },
           {
             "path": "/Users/chef/.codex/worktrees/api-assurance-20261109",
@@ -4706,7 +4707,8 @@
             "path": "/Users/chef/.codex/worktrees/office-gap-builder-20261115-run",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
             "branch": "refs/heads/codex/office-gap-builder-20261115-run",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Clean worktree duplicate of the frozen commit recorded as codex/test-gap-20261115; observed HEAD e74cae8794e7633ef3a44f9a691010d4df3e6876 matches the frozen commit exactly, and git status --porcelain is empty. The branch representative already carries the content review/disposition, so no worktree-specific passenger exists."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-check-20261108",
@@ -4774,7 +4776,8 @@
             "path": "/Users/chef/.codex/worktrees/production-indexer-write-coverage-20261026/api-layer",
             "commit": "65dfa22091fb98be2600e256a50d29590b70904a",
             "branch": "refs/heads/codex/autosave-20261028-production-indexer-write-coverage",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Clean worktree duplicate of the frozen commit recorded as codex/autosave-20261028-production-indexer-write-coverage; observed HEAD 65dfa22091fb98be2600e256a50d29590b70904a matches the frozen commit exactly, and git status --porcelain is empty. The branch representative already carries the content review/disposition, so no worktree-specific passenger exists."
           },
           {
             "path": "/Users/chef/.codex/worktrees/production-indexer-write-coverage-20261027/api-layer",
@@ -4828,13 +4831,15 @@
             "path": "/Users/chef/Public/api-layer-abi-gap-report-20261013",
             "commit": "872dd3e305a893583d7a0ccf34b81f60d763da05",
             "branch": "refs/heads/codex/autosave-20261014-abi-gap-report",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Clean worktree duplicate of the frozen commit recorded as codex/autosave-20261014-abi-gap-report; observed HEAD 872dd3e305a893583d7a0ccf34b81f60d763da05 matches the frozen commit exactly, and git status --porcelain is empty. The branch representative already carries the content review/disposition, so no worktree-specific passenger exists."
           },
           {
             "path": "/Users/chef/Public/api-layer-abi-gap-report-20261021",
             "commit": "d82bb03918908d40db215857a9e0566e5a8733c2",
             "branch": "refs/heads/codex/autosave-20261022-abi-gap-report",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Clean worktree duplicate of the frozen commit recorded as codex/autosave-20261022-abi-gap-report; observed HEAD d82bb03918908d40db215857a9e0566e5a8733c2 matches the frozen commit exactly, and git status --porcelain is empty. The branch representative already carries the content review/disposition, so no worktree-specific passenger exists."
           },
           {
             "path": "/Users/chef/Public/api-layer-abi-gap-report-20261023",
@@ -5405,6 +5410,11 @@
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/47679298855",
           "ciRunId": 47679298855,
           "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47679298855/artifacts/15999864359"
+        },
+        {
+          "sourceCommit": "293af63d6fcf1e427e1b2dc10b90317fad0b73d4",
+          "artifact": "output/delivery-01-duplicate-worktree-review-2026-12-06.json",
+          "result": "Verified five worktrees are clean and have exact frozen commit identity with already-dispositioned branch representatives; marked them superseded. Dirty/unavailable worktrees remain preserved. DELIVERY-01 remains in progress."
         }
       ],
       "deliveredCommit": null,
