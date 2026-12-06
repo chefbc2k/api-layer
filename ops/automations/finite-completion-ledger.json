@@ -1676,12 +1676,24 @@
             "Conversation decision: user replied “1” to the explicit question asking authorization for the two fixture-backed Base Sepolia workflows.",
             "No live RPC request or testnet transaction was performed during this verification."
           ]
+        },
+        {
+          "sourceCommit": "8297603dfc0d2528d22fdf7d1d37d45650483309",
+          "url": "https://github.com/chefbc2k/api-layer/blob/8297603dfc0d2528d22fdf7d1d37d45650483309/scripts/promote-base-sepolia-scenarios.ts",
+          "result": "Read-only evaluation of the official promotion readiness function against the current main-checkout .env remains blocked. Network, chain ID, diamond address, required distinct actors, and founder/sender checks pass; explicit live opt-in and both direct RPC checks fail. The configured endpoints resolve to loopback, so the live-target RPC check was not attempted and no transaction was sent.",
+          "checks": [
+            "API_LAYER_BASE_SEPOLIA_PROMOTION_READY: absent/disabled.",
+            "RPC_URL and ALCHEMY_RPC_URL: loopback origins; values withheld.",
+            "assessPromotionReadiness reported env-file, network, chain-id, diamond-address, required-actors, distinct-actors and founder-sender ready; explicit-live-opt-in, direct-live-rpc and direct-diagnostics-rpc not ready.",
+            "The user authorized only the two fixture-backed workflows, conditional on API-04 completion.",
+            "No RPC request, testnet transaction, or output-artifact overwrite was performed."
+          ]
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "API release operator",
-        "action": "Provide/configure approved direct Base Sepolia RPC_URL and ALCHEMY_RPC_URL endpoints, explicitly enable API_LAYER_BASE_SEPOLIA_PROMOTION_READY=true, and fund the approved test actors. The user has already authorized the two fixture-backed workflows, conditional on API-04 completion; no scenario transaction has been sent. API-04's queue contract dependency must also be resolved."
+        "action": "Set API_LAYER_BASE_SEPOLIA_PROMOTION_READY=true and replace both loopback RPC endpoints with approved direct Base Sepolia RPC_URL and ALCHEMY_RPC_URL endpoints. Fund the approved fixture actors. The user has already authorized only the two fixture-backed workflows, conditional on API-04 completion; no scenario transaction has been sent. Resolve API-04 first."
       },
       "handoffNote": "Do not change local .env or send testnet transactions until the live endpoint, explicit promotion opt-in, and testnet-write authorization are supplied."
     },
@@ -2933,6 +2945,20 @@
             "Coverage summary SHA-256 37bde0d1c0d894bd22051d61d5f6a616421b320258e463230a547eb602f970f1."
           ],
           "limitation": "Nine statements, 31 branch outcomes, and two functions remain uncovered. The frozen interval-wide meaningful-gap review and dependent deployed privacy/release acceptance remain incomplete; API-08 and TEST-01 stay open."
+        },
+        {
+          "sourceCommit": "8297603dfc0d2528d22fdf7d1d37d45650483309",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47601985553",
+          "artifact": "GitHub Actions artifact 15967587214 (api-quality-b8d1a5723f64a6c7e9a9e7a01dab3eda2a11315b)",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47601985553/artifacts/15967587214",
+          "artifactZipSha256": "608d0363e709039ec78d4625a489afe6c881a3b77fdcfc7b2eb7e492687e0f93",
+          "result": "Exact-head hosted API quality workflow succeeded on 8297603. Every configured gate passed, including pinned codegen, PostgreSQL/native-USDC fork, regression, canonical coverage, API surface, actor boundaries, red team, Indexer assurance and evidence preservation.",
+          "checks": [
+            "GitHub verify job 145932048009 completed with conclusion success on exact head 8297603dfc0d2528d22fdf7d1d37d45650483309.",
+            "GitHub retained artifact 15967587214; archive digest sha256:608d0363e709039ec78d4625a489afe6c881a3b77fdcfc7b2eb7e492687e0f93.",
+            "The corresponding local canonical merge-tree run reported 99.87% statements, 99.51% branches, 99.87% functions and 99.91% lines; summary SHA-256 37bde0d1c0d894bd22051d61d5f6a616421b320258e463230a547eb602f970f1."
+          ],
+          "limitation": "The frozen 100% coverage criterion and interval-wide meaningful-gap review remain unmet. API-08 and TEST-01 stay open."
         }
       ],
       "deliveredCommit": null,
@@ -5501,6 +5527,20 @@
             "Coverage summary SHA-256 37bde0d1c0d894bd22051d61d5f6a616421b320258e463230a547eb602f970f1."
           ],
           "limitation": "Nine statements, 31 branch outcomes, and two functions remain uncovered. The frozen interval-wide meaningful-gap review and dependent deployed privacy/release acceptance remain incomplete; API-08 and TEST-01 stay open."
+        },
+        {
+          "sourceCommit": "8297603dfc0d2528d22fdf7d1d37d45650483309",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47601985553",
+          "artifact": "GitHub Actions artifact 15967587214 (api-quality-b8d1a5723f64a6c7e9a9e7a01dab3eda2a11315b)",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47601985553/artifacts/15967587214",
+          "artifactZipSha256": "608d0363e709039ec78d4625a489afe6c881a3b77fdcfc7b2eb7e492687e0f93",
+          "result": "Exact-head hosted API quality workflow succeeded on 8297603. Every configured gate passed, including pinned codegen, PostgreSQL/native-USDC fork, regression, canonical coverage, API surface, actor boundaries, red team, Indexer assurance and evidence preservation.",
+          "checks": [
+            "GitHub verify job 145932048009 completed with conclusion success on exact head 8297603dfc0d2528d22fdf7d1d37d45650483309.",
+            "GitHub retained artifact 15967587214; archive digest sha256:608d0363e709039ec78d4625a489afe6c881a3b77fdcfc7b2eb7e492687e0f93.",
+            "The corresponding local canonical merge-tree run reported 99.87% statements, 99.51% branches, 99.87% functions and 99.91% lines; summary SHA-256 37bde0d1c0d894bd22051d61d5f6a616421b320258e463230a547eb602f970f1."
+          ],
+          "limitation": "The frozen 100% coverage criterion and interval-wide meaningful-gap review remain unmet. API-08 and TEST-01 stay open."
         }
       ],
       "deliveredCommit": null,
