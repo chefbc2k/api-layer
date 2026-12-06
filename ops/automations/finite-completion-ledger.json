@@ -4091,7 +4091,8 @@
           {
             "name": "codex/economic-invariants-20261012",
             "commit": "754ade06a27fb58c4211f181fb8e9b5e8003eff2",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "The frozen merge-base diff contains only CHANGELOG.md and docs/API_TESTING_AND_RED_TEAM_ROADMAP.md. It records historical 301/301 deterministic tests, a vesting release diagnostic with no beneficiary liquid-token credit, missing treasury signer support, and absent approval event/count observability. The present API-06 ledger blocker preserves those unresolved deployment requirements. The old test and diagnostic counts are historical context only; they do not satisfy deployed API-06 acceptance. Current acceptance remains tracked under API-06; no production/deployment acceptance is credited."
           },
           {
             "name": "codex/indexer-withdraw-deadline-20261011",
@@ -4111,7 +4112,8 @@
           {
             "name": "codex/local-fork-automation-20261020",
             "commit": "b3e3da4336721e9e21c40736d327889eb306e71c",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "The frozen merge-base diff contains only CHANGELOG.md and docs/API_TESTING_AND_RED_TEAM_ROADMAP.md. It documents a 2026-10-20 local-fork attempt that failed closed after 5/35 selected HTTP cases and fork ECONNREFUSED; no source or test passenger is present. The current 2026-12-06 disposable public-RPC fork run supersedes that failed-run narrative: all 12 stages passed, with the known ProposalFacet.queue safe-read gap. The run remains partial acceptance evidence and does not close API-04/API-05. Current acceptance remains tracked under API-04/API-05; no production/deployment acceptance is credited."
           },
           {
             "name": "codex/local-fork-automation-20261024",
@@ -5240,6 +5242,20 @@
             "Each alias now points to its same-commit representative; unique commit content review is still required.",
             "No branch or worktree was deleted, merged, or modified."
           ]
+        },
+        {
+          "sourceCommit": "5314971c0dc67ed1f222151317de6d77ea463bb6",
+          "artifact": "output/delivery-01-docs-branch-review-2026-12-06.json",
+          "result": "Reviewed and superseded two unique documentation-only branch tips after mapping their findings to current API-04/API-05 and API-06 ledger evidence. Their historical failures remain non-acceptance context; no source/test passengers or deployed proof were found.",
+          "checks": [
+            "Both frozen commit diffs contain exactly CHANGELOG.md and docs/API_TESTING_AND_RED_TEAM_ROADMAP.md; no runtime source, tests, tooling, migrations, or configuration changed.",
+            "The local-fork branch records an old failed aggregate and is superseded by the current 12-stage fork run with its explicit queue gap.",
+            "The economic-invariants branch records historical test counts and the vesting beneficiary-credit/treasury observability defects; current API-06 remains open on deployment evidence.",
+            "No historical test count was credited as current CI; no API acceptance status changed.",
+            "Exact-head API quality CI run 47671046692 passed on commit 5314971c0dc67ed1f222151317de6d77ea463bb6; retained artifact 15996338374."
+          ],
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47671046692",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47671046692/artifacts/15996338374"
         }
       ],
       "deliveredCommit": null,
