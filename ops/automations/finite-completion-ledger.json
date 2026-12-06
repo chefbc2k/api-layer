@@ -3612,7 +3612,8 @@
           {
             "name": "codex/api-assurance-event-indexer-proof-20261028",
             "commit": "7a6f4b8e2231670addfb3b9b9427b003757ef3db",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Review previously recorded against output/delivery-01-current-state-2026-12-06.json. Its only old-only proof is StakingFacet.setStakingPaused; that evidence remains in output/indexer-receipt-reconciliation-2026-11-22.json as historical and is not credited. The branch proof tests/report are superseded by current source proof, cumulative indexer evidence, and the explicit historical preservation artifact. No branch-only accepted method is being dropped."
           },
           {
             "name": "codex/api-assurance-gap-completion-20260922",
@@ -3725,7 +3726,8 @@
           {
             "name": "codex/autosave-20261008-local-fork-automation",
             "commit": "46cc8ed3814a42be52e5834fb7cf7b837345fca6",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "The frozen proof artifact proves 105/260 methods and has zero methods absent from the current 126/260 cumulative artifact. Its reviewed surface additionally contains AccessControlFacet.setPaused, which is deliberately excluded from HTTP exposure under the current fail-closed policy exception and is not credited as accepted proof. Current cumulative artifacts and API-05 exception documentation supersede this snapshot."
           },
           {
             "name": "codex/autosave-20261008-write-invariants",
@@ -4002,7 +4004,8 @@
           {
             "name": "codex/autosave-20261104-red-team-harness",
             "commit": "36af96dcbe9b7fa365be8d873fc4fffbbc1a058c",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "The transaction-request-privacy.test.ts file is byte-identical to the current candidate. The branch package manifest is an older configuration snapshot missing current scripts, pinned tool versions and overrides; it contributes no unique privacy behavior or test. Current candidate source/test and passing actor/privacy CI supersede it; no source or test passenger is required."
           },
           {
             "name": "codex/autosave-20261105-daily-consolidation-root",
@@ -4102,12 +4105,14 @@
           {
             "name": "codex/local-fork-automation-20261004",
             "commit": "572b0491837bf1e11bac2ee0e8d5650fc0f5310d",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "The frozen cumulative artifact proves 105/260 methods; comparing its report keys to the current cumulative artifact yields zero branch-only methods. Current proof contains 126/260 methods, 21 additional keys, and 134 remain open. This artifact is a strict method-set subset; its historical receipt observations are superseded by the current cumulative output."
           },
           {
             "name": "codex/local-fork-automation-20261014",
             "commit": "ba7af7ecebd70c3c15d582a47b10d9920bf1bf23",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "The frozen cumulative artifact proves 107/260 methods; comparison with the current cumulative report finds zero branch-only methods and 19 current additional keys. Current 126/260 report and API-05 ledger retain the unresolved 134-method gap. The historical roadmap and subset proof are superseded for delivery, with no acceptance credit removed."
           },
           {
             "name": "codex/local-fork-automation-20261020",
@@ -5256,6 +5261,21 @@
           ],
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47671046692",
           "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47671046692/artifacts/15996338374"
+        },
+        {
+          "sourceCommit": "0e2d6643dcb9f90c3335515fad3ed25485da6f71",
+          "artifact": "output/delivery-01-indexer-and-redteam-branch-review-2026-12-06.json",
+          "result": "Disposed five unique branch records after reviewing frozen path sets and comparing proof/test content to current candidate evidence. Four old indexer/fork artifacts contain no method keys absent from the current cumulative proof; one red-team branch adds no test beyond the byte-identical current privacy test.",
+          "checks": [
+            "Three old local-fork indexer artifacts with 105/260, 105/260, and 107/260 methods had zero branch-only methods against current 126/260 proof; 21, 21, and 19 current methods respectively are absent from those older snapshots.",
+            "The 2026-10-28 indexer branch\u2019s only historical unique method remains documented but uncredited in output/indexer-receipt-reconciliation-2026-11-22.json.",
+            "The old reviewed API surface includes AccessControlFacet.setPaused; current fail-closed policy excludes it from HTTP and retains the frozen invariant key.",
+            "The red-team privacy test is byte-identical to current candidate; branch package manifest is an older dependency/script state.",
+            "No worktree entries match these branch names; no refs were deleted or modified. No API acceptance item was closed."
+          ],
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47672076997",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47672076997/artifacts/15997472929",
+          "ciConclusion": "success on 0e2d6643dcb9f90c3335515fad3ed25485da6f71"
         }
       ],
       "deliveredCommit": null,
