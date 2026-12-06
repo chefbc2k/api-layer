@@ -30,7 +30,7 @@ export type ActorNegativePathMethod = {
   domain: string;
   path: string;
   requiredActor: WriteInvariant["requiredActor"];
-  apiBoundaryDenials: ["unknown-api-key", "read-only-api-key", "api-key-signer-mismatch"];
+  apiBoundaryDenials: ["unknown-api-key", "read-only-api-key", "api-key-signer-mismatch", "api-key-wallet-mismatch"];
   roleLifecycleDenials: Array<"stale-role" | "revoked-role" | "expired-validity-window">;
   actors: Array<{
     actor: ActorRole;
@@ -147,7 +147,7 @@ export function buildActorNegativePathReport(
       domain: surface.methods[method]!.domain,
       path: surface.methods[method]!.path,
       requiredActor: invariant.requiredActor,
-      apiBoundaryDenials: ["unknown-api-key", "read-only-api-key", "api-key-signer-mismatch"],
+      apiBoundaryDenials: ["unknown-api-key", "read-only-api-key", "api-key-signer-mismatch", "api-key-wallet-mismatch"],
       roleLifecycleDenials: invariant.requiredActor.kind === "role"
         ? ["stale-role", "revoked-role", "expired-validity-window"]
         : [],
@@ -174,14 +174,14 @@ export function buildActorNegativePathReport(
   const additionalHttpDomains = new Set(ADDITIONAL_HTTP_WRITES.map((endpoint) => endpoint.domain));
 
   return {
-    schemaVersion: 3,
+    schemaVersion: 4,
     generatedAt,
     totals: {
       abiWriteMethodCount: Object.keys(reviewed.methods).length,
       writeMethodCount: methods.length,
       domainCount: Object.keys(domains).length,
       actorMethodCaseCount: methods.length * ACTOR_ROLES.length,
-      apiBoundaryCaseCount: methods.length * 3,
+      apiBoundaryCaseCount: methods.length * 4,
       adminApiRoleCaseCount,
       roleLifecycleCaseCount: roleGatedMethodCount * ACTOR_ROLES.length * 3,
       additionalHttpWriteCount: ADDITIONAL_HTTP_WRITES.length,

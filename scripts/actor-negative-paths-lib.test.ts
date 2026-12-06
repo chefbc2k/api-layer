@@ -22,13 +22,13 @@ describe("actor negative-path coverage", () => {
   it("covers every reviewed ABI write and every HTTP write domain", () => {
     const report = buildActorNegativePathReport(policy, surface, reviewed, "2026-08-03T00:00:00.000Z");
 
-    expect(report.schemaVersion).toBe(3);
+    expect(report.schemaVersion).toBe(4);
     expect(report.totals).toMatchObject({
       abiWriteMethodCount: 260,
       writeMethodCount: 258,
       domainCount: 13,
       actorMethodCaseCount: 1_806,
-      apiBoundaryCaseCount: 774,
+      apiBoundaryCaseCount: 1_032,
       adminApiRoleCaseCount: 196,
       additionalHttpWriteCount: 6,
       totalMountedHttpWriteCount: 264,
@@ -86,6 +86,7 @@ describe("actor negative-path coverage", () => {
         "unknown-api-key",
         "read-only-api-key",
         "api-key-signer-mismatch",
+        "api-key-wallet-mismatch",
       ]);
       expect(method.actors.map((actor) => actor.actor)).toEqual(ACTOR_ROLES);
     }
