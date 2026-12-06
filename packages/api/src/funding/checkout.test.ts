@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { createHash } from "node:crypto";
 import { createFundingRouter } from "./routes.js";
 import { createCheckoutRouter } from "./checkout.js";
-import { BASE_SEPOLIA_USDC, readFundingConfig, type FundingConfig } from "./config.js";
+import { BASE_USDC, BASE_SEPOLIA_USDC, readFundingConfig, type FundingConfig } from "./config.js";
 import { CoinbaseFundingProvider } from "./provider.js";
 import { sealCheckout, openCheckout } from "./checkout-crypto.js";
 import type { FundingAttempt } from "./store.js";
@@ -150,6 +150,15 @@ describe("checkout HTTP and idempotency", () => {
     });
     expect(await call("orders", { quoteId })).toMatchObject({ status: 202 });
     expect(provider.createOrder).toHaveBeenCalledWith(expect.objectContaining({ paymentAmount: "100.000000", partnerUserRef: ref }));
+  });
+  it("accepts Base mainnet checkout when the configured chain and USDC match", async () => {
+    const { call, context, inspectChain, provider, store } = await setup();
+    context.config.chainId = 8453;
+    inspectChain.mockResolvedValue({ chainId: 8453, token: BASE_USDC });
+    store.getQuoteRecord.mockResolvedValue({ ...quoteRecord, chain_id: "8453", token_address: BASE_USDC });
+
+    expect(await call("orders", { quoteId })).toMatchObject({ status: 200 });
+    expect(provider.createOrder).toHaveBeenCalledTimes(1);
   });
   it("replays the same creation even after the quote expires without another provider call", async () => {
     const { call, provider, store } = await setup();
