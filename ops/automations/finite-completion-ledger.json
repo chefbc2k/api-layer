@@ -1667,12 +1667,21 @@
             "Exact-source API quality workflow 47177425290 passed dependency audit, selector bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, canonical coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
             "No live RPC request or Base Sepolia transaction was made."
           ]
+        },
+        {
+          "sourceCommit": "3612679037b2976c634478e760dd1b3d2386fd0b",
+          "url": "https://github.com/chefbc2k/api-layer/pull/16",
+          "result": "The user authorized the two fixture-backed Base Sepolia workflows conditional on API-04 completion. This records the limited write authorization; it does not establish approved RPC configuration, funded actors, or workflow execution.",
+          "checks": [
+            "Conversation decision: user replied “1” to the explicit question asking authorization for the two fixture-backed Base Sepolia workflows.",
+            "No live RPC request or testnet transaction was performed during this verification."
+          ]
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "API release operator",
-        "action": "Provide/configure approved direct Base Sepolia RPC_URL and ALCHEMY_RPC_URL endpoints and explicitly enable API_LAYER_BASE_SEPOLIA_PROMOTION_READY=true. Confirm authorization to submit the two fixture-backed testnet workflows using the configured test actors/funds; no scenario transaction has been sent. API-04's queue contract dependency must also be resolved."
+        "action": "Provide/configure approved direct Base Sepolia RPC_URL and ALCHEMY_RPC_URL endpoints, explicitly enable API_LAYER_BASE_SEPOLIA_PROMOTION_READY=true, and fund the approved test actors. The user has already authorized the two fixture-backed workflows, conditional on API-04 completion; no scenario transaction has been sent. API-04's queue contract dependency must also be resolved."
       },
       "handoffNote": "Do not change local .env or send testnet transactions until the live endpoint, explicit promotion opt-in, and testnet-write authorization are supplied."
     },
@@ -2899,6 +2908,31 @@
             "Focused workflow tests added on this head: 30/30 passed; canonical local coverage passed with 99.87% statements, 99.51% branches, 99.87% functions, 99.91% lines (local summary sha256 90edfa0caea020ffced31c58390795a5567a00d1c51bb2db0e834af9f49e36b20)."
           ],
           "limitation": "The hosted workflow success verifies configured release gates but does not meet the frozen 100% whole-repository coverage requirement or complete the frozen interval-wide meaningful-gap review. API-08 and TEST-01 remain open."
+        },
+        {
+          "sourceCommit": "3612679037b2976c634478e760dd1b3d2386fd0b",
+          "url": "https://github.com/chefbc2k/api-layer/commit/3612679037b2976c634478e760dd1b3d2386fd0b",
+          "artifact": "coverage/coverage-summary.json (local canonical run; generated, not committed)",
+          "artifactSha256": "37bde0d1c0d894bd22051d61d5f6a616421b320258e463230a547eb602f970f1",
+          "result": "Canonical repository coverage passed on the current PR merge tree with the frozen denominators unchanged. Coverage is 99.87% statements, 99.51% branches, 99.87% functions, and 99.91% lines.",
+          "coveragePercent": {
+            "statements": 99.87,
+            "branches": 99.51,
+            "functions": 99.87,
+            "lines": 99.91
+          },
+          "coverageCounts": {
+            "statements": "7331/7340",
+            "branches": "6322/6353",
+            "functions": "1642/1644",
+            "lines": "6855/6861"
+          },
+          "checks": [
+            "API_LAYER_DEPLOYMENT_MANIFEST=reviewed/ci-deployment-selectors.json pnpm run codegen: passed; 492 methods, 260/260 ABI write invariants.",
+            "API_LAYER_DEPLOYMENT_MANIFEST=reviewed/ci-deployment-selectors.json pnpm run test:coverage: passed all canonical shards; seven environment-gated tests skipped.",
+            "Coverage summary SHA-256 37bde0d1c0d894bd22051d61d5f6a616421b320258e463230a547eb602f970f1."
+          ],
+          "limitation": "Nine statements, 31 branch outcomes, and two functions remain uncovered. The frozen interval-wide meaningful-gap review and dependent deployed privacy/release acceptance remain incomplete; API-08 and TEST-01 stay open."
         }
       ],
       "deliveredCommit": null,
@@ -5442,6 +5476,31 @@
             "Focused workflow tests added on this head: 30/30 passed; canonical local coverage passed with 99.87% statements, 99.51% branches, 99.87% functions, 99.91% lines (local summary sha256 90edfa0caea020ffced31c58390795a5567a00d1c51bb2db0e834af9f49e36b20)."
           ],
           "limitation": "The hosted workflow success verifies configured release gates but does not meet the frozen 100% whole-repository coverage requirement or complete the frozen interval-wide meaningful-gap review. API-08 and TEST-01 remain open."
+        },
+        {
+          "sourceCommit": "3612679037b2976c634478e760dd1b3d2386fd0b",
+          "url": "https://github.com/chefbc2k/api-layer/commit/3612679037b2976c634478e760dd1b3d2386fd0b",
+          "artifact": "coverage/coverage-summary.json (local canonical run; generated, not committed)",
+          "artifactSha256": "37bde0d1c0d894bd22051d61d5f6a616421b320258e463230a547eb602f970f1",
+          "result": "Canonical repository coverage passed on the current PR merge tree with the frozen denominators unchanged. Coverage is 99.87% statements, 99.51% branches, 99.87% functions, and 99.91% lines.",
+          "coveragePercent": {
+            "statements": 99.87,
+            "branches": 99.51,
+            "functions": 99.87,
+            "lines": 99.91
+          },
+          "coverageCounts": {
+            "statements": "7331/7340",
+            "branches": "6322/6353",
+            "functions": "1642/1644",
+            "lines": "6855/6861"
+          },
+          "checks": [
+            "API_LAYER_DEPLOYMENT_MANIFEST=reviewed/ci-deployment-selectors.json pnpm run codegen: passed; 492 methods, 260/260 ABI write invariants.",
+            "API_LAYER_DEPLOYMENT_MANIFEST=reviewed/ci-deployment-selectors.json pnpm run test:coverage: passed all canonical shards; seven environment-gated tests skipped.",
+            "Coverage summary SHA-256 37bde0d1c0d894bd22051d61d5f6a616421b320258e463230a547eb602f970f1."
+          ],
+          "limitation": "Nine statements, 31 branch outcomes, and two functions remain uncovered. The frozen interval-wide meaningful-gap review and dependent deployed privacy/release acceptance remain incomplete; API-08 and TEST-01 stay open."
         }
       ],
       "deliveredCommit": null,
