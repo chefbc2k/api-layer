@@ -120,6 +120,15 @@ describe("reconciliation provider boundary",()=>{
     expect(h.queries.some(q=>q.values?.includes("ONRAMP_ORDER_STATUS_PENDING_PAYMENT"))).toBe(true);
     expect(h.queries.some(q=>q.values?.includes(null))).toBe(true);
   });
+  it("maps an in-progress provider transaction to processing",async()=>{
+    const h=workerHarness(attempt(),{transactions:vi.fn().mockResolvedValue({transactions:[{
+      ...transaction,status:"ONRAMP_TRANSACTION_STATUS_IN_PROGRESS",
+    }]})});
+
+    await expect(h.worker.runOne()).resolves.toBe("updated");
+
+    expect(h.queries.some(q=>q.values?.includes("ONRAMP_ORDER_STATUS_PROCESSING"))).toBe(true);
+  });
   it("reconciles canonical provider-order responses against the saved identity and quote",async()=>{
     const orderId="44444444-4444-4444-8444-444444444444";
     const row=attempt({provider_order_id:orderId});
