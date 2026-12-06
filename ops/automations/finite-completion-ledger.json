@@ -5917,13 +5917,15 @@
           ]
         },
         {
-          "sourceCommit": null,
+          "sourceCommit": "e978b680b95f8501e0d0a9b25cd8a9ec3c21d24c",
           "artifact": "output/delivery-01-clean-worktree-duplicates-2026-12-06.json",
           "result": "Dispositioned 10 clean worktrees as exact duplicates of separately inventoried branch refs. No branch records or source changes were accepted. DELIVERY-01 remains in_progress; all other unresolved worktrees and every unresolved branch remain open.",
           "checks": [
             "All 10 worktrees matched frozen path, branch, and commit; each had empty git status.",
-            "The ten corresponding branch records remain independently open or superseded; this disposition closes only duplicate worktree entries."
-          ]
+            "The ten corresponding branch records remain independently open or superseded; this disposition closes only duplicate worktree entries.",
+            "Exact-head API quality CI 47697916930 is running on e978b680b95f8501e0d0a9b25cd8a9ec3c21d24c; dependency audit, pinned generation, TypeScript, Vercel types, lint, build, and disposable PostgreSQL/native-USDC fork passed; regression is in progress and remaining gates are pending."
+          ],
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47697916930"
         }
       ],
       "deliveredCommit": null,
