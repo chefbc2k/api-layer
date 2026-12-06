@@ -3,7 +3,7 @@
   "createdOn": "2026-11-15",
   "timezone": "America/Chicago",
   "releaseBaselineCommit": "e7dab3b4639ea971a6d7c5d42cc205f31ebc3b65",
-  "releaseCandidateCommit": "1e817ef39b1a8f3bd4ba3e5492c7563b9bb0285b",
+  "releaseCandidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
   "percentagePolicy": "Only evidence-accepted items count; nested fixed method/project criteria retain their original denominators. Ticket closure is not product acceptance. Do not average heterogeneous criteria into production readiness.",
   "allowedItemStatuses": [
     "open",
@@ -3254,6 +3254,30 @@
             "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
           ],
           "limitation": "This CI result verifies configured gates only. It does not resolve the ProposalFacet.queue gap, add new exact API-05 write-method evidence, meet the frozen 100% coverage requirement, provide deployed privacy/economic evidence, or deliver the candidate to default."
+        },
+        {
+          "sourceCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+          "coverageRunCommit": "93197610a3f2607d593c5ce10636e6f793db571a",
+          "command": "pnpm run test:coverage",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47648876642",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47648876642/artifacts/15987650856",
+          "artifact": "output/test-gap-counter-review-2026-12-06.md",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/blob/codex/api05-release-current-20261130/output/test-gap-counter-review-2026-12-06.md",
+          "localDetailedCoverage": {
+            "path": "coverage/coverage-final.json",
+            "sha256": "227916baf3ec771b355bf7543adc7e3f6a4959e14a0a8f9d7fa3ae99a6f43913"
+          },
+          "localCoverageSummary": {
+            "path": "coverage/coverage-summary.json",
+            "sha256": "063945bae519927adbfae7485e0351c980a430c4163f46948986cf3c35948cd7"
+          },
+          "result": "Regenerated detailed whole-repository coverage on the current candidate checkout, then compared its aggregate totals with exact-head hosted run 47648876642. The counter-level review lists uncovered statement/function/branch locations and links each group to the existing behavior tests. All coverage shards produced 3,102 passing tests and 7 skipped tests.",
+          "checks": [
+            "Local command: pnpm run test:coverage; canonical summary: 7,331/7,339 statements (99.89%), 6,326/6,351 branches (99.60%), 1,642/1,644 functions (99.87%), and 6,855/6,860 lines (99.92%).",
+            "Exact-head hosted API quality run 47648876642 passed all configured gates on source branch commit a631ecbc26384d1dabc900a164e1b5c657e19954; its aggregate coverage totals match the local detailed run.",
+            "Per-counter source locations and existing test mappings are recorded in output/test-gap-counter-review-2026-12-06.md."
+          ],
+          "limitation": "This is still only a counter-level review. The frozen interval-wide meaningful behavior-gap audit and the original 100% whole-repository threshold are not satisfied; TEST-01 and API-08 remain open."
         }
       ],
       "deliveredCommit": null,
@@ -6061,6 +6085,30 @@
             "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
           ],
           "limitation": "This CI result verifies configured gates only. It does not resolve the ProposalFacet.queue gap, add new exact API-05 write-method evidence, meet the frozen 100% coverage requirement, provide deployed privacy/economic evidence, or deliver the candidate to default."
+        },
+        {
+          "sourceCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+          "coverageRunCommit": "93197610a3f2607d593c5ce10636e6f793db571a",
+          "command": "pnpm run test:coverage",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47648876642",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47648876642/artifacts/15987650856",
+          "artifact": "output/test-gap-counter-review-2026-12-06.md",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/blob/codex/api05-release-current-20261130/output/test-gap-counter-review-2026-12-06.md",
+          "localDetailedCoverage": {
+            "path": "coverage/coverage-final.json",
+            "sha256": "227916baf3ec771b355bf7543adc7e3f6a4959e14a0a8f9d7fa3ae99a6f43913"
+          },
+          "localCoverageSummary": {
+            "path": "coverage/coverage-summary.json",
+            "sha256": "063945bae519927adbfae7485e0351c980a430c4163f46948986cf3c35948cd7"
+          },
+          "result": "Regenerated detailed whole-repository coverage on the current candidate checkout, then compared its aggregate totals with exact-head hosted run 47648876642. The counter-level review lists uncovered statement/function/branch locations and links each group to the existing behavior tests. All coverage shards produced 3,102 passing tests and 7 skipped tests.",
+          "checks": [
+            "Local command: pnpm run test:coverage; canonical summary: 7,331/7,339 statements (99.89%), 6,326/6,351 branches (99.60%), 1,642/1,644 functions (99.87%), and 6,855/6,860 lines (99.92%).",
+            "Exact-head hosted API quality run 47648876642 passed all configured gates on source branch commit a631ecbc26384d1dabc900a164e1b5c657e19954; its aggregate coverage totals match the local detailed run.",
+            "Per-counter source locations and existing test mappings are recorded in output/test-gap-counter-review-2026-12-06.md."
+          ],
+          "limitation": "This is still only a counter-level review. The frozen interval-wide meaningful behavior-gap audit and the original 100% whole-repository threshold are not satisfied; TEST-01 and API-08 remain open."
         }
       ],
       "deliveredCommit": null,

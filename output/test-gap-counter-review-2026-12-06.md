@@ -1,8 +1,8 @@
 # API release coverage counter review — 2026-12-06
 
-This review maps the uncovered counters in the exact-head canonical coverage artifact from API quality run [47646530578](https://github.com/chefbc2k/api-layer/actions/runs/47646530578), which passed on `77d80fc24a921eaa5759b19b29c140c513349f96`. The artifact reports 7,331/7,339 statements, 6,326/6,351 branch outcomes, 1,642/1,644 functions, and 6,855/6,860 lines.
+This review maps the uncovered counters in the canonical detailed coverage output produced by `pnpm run test:coverage` on checkout `93197610a3f2607d593c5ce10636e6f793db571a`. That checkout has no API or test source changes after candidate source commit `aed9823`; the exact-head API quality run [47648876642](https://github.com/chefbc2k/api-layer/actions/runs/47648876642) passed on `a631ecbc26384d1dabc900a164e1b5c657e19954` and reports matching aggregate counts: 7,331/7,339 statements, 6,326/6,351 branch outcomes, 1,642/1,644 functions, and 6,855/6,860 lines. The local detailed file `coverage/coverage-final.json` has SHA-256 `227916baf3ec771b355bf7543adc7e3f6a4959e14a0a8f9d7fa3ae99a6f43913`; its summary has SHA-256 `063945bae519927adbfae7485e0351c980a430c4163f46948986cf3c35948cd7`.
 
-The listed counters are represented by existing behavior tests in that run. Several source files document Istanbul/source-map attribution issues inline. This is a counter-level review only; it does not complete the frozen interval-wide test-gap audit, change coverage instrumentation, or satisfy the 100% whole-repository requirement.
+The coverage command produced 3,102 passing tests and 7 skipped tests across its shards. The listed counters are represented by the existing behavior tests; several source files document Istanbul/source-map attribution issues inline. This is a counter-level review only; it does not complete the frozen interval-wide test-gap audit, change coverage instrumentation, or satisfy the 100% whole-repository requirement.
 
 | File and uncovered counters | Existing behavior evidence | Review |
 | --- | --- | --- |
