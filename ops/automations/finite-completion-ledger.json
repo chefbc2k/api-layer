@@ -1552,6 +1552,18 @@
             "The contracts checkout contains pre-existing modified .codex/AGENTS.md and untracked api-layer/ paths; both were preserved."
           ],
           "limitation": "API-06 remains in_progress pending contract owner review and hosted tests, merge/deployment, generated/mounted ABI observability, authorized treasury role admin and two provisioned signers, and deployed vesting beneficiary payout proof."
+        },
+        {
+          "contractRepo": "chefbc2k/CONTRACTS",
+          "contractCommit": "c87228dc21e0b1859c1be4c77eda901bd05a8c54",
+          "result": "Fresh read-only status check confirms the API-06 approval-event candidate is still only a local contract commit. Its two-file diff adds MultisigWithdrawalApprovalRecorded with approvalCount and a Foundry assertion for counts one and two; it has not been published, reviewed, hosted-tested, integrated into the API ABI, or deployed.",
+          "checks": [
+            "git show --stat confirms changes are limited to PaymentFacet.sol and PaymentFacetBranchCoverage.t.sol.",
+            "Remote branch codex/api06-treasury-approval-event-20261125 is absent from origin.",
+            "GitHub pull request lookup for that branch returned no PR; hosted workflow lookup for c87228dc returned no runs.",
+            "Contracts checkout remains untouched; its existing .codex/AGENTS.md modification and untracked api-layer/ directory were preserved."
+          ],
+          "limitation": "The candidate is contract-source evidence only. API-06 still needs contract owner review/publication and hosted tests, deployment/ABI evidence, authorized treasury signer administration, and deployed vesting payout proof."
         }
       ],
       "deliveredCommit": null,
