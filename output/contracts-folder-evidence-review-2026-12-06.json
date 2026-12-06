@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "sourceRepository": "https://github.com/chefbc2k/CONTRACTS",
+  "remoteDefault": {
+    "branch": "Main",
+    "commit": "dda484e5568db61fa96bd10e6837614b7aa9bd1c"
+  },
+  "findings": [
+    {
+      "acceptanceId": "API-04",
+      "status": "waiting_dependency",
+      "queueFix": {
+        "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+        "headCommit": "2b19d9d730e49fc482398d7439fcfa041757bf35",
+        "state": "OPEN",
+        "isDraft": true,
+        "changedPaths": [
+          "contracts/governance/dao/ProposalFacet.sol",
+          "test/foundry/governance/ProposalFacet.t.sol"
+        ],
+        "sourceReview": "The branch replaces timestamp-based queue expiry with an expiry block computed from the proposal delay and timestamp buffer; the new validation compares block.number to expiryBlock. It also adds queue expiry tests.",
+        "checks": [
+          {
+            "run": "https://github.com/chefbc2k/CONTRACTS/actions/runs/47066471447",
+            "result": "failure",
+            "failedStep": "Run Foundry Tests / Run linting"
+          },
+          {
+            "run": "https://github.com/chefbc2k/CONTRACTS/actions/runs/47066471471",
+            "result": "failure",
+            "failedJobs": [
+              "Aderyn Analysis / Set up job",
+              "Slither Analysis / Upload Slither SARIF"
+            ],
+            "halmos": "skipped"
+          }
+        ],
+        "deploymentEvidence": null
+      },
+      "deploymentArtifact": {
+        "path": "artifacts/release-readiness/deployment-manifest.json",
+        "generatedAt": "2026-03-12T18:21:54.321Z",
+        "chainId": 84532,
+        "blockNumber": 38785713,
+        "diamond": "0xa14088acbf0639ef1c3655768a3001e6b8dc9669",
+        "assessment": "Historical manifest predates the December queue-fix PR and provides no current deployed revision, queue-fix transaction, or post-deployment verification. Not API-04 acceptance evidence."
+      }
+    },
+    {
+      "acceptanceId": "API-06",
+      "status": "in_progress",
+      "treasuryApprovalEventSource": {
+        "branch": "codex/api06-treasury-approval-event-20261125",
+        "commit": "c87228dc21e0b1859c1be4c77eda901bd05a8c54",
+        "parent": "3b814442ca9eea1b56bd8683b8b7b19343c9c383",
+        "remoteTrackingBranch": null,
+        "pullRequest": null,
+        "changedPaths": [
+          "contracts/marketplace/facets/PaymentFacet.sol",
+          "test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol"
+        ],
+        "sourceReview": "Adds MultisigWithdrawalApprovalRecorded with approval id, approver, token, amount, recipient and count, and adds two expectEmit assertions. Local source only; no test or CI result was verified in this review."
+      },
+      "unprovenRequirements": [
+        "deployed event ABI/revision and approval event/count chain evidence",
+        "treasury role administrator and two supported signers",
+        "deployed vesting payout with beneficiary liquid-token credit"
+      ]
+    },
+    {
+      "acceptanceId": "API-05",
+      "status": "in_progress",
+      "legacyBeneficiaryEventSource": {
+        "branch": "codex/api05-legacy-beneficiary-events-20261125",
+        "commit": "02d68ddcb3ded99f1138af7b68d22b8b1dd41eed",
+        "parent": "3b814442ca9eea1b56bd8683b8b7b19343c9c383",
+        "remoteTrackingBranch": null,
+        "pullRequest": null,
+        "changedPaths": [
+          "contracts/voice/facets/LegacyFacet.sol",
+          "contracts/voice/libraries/LegacyLib.sol",
+          "test/foundry/voice/LegacyFacet.t.sol"
+        ],
+        "sourceReview": "Adds BeneficiaryUpdated emission after legacy beneficiary add/relationship updates and asserts the events. This is local source only, with no verified test, CI, or deployed receipt/indexer evidence."
+      },
+      "currentOpenWriteProofs": 134
+    }
+  ],
+  "scopeNote": "Read-only inspection of the user's separate contracts checkout. It contained modified .codex/AGENTS.md and an untracked api-layer/ directory; both were left untouched. No contract edit, push, deployment, or testnet transaction was made."
+}

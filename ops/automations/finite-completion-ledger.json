@@ -685,6 +685,21 @@
             "PR #189 remains OPEN and draft at 2b19d9d730e49fc482398d7439fcfa041757bf35; Foundry Tests, Slither, and Aderyn checks failed; Halmos was skipped."
           ],
           "limitation": "API-04 remains waiting_dependency until contract review/merge/deployment, treasury and vesting deployment evidence, and the clean exact-source API fork aggregate are provided."
+        },
+        {
+          "sourceCommit": "480f2bc4444352ae4b2e1db91b36298ac0a187ae",
+          "artifact": "output/contracts-folder-evidence-review-2026-12-06.json",
+          "result": "Read the separate contracts checkout and current CONTRACTS PR. PR #189 contains the block-based ProposalFacet queue expiry source/test change but remains draft and its configured checks failed. The only checked-in release manifest is from 2026-03-12 and predates the patch; it provides no deployed fix proof. API-04 remains waiting_dependency.",
+          "checks": [
+            "Contracts remote default Main: dda484e5568db61fa96bd10e6837614b7aa9bd1c.",
+            "PR #189 head 2b19d9d730e49fc482398d7439fcfa041757bf35, open draft; source changes ProposalFacet.sol and ProposalFacetTest.t.sol to compare block.number to a block expiry.",
+            "Foundry workflow 47066471447 failed at Run linting; analysis workflow 47066471471 failed at Aderyn setup and Slither SARIF upload; Halmos was skipped.",
+            "artifacts/release-readiness/deployment-manifest.json is generated 2026-03-12 on Base Sepolia block 38785713, before this queue fix; no current deployed revision or queue-fix transaction was found."
+          ],
+          "limitation": "Requires corrected contract PR checks/merge and post-deployment ABI/revision plus transaction/block verification, followed by exact-source API aggregate rerun.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47674688104",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47674688104/artifacts/15998821702",
+          "ciConclusion": "success on 480f2bc4444352ae4b2e1db91b36298ac0a187ae"
         }
       ],
       "deliveredCommit": null,
@@ -1679,6 +1694,19 @@
           "limitation": "API-05 remains in_progress: 134 exact mounted-write keys lack proof and the bounded new-method target was not met. API-04 remains waiting_dependency on corrected deployed ProposalFacet.queue evidence.",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47668815002",
           "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47668815002/artifacts/15996830989"
+        },
+        {
+          "sourceCommit": "480f2bc4444352ae4b2e1db91b36298ac0a187ae",
+          "artifact": "output/contracts-folder-evidence-review-2026-12-06.json",
+          "result": "The contracts checkout contains local-only legacy beneficiary event source work, but it is not delivered or proven. Current exact-method proof remains 126/260 with 134 open.",
+          "checks": [
+            "Local branch codex/api05-legacy-beneficiary-events-20261125 at 02d68ddcb3ded99f1138af7b68d22b8b1dd41eed adds BeneficiaryUpdated emission and Foundry assertions; no remote tracking branch or PR was listed.",
+            "No test, CI, deployed receipt, PostgreSQL ingestion, or replay evidence was found for that branch. No API-05 methods were credited."
+          ],
+          "limitation": "The branch is based on contracts commit 3b814442, behind current remote default Main dda484e; rebase/review and verify before possible integration.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47674688104",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47674688104/artifacts/15998821702",
+          "ciConclusion": "success on 480f2bc4444352ae4b2e1db91b36298ac0a187ae"
         }
       ],
       "deliveredCommit": null,
@@ -1989,6 +2017,20 @@
             "API-06 remains in progress pending authorized treasury role/signer administration, deployed approval observability, and deployed beneficiary credit proof."
           ],
           "limitation": "A source and repository-record search cannot prove a live chain state. The required role, observability, and payout evidence must come from the deployment owner or chain-backed verification."
+        },
+        {
+          "sourceCommit": "480f2bc4444352ae4b2e1db91b36298ac0a187ae",
+          "artifact": "output/contracts-folder-evidence-review-2026-12-06.json",
+          "result": "The contracts checkout contains local-only treasury approval observability source work, but it is not delivered or deployed. Treasury administration, supported signers, and vesting payout proof remain unverified.",
+          "checks": [
+            "Local branch codex/api06-treasury-approval-event-20261125 at c87228dc21e0b1859c1be4c77eda901bd05a8c54 adds MultisigWithdrawalApprovalRecorded with approval id, approver, token, amount, recipient and count plus two Foundry event assertions; no remote tracking branch or PR was listed.",
+            "No test/CI result or deployed event evidence was verified. The local branch is based on contracts commit 3b814442, behind current remote default Main dda484e.",
+            "The March 12 deployment manifest does not attest treasury roles/signers or a beneficiary liquid-token vesting payout."
+          ],
+          "limitation": "Requires delivered/reviewed source, deployed event/role and beneficiary-balance evidence from the contract deployment owner.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47674688104",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47674688104/artifacts/15998821702",
+          "ciConclusion": "success on 480f2bc4444352ae4b2e1db91b36298ac0a187ae"
         }
       ],
       "deliveredCommit": null,
@@ -5288,6 +5330,14 @@
             "codex/autosave-20261013-actor-negative-paths changes only generatedAt snapshots; schema-v4 report supersedes them.",
             "No branch refs or worktrees were changed."
           ]
+        },
+        {
+          "sourceCommit": "480f2bc4444352ae4b2e1db91b36298ac0a187ae",
+          "artifact": "output/contracts-folder-evidence-review-2026-12-06.json",
+          "result": "The cross-repository contract-evidence review and corrected branch dispositions passed exact-head API quality CI.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47674688104",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47674688104/artifacts/15998821702",
+          "ciConclusion": "success"
         }
       ],
       "deliveredCommit": null,
