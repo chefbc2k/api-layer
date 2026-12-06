@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "baselineCommit": "e7dab3b4639ea971a6d7c5d42cc205f31ebc3b65",
+  "reviewedSourceCommit": "8695c573ed11ae652f715d529e55f9150e564511",
+  "counts": {
+    "changedRuntimeOrToolingSourceFiles": 37,
+    "changedBehaviorTestFiles": 44
+  },
+  "sourceFiles": [
+    "app.ts",
+    "packages/api/src/funding/cdp-sdk-auth.d.ts",
+    "packages/api/src/funding/processor.ts",
+    "packages/api/src/funding/provider.ts",
+    "packages/api/src/modules/access-control/primitives/generated/controller.ts",
+    "packages/api/src/modules/access-control/primitives/generated/dto.ts",
+    "packages/api/src/modules/access-control/primitives/generated/mapping.ts",
+    "packages/api/src/modules/access-control/primitives/generated/routes.ts",
+    "packages/api/src/modules/access-control/primitives/generated/schemas.ts",
+    "packages/api/src/modules/access-control/primitives/generated/service.ts",
+    "packages/api/src/shared/auth.ts",
+    "packages/api/src/shared/execution-context.ts",
+    "packages/api/src/workflows/vesting-helpers.ts",
+    "packages/indexer/src/worker.ts",
+    "scripts/actor-negative-paths-lib.ts",
+    "scripts/alchemy-debug-lib.ts",
+    "scripts/check-http-api-coverage.ts",
+    "scripts/check-vercel-entrypoint-declarations.cjs",
+    "scripts/funding-release-readiness.ts",
+    "scripts/gap-builder-plan.ts",
+    "scripts/generate-actor-negative-path-report.ts",
+    "scripts/generate-test-roadmap.ts",
+    "scripts/indexer-trace-capability-lib.ts",
+    "scripts/local-fork-read-fixture.ts",
+    "scripts/promote-base-sepolia-scenarios.ts",
+    "scripts/provision-local-fork-read-fixtures.ts",
+    "scripts/run-local-fork-assurance.ts",
+    "scripts/run-test-coverage.ts",
+    "scripts/seed-api-surface.ts",
+    "scripts/sync-reviewed-write-invariants.ts",
+    "scripts/verify-governance-workflows.ts",
+    "scripts/verify-layer1-helpers.ts",
+    "scripts/verify-layer1-remaining.ts",
+    "scripts/verify-local-fork-lib.ts",
+    "scripts/verify-local-fork-safe-read-values.ts",
+    "scripts/verify-local-fork-safe-reads.ts",
+    "scripts/verify-marketplace-purchase-live.ts"
+  ],
+  "testFiles": [
+    "packages/api/src/app.contract-integration.test.ts",
+    "packages/api/src/app.test.ts",
+    "packages/api/src/funding/approval.test.ts",
+    "packages/api/src/funding/checkout.test.ts",
+    "packages/api/src/funding/funding.test.ts",
+    "packages/api/src/funding/postgres.integration.test.ts",
+    "packages/api/src/funding/processor.test.ts",
+    "packages/api/src/funding/provider.test.ts",
+    "packages/api/src/funding/purchase.postgres.integration.test.ts",
+    "packages/api/src/funding/purchase.test.ts",
+    "packages/api/src/funding/readiness.router.test.ts",
+    "packages/api/src/funding/readiness.test.ts",
+    "packages/api/src/funding/reconciliation.postgres.integration.test.ts",
+    "packages/api/src/funding/reconciliation.test.ts",
+    "packages/api/src/funding/sdk-zod-backport.test.ts",
+    "packages/api/src/funding/settlement.test.ts",
+    "packages/api/src/funding/store.test.ts",
+    "packages/api/src/funding/webhook.test.ts",
+    "packages/api/src/shared/auth.test.ts",
+    "packages/api/src/shared/execution-context.test.ts",
+    "packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts",
+    "packages/api/src/workflows/claim-reward-campaign.test.ts",
+    "packages/api/src/workflows/control-plane-admin-safety.integration.test.ts",
+    "packages/api/src/workflows/manage-access-control.test.ts",
+    "packages/api/src/workflows/treasury-multisig-withdrawal.test.ts",
+    "packages/api/src/workflows/vesting-helpers.test.ts",
+    "packages/api/src/workflows/withdraw-marketplace-payments.test.ts",
+    "packages/indexer/src/event-assurance.test.ts",
+    "packages/indexer/src/worker.test.ts",
+    "scripts/actor-negative-paths-lib.test.ts",
+    "scripts/alchemy-debug-lib.test.ts",
+    "scripts/api-surface-lib.test.ts",
+    "scripts/funding-release-readiness.test.ts",
+    "scripts/gap-builder-plan.test.ts",
+    "scripts/indexer-receipt-proof-lib.test.ts",
+    "scripts/indexer-trace-capability-lib.test.ts",
+    "scripts/local-fork-read-fixture.test.ts",
+    "scripts/promote-base-sepolia-scenarios.test.ts",
+    "scripts/run-test-coverage.test.ts",
+    "scripts/vercel-entrypoint.test.ts",
+    "scripts/verify-layer1-helpers.test.ts",
+    "scripts/verify-local-fork-lib.test.ts",
+    "scripts/verify-marketplace-purchase-live.test.ts",
+    "scripts/write-invariants-lib.test.ts"
+  ],
+  "reviewGroups": [
+    {
+      "area": "Vercel entrypoint",
+      "sources": [
+        "app.ts",
+        "packages/api/src/funding/cdp-sdk-auth.d.ts"
+      ],
+      "tests": [
+        "scripts/vercel-entrypoint.test.ts"
+      ],
+      "ciGates": [
+        "Vercel entrypoint types",
+        "Regression"
+      ],
+      "review": "Cold import starts no listener; health and private-request authentication are asserted. SDK JWT declaration is type-checked."
+    },
+    {
+      "area": "Funding processing/provider",
+      "sources": [
+        "packages/api/src/funding/processor.ts",
+        "packages/api/src/funding/provider.ts"
+      ],
+      "tests": [
+        "packages/api/src/funding/processor.test.ts",
+        "packages/api/src/funding/provider.test.ts",
+        "packages/api/src/funding/postgres.integration.test.ts"
+      ],
+      "ciGates": [
+        "Disposable PostgreSQL and native USDC fork",
+        "Regression"
+      ],
+      "review": "Webhook observation ordering, provider configuration and durable transaction behavior have focused or PostgreSQL-backed coverage."
+    },
+    {
+      "area": "Authentication and execution context",
+      "sources": [
+        "packages/api/src/shared/auth.ts",
+        "packages/api/src/shared/execution-context.ts"
+      ],
+      "tests": [
+        "packages/api/src/shared/auth.test.ts",
+        "packages/api/src/shared/execution-context.test.ts"
+      ],
+      "ciGates": [
+        "Regression",
+        "Actor boundaries",
+        "Red team"
+      ],
+      "review": "Configured-wallet mismatch and write authorization boundary are exercised before provider execution, including actor-boundary coverage."
+    },
+    {
+      "area": "Generated access-control surface",
+      "sources": [
+        "packages/api/src/modules/access-control/primitives/generated/controller.ts",
+        "packages/api/src/modules/access-control/primitives/generated/dto.ts",
+        "packages/api/src/modules/access-control/primitives/generated/mapping.ts",
+        "packages/api/src/modules/access-control/primitives/generated/routes.ts",
+        "packages/api/src/modules/access-control/primitives/generated/schemas.ts",
+        "packages/api/src/modules/access-control/primitives/generated/service.ts"
+      ],
+      "tests": [
+        "packages/api/src/app.test.ts",
+        "packages/api/src/app.contract-integration.test.ts",
+        "packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts"
+      ],
+      "ciGates": [
+        "Bootstrap generated sources from pinned selectors",
+        "API surface",
+        "Actor boundaries"
+      ],
+      "review": "AccessControlFacet.setPaused is excluded from generated routes and rejected by the explicit fail-closed safety test; this is an intentional guarded omission."
+    },
+    {
+      "area": "Vesting parsing",
+      "sources": [
+        "packages/api/src/workflows/vesting-helpers.ts"
+      ],
+      "tests": [
+        "packages/api/src/workflows/vesting-helpers.test.ts"
+      ],
+      "ciGates": [
+        "Regression"
+      ],
+      "review": "Uint256 payload word extraction and release/revocation helper cases have focused tests."
+    },
+    {
+      "area": "Indexer checkpoint transactionality",
+      "sources": [
+        "packages/indexer/src/worker.ts"
+      ],
+      "tests": [
+        "packages/indexer/src/worker.test.ts"
+      ],
+      "ciGates": [
+        "Disposable PostgreSQL and native USDC fork",
+        "Indexer assurance"
+      ],
+      "review": "Checkpoint writes now require the transaction client and the finalized block hash; worker and PostgreSQL/indexer assurance cover the transaction path."
+    },
+    {
+      "area": "Release tooling and evidence runners",
+      "sources": [
+        "scripts/actor-negative-paths-lib.ts",
+        "scripts/alchemy-debug-lib.ts",
+        "scripts/check-http-api-coverage.ts",
+        "scripts/check-vercel-entrypoint-declarations.cjs",
+        "scripts/funding-release-readiness.ts",
+        "scripts/gap-builder-plan.ts",
+        "scripts/generate-actor-negative-path-report.ts",
+        "scripts/generate-test-roadmap.ts",
+        "scripts/indexer-trace-capability-lib.ts",
+        "scripts/local-fork-read-fixture.ts",
+        "scripts/promote-base-sepolia-scenarios.ts",
+        "scripts/provision-local-fork-read-fixtures.ts",
+        "scripts/run-local-fork-assurance.ts",
+        "scripts/run-test-coverage.ts",
+        "scripts/seed-api-surface.ts",
+        "scripts/sync-reviewed-write-invariants.ts",
+        "scripts/verify-governance-workflows.ts",
+        "scripts/verify-layer1-helpers.ts",
+        "scripts/verify-layer1-remaining.ts",
+        "scripts/verify-local-fork-lib.ts",
+        "scripts/verify-local-fork-safe-read-values.ts",
+        "scripts/verify-local-fork-safe-reads.ts",
+        "scripts/verify-marketplace-purchase-live.ts"
+      ],
+      "tests": [
+        "scripts/actor-negative-paths-lib.test.ts",
+        "scripts/alchemy-debug-lib.test.ts",
+        "scripts/api-surface-lib.test.ts",
+        "scripts/funding-release-readiness.test.ts",
+        "scripts/gap-builder-plan.test.ts",
+        "scripts/indexer-receipt-proof-lib.test.ts",
+        "scripts/indexer-trace-capability-lib.test.ts",
+        "scripts/local-fork-read-fixture.test.ts",
+        "scripts/promote-base-sepolia-scenarios.test.ts",
+        "scripts/run-test-coverage.test.ts",
+        "scripts/vercel-entrypoint.test.ts",
+        "scripts/verify-layer1-helpers.test.ts",
+        "scripts/verify-local-fork-lib.test.ts",
+        "scripts/verify-marketplace-purchase-live.test.ts",
+        "scripts/write-invariants-lib.test.ts"
+      ],
+      "ciGates": [
+        "TypeScript",
+        "Vercel entrypoint types",
+        "Build",
+        "API surface",
+        "Actor boundaries",
+        "Red team",
+        "Indexer assurance"
+      ],
+      "review": "Direct unit coverage exists for the changed helper libraries and major scenario utilities. Orchestrators and generated-report scripts are additionally exercised by their named CI gates. The current full local-fork runner was attempted but requires CBDP_RPC_URL, ALCHEMY_RPC_URL and DIAMOND_ADDRESS; prior 12/12 local-fork execution is at source commit 5f2b6aea93b26d0626e4519b158f5cadd3936521, and the local-fork orchestration files in this review were unchanged after that run."
+    }
+  ],
+  "result": "No unresolved meaningful behavior-test gap was identified in the frozen source interval. Aggregate uncovered counters remain separately tracked under API-08 and are not waived. The isolated full local-fork rerun could not be repeated because required RPC/deployment configuration is absent; prior 12/12 runner evidence is cited and runner sources are unchanged since that run.",
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47677895319",
+  "ciRunId": 47677895319,
+  "ciConclusion": "success",
+  "ciCommit": "8695c573ed11ae652f715d529e55f9150e564511",
+  "acceptanceEffect": "Supports TEST-01 only. It does not close API-04, API-05, API-08, or any deployment-dependent item."
+}
