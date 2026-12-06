@@ -267,9 +267,9 @@
     "localForkCommand": "pnpm run verify:local-fork -- --continue-on-gap --output /tmp/api-release-local-fork-20261206.json"
   },
   "verificationCI": {
-    "runId": 47685426769,
-    "url": "https://github.com/chefbc2k/api-layer/actions/runs/47685426769",
+    "runId": 47687361796,
+    "url": "https://github.com/chefbc2k/api-layer/actions/runs/47687361796",
     "conclusion": "success",
-    "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47685426769/artifacts/16003650417"
+    "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47687361796/artifacts/16004255575"
   }
 }

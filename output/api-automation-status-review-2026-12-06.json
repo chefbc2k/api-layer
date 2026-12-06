@@ -7,7 +7,7 @@
       "status": "ACTIVE",
       "ownedAcceptance": "DELIVERY-01",
       "ledgerStatus": "in_progress",
-      "remaining": "47 unresolved branch records and 40 unresolved frozen worktree records"
+      "remaining": "46 unresolved branch records and 40 unresolved frozen worktree records"
     },
     {
       "id": "api-assurance-economic-invariants",
@@ -94,8 +94,8 @@
       "reasoningEffort": "low"
     }
   ],
-  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47685426769",
-  "ciRunId": 47685426769,
-  "ciConclusion": "success on 815761c47c6c726b0c98a97ead6e1627aa351812",
-  "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47685426769/artifacts/16003650417"
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47687361796",
+  "ciRunId": 47687361796,
+  "ciConclusion": "success on 4d010241cd44591d86ca666f567391ea3e063498",
+  "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47687361796/artifacts/16004255575"
 }
