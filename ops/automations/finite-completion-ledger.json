@@ -3618,7 +3618,8 @@
           {
             "name": "codex/api-assurance-gap-completion-20260922",
             "commit": "c6c09a3053fb2ca3fde30aa1d1b9940e44b3864b",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "The branch\u2019s runner changes and behavior tests are present in the current candidate: reportClassification, scenarioGate and baseOutput are exported, and the candidate promotion-runner suite has 45 passing tests including malformed actor rejection, fixture gating and safe output. The separate exploratory comparison that expected nested leaf values failed against collectPromotionEvidence\u2019s source-path object contract; those exploratory changes were reverted and are not counted as passing evidence."
           },
           {
             "name": "codex/api-assurance-gap-completion-20261008",
@@ -3747,7 +3748,8 @@
           {
             "name": "codex/autosave-20261013-actor-negative-paths",
             "commit": "dae22489f81278a3f7d6cede49657a61b4d2c097",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "The frozen branch diff changes only generatedAt timestamp fields in output/actor-negative-path-report.json, output/actor-negative-path-report.md and reviewed/reviewed-api-surface.json. The current schema-v4 actor report supersedes this generated snapshot; no implementation, test, or unique accepted evidence is present."
           },
           {
             "name": "codex/autosave-20261013-base-sepolia-promotion",
@@ -5276,6 +5278,16 @@
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47673018999",
           "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47673018999/artifacts/15997338813",
           "ciConclusion": "success on 8749ce9fd0245f6d3392e425e2da3f797dd20bc5"
+        },
+        {
+          "sourceCommit": "8749ce9fd0245f6d3392e425e2da3f797dd20bc5",
+          "artifact": "output/delivery-01-promotion-actor-branch-review-2026-12-06.json",
+          "result": "Re-applied two previously reviewed branch dispositions after verifying the committed ledger had left both records null. Frozen branch content and current candidate were rechecked; unresolved unique branch records are now 74.",
+          "checks": [
+            "codex/api-assurance-gap-completion-20260922 runner/test behavior is present in current candidate; promotion runner focused suite: 45 passed.",
+            "codex/autosave-20261013-actor-negative-paths changes only generatedAt snapshots; schema-v4 report supersedes them.",
+            "No branch refs or worktrees were changed."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -6669,6 +6681,19 @@
             "Exact-head hosted API quality run 47659710645 passed on 8d548fb; retained artifact 15992506575."
           ],
           "limitation": "This closes the recovered API-key/wallet-boundary behavior for mounted contract writes. API-05 remains in_progress because exact write lifecycle/indexer evidence is still incomplete; TEST-01 remains open pending the full frozen-interval review and other unresolved meaningful gaps."
+        },
+        {
+          "sourceCommit": "8749ce9fd0245f6d3392e425e2da3f797dd20bc5",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47673018999",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47673018999/artifacts/15997338813",
+          "artifact": "coverage/coverage-summary.json",
+          "result": "Re-ran the canonical measured coverage aggregation from the current API candidate and matched the exact-source hosted artifact. All configured coverage shards completed, while the guarded local-fork and funding-fork suites remained explicitly skipped.",
+          "checks": [
+            "pnpm run test:coverage: 99.89% statements (7334/7342), 99.57% branches (6329/6356), 99.87% functions (1643/1645), 99.92% lines (6858/6863).",
+            "Canonical coverage summary matches hosted API quality workflow 47673018999; downloaded artifact id 15997338813.",
+            "Remaining uncovered locations are concentrated in execution-context, funding reconciliation, emergency/vesting/marketplace workflows and assurance scripts."
+          ],
+          "resultLimitation": "TEST-01 remains open: the frozen interval-wide meaningful behavior-gap review is not complete. The repository-wide 100% threshold also remains unmet and is tracked by API-08."
         }
       ],
       "deliveredCommit": null,
