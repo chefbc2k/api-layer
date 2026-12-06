@@ -687,7 +687,7 @@
           "limitation": "API-04 remains waiting_dependency until contract review/merge/deployment, treasury and vesting deployment evidence, and the clean exact-source API fork aggregate are provided."
         },
         {
-          "sourceCommit": "480f2bc4444352ae4b2e1db91b36298ac0a187ae",
+          "sourceCommit": "428ed54a980cca96e497a6b19f179e18c041ab5f",
           "artifact": "output/contracts-folder-evidence-review-2026-12-06.json",
           "result": "Read the separate contracts checkout and current CONTRACTS PR. PR #189 contains the block-based ProposalFacet queue expiry source/test change but remains draft and its configured checks failed. The only checked-in release manifest is from 2026-03-12 and predates the patch; it provides no deployed fix proof. API-04 remains waiting_dependency.",
           "checks": [
@@ -697,9 +697,9 @@
             "artifacts/release-readiness/deployment-manifest.json is generated 2026-03-12 on Base Sepolia block 38785713, before this queue fix; no current deployed revision or queue-fix transaction was found."
           ],
           "limitation": "Requires corrected contract PR checks/merge and post-deployment ABI/revision plus transaction/block verification, followed by exact-source API aggregate rerun.",
-          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47674688104",
-          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47674688104/artifacts/15998821702",
-          "ciConclusion": "success on 480f2bc4444352ae4b2e1db91b36298ac0a187ae"
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47675689577",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47675689577/artifacts/15998832968",
+          "ciConclusion": "success on 428ed54a980cca96e497a6b19f179e18c041ab5f"
         }
       ],
       "deliveredCommit": null,
@@ -1696,7 +1696,7 @@
           "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47668815002/artifacts/15996830989"
         },
         {
-          "sourceCommit": "480f2bc4444352ae4b2e1db91b36298ac0a187ae",
+          "sourceCommit": "428ed54a980cca96e497a6b19f179e18c041ab5f",
           "artifact": "output/contracts-folder-evidence-review-2026-12-06.json",
           "result": "The contracts checkout contains local-only legacy beneficiary event source work, but it is not delivered or proven. Current exact-method proof remains 126/260 with 134 open.",
           "checks": [
@@ -1704,9 +1704,9 @@
             "No test, CI, deployed receipt, PostgreSQL ingestion, or replay evidence was found for that branch. No API-05 methods were credited."
           ],
           "limitation": "The branch is based on contracts commit 3b814442, behind current remote default Main dda484e; rebase/review and verify before possible integration.",
-          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47674688104",
-          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47674688104/artifacts/15998821702",
-          "ciConclusion": "success on 480f2bc4444352ae4b2e1db91b36298ac0a187ae"
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47675689577",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47675689577/artifacts/15998832968",
+          "ciConclusion": "success on 428ed54a980cca96e497a6b19f179e18c041ab5f"
         }
       ],
       "deliveredCommit": null,
@@ -2019,7 +2019,7 @@
           "limitation": "A source and repository-record search cannot prove a live chain state. The required role, observability, and payout evidence must come from the deployment owner or chain-backed verification."
         },
         {
-          "sourceCommit": "480f2bc4444352ae4b2e1db91b36298ac0a187ae",
+          "sourceCommit": "428ed54a980cca96e497a6b19f179e18c041ab5f",
           "artifact": "output/contracts-folder-evidence-review-2026-12-06.json",
           "result": "The contracts checkout contains local-only treasury approval observability source work, but it is not delivered or deployed. Treasury administration, supported signers, and vesting payout proof remain unverified.",
           "checks": [
@@ -2028,9 +2028,9 @@
             "The March 12 deployment manifest does not attest treasury roles/signers or a beneficiary liquid-token vesting payout."
           ],
           "limitation": "Requires delivered/reviewed source, deployed event/role and beneficiary-balance evidence from the contract deployment owner.",
-          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47674688104",
-          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47674688104/artifacts/15998821702",
-          "ciConclusion": "success on 480f2bc4444352ae4b2e1db91b36298ac0a187ae"
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47675689577",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47675689577/artifacts/15998832968",
+          "ciConclusion": "success on 428ed54a980cca96e497a6b19f179e18c041ab5f"
         }
       ],
       "deliveredCommit": null,
@@ -3780,7 +3780,8 @@
           {
             "name": "codex/autosave-20261011-abi-gap-report",
             "commit": "b13ff6e4c059c40d83a7821e90ef7220436911a2",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Generated report/planner/reviewed-surface snapshots only; all 710 function/event IDs match the current report, no historical test path is missing, and the only branch-only HTTP surface entry is AccessControlFacet.setPaused, which current policy excludes. Static workflow/economic/negative-path proof counters and planner readiness classifications are retained here as historical context, not credited as exact-method receipt/indexer acceptance. See output/delivery-01-abi-report-branches-2026-12-06.json for frozen per-branch counts and exact ID comparison."
           },
           {
             "name": "codex/autosave-20261011-write-invariants-20261008",
@@ -3811,7 +3812,8 @@
           {
             "name": "codex/autosave-20261014-abi-gap-report",
             "commit": "872dd3e305a893583d7a0ccf34b81f60d763da05",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Generated report/planner/reviewed-surface snapshots only; all 710 function/event IDs match the current report, no historical test path is missing, and the only branch-only HTTP surface entry is AccessControlFacet.setPaused, which current policy excludes. Static workflow/economic/negative-path proof counters and planner readiness classifications are retained here as historical context, not credited as exact-method receipt/indexer acceptance. See output/delivery-01-abi-report-branches-2026-12-06.json for frozen per-branch counts and exact ID comparison."
           },
           {
             "name": "codex/autosave-20261014-api-assurance-gap-completion",
@@ -3896,7 +3898,8 @@
           {
             "name": "codex/autosave-20261022-abi-gap-report",
             "commit": "d82bb03918908d40db215857a9e0566e5a8733c2",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Generated report/planner/reviewed-surface snapshots only; all 710 function/event IDs match the current report, no historical test path is missing, and the only branch-only HTTP surface entry is AccessControlFacet.setPaused, which current policy excludes. Static workflow/economic/negative-path proof counters and planner readiness classifications are retained here as historical context, not credited as exact-method receipt/indexer acceptance. See output/delivery-01-abi-report-branches-2026-12-06.json for frozen per-branch counts and exact ID comparison."
           },
           {
             "name": "codex/autosave-20261022-api-assurance-event-indexer-proof",
@@ -4023,7 +4026,8 @@
           {
             "name": "codex/autosave-20261029-abi-gap-report-revalidation",
             "commit": "7b777570e9e592c2b05e850c45015fca2b773271",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Generated report/planner/reviewed-surface snapshots only; all 710 function/event IDs match the current report, no historical test path is missing, and the only branch-only HTTP surface entry is AccessControlFacet.setPaused, which current policy excludes. Static workflow/economic/negative-path proof counters and planner readiness classifications are retained here as historical context, not credited as exact-method receipt/indexer acceptance. See output/delivery-01-abi-report-branches-2026-12-06.json for frozen per-branch counts and exact ID comparison."
           },
           {
             "name": "codex/autosave-20261029-actor-negative-paths",
@@ -5332,12 +5336,24 @@
           ]
         },
         {
-          "sourceCommit": "480f2bc4444352ae4b2e1db91b36298ac0a187ae",
+          "sourceCommit": "428ed54a980cca96e497a6b19f179e18c041ab5f",
           "artifact": "output/contracts-folder-evidence-review-2026-12-06.json",
           "result": "The cross-repository contract-evidence review and corrected branch dispositions passed exact-head API quality CI.",
-          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47674688104",
-          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47674688104/artifacts/15998821702",
-          "ciConclusion": "success"
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47675689577",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47675689577/artifacts/15998832968",
+          "ciConclusion": "success on 428ed54a980cca96e497a6b19f179e18c041ab5f"
+        },
+        {
+          "sourceCommit": "428ed54a980cca96e497a6b19f179e18c041ab5f",
+          "artifact": "output/delivery-01-abi-report-branches-2026-12-06.json",
+          "result": "Reviewed four report-only ABI-gap branches and superseded their generated snapshots after comparing all function/event IDs, referenced test paths, reviewed HTTP surface and planner snapshots with the candidate.",
+          "checks": [
+            "All four branch diffs contain only output/api-test-gap-report.json, output/api-test-gap-report.md, output/gap-builder-plan.json, output/gap-builder-plan.md and reviewed/reviewed-api-surface.json.",
+            "All branches contain the same 710 function/event IDs as the current report, and all referenced test paths still exist in the current checkout.",
+            "The only branch-only reviewed method is AccessControlFacet.setPaused; current fail-closed policy excludes it from HTTP.",
+            "Historical proof counters and non-ready planner batches are preserved in the review artifact; none is credited as API-05 exact receipt/indexer evidence.",
+            "No source/test passenger, branch ref deletion, or worktree mutation."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -6906,6 +6922,22 @@
             "No scheduler mutations were made."
           ],
           "limitation": "This is a point-in-time status inventory. Recheck job and ledger state before pausing after acceptance changes."
+        },
+        {
+          "sourceCommit": "428ed54a980cca96e497a6b19f179e18c041ab5f",
+          "artifact": "output/api-automation-status-review-2026-12-06.json",
+          "result": "Rechecked API automation scheduler files and owned acceptance statuses after reviewing current contracts evidence. Five API automations remain ACTIVE with unfinished acceptance; Base Sepolia promotion is already PAUSED waiting for API-04. No active automation is eligible to pause as completed.",
+          "checks": [
+            "daily branch consolidation: DELIVERY-01 in_progress (74 unresolved branch entries and 83 frozen worktree records).",
+            "economic invariants: API-06 in_progress; deployment role/approval/payout evidence remains open.",
+            "production indexer/write coverage: API-04 waiting_dependency and API-05 in_progress (134 methods open); remains active for API-05.",
+            "test gap detection: TEST-01 open; API-01 dependency accepted and meaningful-gap review remains incomplete.",
+            "contracts-api coordinator: API-08 and COORD-01 open; PRIV-ROLLOUT blocked_external.",
+            "Base Sepolia promotion: scheduler PAUSED with API-07 waiting_dependency; no resume or scheduler mutation performed."
+          ],
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47675689577",
+          "ciConclusion": "success on 428ed54a980cca96e497a6b19f179e18c041ab5f",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47675689577/artifacts/15998832968"
         }
       ],
       "deliveredCommit": null,

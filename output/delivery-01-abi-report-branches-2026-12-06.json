@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "candidateCommit": "428ed54a980cca96e497a6b19f179e18c041ab5f",
+  "currentCandidate": {
+    "reportTotals": {
+      "facetCount": 33,
+      "functionCount": 492,
+      "eventCount": 218,
+      "itemCount": 710,
+      "proofCounts": {
+        "abiManifest": 710,
+        "rpcRegistry": 710,
+        "httpRegistry": 708,
+        "reviewedApiSurface": 708,
+        "unit": 710,
+        "workflow": 341,
+        "localFork": 140,
+        "baseSepolia": 83,
+        "negativePath": 355,
+        "economic": 202,
+        "redTeam": 272,
+        "indexer": 218
+      },
+      "classificationCounts": {
+        "ready": 710,
+        "needs fixture": 0,
+        "unsafe on live network": 0,
+        "needs contract change": 0,
+        "needs API guard": 0,
+        "needs indexer proof": 0
+      }
+    },
+    "plannerTotals": {
+      "nonReady": 0,
+      "selected": 0,
+      "byClassification": {
+        "ready": 710,
+        "needs fixture": 0,
+        "unsafe on live network": 0,
+        "needs contract change": 0,
+        "needs API guard": 0,
+        "needs indexer proof": 0
+      }
+    },
+    "plannerBatchCount": 0,
+    "reviewedSurfaceMethods": 490,
+    "reviewedSurfaceEvents": 214
+  },
+  "reviews": [
+    {
+      "branch": "codex/autosave-20261011-abi-gap-report",
+      "commit": "b13ff6e4c059c40d83a7821e90ef7220436911a2",
+      "changedPaths": [
+        "output/api-test-gap-report.json",
+        "output/api-test-gap-report.md",
+        "output/gap-builder-plan.json",
+        "output/gap-builder-plan.md",
+        "reviewed/reviewed-api-surface.json"
+      ],
+      "reportTotals": {
+        "facetCount": 33,
+        "functionCount": 492,
+        "eventCount": 218,
+        "itemCount": 710,
+        "proofCounts": {
+          "abiManifest": 710,
+          "rpcRegistry": 710,
+          "httpRegistry": 709,
+          "reviewedApiSurface": 709,
+          "unit": 684,
+          "workflow": 366,
+          "localFork": 111,
+          "baseSepolia": 60,
+          "negativePath": 367,
+          "economic": 169,
+          "redTeam": 164,
+          "indexer": 218
+        },
+        "classificationCounts": {
+          "ready": 608,
+          "needs fixture": 66,
+          "unsafe on live network": 36,
+          "needs contract change": 0,
+          "needs API guard": 0,
+          "needs indexer proof": 0
+        }
+      },
+      "plannerTotals": {
+        "nonReady": 102,
+        "selected": 40,
+        "byClassification": {
+          "ready": 608,
+          "needs fixture": 66,
+          "unsafe on live network": 36,
+          "needs contract change": 0,
+          "needs API guard": 0,
+          "needs indexer proof": 0
+        }
+      },
+      "plannerBatchCount": 8,
+      "reviewedSurface": {
+        "methods": 491,
+        "events": 214,
+        "branchOnlyMethods": [
+          "AccessControlFacet.setPaused"
+        ],
+        "candidateOnlyMethods": []
+      },
+      "functionEventIdsComparedToCandidate": {
+        "total": 710,
+        "uniqueToBranch": [],
+        "uniqueToCandidate": []
+      },
+      "historicalTestPathsAbsentFromCandidate": [],
+      "disposition": "superseded",
+      "reason": "Generated report/planner/reviewed-surface snapshots only; all 710 function/event IDs match the current report, no historical test path is missing, and the only branch-only HTTP surface entry is AccessControlFacet.setPaused, which current policy excludes. Static workflow/economic/negative-path proof counters and planner readiness classifications are retained here as historical context, not credited as exact-method receipt/indexer acceptance."
+    },
+    {
+      "branch": "codex/autosave-20261014-abi-gap-report",
+      "commit": "872dd3e305a893583d7a0ccf34b81f60d763da05",
+      "changedPaths": [
+        "output/api-test-gap-report.json",
+        "output/api-test-gap-report.md",
+        "output/gap-builder-plan.json",
+        "output/gap-builder-plan.md",
+        "reviewed/reviewed-api-surface.json"
+      ],
+      "reportTotals": {
+        "facetCount": 33,
+        "functionCount": 492,
+        "eventCount": 218,
+        "itemCount": 710,
+        "proofCounts": {
+          "abiManifest": 710,
+          "rpcRegistry": 710,
+          "httpRegistry": 709,
+          "reviewedApiSurface": 709,
+          "unit": 684,
+          "workflow": 366,
+          "localFork": 111,
+          "baseSepolia": 60,
+          "negativePath": 367,
+          "economic": 169,
+          "redTeam": 164,
+          "indexer": 218
+        },
+        "classificationCounts": {
+          "ready": 608,
+          "needs fixture": 66,
+          "unsafe on live network": 36,
+          "needs contract change": 0,
+          "needs API guard": 0,
+          "needs indexer proof": 0
+        }
+      },
+      "plannerTotals": {
+        "nonReady": 102,
+        "selected": 41,
+        "byClassification": {
+          "ready": 608,
+          "needs fixture": 66,
+          "unsafe on live network": 36,
+          "needs contract change": 0,
+          "needs API guard": 0,
+          "needs indexer proof": 0
+        }
+      },
+      "plannerBatchCount": 8,
+      "reviewedSurface": {
+        "methods": 491,
+        "events": 214,
+        "branchOnlyMethods": [
+          "AccessControlFacet.setPaused"
+        ],
+        "candidateOnlyMethods": []
+      },
+      "functionEventIdsComparedToCandidate": {
+        "total": 710,
+        "uniqueToBranch": [],
+        "uniqueToCandidate": []
+      },
+      "historicalTestPathsAbsentFromCandidate": [],
+      "disposition": "superseded",
+      "reason": "Generated report/planner/reviewed-surface snapshots only; all 710 function/event IDs match the current report, no historical test path is missing, and the only branch-only HTTP surface entry is AccessControlFacet.setPaused, which current policy excludes. Static workflow/economic/negative-path proof counters and planner readiness classifications are retained here as historical context, not credited as exact-method receipt/indexer acceptance."
+    },
+    {
+      "branch": "codex/autosave-20261022-abi-gap-report",
+      "commit": "d82bb03918908d40db215857a9e0566e5a8733c2",
+      "changedPaths": [
+        "output/api-test-gap-report.json",
+        "output/api-test-gap-report.md",
+        "output/gap-builder-plan.json",
+        "output/gap-builder-plan.md",
+        "reviewed/reviewed-api-surface.json"
+      ],
+      "reportTotals": {
+        "facetCount": 33,
+        "functionCount": 492,
+        "eventCount": 218,
+        "itemCount": 710,
+        "proofCounts": {
+          "abiManifest": 710,
+          "rpcRegistry": 710,
+          "httpRegistry": 709,
+          "reviewedApiSurface": 709,
+          "unit": 686,
+          "workflow": 371,
+          "localFork": 111,
+          "baseSepolia": 60,
+          "negativePath": 374,
+          "economic": 199,
+          "redTeam": 173,
+          "indexer": 218
+        },
+        "classificationCounts": {
+          "ready": 611,
+          "needs fixture": 63,
+          "unsafe on live network": 36,
+          "needs contract change": 0,
+          "needs API guard": 0,
+          "needs indexer proof": 0
+        }
+      },
+      "plannerTotals": {
+        "nonReady": 99,
+        "selected": 40,
+        "byClassification": {
+          "ready": 611,
+          "needs fixture": 63,
+          "unsafe on live network": 36,
+          "needs contract change": 0,
+          "needs API guard": 0,
+          "needs indexer proof": 0
+        }
+      },
+      "plannerBatchCount": 8,
+      "reviewedSurface": {
+        "methods": 491,
+        "events": 214,
+        "branchOnlyMethods": [
+          "AccessControlFacet.setPaused"
+        ],
+        "candidateOnlyMethods": []
+      },
+      "functionEventIdsComparedToCandidate": {
+        "total": 710,
+        "uniqueToBranch": [],
+        "uniqueToCandidate": []
+      },
+      "historicalTestPathsAbsentFromCandidate": [],
+      "disposition": "superseded",
+      "reason": "Generated report/planner/reviewed-surface snapshots only; all 710 function/event IDs match the current report, no historical test path is missing, and the only branch-only HTTP surface entry is AccessControlFacet.setPaused, which current policy excludes. Static workflow/economic/negative-path proof counters and planner readiness classifications are retained here as historical context, not credited as exact-method receipt/indexer acceptance."
+    },
+    {
+      "branch": "codex/autosave-20261029-abi-gap-report-revalidation",
+      "commit": "7b777570e9e592c2b05e850c45015fca2b773271",
+      "changedPaths": [
+        "output/api-test-gap-report.json",
+        "output/api-test-gap-report.md",
+        "output/gap-builder-plan.json",
+        "output/gap-builder-plan.md",
+        "reviewed/reviewed-api-surface.json"
+      ],
+      "reportTotals": {
+        "facetCount": 33,
+        "functionCount": 492,
+        "eventCount": 218,
+        "itemCount": 710,
+        "proofCounts": {
+          "abiManifest": 710,
+          "rpcRegistry": 710,
+          "httpRegistry": 709,
+          "reviewedApiSurface": 709,
+          "unit": 690,
+          "workflow": 375,
+          "localFork": 119,
+          "baseSepolia": 60,
+          "negativePath": 378,
+          "economic": 197,
+          "redTeam": 174,
+          "indexer": 218
+        },
+        "classificationCounts": {
+          "ready": 623,
+          "needs fixture": 59,
+          "unsafe on live network": 28,
+          "needs contract change": 0,
+          "needs API guard": 0,
+          "needs indexer proof": 0
+        }
+      },
+      "plannerTotals": {
+        "nonReady": 87,
+        "selected": 40,
+        "byClassification": {
+          "ready": 623,
+          "needs fixture": 59,
+          "unsafe on live network": 28,
+          "needs contract change": 0,
+          "needs API guard": 0,
+          "needs indexer proof": 0
+        }
+      },
+      "plannerBatchCount": 9,
+      "reviewedSurface": {
+        "methods": 491,
+        "events": 214,
+        "branchOnlyMethods": [
+          "AccessControlFacet.setPaused"
+        ],
+        "candidateOnlyMethods": []
+      },
+      "functionEventIdsComparedToCandidate": {
+        "total": 710,
+        "uniqueToBranch": [],
+        "uniqueToCandidate": []
+      },
+      "historicalTestPathsAbsentFromCandidate": [],
+      "disposition": "superseded",
+      "reason": "Generated report/planner/reviewed-surface snapshots only; all 710 function/event IDs match the current report, no historical test path is missing, and the only branch-only HTTP surface entry is AccessControlFacet.setPaused, which current policy excludes. Static workflow/economic/negative-path proof counters and planner readiness classifications are retained here as historical context, not credited as exact-method receipt/indexer acceptance."
+    }
+  ],
+  "acceptanceNote": "The current generator reports a static all-ready classification, which is not runtime/receipt evidence and does not alter API-05 126/260 status."
+}

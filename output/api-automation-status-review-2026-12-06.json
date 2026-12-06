@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "apiAutomations": [
+    {
+      "id": "api-assurance-daily-branch-consolidation",
+      "status": "ACTIVE",
+      "ownedAcceptance": "DELIVERY-01",
+      "ledgerStatus": "in_progress",
+      "remaining": "74 unresolved branch records and 83 frozen worktree records"
+    },
+    {
+      "id": "api-assurance-economic-invariants",
+      "status": "ACTIVE",
+      "ownedAcceptance": "API-06",
+      "ledgerStatus": "in_progress",
+      "remaining": "Unmerged local treasury event source and missing deployed treasury-role, approval, and vesting-payout evidence"
+    },
+    {
+      "id": "api-assurance-production-indexer-write-coverage",
+      "status": "ACTIVE",
+      "ownedAcceptance": [
+        "API-04",
+        "API-05"
+      ],
+      "ledgerStatus": {
+        "API-04": "waiting_dependency",
+        "API-05": "in_progress"
+      },
+      "remaining": "134 exact mounted-write proofs and API-04 deployment dependency"
+    },
+    {
+      "id": "test-gap-detection",
+      "status": "ACTIVE",
+      "ownedAcceptance": "TEST-01",
+      "ledgerStatus": "open",
+      "remaining": "API-01 dependency is accepted; interval-wide meaningful behavior review is open and coverage remains below API-08's 100% requirement"
+    },
+    {
+      "id": "contracts-api",
+      "status": "ACTIVE",
+      "ownedAcceptance": [
+        "API-08",
+        "PRIV-ROLLOUT",
+        "COORD-01"
+      ],
+      "ledgerStatus": {
+        "API-08": "open",
+        "PRIV-ROLLOUT": "blocked_external",
+        "COORD-01": "open"
+      },
+      "remaining": "Frozen coverage/release review, deployment privacy acceptance, and release coordination"
+    },
+    {
+      "id": "api-assurance-base-sepolia-promotion",
+      "status": "PAUSED",
+      "ownedAcceptance": "API-07",
+      "ledgerStatus": "waiting_dependency",
+      "remaining": "Resume only after corrected API-04 deployment evidence and direct approved RPC/funded actors"
+    }
+  ],
+  "pauseEligibleActiveJobs": [],
+  "reason": "Every active API automation owns unfinished acceptance work. The only dependency-gated Base Sepolia automation is already paused; terminal source/tooling buildout jobs remain paused. No scheduler status was changed."
+}
