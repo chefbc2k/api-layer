@@ -498,8 +498,8 @@
           "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
           "result": "Verified the block-based ProposalFacet expiry change with the focused expiry-boundary test and the complete ProposalFacet Foundry test file on the exact PR head. All 56 tests passed. Contract hosted CI remains red before providing a clean all-green acceptance result; deployment and API aggregate proof remain absent.",
           "checks": [
-            "In isolated worktree at contract commit 2b19d9d730e49fc482398d7439fcfa041757bf35: forge test --match-path test/foundry/governance/ProposalFacet.t.sol --match-test test_QueueViewFunction_UsesBlockBasedExpiryWindow — 1 passed.",
-            "In the same exact-source worktree: forge test --match-path test/foundry/governance/ProposalFacet.t.sol — 56 passed, 0 failed.",
+            "In isolated worktree at contract commit 2b19d9d730e49fc482398d7439fcfa041757bf35: forge test --match-path test/foundry/governance/ProposalFacet.t.sol --match-test test_QueueViewFunction_UsesBlockBasedExpiryWindow \u2014 1 passed.",
+            "In the same exact-source worktree: forge test --match-path test/foundry/governance/ProposalFacet.t.sol \u2014 56 passed, 0 failed.",
             "Hosted Foundry Tests run 47066471447 failed at repository-wide lint before the test gate. Hosted Security run 47066471471 failed at Aderyn setup and SARIF upload. No hosted successful complete workflow is evidenced."
           ],
           "limitation": "Source-level Foundry tests do not prove contract review/merge, deployed ABI or revision, deployment transaction/block, or the API-04 safe-read aggregate against the deployed fix. API-04 remains waiting_dependency."
@@ -1585,7 +1585,7 @@
             "verify-local-fork-indexer-output.json totals: 126 of 260 exact write methods, 134 remaining; comparison shows the 14 localFork inventory-only extras are reads/events.",
             "git diff --check passed."
           ],
-          "limitation": "The report is static evidence attribution and its “ready” classification is not execution acceptance. API-05 still requires full exact write-method execution, post-state, PostgreSQL, and replay evidence, plus delivery."
+          "limitation": "The report is static evidence attribution and its \u201cready\u201d classification is not execution acceptance. API-05 still requires full exact write-method execution, post-state, PostgreSQL, and replay evidence, plus delivery."
         },
         {
           "sourceCommit": "3597e4c934346f469b2e3c1fd5360db0d906c01b",
@@ -1660,6 +1660,23 @@
             "No .env or process values were available to the runner; the command failed before RPC safety classification and stage execution."
           ],
           "limitation": "To resume local proof, configure a local/fork RPC in RPC_URL or CBDP_RPC_URL, DIAMOND_ADDRESS, and a funded PRIVATE_KEY if required by fixture setup. No secrets should be pasted into chat. API-05 remains in_progress."
+        },
+        {
+          "sourceCommit": "209eec8630b661609e0da1c6a6576a2e8c645d10",
+          "url": "https://github.com/chefbc2k/api-layer/commit/209eec8630b661609e0da1c6a6576a2e8c645d10",
+          "artifact": "output/api05-local-fork-assurance-2026-12-06-public.json",
+          "artifactSha256": "9038f0d6ab9d47198fc011b218af2ebf00d552e9b8fcc5007c61582d9512faee",
+          "rawReportSha256": "b5a3a127e083da3dc197b577c3ab9a01d56cc3a3a685833187a03daf791bbe17",
+          "result": "Fresh local-fork assurance completed all 12 stages on a disposable Base Sepolia fork using the official public RPC as Anvil upstream. The safe-read sweep passed 445/446 with the known ProposalFacet.queue HTTP 500. Event indexing processed 222 receipts; cumulative evidence remains 126/260 distinct write methods with 134 unproven.",
+          "checks": [
+            "Runner mode local-fork on chain 84532; Anvil listened on 127.0.0.1:8548 and forked from https://sepolia.base.org. No Base Sepolia workflow transactions were submitted.",
+            "All 12 stages passed, including fixture provisioning, HTTP/control-plane/admin workflows, lifecycle, marketplace purchase, governance, event-indexer PostgreSQL ingestion/replay, and safe-read probing.",
+            "Safe-read sweep attempted 446 reviewed reads/events; 445 passed. Remaining gap: GET /v1/governance/queries/queue (ProposalFacet.queue) returned HTTP 500.",
+            "Event indexer run observed 222 receipts across 7 artifacts, 326 raw events, 217 projection rows; replay passed. Cumulative artifact totals: 2,634 receipts, 3,980 raw events, 2,639 projection rows; 126 proven methods and 134 remaining. Comparison against the prior cumulative method set found no new distinct method credit.",
+            "Focused launcher tests: pnpm exec vitest run scripts/alchemy-debug-lib.test.ts \u2014 54 passed.",
+            "Exact-head API quality CI run 47668739681 is running on 209eec8630b661609e0da1c6a6576a2e8c645d10."
+          ],
+          "limitation": "API-05 remains in_progress: 134 exact mounted-write keys lack proof and the bounded new-method target was not met. API-04 remains waiting_dependency on corrected deployed ProposalFacet.queue evidence."
         }
       ],
       "deliveredCommit": null,
@@ -1928,7 +1945,7 @@
           "artifactSha256": "bcd604ebd5c1fe8827b4cccd62a9fab5dda02ce54f51544cf3da781cbc2f9bdd",
           "result": "The isolated-fork contract integration suite passed its regression that detects the vesting release custody deficit and verifies revoke accounting. This reconfirms an existing deployed economic defect; it does not prove a corrected beneficiary payout.",
           "checks": [
-            "The test “detects the vesting release custody deficit and proves revoke accounting on an isolated fork” passed in both HTTP proof attempts.",
+            "The test \u201cdetects the vesting release custody deficit and proves revoke accounting on an isolated fork\u201d passed in both HTTP proof attempts.",
             "All writes were confined to the disposable loopback fork; live opt-ins were false.",
             "The local-fork report and exact-source hosted CI are linked above; report SHA-256 bcd604ebd5c1fe8827b4cccd62a9fab5dda02ce54f51544cf3da781cbc2f9bdd."
           ],
@@ -2091,7 +2108,7 @@
           "url": "https://github.com/chefbc2k/api-layer/pull/16",
           "result": "The user authorized the two fixture-backed Base Sepolia workflows conditional on API-04 completion. This records the limited write authorization; it does not establish approved RPC configuration, funded actors, or workflow execution.",
           "checks": [
-            "Conversation decision: user replied “1” to the explicit question asking authorization for the two fixture-backed Base Sepolia workflows.",
+            "Conversation decision: user replied \u201c1\u201d to the explicit question asking authorization for the two fixture-backed Base Sepolia workflows.",
             "No live RPC request or testnet transaction was performed during this verification."
           ]
         },
@@ -3504,7 +3521,7 @@
           "result": "Refreshed the broad API evidence inventory and validated its generator tests. This does not meet the frozen 100% canonical coverage requirement: the last exact detailed coverage review remains 7,331/7,339 statements, 6,326/6,351 branches, 1,642/1,644 functions, and 6,855/6,860 lines.",
           "checks": [
             "pnpm run test:gap-report: 41 tests passed.",
-            "Regenerated evidence counts increased workflow 335→341, negativePath 348→355, and economic 201→202.",
+            "Regenerated evidence counts increased workflow 335\u2192341, negativePath 348\u2192355, and economic 201\u2192202.",
             "The current exact detailed coverage artifact remains below 100% and the refreshed gap report does not alter coverage counters."
           ],
           "limitation": "API-08 remains open pending complete current-source canonical coverage and backend privacy/release acceptance evidence."
@@ -5169,8 +5186,8 @@
           "result": "Reviewed frozen contracts/API candidate c6a5334 and superseded its branch record with the later verified API release candidate. Kept the associated unreadable worktree unchanged and unresolved.",
           "checks": [
             "Compared all 33 frozen changed paths against current release candidate 4a505ac: 19 paths are byte-identical; differing test/tooling and generated evidence paths reflect later release state.",
-            "Verified the branch’s exact API read fixtures and command-safety suites are present; candidate adds fuller API surface overload and gap-builder CLI regression coverage.",
-            "Verified current candidate explicitly excludes AccessControlFacet.setPaused because the current contract target’s emergency self-call fails; the exclusion has a dedicated safety regression and reviewed API manifest.",
+            "Verified the branch\u2019s exact API read fixtures and command-safety suites are present; candidate adds fuller API surface overload and gap-builder CLI regression coverage.",
+            "Verified current candidate explicitly excludes AccessControlFacet.setPaused because the current contract target\u2019s emergency self-call fails; the exclusion has a dedicated safety regression and reviewed API manifest.",
             "Current candidate source passed exact-head API quality CI run 47659710645, retaining artifact 15992506575.",
             "Preserved /private/tmp/contracts-api-20261115: frozen worktree record is unreadable and remains unresolved."
           ],
@@ -6102,7 +6119,7 @@
             "https://github.com/chefbc2k/api-layer/actions/runs/47247261299",
             "Pinned local-fork run: safe reads/events 414/446 passed, 32 gaps; aggregate failed with 41 gaps."
           ],
-          "limitation": "Hosted quality gates passing does not meet TEST-01’s frozen 100% coverage requirement or interval-wide meaningful-gap review. TEST-01 remains open."
+          "limitation": "Hosted quality gates passing does not meet TEST-01\u2019s frozen 100% coverage requirement or interval-wide meaningful-gap review. TEST-01 remains open."
         },
         {
           "sourceCommit": "5f6f8b0fab46b72e5f40973421ce27f24d0748a5",
@@ -6416,7 +6433,7 @@
           "url": "https://github.com/chefbc2k/api-layer/commit/aed982360edf1de7fc03ee363c6579616c36313e",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47641153156",
           "artifact": "packages/api/src/funding/reconciliation.test.ts",
-          "result": "Added explicit provider status mapping assertions for IN_PROGRESS→PROCESSING and FAILED→FAILED, preserving the existing terminal-state behavior. Focused reconciliation suite passes 38/38. Exact-head CI passed all configured API quality gates.",
+          "result": "Added explicit provider status mapping assertions for IN_PROGRESS\u2192PROCESSING and FAILED\u2192FAILED, preserving the existing terminal-state behavior. Focused reconciliation suite passes 38/38. Exact-head CI passed all configured API quality gates.",
           "checks": [
             "pnpm exec vitest run packages/api/src/funding/reconciliation.test.ts --maxWorkers 1: 38 passed.",
             "Exact-head hosted API quality workflow 47641688798 passed on source and ledger commit 240ab1a6b97fbdca2aac4fe64707278e89a41770. Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
@@ -6658,7 +6675,7 @@
         {
           "sourceCommit": "de30173757e86a81193d99c2d817c34e6553fe34",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/46583971262",
-          "result": "Resolved the newly surfaced critical cross-spawn advisory with a pnpm override to 7.1.0 and passed the exact-source critical dependency audit in hosted CI. This does not satisfy C20’s existing compatible SDK/Zod backport review or integrated migration/runtime release acceptance; C20 remains blocked_external.",
+          "result": "Resolved the newly surfaced critical cross-spawn advisory with a pnpm override to 7.1.0 and passed the exact-source critical dependency audit in hosted CI. This does not satisfy C20\u2019s existing compatible SDK/Zod backport review or integrated migration/runtime release acceptance; C20 remains blocked_external.",
           "advisory": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
           "checks": [
             "Critical audit: 0 critical advisories after remediation.",
@@ -6739,7 +6756,7 @@
       "evidence": [
         {
           "sourceCommit": "3597e4c934346f469b2e3c1fd5360db0d906c01b",
-          "result": "Automation status review found five active API jobs, each still owns unfinished ledger work: daily branch consolidation → DELIVERY-01 (in_progress); production indexer/write coverage → API-04 (waiting_dependency) and API-05 (in_progress); economic invariants → API-06 (in_progress); release completion coordinator → API-08/PRIV-ROLLOUT/COORD-01 (open or blocked_external); regression gap completion → TEST-01 (open). No active API automation has all owned acceptance items accepted, so none is eligible to pause as completed.",
+          "result": "Automation status review found five active API jobs, each still owns unfinished ledger work: daily branch consolidation \u2192 DELIVERY-01 (in_progress); production indexer/write coverage \u2192 API-04 (waiting_dependency) and API-05 (in_progress); economic invariants \u2192 API-06 (in_progress); release completion coordinator \u2192 API-08/PRIV-ROLLOUT/COORD-01 (open or blocked_external); regression gap completion \u2192 TEST-01 (open). No active API automation has all owned acceptance items accepted, so none is eligible to pause as completed.",
           "checks": [
             "Read local Codex automation TOMLs under /Users/chef/.codex/automations for current ACTIVE/PAUSED status.",
             "Cross-referenced active API job IDs with the current ledger item ownerAutomationId/status mapping.",
@@ -8691,7 +8708,7 @@
           },
           {
             "identifier": "OPS-29",
-            "title": "Wave 1 – Low-risk cron batch (draft)",
+            "title": "Wave 1 \u2013 Low-risk cron batch (draft)",
             "status": "blocked"
           }
         ]
