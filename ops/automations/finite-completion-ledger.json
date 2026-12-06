@@ -531,6 +531,21 @@
             "Safe reads/events: 414/446 passed, 32 gaps. Full aggregate report SHA-256 09dfc2cd04e36e5cd1d7fb22c7f3abaeb0a241762d4a39927a8c28db78406cff; report retained in the release operator workspace."
           ],
           "limitation": "The fork signer is not diamond owner and lacks WhisperBlock authorization; governance and marketplace actors/fixtures and oracle signer credentials are missing. Event indexer proof had no produced transaction hashes. No Base Sepolia writes were sent. ProposalFacet.queue deployed evidence remains absent, so API-04 is still waiting_dependency."
+        },
+        {
+          "sourceCommit": "916783d130fb85c28698b1d10df4b9c972230350",
+          "url": "https://github.com/chefbc2k/api-layer/commit/916783d130fb85c28698b1d10df4b9c972230350",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-06.json",
+          "artifactSha256": "bcd604ebd5c1fe8827b4cccd62a9fab5dda02ce54f51544cf3da781cbc2f9bdd",
+          "result": "A fresh exact-source local-fork assurance run exercised the reviewed API surface on a loopback Base Sepolia fork. Fixture provisioning and 8 workflow proof stages passed, but aggregate status remains failed: HTTP contract and governance proof stages failed, and the safe-read sweep passed 440/446 with six remaining gaps.",
+          "checks": [
+            "Command: DOTENV_CONFIG_PATH=/Users/chef/Public/api-layer/.env NODE_OPTIONS='--require dotenv/config' API_LAYER_PARENT_REPO_DIR=/Users/chef/Public/CONTRACTS API_LAYER_ANVIL_BIN=/Users/chef/.foundry/bin/anvil pnpm run verify:local-fork -- --continue-on-gap.",
+            "Report safety: local-fork mode, chain 84532, runner-started loopback Anvil; live and live-destructive opt-ins were false; all destructive stages ran with local checkpoints.",
+            "Pinned generation reported 492 wrapper methods, 214 events, 260/260 write invariants, and 490 reviewed HTTP methods.",
+            "Safe-read gaps: ProposalFacet.queue still reverts with ProposalExpired(uint256); three ProposalFacet reads timed out; TimelockFacet.isOperationReady timed out; TimelockFacet.PROPOSER_ROLE returned HTTP 500.",
+            "Report SHA-256: bcd604ebd5c1fe8827b4cccd62a9fab5dda02ce54f51544cf3da781cbc2f9bdd."
+          ],
+          "limitation": "API-04 remains waiting_dependency. This run confirms the deployed queue defect on a fork and improves the safe-read sample, but no contract correction/deployment evidence exists and the aggregate did not pass. Contract owner must deliver the reviewed fix, deployment revision/transaction evidence, and a clean exact-source aggregate."
         }
       ],
       "deliveredCommit": null,
@@ -1316,6 +1331,33 @@
             "The configured regression, coverage, API surface, actor-boundary, red-team, indexer assurance, dependency audit, and evidence-preservation workflow gates passed."
           ],
           "limitation": "API-05 remains in_progress: the full exact-method criterion still has 134 of 260 mounted write keys without receipt/post-state/PostgreSQL/replay proof. Coverage is below the frozen 100% requirement; TEST-01 and API-08 remain open."
+        },
+        {
+          "sourceCommit": "916783d130fb85c28698b1d10df4b9c972230350",
+          "url": "https://github.com/chefbc2k/api-layer/commit/916783d130fb85c28698b1d10df4b9c972230350",
+          "artifact": "verify-local-fork-indexer-output.json",
+          "artifactSha256": "e4c15651ffe0b1dc77b4a7d9bf63662464937f6c0ab825f8af67dba71adfd7b7",
+          "result": "The local-fork runner produced 56 receipt observations across 47 exact write methods, 94 raw events, and 73 projection rows; idempotent replay passed. All 47 methods overlapped the existing cumulative set, so proven distinct methods remain 126/260 with 134 unproven.",
+          "checks": [
+            "Local-fork assurance report: output/api-release-local-fork-assurance-2026-12-06.json (sha256 bcd604ebd5c1fe8827b4cccd62a9fab5dda02ce54f51544cf3da781cbc2f9bdd); event-indexer stage passed, while HTTP contract proof failed after retry.",
+            "Persistent merged indexer artifact verify-local-fork-indexer-output.json now contains 2,354 indexed receipts, 126 distinct methods, and 134 remaining (sha256 e4c15651ffe0b1dc77b4a7d9bf63662464937f6c0ab825f8af67dba71adfd7b7).",
+            "Compared the 47 method keys from the current run with the 126 persistent proven keys: 0 new distinct methods. No count increase was claimed.",
+            "Control-plane admin proof passed 8 fixture-backed writes with receipts/readbacks on the loopback fork; artifact verify-control-plane-admin-output.json (sha256 5b03977490fab1b2b94ff168e5069c960553b6b45c11c1cbf8a81c2c270ddff2).",
+            "No Base Sepolia transactions were sent; the run used a disposable loopback fork."
+          ],
+          "limitation": "API-05 remains in_progress at 126/260 exact mounted-write methods. The fresh receipts refresh evidence for already proven methods; HTTP proof failures and 134 unproven keys remain."
+        },
+        {
+          "sourceCommit": "916783d130fb85c28698b1d10df4b9c972230350",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47607766610",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47607766610/artifacts/15970102713",
+          "result": "The exact API candidate head passed hosted quality CI after adding the Base mainnet checkout regression.",
+          "checks": [
+            "GitHub Actions verify job completed successfully on exact head 916783d130fb85c28698b1d10df4b9c972230350.",
+            "Retained artifact 15970102713 coverage summary SHA-256 dbf34e4a9097d7bc07a9389a2a1368d4e2678d43844cc42100767f2896af3dfa reports 7,331/7,340 statements (99.87%), 6,323/6,353 branches (99.52%), 1,642/1,644 functions (99.87%), and 6,855/6,861 lines (99.91%).",
+            "The configured quality workflow passed all gates, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
+          ],
+          "limitation": "Hosted gates passing does not close API-05: cumulative receipt proof remains 126/260, with 134 exact mounted-write methods unproven."
         }
       ],
       "deliveredCommit": null,
@@ -1576,6 +1618,19 @@
             "Contracts checkout remains untouched; its existing .codex/AGENTS.md modification and untracked api-layer/ directory were preserved."
           ],
           "limitation": "The candidate is contract-source evidence only. API-06 still needs contract owner review/publication and hosted tests, deployment/ABI evidence, authorized treasury signer administration, and deployed vesting payout proof."
+        },
+        {
+          "sourceCommit": "916783d130fb85c28698b1d10df4b9c972230350",
+          "url": "https://github.com/chefbc2k/api-layer/commit/916783d130fb85c28698b1d10df4b9c972230350",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-06.json",
+          "artifactSha256": "bcd604ebd5c1fe8827b4cccd62a9fab5dda02ce54f51544cf3da781cbc2f9bdd",
+          "result": "The isolated-fork contract integration suite passed its regression that detects the vesting release custody deficit and verifies revoke accounting. This reconfirms an existing deployed economic defect; it does not prove a corrected beneficiary payout.",
+          "checks": [
+            "The test “detects the vesting release custody deficit and proves revoke accounting on an isolated fork” passed in both HTTP proof attempts.",
+            "All writes were confined to the disposable loopback fork; live opt-ins were false.",
+            "The local-fork report and exact-source hosted CI are linked above; report SHA-256 bcd604ebd5c1fe8827b4cccd62a9fab5dda02ce54f51544cf3da781cbc2f9bdd."
+          ],
+          "limitation": "API-06 remains in_progress pending contract-owner publication/review, deployment and ABI evidence, treasury-role and approval observability, and a deployed vesting payout proof showing beneficiary liquid balance increase."
         }
       ],
       "deliveredCommit": null,
@@ -2995,6 +3050,18 @@
             "The configured regression, coverage, API surface, actor-boundary, red-team, indexer assurance, dependency audit, and evidence-preservation workflow gates passed."
           ],
           "limitation": "API-08 remains open. Whole-repository coverage is below the frozen 100% target; interval-wide meaningful-gap review and privacy/deployment release acceptance remain incomplete."
+        },
+        {
+          "sourceCommit": "916783d130fb85c28698b1d10df4b9c972230350",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47607766610",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47607766610/artifacts/15970102713",
+          "result": "Exact-head hosted API quality CI passed on 916783d. The retained canonical coverage artifact remains below the frozen 100% target.",
+          "checks": [
+            "GitHub Actions verify job completed successfully on exact head 916783d130fb85c28698b1d10df4b9c972230350.",
+            "Retained artifact 15970102713 coverage summary SHA-256 dbf34e4a9097d7bc07a9389a2a1368d4e2678d43844cc42100767f2896af3dfa reports 7,331/7,340 statements (99.87%), 6,323/6,353 branches (99.52%), 1,642/1,644 functions (99.87%), and 6,855/6,861 lines (99.91%).",
+            "The configured quality workflow passed all gates, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
+          ],
+          "limitation": "API-08 remains open. Statements, branches, functions, and lines remain below 100%; interval-wide gap review and privacy/deployment release acceptance are incomplete."
         }
       ],
       "deliveredCommit": null,
@@ -4460,6 +4527,19 @@
             "Candidate PR #16 remains open and draft; API acceptance and default-branch delivery are not complete."
           ],
           "limitation": "This verifies configured CI gates only. Unaccepted API items remain open, so the release candidate has not been merged to the default branch."
+        },
+        {
+          "sourceCommit": "916783d130fb85c28698b1d10df4b9c972230350",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47607766610",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47607766610/artifacts/15970102713",
+          "result": "Exact-head API quality CI passed on the current release candidate head 916783d.",
+          "checks": [
+            "GitHub Actions verify job completed successfully on exact head 916783d130fb85c28698b1d10df4b9c972230350.",
+            "Retained artifact 15970102713 coverage summary SHA-256 dbf34e4a9097d7bc07a9389a2a1368d4e2678d43844cc42100767f2896af3dfa reports 7,331/7,340 statements (99.87%), 6,323/6,353 branches (99.52%), 1,642/1,644 functions (99.87%), and 6,855/6,861 lines (99.91%).",
+            "The configured quality workflow passed all gates, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "PR #16 remains open and draft; the candidate has not been delivered to the default branch."
+          ],
+          "limitation": "This confirms configured CI gates and candidate evidence only. Delivery acceptance remains open until the frozen API items are accepted and verified on default."
         }
       ],
       "deliveredCommit": null,
@@ -5613,6 +5693,19 @@
             "git diff --check: passed."
           ],
           "limitation": "Focused suite evidence only. Whole-repository coverage remains below the frozen 100% requirement, and the interval-wide meaningful-gap review remains incomplete; TEST-01 stays open."
+        },
+        {
+          "sourceCommit": "916783d130fb85c28698b1d10df4b9c972230350",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47607766610",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47607766610/artifacts/15970102713",
+          "result": "The Base mainnet checkout regression passed locally (52/52 focused tests) and the exact candidate head passed hosted quality CI. Canonical whole-repository coverage improved by one branch outcome but remains below the frozen threshold.",
+          "checks": [
+            "pnpm exec vitest run packages/api/src/funding/checkout.test.ts --maxWorkers 1: 52 passed.",
+            "Hosted run https://github.com/chefbc2k/api-layer/actions/runs/47607766610 passed on exact head 916783d130fb85c28698b1d10df4b9c972230350.",
+            "Artifact 15970102713 reports 7,331/7,340 statements, 6,323/6,353 branches, 1,642/1,644 functions, and 6,855/6,861 lines.",
+            "Coverage summary SHA-256 dbf34e4a9097d7bc07a9389a2a1368d4e2678d43844cc42100767f2896af3dfa."
+          ],
+          "limitation": "TEST-01 remains open: coverage is still below 100%, and the frozen interval-wide meaningful-gap review has not been completed."
         }
       ],
       "deliveredCommit": null,
