@@ -558,6 +558,25 @@
             "All configured API quality gates passed, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
           ],
           "limitation": "This green workflow does not change the acceptance result: the local-fork aggregate remains failed, API-05 is 126/260, coverage is below 100%, and the external deployment/owner evidence remains open."
+        },
+        {
+          "sourceCommit": "5f2b6aea93b26d0626e4519b158f5cadd3936521",
+          "url": "https://github.com/chefbc2k/api-layer/commit/5f2b6aea93b26d0626e4519b158f5cadd3936521",
+          "deliveryCommit": "b2f4f92227abef1732747756bcff01cc7da8a1c5",
+          "deliveryUrl": "https://github.com/chefbc2k/api-layer/commit/b2f4f92227abef1732747756bcff01cc7da8a1c5",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-06-run.json",
+          "artifactSha256": "41daf9b1cbb6eb74d63b4ec5fd4cd871191657e95a7c1d2c872cbd241f9c2aed",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47643414175",
+          "result": "Fresh deterministic local-fork assurance completed all 12 stages. Safe-read sweep passed 445/446; ProposalFacet.queue remains a live fork read defect: GET /v1/governance/queries/queue returned HTTP 500. No contract correction or deployment evidence was produced.",
+          "checks": [
+            "Command: pnpm run verify:local-fork.",
+            "Runner mode local-fork on chain 84532; runner started a disposable fork; no Base Sepolia transactions were submitted.",
+            "All 12 runner stages passed; the overall result is passed with one structured safe-read gap.",
+            "Gap: ProposalFacet.queue, GET /v1/governance/queries/queue, HTTP 500.",
+            "Exact-source API quality workflow 47643414175 passed all configured CI gates on source commit 5f2b6aea93b26d0626e4519b158f5cadd3936521.",
+            "Sanitized summary delivered in commit b2f4f92227abef1732747756bcff01cc7da8a1c5; raw runner report with credential-bearing upstream RPC URL was not committed."
+          ],
+          "limitation": "API-04 remains waiting_dependency until the contract owner corrects and deploys ProposalFacet.queue and supplies deployment evidence."
         }
       ],
       "deliveredCommit": null,
@@ -1382,6 +1401,36 @@
             "All configured API quality gates passed, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
           ],
           "limitation": "This green workflow does not change the acceptance result: the local-fork aggregate remains failed, API-05 is 126/260, coverage is below 100%, and the external deployment/owner evidence remains open."
+        },
+        {
+          "sourceCommit": "5f2b6aea93b26d0626e4519b158f5cadd3936521",
+          "url": "https://github.com/chefbc2k/api-layer/commit/5f2b6aea93b26d0626e4519b158f5cadd3936521",
+          "deliveryCommit": "b2f4f92227abef1732747756bcff01cc7da8a1c5",
+          "deliveryUrl": "https://github.com/chefbc2k/api-layer/commit/b2f4f92227abef1732747756bcff01cc7da8a1c5",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-06-run.json",
+          "artifactSha256": "41daf9b1cbb6eb74d63b4ec5fd4cd871191657e95a7c1d2c872cbd241f9c2aed",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47643414175",
+          "indexerArtifact": "verify-local-fork-indexer-output.json",
+          "indexerArtifactSha256": "8eeebcb1277b51ffe190718fde0d3386dd165c40bdf163a7a9af9fdf40a81976",
+          "controlPlaneArtifact": "verify-control-plane-admin-output.json",
+          "controlPlaneArtifactSha256": "9c90eb72b41f40ca761411aac0e7465abc96001be8cb9512459e0b14ec6af9c1",
+          "startingProvenCount": 126,
+          "startingOpenCount": 134,
+          "boundedRunTarget": 34,
+          "completedThisRun": 0,
+          "completedPercentOfStart": 0,
+          "endingProvenCount": 126,
+          "endingOpenCount": 134,
+          "result": "Fresh local-fork/indexer run exercised 222 receipts across 7 run artifacts with real PostgreSQL ingestion and idempotent replay; this run artifact covered 125/260 distinct methods. The refreshed cumulative durable indexer artifact now contains 2,494 receipts, 3,762 raw events, 2,494 projection rows, and remains at 126/260 exact write methods with 134 open. Control-plane admin evidence refreshed and remains proven working. No new distinct method was credited, so the 34-method (25% of 134 open) batch target was missed.",
+          "checks": [
+            "Command: pnpm run verify:local-fork.",
+            "Event-indexer run artifact: 222 indexed receipts, 326 raw events, 217 projection rows; replay idempotent.",
+            "Cumulative durable artifact: 2,494 receipts, 3,762 raw events, 2,494 projection rows; 126/260 methods proven, 134 remaining.",
+            "All 12 local-fork stages passed; safe-read result separately retains one ProposalFacet.queue HTTP 500 gap.",
+            "Exact-source API quality workflow 47643414175 passed all configured CI gates on source commit 5f2b6aea93b26d0626e4519b158f5cadd3936521.",
+            "Durable refreshed artifacts delivered in commit b2f4f92227abef1732747756bcff01cc7da8a1c5."
+          ],
+          "limitation": "API-05 remains in_progress. The automation quota was 34 new distinct methods for this run; zero were newly credited. The original acceptance still requires full method-level receipt/post-state/PostgreSQL/replay proof or explicit reviewed contract-only policy for every fixed mounted write key."
         }
       ],
       "deliveredCommit": null,
