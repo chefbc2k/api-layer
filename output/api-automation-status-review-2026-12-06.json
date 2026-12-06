@@ -7,7 +7,7 @@
       "status": "ACTIVE",
       "ownedAcceptance": "DELIVERY-01",
       "ledgerStatus": "in_progress",
-      "remaining": "49 unresolved branch records and 40 unresolved frozen worktree records"
+      "remaining": "47 unresolved branch records and 40 unresolved frozen worktree records"
     },
     {
       "id": "api-assurance-economic-invariants",
@@ -61,12 +61,12 @@
     }
   ],
   "pauseEligibleActiveJobs": [],
-  "reason": "Every active API automation owns unfinished acceptance work. The only dependency-gated Base Sepolia automation is already paused; terminal source/tooling buildout jobs remain paused. No scheduler status was changed.",
+  "reason": "Every active API automation owns unfinished acceptance work. The dependency-gated Base Sepolia promotion automation is already paused; completed TEST-01 owner remains terminally paused. No active job is currently eligible for pausing.",
   "activeApiAutomationCount": 4,
   "pausedCompletedApiAutomations": [
     "test-gap-detection"
   ],
-  "statusReviewUpdate": "TEST-01 was initially accepted and test-gap-detection was paused. Follow-up branch review uncovered one additional meaningful integration case, so TEST-01 is in progress again; the completed automation remains paused while the owning release gate verifies the added test.",
+  "statusReviewUpdate": "The follow-up StakingFacet.setStakingPaused receipt/event test passed in a fresh local-fork suite, so TEST-01 is accepted. The test-gap-detection automation remains PAUSED as terminal. The four other active jobs still own unfinished ledger acceptance.",
   "acceptanceEffect": "No active automation was restarted. The paused test-gap automation remains terminal; API release coordination owns the newly found case.",
   "activeApiAutomationSettings": [
     {
@@ -94,8 +94,8 @@
       "reasoningEffort": "low"
     }
   ],
-  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47684549792",
-  "ciRunId": 47684549792,
-  "ciConclusion": "success on 55edf7bb497eb3be35cff69996bc8d49368f35fa",
-  "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47684549792/artifacts/16002861161"
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47685426769",
+  "ciRunId": 47685426769,
+  "ciConclusion": "success on 815761c47c6c726b0c98a97ead6e1627aa351812",
+  "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47685426769/artifacts/16003650417"
 }
