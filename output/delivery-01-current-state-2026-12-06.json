@@ -50,7 +50,13 @@
         "packages/api/src/modules/governance/primitives/generated/schemas.ts",
         "packages/api/src/modules/governance/primitives/generated/service.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 53
+      }
     },
     {
       "name": "codex/actor-negative-paths-20260926",
@@ -77,7 +83,13 @@
         "scripts/actor-negative-paths-lib.ts",
         "scripts/generate-actor-negative-path-report.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 9
+      }
     },
     {
       "name": "codex/actor-negative-paths-20261104",
@@ -107,7 +119,13 @@
         "scripts/actor-negative-paths-lib.ts",
         "scripts/generate-actor-negative-path-report.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 11
+      }
     },
     {
       "name": "codex/api-assurance-event-indexer-proof-20260922",
@@ -132,7 +150,13 @@
         "scripts/indexer-receipt-proof-lib.ts",
         "scripts/run-local-fork-indexer-proof.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 7
+      }
     },
     {
       "name": "codex/api-assurance-event-indexer-proof-20261021",
@@ -162,7 +186,13 @@
         "output/api-test-gap-report.md",
         "output/gap-builder-plan.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 2,
+        "differentChangedPaths": 51
+      }
     },
     {
       "name": "codex/api-assurance-event-indexer-proof-20261026",
@@ -192,7 +222,13 @@
         "output/gap-builder-plan.md",
         "package.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 61
+      }
     },
     {
       "name": "codex/api-assurance-event-indexer-proof-20261028",
@@ -213,7 +249,13 @@
         "scripts/indexer-receipt-proof-lib.ts",
         "verify-local-fork-indexer-output.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 3
+      }
     },
     {
       "name": "codex/api-assurance-gap-completion-20260922",
@@ -234,7 +276,13 @@
         "scripts/promote-base-sepolia-scenarios.test.ts",
         "scripts/promote-base-sepolia-scenarios.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 3
+      }
     },
     {
       "name": "codex/api-assurance-gap-completion-20261008",
@@ -259,7 +307,13 @@
         "package.json",
         "packages/api/src/workflows/escrow-governor-command-safety.integration.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 7
+      }
     },
     {
       "name": "codex/api-assurance-gap-completion-20261014",
@@ -289,7 +343,13 @@
         "packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts",
         "packages/api/src/workflows/voting-power-whisperblock-command-safety.integration.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 17
+      }
     },
     {
       "name": "codex/api-assurance-gap-completion-20261015",
@@ -319,7 +379,13 @@
         "packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts",
         "packages/api/src/workflows/voting-power-whisperblock-command-safety.integration.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 17
+      }
     },
     {
       "name": "codex/api-assurance-gap-completion-20261016",
@@ -349,7 +415,13 @@
         "packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts",
         "packages/api/src/workflows/voting-power-whisperblock-command-safety.integration.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 17
+      }
     },
     {
       "name": "codex/api-assurance-gap-completion-20261017",
@@ -379,7 +451,13 @@
         "packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts",
         "packages/api/src/workflows/voting-power-whisperblock-command-safety.integration.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 2,
+        "differentChangedPaths": 18
+      }
     },
     {
       "name": "codex/api-assurance-gap-completion-20261019",
@@ -409,7 +487,13 @@
         "packages/api/src/workflows/vesting-voice-asset-command-safety.integration.test.ts",
         "packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 22
+      }
     },
     {
       "name": "codex/api-assurance-gap-completion-20261020",
@@ -439,7 +523,13 @@
         "output/api-test-gap-report.md",
         "output/gap-builder-plan.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 2,
+        "differentChangedPaths": 49
+      }
     },
     {
       "name": "codex/api-assurance-gap-completion-20261023",
@@ -469,7 +559,13 @@
         "output/api-test-gap-report.md",
         "output/gap-builder-plan.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 2,
+        "differentChangedPaths": 51
+      }
     },
     {
       "name": "codex/api-assurance-gap-completion-20261024",
@@ -499,7 +595,13 @@
         "output/gap-builder-plan.md",
         "package.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 62
+      }
     },
     {
       "name": "codex/api-assurance-gap-completion-20261025",
@@ -533,7 +635,13 @@
         "output/gap-builder-plan.md",
         "package.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 61
+      }
     },
     {
       "name": "codex/api-assurance-gap-completion-20261027",
@@ -561,7 +669,13 @@
         "packages/api/src/workflows/rights-staking-token-command-safety.integration.test.ts",
         "verify-control-plane-guard-output.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 9
+      }
     },
     {
       "name": "codex/api-assurance-gap-completion-20261028",
@@ -591,7 +705,13 @@
         "packages/api/src/workflows/vesting-voice-asset-command-safety.integration.test.ts",
         "packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 13
+      }
     },
     {
       "name": "codex/api-assurance-indexer-proof-20260927",
@@ -616,7 +736,13 @@
         "scripts/indexer-receipt-proof-lib.ts",
         "scripts/run-local-fork-indexer-proof.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 7
+      }
     },
     {
       "name": "codex/autosave-20260909-unresolved-master-merge",
@@ -641,7 +767,13 @@
         "reviewed/reviewed-api-surface.json",
         "reviewed/reviewed-write-invariants.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 7
+      }
     },
     {
       "name": "codex/autosave-20260915-api-assurance-conflict-state",
@@ -668,7 +800,13 @@
         "reviewed/reviewed-api-surface.json",
         "scripts/actor-negative-paths-lib.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 9
+      }
     },
     {
       "name": "codex/autosave-20260915-local-fork-review",
@@ -687,7 +825,13 @@
       "changedPathSample": [
         "reviewed/reviewed-api-surface.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 1
+      }
     },
     {
       "name": "codex/autosave-20260928-base-sepolia-promotion",
@@ -717,7 +861,13 @@
         "scripts/gap-builder-plan.test.ts",
         "scripts/gap-builder-plan.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 18
+      }
     },
     {
       "name": "codex/autosave-20261001-economic-invariants",
@@ -747,7 +897,13 @@
         "packages/api/src/workflows/emergency-withdrawal-sequence.ts",
         "packages/api/src/workflows/index.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 22,
+        "differentChangedPaths": 13
+      }
     },
     {
       "name": "codex/autosave-20261008-actor-negative-paths",
@@ -774,7 +930,13 @@
         "scripts/actor-negative-paths-lib.ts",
         "scripts/generate-actor-negative-path-report.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 9
+      }
     },
     {
       "name": "codex/autosave-20261008-event-indexer-proof",
@@ -797,7 +959,13 @@
         "scripts/run-local-fork-indexer-proof.ts",
         "verify-local-fork-indexer-output.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 5
+      }
     },
     {
       "name": "codex/autosave-20261008-local-fork-automation",
@@ -817,7 +985,13 @@
         "reviewed/reviewed-api-surface.json",
         "verify-local-fork-indexer-output.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 2
+      }
     },
     {
       "name": "codex/autosave-20261008-write-invariants",
@@ -842,7 +1016,13 @@
         "scripts/sync-reviewed-write-invariants.ts",
         "scripts/write-invariants-lib.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 7
+      }
     },
     {
       "name": "codex/autosave-20261011-abi-gap-report",
@@ -865,7 +1045,13 @@
         "output/gap-builder-plan.md",
         "reviewed/reviewed-api-surface.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 5
+      }
     },
     {
       "name": "codex/autosave-20261011-write-invariants-20261008",
@@ -886,7 +1072,13 @@
         "packages/client/node_modules",
         "packages/indexer/node_modules"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 3
+      }
     },
     {
       "name": "codex/autosave-20261013-actor-negative-paths",
@@ -907,7 +1099,13 @@
         "output/actor-negative-path-report.md",
         "reviewed/reviewed-api-surface.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 3
+      }
     },
     {
       "name": "codex/autosave-20261013-base-sepolia-promotion",
@@ -929,7 +1127,13 @@
         "reviewed/reviewed-api-surface.json",
         "verify-base-sepolia-promotion-output.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 4
+      }
     },
     {
       "name": "codex/autosave-20261013-local-fork-automation",
@@ -948,7 +1152,13 @@
       "changedPathSample": [
         "reviewed/reviewed-api-surface.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 1
+      }
     },
     {
       "name": "codex/autosave-20261013-local-fork-automation-root",
@@ -978,7 +1188,13 @@
         "reviewed/reviewed-api-surface.json",
         "scripts/verify-local-fork-lib.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 14
+      }
     },
     {
       "name": "codex/autosave-20261014-abi-gap-report",
@@ -1001,7 +1217,13 @@
         "output/gap-builder-plan.md",
         "reviewed/reviewed-api-surface.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 5
+      }
     },
     {
       "name": "codex/autosave-20261014-api-assurance-gap-completion",
@@ -1031,7 +1253,13 @@
         "packages/api/src/workflows/voting-power-whisperblock-command-safety.integration.test.ts",
         "reviewed/reviewed-api-surface.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 16
+      }
     },
     {
       "name": "codex/autosave-20261016-api-assurance-gap-completion",
@@ -1061,7 +1289,13 @@
         "packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts",
         "packages/api/src/workflows/voting-power-whisperblock-command-safety.integration.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 2,
+        "differentChangedPaths": 18
+      }
     },
     {
       "name": "codex/autosave-20261016-base-sepolia-conflict-preserved",
@@ -1085,7 +1319,13 @@
         "reviewed/reviewed-api-surface.json",
         "verify-base-sepolia-promotion-output.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 6
+      }
     },
     {
       "name": "codex/autosave-20261017-api-assurance-gap-completion",
@@ -1115,7 +1355,13 @@
         "packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts",
         "packages/api/src/workflows/voting-power-whisperblock-command-safety.integration.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 2,
+        "differentChangedPaths": 18
+      }
     },
     {
       "name": "codex/autosave-20261017-local-fork-automation",
@@ -1136,7 +1382,13 @@
         "reviewed/reviewed-api-surface.json",
         "verify-local-fork-indexer-output.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 3
+      }
     },
     {
       "name": "codex/autosave-20261018-api-assurance-gap-completion",
@@ -1166,7 +1418,13 @@
         "packages/api/src/workflows/vesting-voice-asset-command-safety.integration.test.ts",
         "packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 23
+      }
     },
     {
       "name": "codex/autosave-20261018-api-assurance-gap-completion-2",
@@ -1196,7 +1454,13 @@
         "packages/api/src/workflows/vesting-voice-asset-command-safety.integration.test.ts",
         "packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 22
+      }
     },
     {
       "name": "codex/autosave-20261018-local-fork-automation",
@@ -1215,7 +1479,13 @@
       "changedPathSample": [
         "reviewed/reviewed-api-surface.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 1
+      }
     },
     {
       "name": "codex/autosave-20261019-api-assurance-gap-completion-2",
@@ -1245,7 +1515,13 @@
         "output/api-test-gap-report.md",
         "output/gap-builder-plan.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 2,
+        "differentChangedPaths": 49
+      }
     },
     {
       "name": "codex/autosave-20261019-preflight-recovered",
@@ -1275,7 +1551,13 @@
         "packages/api/src/workflows/vesting-voice-asset-command-safety.integration.test.ts",
         "packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 22
+      }
     },
     {
       "name": "codex/autosave-20261020-api-assurance-gap-completion",
@@ -1305,7 +1587,13 @@
         "output/api-test-gap-report.md",
         "output/gap-builder-plan.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 2,
+        "differentChangedPaths": 51
+      }
     },
     {
       "name": "codex/autosave-20261020-daily-consolidation-primary",
@@ -1328,7 +1616,13 @@
         "output/gap-builder-plan.md",
         "packages/api/src/app.contract-integration.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 5
+      }
     },
     {
       "name": "codex/autosave-20261021-coinbase-usdc",
@@ -1358,7 +1652,13 @@
         "packages/api/src/funding/store.ts",
         "packages/api/src/shared/auth.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 2,
+        "differentChangedPaths": 14
+      }
     },
     {
       "name": "codex/autosave-20261021-daily-consolidation-primary",
@@ -1388,7 +1688,13 @@
         "packages/api/src/modules/governance/primitives/generated/mapping.ts",
         "packages/api/src/modules/governance/primitives/generated/routes.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 31
+      }
     },
     {
       "name": "codex/autosave-20261021-event-indexer-proof",
@@ -1410,7 +1716,13 @@
         "packages/indexer/node_modules",
         "reviewed/reviewed-api-surface.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 4
+      }
     },
     {
       "name": "codex/autosave-20261022-abi-gap-report",
@@ -1433,7 +1745,13 @@
         "output/gap-builder-plan.md",
         "reviewed/reviewed-api-surface.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 5
+      }
     },
     {
       "name": "codex/autosave-20261022-api-assurance-event-indexer-proof",
@@ -1463,7 +1781,13 @@
         "output/api-test-gap-report.md",
         "output/gap-builder-plan.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 28,
+        "differentChangedPaths": 61
+      }
     },
     {
       "name": "codex/autosave-20261022-api-assurance-gap-completion",
@@ -1491,7 +1815,13 @@
         "reviewed/reviewed-api-surface.json",
         "verify-local-fork-indexer-output.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 10
+      }
     },
     {
       "name": "codex/autosave-20261022-coinbase-usdc",
@@ -1521,7 +1851,13 @@
         "packages/api/src/funding/store.ts",
         "packages/api/src/shared/auth.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 2,
+        "differentChangedPaths": 13
+      }
     },
     {
       "name": "codex/autosave-20261022-local-fork-automation",
@@ -1542,7 +1878,13 @@
         "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md",
         "reviewed/reviewed-api-surface.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 3
+      }
     },
     {
       "name": "codex/autosave-20261022-production-worktree",
@@ -1572,7 +1914,13 @@
         "packages/api/src/modules/governance/primitives/generated/routes.ts",
         "packages/api/src/modules/governance/primitives/generated/schemas.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 35
+      }
     },
     {
       "name": "codex/autosave-20261022-production-worktree-2",
@@ -1602,7 +1950,13 @@
         "packages/api/src/modules/governance/primitives/generated/routes.ts",
         "packages/api/src/modules/governance/primitives/generated/schemas.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 37
+      }
     },
     {
       "name": "codex/autosave-20261023-production-worktree",
@@ -1632,7 +1986,13 @@
         "packages/api/src/modules/governance/primitives/generated/routes.ts",
         "packages/api/src/modules/governance/primitives/generated/schemas.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 40
+      }
     },
     {
       "name": "codex/autosave-20261024-api-assurance-gap-completion",
@@ -1662,7 +2022,13 @@
         "output/api-test-gap-report.md",
         "output/gap-builder-plan.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 2,
+        "differentChangedPaths": 54
+      }
     },
     {
       "name": "codex/autosave-20261024-api-assurance-gap-generated-reports",
@@ -1692,7 +2058,13 @@
         "output/api-test-gap-report.md",
         "output/gap-builder-plan.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 2,
+        "differentChangedPaths": 51
+      }
     },
     {
       "name": "codex/autosave-20261024-local-fork-automation",
@@ -1713,7 +2085,13 @@
         "packages/api/src/shared/execution-context.ts",
         "reviewed/reviewed-api-surface.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 3
+      }
     },
     {
       "name": "codex/autosave-20261025-api-assurance-gap-completion",
@@ -1743,7 +2121,13 @@
         "output/gap-builder-plan.md",
         "package.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 62
+      }
     },
     {
       "name": "codex/autosave-20261025-api-assurance-gap-completion-conflicted",
@@ -1773,7 +2157,13 @@
         "packages/api/src/modules/governance/primitives/generated/schemas.ts",
         "packages/api/src/modules/governance/primitives/generated/service.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 52
+      }
     },
     {
       "name": "codex/autosave-20261025-coinbase-usdc",
@@ -1800,7 +2190,13 @@
         "packages/api/src/funding/store.ts",
         "scripts/run-indexer-postgres-assurance.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 3,
+        "differentChangedPaths": 6
+      }
     },
     {
       "name": "codex/autosave-20261026-api-assurance-gap-completion",
@@ -1830,7 +2226,13 @@
         "output/api-readiness-current-2026-10-25.json",
         "output/api-readiness-review-2026-10-18.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 77
+      }
     },
     {
       "name": "codex/autosave-20261026-concurrent-checkout-test",
@@ -1850,7 +2252,13 @@
         "packages/api/src/funding/checkout.test.ts",
         "reviewed/reviewed-api-surface.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 2
+      }
     },
     {
       "name": "codex/autosave-20261026-local-fork-automation",
@@ -1874,7 +2282,13 @@
         "reviewed/reviewed-api-surface.json",
         "verify-local-fork-indexer-output.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 6
+      }
     },
     {
       "name": "codex/autosave-20261027-actor-negative-paths",
@@ -1898,7 +2312,13 @@
         "packages/api/src/funding/webhook.test.ts",
         "packages/api/src/shared/execution-context.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 6
+      }
     },
     {
       "name": "codex/autosave-20261027-gap-completion-daily",
@@ -1926,7 +2346,13 @@
         "packages/api/src/workflows/rights-staking-token-command-safety.integration.test.ts",
         "scripts/seed-api-surface.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 9
+      }
     },
     {
       "name": "codex/autosave-20261027-local-fork-automation",
@@ -1949,7 +2375,13 @@
         "packages/api/src/shared/execution-context.ts",
         "reviewed/reviewed-api-surface.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 5
+      }
     },
     {
       "name": "codex/autosave-20261027-transaction-request-privacy",
@@ -1979,7 +2411,13 @@
         "packages/api/src/shared/execution-context.ts",
         "packages/api/src/shared/request-owner.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 8,
+        "differentChangedPaths": 10
+      }
     },
     {
       "name": "codex/autosave-20261028-api-assurance-gap-completion",
@@ -2009,7 +2447,13 @@
         "packages/api/src/workflows/vesting-voice-asset-command-safety.integration.test.ts",
         "packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 13
+      }
     },
     {
       "name": "codex/autosave-20261028-api-assurance-gap-completion-late",
@@ -2039,7 +2483,13 @@
         "packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts",
         "packages/api/src/workflows/voting-whisperblock-command-safety.integration.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 15
+      }
     },
     {
       "name": "codex/autosave-20261028-coinbase-usdc",
@@ -2069,7 +2519,13 @@
         "packages/api/src/funding/provider.ts",
         "packages/api/src/funding/readiness.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 18
+      }
     },
     {
       "name": "codex/autosave-20261028-production-indexer-write-coverage",
@@ -2099,7 +2555,13 @@
         "output/api-readiness-current-2026-10-25.json",
         "output/api-readiness-review-2026-10-18.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 79
+      }
     },
     {
       "name": "codex/autosave-20261029-abi-gap-report-revalidation",
@@ -2122,7 +2584,13 @@
         "output/gap-builder-plan.md",
         "reviewed/reviewed-api-surface.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 5
+      }
     },
     {
       "name": "codex/autosave-20261029-actor-negative-paths",
@@ -2151,7 +2619,13 @@
         "scripts/actor-negative-paths-lib.ts",
         "scripts/generate-actor-negative-path-report.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 11
+      }
     },
     {
       "name": "codex/autosave-20261029-api-assurance-gap-completion-late",
@@ -2181,7 +2655,13 @@
         "packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts",
         "packages/api/src/workflows/voting-whisperblock-command-safety.integration.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 26
+      }
     },
     {
       "name": "codex/autosave-20261029-event-indexer-proof",
@@ -2208,7 +2688,13 @@
         "scripts/indexer-receipt-proof-lib.ts",
         "verify-local-fork-indexer-output.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 9
+      }
     },
     {
       "name": "codex/autosave-20261104-event-indexer-proof",
@@ -2242,7 +2728,13 @@
         "scripts/indexer-receipt-proof-lib.ts",
         "scripts/sync-reviewed-write-invariants.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 15
+      }
     },
     {
       "name": "codex/autosave-20261104-red-team-harness",
@@ -2262,7 +2754,13 @@
         "package.json",
         "packages/api/src/transaction-request-privacy.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 1
+      }
     },
     {
       "name": "codex/autosave-20261105-daily-consolidation-root",
@@ -2292,7 +2790,13 @@
         "packages/api/src/workflows/legacy-marketplace-command-safety.integration.test.ts",
         "packages/api/src/workflows/legacy-ownership-timelock-command-safety.integration.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 8,
+        "differentChangedPaths": 19
+      }
     },
     {
       "name": "codex/autosave-20261105-production-indexer-write-coverage",
@@ -2322,7 +2826,13 @@
         "packages/api/src/modules/diamond-admin/primitives/generated/schemas.ts",
         "packages/api/src/modules/diamond-admin/primitives/generated/service.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 62
+      }
     },
     {
       "name": "codex/autosave-20261109-root-assurance",
@@ -2352,7 +2862,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/autosave-20261114-root-assurance",
@@ -2382,7 +2898,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/base-sepolia-promotion",
@@ -2406,7 +2928,13 @@
         "scripts/promote-base-sepolia-scenarios.ts",
         "verify-base-sepolia-promotion-output.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 6
+      }
     },
     {
       "name": "codex/base-sepolia-promotion-20260811",
@@ -2430,7 +2958,13 @@
         "scripts/promote-base-sepolia-scenarios.ts",
         "verify-base-sepolia-promotion-output.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 6
+      }
     },
     {
       "name": "codex/base-sepolia-promotion-20260818",
@@ -2454,7 +2988,13 @@
         "scripts/promote-base-sepolia-scenarios.ts",
         "verify-base-sepolia-promotion-output.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 6
+      }
     },
     {
       "name": "codex/base-sepolia-promotion-20260825",
@@ -2478,7 +3018,13 @@
         "scripts/promote-base-sepolia-scenarios.ts",
         "verify-base-sepolia-promotion-output.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 6
+      }
     },
     {
       "name": "codex/base-sepolia-promotion-20260927",
@@ -2502,7 +3048,13 @@
         "scripts/red-team-access-control-workflow.test.ts",
         "verify-base-sepolia-promotion-output.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 6
+      }
     },
     {
       "name": "codex/base-sepolia-promotion-20261010",
@@ -2523,7 +3075,13 @@
         "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md",
         "verify-base-sepolia-promotion-output.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 3
+      }
     },
     {
       "name": "codex/base-sepolia-promotion-20261025",
@@ -2553,7 +3111,13 @@
         "packages/api/src/funding/funding.test.ts",
         "packages/api/src/shared/auth.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 26,
+        "differentChangedPaths": 28
+      }
     },
     {
       "name": "codex/coinbase-usdc-20261021",
@@ -2583,7 +3147,13 @@
         "packages/api/src/funding/store.ts",
         "packages/api/src/shared/auth.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 2,
+        "differentChangedPaths": 14
+      }
     },
     {
       "name": "codex/coinbase-usdc-20261023-recovery",
@@ -2613,7 +3183,13 @@
         "packages/api/src/funding/postgres.integration.test.ts",
         "packages/api/src/funding/provider.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 3,
+        "differentChangedPaths": 14
+      }
     },
     {
       "name": "codex/contracts-api-20261110",
@@ -2643,7 +3219,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/contracts-api-20261115",
@@ -2673,7 +3255,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/economic-invariants",
@@ -2703,7 +3291,13 @@
         "packages/api/src/workflows/emergency-withdrawal-sequence.ts",
         "packages/api/src/workflows/index.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 22,
+        "differentChangedPaths": 13
+      }
     },
     {
       "name": "codex/economic-invariants-20261012",
@@ -2723,7 +3317,13 @@
         "CHANGELOG.md",
         "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 2
+      }
     },
     {
       "name": "codex/indexer-withdraw-deadline-20261011",
@@ -2753,7 +3353,13 @@
         "packages/api/src/workflows/payment-command-safety.integration.test.ts",
         "scripts/verify-local-fork-lib.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 17
+      }
     },
     {
       "name": "codex/local-fork-automation-20261004",
@@ -2772,7 +3378,13 @@
       "changedPathSample": [
         "verify-local-fork-indexer-output.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 1
+      }
     },
     {
       "name": "codex/local-fork-automation-20261014",
@@ -2792,7 +3404,13 @@
         "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md",
         "verify-local-fork-indexer-output.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 2
+      }
     },
     {
       "name": "codex/local-fork-automation-20261020",
@@ -2812,7 +3430,13 @@
         "CHANGELOG.md",
         "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 2
+      }
     },
     {
       "name": "codex/local-fork-automation-20261024",
@@ -2834,7 +3458,13 @@
         "packages/api/src/shared/execution-context.test.ts",
         "packages/api/src/shared/execution-context.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 4
+      }
     },
     {
       "name": "codex/local-fork-automation-20261026",
@@ -2856,7 +3486,13 @@
         "packages/api/src/shared/execution-context.test.ts",
         "packages/api/src/shared/execution-context.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "equalChangedPaths": 0,
+        "differentChangedPaths": 4
+      }
     },
     {
       "name": "codex/office-gap-build-20261109",
@@ -2886,7 +3522,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-build-20261110",
@@ -2916,7 +3558,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-build-20261110-run",
@@ -2946,7 +3594,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-build-20261110-run2",
@@ -2976,7 +3630,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-build-20261110-run3",
@@ -3006,7 +3666,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-build-20261111-run",
@@ -3036,7 +3702,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-build-20261111-run2",
@@ -3066,7 +3738,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-build-20261111-run3",
@@ -3096,7 +3774,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-build-20261112",
@@ -3126,7 +3810,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-build-20261112-next",
@@ -3156,7 +3846,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-build-20261112-run",
@@ -3186,7 +3882,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-builder-20261113",
@@ -3216,7 +3918,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-builder-20261113-run",
@@ -3246,7 +3954,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-builder-20261114",
@@ -3276,7 +3990,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-builder-20261114-fresh",
@@ -3306,7 +4026,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-builder-20261115",
@@ -3336,7 +4062,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-builder-20261115-run",
@@ -3366,7 +4098,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-check-20261109",
@@ -3396,7 +4134,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-check-20261110",
@@ -3426,7 +4170,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-check-20261111",
@@ -3456,7 +4206,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-check-20261112",
@@ -3486,7 +4242,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-check-20261113",
@@ -3516,7 +4278,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-check-20261114",
@@ -3546,7 +4314,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-check-20261114-run2",
@@ -3576,7 +4350,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/office-gap-check-rerun-20261110",
@@ -3606,7 +4386,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/production-indexer-write-coverage-20261028",
@@ -3636,7 +4422,13 @@
         "output/api-readiness-current-2026-10-25.json",
         "output/api-readiness-review-2026-10-18.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 1,
+        "differentChangedPaths": 77
+      }
     },
     {
       "name": "codex/test-gap-20261115",
@@ -3666,7 +4458,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     },
     {
       "name": "codex/test-gap-detection-20261112",
@@ -3696,7 +4494,13 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding"
+      "reviewStatus": "content review and final disposition outstanding",
+      "releaseCandidateComparison": {
+        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+        "result": "mixed_changed_path_identity",
+        "equalChangedPaths": 21,
+        "differentChangedPaths": 12
+      }
     }
   ],
   "worktreeObservations": [
@@ -4467,5 +5271,13 @@
       "observation": "clean_frozen_checkout_unmerged_requires_review"
     }
   ],
-  "policy": "Read-only triage snapshot. Dirty and unavailable worktrees were preserved. Changed-path samples are not content review or passenger approval. Unmerged branch candidates have not been merged; worktree and branch final dispositions remain open until reviewed and approved."
+  "policy": "Read-only triage snapshot. Dirty and unavailable worktrees were preserved. Changed-path samples are not content review or passenger approval. Unmerged branch candidates have not been merged; worktree and branch final dispositions remain open until reviewed and approved.",
+  "candidateTreeComparison": {
+    "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+    "method": "For each branch, find merge-base with origin/master, enumerate changed paths in mergeBase..branch, then compare each path tree entry with the frozen release candidate. This compares path identity only; it does not establish semantic equivalence or acceptance.",
+    "resultCounts": {
+      "mixed_changed_path_identity": 73,
+      "all_changed_paths_differ_from_frozen_candidate": 61
+    }
+  }
 }
