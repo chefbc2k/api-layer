@@ -2777,10 +2777,44 @@ describe("executeHttpEventDefinition", () => {
 });
 
 describe("getTransactionRequest", () => {
+  const apiKeys = {
+    "founder-key": {
+      apiKey: "founder-key", label: "founder", signerId: "founder", allowGasless: true, roles: ["service"],
+    },
+  };
+
   it("authenticates before private storage access", async () => {
     const context = buildContext({ apiKeys: {} });
     await expect(getTransactionRequest(context as never, "invalid", "revoked")).rejects.toThrow("invalid x-api-key");
     expect(context.txStore.getOwned).not.toHaveBeenCalled();
+  });
+
+  it("returns only the authenticated owner’s transaction request payload", async () => {
+    const context = buildContext({ apiKeys });
+    context.txStore.getOwned = vi.fn().mockResolvedValue({ id: "req-1", owner_hash: "private", status: "confirmed" });
+
+    await expect(getTransactionRequest(context as never, "11111111-1111-4111-8111-111111111111", "founder-key"))
+      .resolves.toEqual({ id: "req-1", status: "confirmed" });
+    expect(context.txStore.getOwned).toHaveBeenCalledWith(
+      "11111111-1111-4111-8111-111111111111",
+      expect.any(String),
+    );
+  });
+
+  it("returns not found when no request belongs to the authenticated owner", async () => {
+    const context = buildContext({ apiKeys });
+    context.txStore.getOwned = vi.fn().mockResolvedValue(null);
+
+    await expect(getTransactionRequest(context as never, "11111111-1111-4111-8111-111111111111", "founder-key"))
+      .rejects.toMatchObject({ statusCode: 404, message: "Transaction request not found" });
+  });
+
+  it("maps transaction request storage failures to service unavailable", async () => {
+    const context = buildContext({ apiKeys });
+    context.txStore.getOwned = vi.fn().mockRejectedValue(new Error("database credentials are private"));
+
+    await expect(getTransactionRequest(context as never, "11111111-1111-4111-8111-111111111111", "founder-key"))
+      .rejects.toMatchObject({ statusCode: 503, message: "Transaction request lookup unavailable" });
   });
 });
 

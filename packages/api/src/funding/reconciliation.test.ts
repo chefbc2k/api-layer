@@ -86,6 +86,18 @@ describe("reconciliation provider boundary",()=>{
       id,3600,"provider_visibility_overdue",
     ]);
   });
+  it("escalates an order missing its optional timestamp as invalid evidence",async()=>{
+    const orderId="44444444-4444-4444-8444-444444444444";
+    const row=attempt({provider_order_id:orderId});
+    const order={paymentTotal:"10.000000",paymentSubtotal:"10.000000",paymentCurrency:"USD" as const,
+      purchaseAmount:"10.000000",purchaseCurrency:"USDC" as const,destinationAddress:row.wallet_address.toLowerCase(),
+      destinationNetwork:"base" as const,fees:[{type:"network",amount:"0.000000",currency:"USD" as const}],orderId,partnerUserRef:"provider-ref",
+      status:"ONRAMP_ORDER_STATUS_PROCESSING" as const};
+    const h=workerHarness(row,{getOrder:vi.fn().mockResolvedValue(order)});
+
+    await expect(h.worker.runOne()).resolves.toBe("attention");
+    expect(h.queries.find(q=>q.sql.includes("SET reconcile_attempts=$2"))?.values?.[2]).toBe("identity_mismatch");
+  });
   it("marks invalid pagination cycles for operator attention",async()=>{
     const h=workerHarness(attempt({reconcile_page_key:"page-2",reconcile_seen_keys:["page-1","page-2"]}),{
       transactions:vi.fn().mockResolvedValue({transactions:[],next_page_key:"page-1"}),
@@ -195,7 +207,7 @@ describe("reconciliation provider boundary",()=>{
     await expect(h.worker.runOne()).resolves.toBe("updated");
   });
   it("does not overwrite an earlier completed status with a failed provider update",async()=>{
-    const row=attempt({provider_status:"ONRAMP_ORDER_STATUS_COMPLETED",provider_updated_at:new Date(),settlement_status:"unverified"});
+    const row=attempt({provider_status:"ONRAMP_ORDER_STATUS_COMPLETED",provider_updated_at:new Date(Date.now()+60_000),settlement_status:"unverified"});
     const h=workerHarness(row,{transactions:vi.fn().mockResolvedValue({transactions:[{...transaction,status:"ONRAMP_TRANSACTION_STATUS_FAILED"}]})});
     await expect(h.worker.runOne()).resolves.toBe("updated");
     expect(h.queries.some(q=>q.sql.includes("SET provider_status=$2"))).toBe(false);

@@ -733,9 +733,12 @@ export async function getTransactionRequest(context: ApiExecutionContext, reques
   const auth = authenticate(context.apiKeys, apiKey);
   await context.rateLimiter.enforce("read", `tx-request:${transactionRequestOwnerHash(auth)}`);
   if (!z.string().uuid().safeParse(requestId).success) throw new HttpError(400, "Invalid transaction request ID");
-  const record = await context.txStore.getOwned(requestId, transactionRequestOwnerHash(auth)).catch(() => {
+  let record: Awaited<ReturnType<TxRequestStore["getOwned"]>>;
+  try {
+    record = await context.txStore.getOwned(requestId, transactionRequestOwnerHash(auth));
+  } catch {
     throw new HttpError(503, "Transaction request lookup unavailable");
-  });
+  }
   if (!record) throw new HttpError(404, "Transaction request not found");
   const { owner_hash: _ownerHash, ...payload } = record;
   return payload;
