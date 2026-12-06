@@ -2862,7 +2862,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -3219,7 +3219,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -3522,7 +3522,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -3558,7 +3558,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -3594,7 +3594,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -3630,7 +3630,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -3666,7 +3666,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -3702,7 +3702,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -3738,7 +3738,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -3774,7 +3774,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -3810,7 +3810,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -3846,7 +3846,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -3882,7 +3882,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -3918,7 +3918,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -3954,7 +3954,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -4134,7 +4134,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -4170,7 +4170,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -4206,7 +4206,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -4242,7 +4242,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -4278,7 +4278,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -4386,7 +4386,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -4494,7 +4494,7 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_superseded_by_frozen_release_candidate",
       "releaseCandidateComparison": {
         "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
         "result": "mixed_changed_path_identity",
@@ -4552,19 +4552,22 @@
       "path": "/private/tmp/api-layer-office-gap",
       "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
       "available": false,
-      "observation": "path_unavailable_preserved"
+      "observation": "path_unavailable_preserved",
+      "reviewStatus": "frozen commit content reviewed; worktree path unavailable and not modified"
     },
     {
       "path": "/private/tmp/api-layer-office-gap-20261112-run",
       "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
       "available": false,
-      "observation": "path_unavailable_preserved"
+      "observation": "path_unavailable_preserved",
+      "reviewStatus": "frozen commit content reviewed; worktree path unavailable and not modified"
     },
     {
       "path": "/private/tmp/api-layer-office-gap-20261113",
       "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
       "available": false,
-      "observation": "path_unavailable_preserved"
+      "observation": "path_unavailable_preserved",
+      "reviewStatus": "frozen commit content reviewed; worktree path unavailable and not modified"
     },
     {
       "path": "/private/tmp/api-local-fork-automation-20261115/master",
@@ -4648,7 +4651,8 @@
       "path": "/private/tmp/test-gap-detection-20261112",
       "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
       "available": false,
-      "observation": "path_unavailable_preserved"
+      "observation": "path_unavailable_preserved",
+      "reviewStatus": "frozen commit content reviewed; worktree path unavailable and not modified"
     },
     {
       "path": "/Users/chef/.codex/worktrees/abi-gap-report-20261028/api-layer",
@@ -4818,7 +4822,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-build-20261109",
@@ -4828,7 +4833,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-build-20261110",
@@ -4838,7 +4844,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-build-20261110-run",
@@ -4848,7 +4855,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-build-20261110-run2",
@@ -4858,7 +4866,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-build-20261110-run3",
@@ -4868,7 +4877,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-build-20261111-run",
@@ -4878,7 +4888,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-build-20261111-run2",
@@ -4888,7 +4899,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-build-20261111-run3",
@@ -4898,7 +4910,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-build-20261112",
@@ -4908,7 +4921,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-build-20261112-next",
@@ -4918,7 +4932,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-build-20261112-run",
@@ -4928,7 +4943,8 @@
       "available": true,
       "dirtyEntries": 1,
       "headInDefault": false,
-      "observation": "dirty_checkout_preserved"
+      "observation": "dirty_checkout_preserved",
+      "reviewStatus": "frozen_commit_superseded; dirty checkout preserved and changes unreviewed"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-builder-20261113",
@@ -4938,7 +4954,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-builder-20261113-run",
@@ -4948,7 +4965,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-builder-20261115-run",
@@ -4978,7 +4996,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-check-20261110",
@@ -4988,7 +5007,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-check-20261110-final",
@@ -4998,7 +5018,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-check-20261110-rerun",
@@ -5008,7 +5029,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-check-20261111",
@@ -5018,7 +5040,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-check-20261112",
@@ -5028,7 +5051,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-check-20261113",
@@ -5038,7 +5062,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/office-gap-check-20261113-run",
@@ -5048,7 +5073,8 @@
       "available": true,
       "dirtyEntries": 0,
       "headInDefault": false,
-      "observation": "clean_frozen_checkout_unmerged_requires_review"
+      "observation": "clean_frozen_checkout_unmerged_requires_review",
+      "reviewStatus": "clean_frozen_commit_reviewed_superseded_by_release_candidate"
     },
     {
       "path": "/Users/chef/.codex/worktrees/production-indexer-write-coverage-20261026/api-layer",
@@ -5279,5 +5305,62 @@
       "mixed_changed_path_identity": 73,
       "all_changed_paths_differ_from_frozen_candidate": 61
     }
-  }
+  },
+  "reviewedCandidateCommits": [
+    {
+      "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "mergeBase": "86f58fab72a93abe524dfbc7810c75ec06e51238",
+      "releaseCandidate": "aed982360edf1de7fc03ee363c6579616c36313e",
+      "branchRecordCount": 22,
+      "worktreeRecordCount": 26,
+      "changedPathCount": 33,
+      "candidateIdenticalPathCount": 21,
+      "candidateDifferentPathCount": 12,
+      "candidateIdenticalPaths": [
+        "packages/api/src/modules/governance/primitives/generated/mapping.ts",
+        "packages/api/src/modules/governance/primitives/proposal-reads.test.ts",
+        "packages/api/src/modules/licensing/primitives/generated/mapping.ts",
+        "packages/api/src/modules/licensing/primitives/rights-reads.test.ts",
+        "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
+        "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts",
+        "packages/api/src/workflows/access-emergency-governance-command-safety.integration.test.ts",
+        "packages/api/src/workflows/legacy-marketplace-command-safety.integration.test.ts",
+        "packages/api/src/workflows/legacy-ownership-timelock-command-safety.integration.test.ts",
+        "packages/api/src/workflows/legacy-proposal-exclusion-safety.integration.test.ts",
+        "packages/api/src/workflows/payment-command-safety.integration.test.ts",
+        "packages/api/src/workflows/rewards-delegation-vesting-command-safety.integration.test.ts",
+        "packages/api/src/workflows/selected-gap-read-fixtures.test.ts",
+        "packages/api/src/workflows/token-supply-vesting-command-safety.integration.test.ts",
+        "packages/api/src/workflows/voice-asset-transfer-command-safety.integration.test.ts",
+        "packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts",
+        "packages/api/src/workflows/voice-metadata-command-safety.integration.test.ts",
+        "packages/api/src/workflows/voting-power-command-safety.integration.test.ts",
+        "packages/api/src/workflows/whisperblock-command-safety.integration.test.ts",
+        "scripts/api-surface-lib.ts",
+        "scripts/generate-test-roadmap.test.ts"
+      ],
+      "candidateDifferentPaths": [
+        "CHANGELOG.md",
+        "output/api-test-gap-report.json",
+        "output/api-test-gap-report.md",
+        "output/gap-builder-plan.json",
+        "output/gap-builder-plan.md",
+        "package.json",
+        "packages/indexer/src/event-assurance.test.ts",
+        "reviewed/reviewed-api-surface.json",
+        "scripts/api-surface-lib.test.ts",
+        "scripts/gap-builder-plan.test.ts",
+        "scripts/generate-test-roadmap.ts",
+        "scripts/seed-api-surface.ts"
+      ],
+      "branchDisposition": "superseded",
+      "worktreeDisposition": "superseded only for clean frozen checkouts; dirty and unavailable worktrees remain preserved/unresolved",
+      "rationale": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed.",
+      "validation": {
+        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47655666072",
+        "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47655666072/artifacts/15990716560",
+        "ciSourceCommit": "967c5240ca74dab49e037d1b5ee61b4bd69d8a4b"
+      }
+    }
+  ]
 }

@@ -3947,7 +3947,8 @@
           {
             "name": "codex/autosave-20261109-root-assurance",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/autosave-20261114-root-assurance",
@@ -4002,7 +4003,8 @@
           {
             "name": "codex/contracts-api-20261110",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/contracts-api-20261115",
@@ -4052,67 +4054,80 @@
           {
             "name": "codex/office-gap-build-20261109",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/office-gap-build-20261110",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/office-gap-build-20261110-run",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/office-gap-build-20261110-run2",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/office-gap-build-20261110-run3",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/office-gap-build-20261111-run",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/office-gap-build-20261111-run2",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/office-gap-build-20261111-run3",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/office-gap-build-20261112",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/office-gap-build-20261112-next",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/office-gap-build-20261112-run",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/office-gap-builder-20261113",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/office-gap-builder-20261113-run",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/office-gap-builder-20261114",
@@ -4137,27 +4152,32 @@
           {
             "name": "codex/office-gap-check-20261109",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/office-gap-check-20261110",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/office-gap-check-20261111",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/office-gap-check-20261112",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/office-gap-check-20261113",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/office-gap-check-20261114",
@@ -4172,7 +4192,8 @@
           {
             "name": "codex/office-gap-check-rerun-20261110",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "name": "codex/production-indexer-write-coverage-20261028",
@@ -4187,7 +4208,8 @@
           {
             "name": "codex/test-gap-detection-20261112",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           }
         ],
         "worktrees": [
@@ -4417,67 +4439,78 @@
             "path": "/Users/chef/.codex/worktrees/contracts-api-20261110",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/contracts-api-20261110",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-build-20261109",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/office-gap-build-20261109",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-build-20261110",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/office-gap-build-20261110",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-build-20261110-run",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/office-gap-build-20261110-run",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-build-20261110-run2",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/office-gap-build-20261110-run2",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-build-20261110-run3",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/office-gap-build-20261110-run3",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-build-20261111-run",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/office-gap-build-20261111-run",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-build-20261111-run2",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/office-gap-build-20261111-run2",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-build-20261111-run3",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/office-gap-build-20261111-run3",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-build-20261112",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/office-gap-build-20261112",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-build-20261112-next",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/office-gap-build-20261112-next",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-build-20261112-run",
@@ -4489,13 +4522,15 @@
             "path": "/Users/chef/.codex/worktrees/office-gap-builder-20261113",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/office-gap-builder-20261113",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-builder-20261113-run",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/office-gap-builder-20261113-run",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-builder-20261115-run",
@@ -4513,49 +4548,57 @@
             "path": "/Users/chef/.codex/worktrees/office-gap-check-20261109",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/office-gap-check-20261109",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-check-20261110",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/office-gap-check-20261110",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-check-20261110-final",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": null,
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-check-20261110-rerun",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/office-gap-check-rerun-20261110",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-check-20261111",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/office-gap-check-20261111",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-check-20261112",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/office-gap-check-20261112",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-check-20261113",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/office-gap-check-20261113",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-check-20261113-run",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": null,
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by frozen release candidate aed9823. The branch delta has 33 paths: 21 source/test paths are byte-for-byte identical in the release candidate; the remaining 12 are later generated evidence/configuration and updated tooling/test versions. The release candidate retains the AccessControlFacet.setPaused safety workflow and current API-surface coverage; the branch carries older exclusion and event-count snapshots. Exact-head API quality CI run 47655666072 passed on 967c524, including regression and coverage. No passenger cherry-pick is needed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/production-indexer-write-coverage-20261026/api-layer",
@@ -5043,6 +5086,19 @@
             "Path-level comparison against frozen release candidate aed9823: 73 branch records have mixed changed-path identity; 61 have changed paths that all differ. This is triage only and does not establish semantic equivalence or approval."
           ],
           "limitation": "DELIVERY-01 remains in_progress. All 129 source/test/tooling candidates still need content review and an explicit retained, superseded, or approved-passenger disposition. The current release PR is also not delivered to default."
+        },
+        {
+          "sourceCommit": "69ebe252a70320c8db53e9ace89d47cb5ead1684",
+          "artifact": "output/delivery-01-current-state-2026-12-06.json",
+          "artifactSha256": "323d6c425c98da0762629d89f4155092b4e73623e4cbcad27a80fd9912a49a85",
+          "result": "Reviewed frozen commit 66bf0e1 once across its duplicate branch/worktree records. All 22 branch refs are superseded by the frozen release candidate; 21 clean frozen worktrees are likewise superseded. One dirty checkout is preserved without review of its local change, and four unavailable worktree paths remain unresolved.",
+          "checks": [
+            "Compared the branch delta from merge-base 86f58fab to commit 66bf0e1 against frozen release candidate aed9823: 21/33 changed paths are identical; 12/33 are older/evolved evidence, generated policy, indexer-count, or test/tooling versions.",
+            "Confirmed the release candidate retains the safe-pause integration and current API/test inventory; its older indexer event counts match current source expectations.",
+            "Exact-head candidate CI run 47655666072 succeeded on 967c524 with regression, API surface, actor, red-team, indexer, and coverage gates.",
+            "Kept the dirty 66bf worktree and unavailable paths unmodified and undisposed."
+          ],
+          "limitation": "This dispositions one deduplicated commit group only. DELIVERY-01 still has other branch/worktree records requiring content review and approved passenger delivery."
         }
       ],
       "deliveredCommit": null,
