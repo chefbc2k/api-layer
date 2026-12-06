@@ -1649,6 +1649,17 @@
             "Exact-head hosted API quality run 47659710645 passed on 8d548fb; retained artifact 15992506575."
           ],
           "limitation": "This closes the recovered API-key/wallet-boundary behavior for mounted contract writes. API-05 remains in_progress because exact write lifecycle/indexer evidence is still incomplete; TEST-01 remains open pending the full frozen-interval review and other unresolved meaningful gaps."
+        },
+        {
+          "sourceCommit": "8ab5e3819fbce433222ff3b055e0f8d0f1c49694",
+          "url": "https://github.com/chefbc2k/api-layer/commit/8ab5e3819fbce433222ff3b055e0f8d0f1c49694",
+          "result": "Attempted the current local-fork assurance runner with a temporary output path. It exited before starting the fork because required RPC and deployment configuration are absent from this environment; no transaction, proof stage, or artifact was produced.",
+          "checks": [
+            "Command: pnpm run verify:local-fork -- --continue-on-gap --output /private/tmp/api05-local-fork-assurance-20261206-8ab5e38.json.",
+            "Startup configuration validation reports missing RPC_URL/CBDP_RPC_URL and DIAMOND_ADDRESS; ALCHEMY_RPC_URL may fall back to CBDP_RPC_URL.",
+            "No .env or process values were available to the runner; the command failed before RPC safety classification and stage execution."
+          ],
+          "limitation": "To resume local proof, configure a local/fork RPC in RPC_URL or CBDP_RPC_URL, DIAMOND_ADDRESS, and a funded PRIVATE_KEY if required by fixture setup. No secrets should be pasted into chat. API-05 remains in_progress."
         }
       ],
       "deliveredCommit": null,
@@ -5164,6 +5175,23 @@
             "Preserved /private/tmp/contracts-api-20261115: frozen worktree record is unreadable and remains unresolved."
           ],
           "limitation": "This dispositions one branch record only. The associated unreadable worktree, remaining frozen branch/worktree rows, and API release acceptance items remain open."
+        },
+        {
+          "sourceCommit": "8ab5e3819fbce433222ff3b055e0f8d0f1c49694",
+          "url": "https://github.com/chefbc2k/api-layer/commit/8ab5e3819fbce433222ff3b055e0f8d0f1c49694",
+          "artifact": "output/delivery-01-current-state-2026-12-06.json",
+          "artifactSha256": "2d21fdc9ffec740d93d09a3b1b0edc9d2b0cf1993ce4478ce6c2c8e468283638",
+          "result": "Reviewed frozen receipt-indexer candidate 7a6f4b8 and reconciled its historical unique StakingFacet.setStakingPaused evidence without crediting it toward fresh exact-method acceptance.",
+          "checks": [
+            "Current durable report has 126/260 exact method proofs; old branch report had 109. The current report has 19 current-only method keys and one old-only key.",
+            "The old-only StakingFacet.setStakingPaused receipt proof remains in the historical reconciliation artifact; that review explicitly does not increase acceptance until fresh execution and post-state proof.",
+            "Focused current source tests passed: API surface 12/12; gap builder 20/20; indexer assurance 283 passed, 6 skipped (including 15 receipt-proof library tests).",
+            "The code changes on the frozen branch are not restored: its sole producer-map entry points to an absent historical artifact, and its data is not current execution evidence.",
+            "Exact-head API quality workflow 47661555272 passed on 8ab5e38 and retained artifact 15993416753 (api-quality-a79c609b3b383132272fa78e62cde418cbb2eb44)."
+          ],
+          "limitation": "API-05 remains at 126/260 with 134 exact write method keys unproven. DELIVERY-01 still has other frozen branch/worktree records to review.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47661555272",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47661555272/artifacts/15993416753"
         }
       ],
       "deliveredCommit": null,

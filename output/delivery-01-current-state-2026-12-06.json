@@ -249,12 +249,42 @@
         "scripts/indexer-receipt-proof-lib.ts",
         "verify-local-fork-indexer-output.json"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_historical_receipt_reconciled_not_credited",
       "releaseCandidateComparison": {
-        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
-        "result": "all_changed_paths_differ_from_frozen_candidate",
+        "candidateCommit": "8ab5e3819fbce433222ff3b055e0f8d0f1c49694",
+        "result": "historical_unique_method_preserved_but_not_credited; other_proofs_superseded",
         "equalChangedPaths": 0,
         "differentChangedPaths": 3
+      },
+      "review": {
+        "reviewedAgainst": "8ab5e3819fbce433222ff3b055e0f8d0f1c49694",
+        "disposition": "historical_evidence_reconciled_not_credited; no source passenger required",
+        "rationale": "Reviewed the frozen receipt-indexer candidate. Its only unique proven method is StakingFacet.setStakingPaused, whose historical receipts are already preserved in output/indexer-receipt-reconciliation-2026-11-22.json and explicitly excluded from fresh release acceptance pending new execution/post-state proof. The remaining 108 branch report methods are present in the current aggregate; current exact report has 126 methods versus 109 in the old report, with 19 current methods added. The branch-only producer mapping is not restored because the referenced staking artifact is historical and absent from the current producer set. Current library tests cover the strengthened eligibility, hash, collision, merge, and summary cases.",
+        "checks": [
+          "Frozen output had 109 proven method entries; current exact report has 126.",
+          "107 old method keys remain in the current report; old-only keys: ['StakingFacet.setStakingPaused']; current-only keys: 19.",
+          "The only old-only method StakingFacet.setStakingPaused is preserved as additional historical evidence in output/indexer-receipt-reconciliation-2026-11-22.json; that ledger explicitly leaves acceptance counts unchanged pending fresh execution and post-state proof.",
+          "The current durable proof artifact lists 126/260 exact write methods and 134 remaining, so API-05 remains open.",
+          "Local focused tests passed: API surface 12/12, gap builder 20/20, and indexer assurance 283 passed / 6 skipped, including 15 indexer receipt-proof library tests."
+        ],
+        "historicalArtifact": "output/indexer-receipt-reconciliation-2026-11-22.json",
+        "currentProofArtifact": "verify-local-fork-indexer-output.json",
+        "currentProofArtifactSha256": "8eeebcb1277b51ffe190718fde0d3386dd165c40bdf163a7a9af9fdf40a81976",
+        "currentProofTotals": {
+          "artifactTransactionHashes": 2494,
+          "includedArtifacts": 6,
+          "skippedArtifacts": 0,
+          "indexedReceipts": 2494,
+          "provenWriteMethods": 126,
+          "catalogWriteMethods": 260,
+          "remainingWriteMethods": 134,
+          "rawEvents": 3762,
+          "projectionRows": 2494
+        },
+        "worktreeDisposition": "none",
+        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47661555272",
+        "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47661555272/artifacts/15993416753",
+        "ciConclusion": "success"
       }
     },
     {
@@ -5409,6 +5439,34 @@
       "rationale": "All 19 frozen API read-fixture and command-safety test/source paths are byte-identical in the release candidate. The differing test/tooling paths are newer in the candidate: it retains the branch’s API surface overload-path regression and fuller gap-builder/CLI cases, and event-assurance counts match current source. The branch’s extra AccessControlFacet.setPaused exposure was removed in the candidate because its emergency self-call fails on the current contract target; the API surface generator and reviewed manifest preserve that explicit exclusion. Changelog, generated gap inventories/plans, and package scripts reflect later release state. No branch-only API implementation or test behavior remains to port.",
       "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47659710645",
       "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47659710645/artifacts/15992506575"
+    },
+    {
+      "commit": "7a6f4b8e2231670addfb3b9b9427b003757ef3db",
+      "mergeBase": "cc54b9cde612032289b304803fae6cc7ad5b19df",
+      "releaseCandidate": "8ab5e3819fbce433222ff3b055e0f8d0f1c49694",
+      "branchRecordCount": 1,
+      "worktreeRecordCount": 0,
+      "changedPathCount": 3,
+      "candidateIdenticalPathCount": 0,
+      "candidateDifferentPathCount": 3,
+      "disposition": "historical_evidence_reconciled_not_credited",
+      "rationale": "Reviewed the frozen receipt-indexer candidate. Its only unique proven method is StakingFacet.setStakingPaused, whose historical receipts are already preserved in output/indexer-receipt-reconciliation-2026-11-22.json and explicitly excluded from fresh release acceptance pending new execution/post-state proof. The remaining 108 branch report methods are present in the current aggregate; current exact report has 126 methods versus 109 in the old report, with 19 current methods added. The branch-only producer mapping is not restored because the referenced staking artifact is historical and absent from the current producer set. Current library tests cover the strengthened eligibility, hash, collision, merge, and summary cases.",
+      "historicalArtifact": "output/indexer-receipt-reconciliation-2026-11-22.json",
+      "currentProofArtifact": "verify-local-fork-indexer-output.json",
+      "currentProofArtifactSha256": "8eeebcb1277b51ffe190718fde0d3386dd165c40bdf163a7a9af9fdf40a81976",
+      "currentProofTotals": {
+        "artifactTransactionHashes": 2494,
+        "includedArtifacts": 6,
+        "skippedArtifacts": 0,
+        "indexedReceipts": 2494,
+        "provenWriteMethods": 126,
+        "catalogWriteMethods": 260,
+        "remainingWriteMethods": 134,
+        "rawEvents": 3762,
+        "projectionRows": 2494
+      },
+      "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47661555272",
+      "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47661555272/artifacts/15993416753"
     }
   ]
 }
