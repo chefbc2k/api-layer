@@ -3,7 +3,7 @@
   "createdOn": "2026-11-15",
   "timezone": "America/Chicago",
   "releaseBaselineCommit": "e7dab3b4639ea971a6d7c5d42cc205f31ebc3b65",
-  "releaseCandidateCommit": "e1543f1e0c5e786ad00b64333ddf37135e504b16",
+  "releaseCandidateCommit": "77d80fc24a921eaa5759b19b29c140c513349f96",
   "percentagePolicy": "Only evidence-accepted items count; nested fixed method/project criteria retain their original denominators. Ticket closure is not product acceptance. Do not average heterogeneous criteria into production readiness.",
   "allowedItemStatuses": [
     "open",
@@ -3195,6 +3195,20 @@
             "Retained artifact 15986385446 contains coverage/coverage-summary.json and exact-head API quality evidence.",
             "Configured dependency audit, codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
           ]
+        },
+        {
+          "sourceCommit": "77d80fc24a921eaa5759b19b29c140c513349f96",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47646530578",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47646530578/artifacts/15986668231",
+          "artifact": "output/test-gap-counter-review-2026-12-06.md",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/blob/codex/api05-release-current-20261130/output/test-gap-counter-review-2026-12-06.md",
+          "result": "Reviewed every uncovered counter in the exact-head canonical coverage artifact against the corresponding source path and existing behavior tests. The 10 files with uncovered counters have matching tests for the identified branches and statements; several files include inline notes explaining merged source-map attribution. The review does not change coverage instrumentation or exclude counters.",
+          "checks": [
+            "Exact-head hosted API quality run 47646530578 passed on source 77d80fc24a921eaa5759b19b29c140c513349f96; its coverage artifact reports 7,331/7,339 statements (99.89%), 6,326/6,351 branches (99.60%), 1,642/1,644 functions (99.87%), and 6,855/6,860 lines (99.92%).",
+            "Counter-to-test mappings and file-level findings are documented in output/test-gap-counter-review-2026-12-06.md.",
+            "Run 47646530578 includes successful Regression and Coverage gates."
+          ],
+          "limitation": "This counter-level review is not the complete frozen interval-wide meaningful behavior-gap audit. It does not satisfy the original 100% repository coverage criterion; TEST-01 remains open. API-08 also remains open pending whole-repository coverage and backend privacy/deployment acceptance."
         }
       ],
       "deliveredCommit": null,
@@ -5954,6 +5968,20 @@
             "Retained artifact 15986385446 contains coverage/coverage-summary.json and exact-head API quality evidence.",
             "Configured dependency audit, codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
           ]
+        },
+        {
+          "sourceCommit": "77d80fc24a921eaa5759b19b29c140c513349f96",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47646530578",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47646530578/artifacts/15986668231",
+          "artifact": "output/test-gap-counter-review-2026-12-06.md",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/blob/codex/api05-release-current-20261130/output/test-gap-counter-review-2026-12-06.md",
+          "result": "Reviewed every uncovered counter in the exact-head canonical coverage artifact against the corresponding source path and existing behavior tests. The 10 files with uncovered counters have matching tests for the identified branches and statements; several files include inline notes explaining merged source-map attribution. The review does not change coverage instrumentation or exclude counters.",
+          "checks": [
+            "Exact-head hosted API quality run 47646530578 passed on source 77d80fc24a921eaa5759b19b29c140c513349f96; its coverage artifact reports 7,331/7,339 statements (99.89%), 6,326/6,351 branches (99.60%), 1,642/1,644 functions (99.87%), and 6,855/6,860 lines (99.92%).",
+            "Counter-to-test mappings and file-level findings are documented in output/test-gap-counter-review-2026-12-06.md.",
+            "Run 47646530578 includes successful Regression and Coverage gates."
+          ],
+          "limitation": "This counter-level review is not the complete frozen interval-wide meaningful behavior-gap audit. It does not satisfy the original 100% repository coverage criterion; TEST-01 remains open. API-08 also remains open pending whole-repository coverage and backend privacy/deployment acceptance."
         }
       ],
       "deliveredCommit": null,
