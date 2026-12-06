@@ -600,6 +600,17 @@
             "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
           ],
           "limitation": "This CI result verifies configured gates only. It does not resolve the ProposalFacet.queue gap, add new exact API-05 write-method evidence, meet the frozen 100% coverage requirement, provide deployed privacy/economic evidence, or deliver the candidate to default."
+        },
+        {
+          "sourceCommit": "b152cd3c176c7f12c694e7ca25d329947e6cbb54",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47650733485",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47650733485/artifacts/15988214692",
+          "result": "Exact PR-head API quality workflow passed on commit b152cd3 after documenting the verified coverage counter inventory.",
+          "checks": [
+            "GitHub Actions run 47650733485 completed successfully on exact head b152cd3c176c7f12c694e7ca25d329947e6cbb54.",
+            "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ],
+          "limitation": "This is configured CI evidence only. It does not close the frozen 100% coverage requirement, exact-method proof gap, local-fork ProposalFacet.queue defect, deployment-dependent economic/privacy acceptance, or PR delivery to default."
         }
       ],
       "deliveredCommit": null,
@@ -1477,6 +1488,17 @@
             "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
           ],
           "limitation": "This CI result verifies configured gates only. It does not resolve the ProposalFacet.queue gap, add new exact API-05 write-method evidence, meet the frozen 100% coverage requirement, provide deployed privacy/economic evidence, or deliver the candidate to default."
+        },
+        {
+          "sourceCommit": "b152cd3c176c7f12c694e7ca25d329947e6cbb54",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47650733485",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47650733485/artifacts/15988214692",
+          "result": "Exact PR-head API quality workflow passed on commit b152cd3 after documenting the verified coverage counter inventory.",
+          "checks": [
+            "GitHub Actions run 47650733485 completed successfully on exact head b152cd3c176c7f12c694e7ca25d329947e6cbb54.",
+            "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ],
+          "limitation": "This is configured CI evidence only. It does not close the frozen 100% coverage requirement, exact-method proof gap, local-fork ProposalFacet.queue defect, deployment-dependent economic/privacy acceptance, or PR delivery to default."
         }
       ],
       "deliveredCommit": null,
@@ -3278,6 +3300,17 @@
             "Per-counter source locations and existing test mappings are recorded in output/test-gap-counter-review-2026-12-06.md."
           ],
           "limitation": "This is still only a counter-level review. The frozen interval-wide meaningful behavior-gap audit and the original 100% whole-repository threshold are not satisfied; TEST-01 and API-08 remain open."
+        },
+        {
+          "sourceCommit": "b152cd3c176c7f12c694e7ca25d329947e6cbb54",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47650733485",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47650733485/artifacts/15988214692",
+          "result": "Exact PR-head API quality workflow passed on commit b152cd3 after documenting the verified coverage counter inventory.",
+          "checks": [
+            "GitHub Actions run 47650733485 completed successfully on exact head b152cd3c176c7f12c694e7ca25d329947e6cbb54.",
+            "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ],
+          "limitation": "This is configured CI evidence only. It does not close the frozen 100% coverage requirement, exact-method proof gap, local-fork ProposalFacet.queue defect, deployment-dependent economic/privacy acceptance, or PR delivery to default."
         }
       ],
       "deliveredCommit": null,
@@ -4791,6 +4824,17 @@
             "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
           ],
           "limitation": "This CI result verifies configured gates only. It does not resolve the ProposalFacet.queue gap, add new exact API-05 write-method evidence, meet the frozen 100% coverage requirement, provide deployed privacy/economic evidence, or deliver the candidate to default."
+        },
+        {
+          "sourceCommit": "b152cd3c176c7f12c694e7ca25d329947e6cbb54",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47650733485",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47650733485/artifacts/15988214692",
+          "result": "Exact PR-head API quality workflow passed on commit b152cd3 after documenting the verified coverage counter inventory.",
+          "checks": [
+            "GitHub Actions run 47650733485 completed successfully on exact head b152cd3c176c7f12c694e7ca25d329947e6cbb54.",
+            "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ],
+          "limitation": "This is configured CI evidence only. It does not close the frozen 100% coverage requirement, exact-method proof gap, local-fork ProposalFacet.queue defect, deployment-dependent economic/privacy acceptance, or PR delivery to default."
         }
       ],
       "deliveredCommit": null,
@@ -6109,6 +6153,17 @@
             "Per-counter source locations and existing test mappings are recorded in output/test-gap-counter-review-2026-12-06.md."
           ],
           "limitation": "This is still only a counter-level review. The frozen interval-wide meaningful behavior-gap audit and the original 100% whole-repository threshold are not satisfied; TEST-01 and API-08 remain open."
+        },
+        {
+          "sourceCommit": "b152cd3c176c7f12c694e7ca25d329947e6cbb54",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47650733485",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47650733485/artifacts/15988214692",
+          "result": "Exact PR-head API quality workflow passed on commit b152cd3 after documenting the verified coverage counter inventory.",
+          "checks": [
+            "GitHub Actions run 47650733485 completed successfully on exact head b152cd3c176c7f12c694e7ca25d329947e6cbb54.",
+            "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ],
+          "limitation": "This is configured CI evidence only. It does not close the frozen 100% coverage requirement, exact-method proof gap, local-fork ProposalFacet.queue defect, deployment-dependent economic/privacy acceptance, or PR delivery to default."
         }
       ],
       "deliveredCommit": null,
