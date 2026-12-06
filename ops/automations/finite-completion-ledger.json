@@ -945,6 +945,19 @@
       },
       "evidence": [
         {
+          "sourceCommit": "51cd8b6ec1e106c168eada5cf5bf895598b78544",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47706061310",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47706061310",
+          "ciRunId": 47706061310,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47706061310/artifacts/16010868705",
+          "artifactId": 16010868705,
+          "ciConclusion": "success",
+          "result": "Exact-head API quality CI passed all configured assurance gates on 51cd8b6. The cumulative local-fork receipt proof remains 127/260 exact mounted write methods, with 133 outstanding; this run adds no method-level receipt/post-state/PostgreSQL/replay evidence.",
+          "checks": [
+            "Regression, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ]
+        },
+        {
           "sourceCommit": "a55c5aaa607cca388e37c8163a9a803774c22b67",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/47704794912",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47704794912",
@@ -2454,6 +2467,21 @@
       "acceptance": "Verify frozen API-only release criteria and original coverage requirement, with actual backend privacy/release acceptance and evidence. Do not wait for excluded frontend/company work; do not manufacture production proof.",
       "baseline": null,
       "evidence": [
+        {
+          "sourceCommit": "51cd8b6ec1e106c168eada5cf5bf895598b78544",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47706061310",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47706061310",
+          "ciRunId": 47706061310,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47706061310/artifacts/16010868705",
+          "artifactId": 16010868705,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "e9dffbc61f3c78cf7e69812013318205627b249d21bb38a2ea91c9a9388896e1",
+          "ciConclusion": "success",
+          "result": "Exact-head API quality CI passed on 51cd8b6. Coverage remains 99.92% lines (6858/6863), 99.89% statements (7334/7342), 99.87% functions (1643/1645), and 99.57% branches (6329/6356). API-08 remains open because the frozen threshold is 100%; production privacy and release acceptance remain unverified.",
+          "checks": [
+            "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ]
+        },
         {
           "sourceCommit": "a55c5aaa607cca388e37c8163a9a803774c22b67",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/47704794912",
