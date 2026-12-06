@@ -5602,6 +5602,17 @@
             "The configured regression, coverage, API surface, actor-boundary, red-team, indexer assurance, dependency audit, and evidence-preservation workflow gates passed."
           ],
           "limitation": "TEST-01 remains open: coverage is below the frozen 100% criterion and the complete interval-wide meaningful-gap review remains unverified."
+        },
+        {
+          "sourceCommit": "8c0e6f6cbfa11a2614b83e8893cb2db94466b60b",
+          "url": "https://github.com/chefbc2k/api-layer/commit/8c0e6f6cbfa11a2614b83e8893cb2db94466b60b",
+          "artifact": "packages/api/src/funding/checkout.test.ts",
+          "result": "Added a route-level positive regression for Base mainnet checkout using the configured chain ID and canonical USDC token. The existing checkout matrix now passes 52/52 focused tests.",
+          "checks": [
+            "pnpm exec vitest run packages/api/src/funding/checkout.test.ts --maxWorkers 1: 52 passed.",
+            "git diff --check: passed."
+          ],
+          "limitation": "Focused suite evidence only. Whole-repository coverage remains below the frozen 100% requirement, and the interval-wide meaningful-gap review remains incomplete; TEST-01 stays open."
         }
       ],
       "deliveredCommit": null,
