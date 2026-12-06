@@ -546,6 +546,18 @@
             "Report SHA-256: bcd604ebd5c1fe8827b4cccd62a9fab5dda02ce54f51544cf3da781cbc2f9bdd."
           ],
           "limitation": "API-04 remains waiting_dependency. This run confirms the deployed queue defect on a fork and improves the safe-read sample, but no contract correction/deployment evidence exists and the aggregate did not pass. Contract owner must deliver the reviewed fix, deployment revision/transaction evidence, and a clean exact-source aggregate."
+        },
+        {
+          "sourceCommit": "020d7579f09bdfbfa499efef742a3019aecd595e",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47630309831",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47630309831/artifacts/15979981224",
+          "result": "Exact-head hosted API quality CI passed on 020d757 after the local-fork evidence and artifacts were recorded.",
+          "checks": [
+            "GitHub Actions verify job completed successfully on exact head 020d7579f09bdfbfa499efef742a3019aecd595e.",
+            "Retained artifact 15979981224 (api-quality-4bf0dce427603bfbe0da06afa01123a55ee184fe) is linked to the exact-head run.",
+            "All configured API quality gates passed, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
+          ],
+          "limitation": "This green workflow does not change the acceptance result: the local-fork aggregate remains failed, API-05 is 126/260, coverage is below 100%, and the external deployment/owner evidence remains open."
         }
       ],
       "deliveredCommit": null,
@@ -1358,6 +1370,18 @@
             "The configured quality workflow passed all gates, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
           ],
           "limitation": "Hosted gates passing does not close API-05: cumulative receipt proof remains 126/260, with 134 exact mounted-write methods unproven."
+        },
+        {
+          "sourceCommit": "020d7579f09bdfbfa499efef742a3019aecd595e",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47630309831",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47630309831/artifacts/15979981224",
+          "result": "Exact-head hosted API quality CI passed on 020d757 after the local-fork evidence and artifacts were recorded.",
+          "checks": [
+            "GitHub Actions verify job completed successfully on exact head 020d7579f09bdfbfa499efef742a3019aecd595e.",
+            "Retained artifact 15979981224 (api-quality-4bf0dce427603bfbe0da06afa01123a55ee184fe) is linked to the exact-head run.",
+            "All configured API quality gates passed, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
+          ],
+          "limitation": "This green workflow does not change the acceptance result: the local-fork aggregate remains failed, API-05 is 126/260, coverage is below 100%, and the external deployment/owner evidence remains open."
         }
       ],
       "deliveredCommit": null,
@@ -1631,6 +1655,18 @@
             "The local-fork report and exact-source hosted CI are linked above; report SHA-256 bcd604ebd5c1fe8827b4cccd62a9fab5dda02ce54f51544cf3da781cbc2f9bdd."
           ],
           "limitation": "API-06 remains in_progress pending contract-owner publication/review, deployment and ABI evidence, treasury-role and approval observability, and a deployed vesting payout proof showing beneficiary liquid balance increase."
+        },
+        {
+          "sourceCommit": "020d7579f09bdfbfa499efef742a3019aecd595e",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47630309831",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47630309831/artifacts/15979981224",
+          "result": "Exact-head hosted API quality CI passed on 020d757 after the local-fork evidence and artifacts were recorded.",
+          "checks": [
+            "GitHub Actions verify job completed successfully on exact head 020d7579f09bdfbfa499efef742a3019aecd595e.",
+            "Retained artifact 15979981224 (api-quality-4bf0dce427603bfbe0da06afa01123a55ee184fe) is linked to the exact-head run.",
+            "All configured API quality gates passed, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
+          ],
+          "limitation": "This green workflow does not change the acceptance result: the local-fork aggregate remains failed, API-05 is 126/260, coverage is below 100%, and the external deployment/owner evidence remains open."
         }
       ],
       "deliveredCommit": null,
@@ -3062,6 +3098,18 @@
             "The configured quality workflow passed all gates, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
           ],
           "limitation": "API-08 remains open. Statements, branches, functions, and lines remain below 100%; interval-wide gap review and privacy/deployment release acceptance are incomplete."
+        },
+        {
+          "sourceCommit": "020d7579f09bdfbfa499efef742a3019aecd595e",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47630309831",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47630309831/artifacts/15979981224",
+          "result": "Exact-head hosted API quality CI passed on 020d757 after the local-fork evidence and artifacts were recorded.",
+          "checks": [
+            "GitHub Actions verify job completed successfully on exact head 020d7579f09bdfbfa499efef742a3019aecd595e.",
+            "Retained artifact 15979981224 (api-quality-4bf0dce427603bfbe0da06afa01123a55ee184fe) is linked to the exact-head run.",
+            "All configured API quality gates passed, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
+          ],
+          "limitation": "This green workflow does not change the acceptance result: the local-fork aggregate remains failed, API-05 is 126/260, coverage is below 100%, and the external deployment/owner evidence remains open."
         }
       ],
       "deliveredCommit": null,
@@ -4540,6 +4588,18 @@
             "PR #16 remains open and draft; the candidate has not been delivered to the default branch."
           ],
           "limitation": "This confirms configured CI gates and candidate evidence only. Delivery acceptance remains open until the frozen API items are accepted and verified on default."
+        },
+        {
+          "sourceCommit": "020d7579f09bdfbfa499efef742a3019aecd595e",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47630309831",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47630309831/artifacts/15979981224",
+          "result": "Exact-head hosted API quality CI passed on 020d757 after the local-fork evidence and artifacts were recorded.",
+          "checks": [
+            "GitHub Actions verify job completed successfully on exact head 020d7579f09bdfbfa499efef742a3019aecd595e.",
+            "Retained artifact 15979981224 (api-quality-4bf0dce427603bfbe0da06afa01123a55ee184fe) is linked to the exact-head run.",
+            "All configured API quality gates passed, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
+          ],
+          "limitation": "This green workflow does not change the acceptance result: the local-fork aggregate remains failed, API-05 is 126/260, coverage is below 100%, and the external deployment/owner evidence remains open."
         }
       ],
       "deliveredCommit": null,
@@ -5706,6 +5766,18 @@
             "Coverage summary SHA-256 dbf34e4a9097d7bc07a9389a2a1368d4e2678d43844cc42100767f2896af3dfa."
           ],
           "limitation": "TEST-01 remains open: coverage is still below 100%, and the frozen interval-wide meaningful-gap review has not been completed."
+        },
+        {
+          "sourceCommit": "020d7579f09bdfbfa499efef742a3019aecd595e",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47630309831",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47630309831/artifacts/15979981224",
+          "result": "Exact-head hosted API quality CI passed on 020d757 after the local-fork evidence and artifacts were recorded.",
+          "checks": [
+            "GitHub Actions verify job completed successfully on exact head 020d7579f09bdfbfa499efef742a3019aecd595e.",
+            "Retained artifact 15979981224 (api-quality-4bf0dce427603bfbe0da06afa01123a55ee184fe) is linked to the exact-head run.",
+            "All configured API quality gates passed, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
+          ],
+          "limitation": "This green workflow does not change the acceptance result: the local-fork aggregate remains failed, API-05 is 126/260, coverage is below 100%, and the external deployment/owner evidence remains open."
         }
       ],
       "deliveredCommit": null,
