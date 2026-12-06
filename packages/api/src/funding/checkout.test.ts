@@ -71,7 +71,7 @@ describe("checkout provider requests", () => {
 describe("checkout HTTP and idempotency", () => {
   const servers: Array<ReturnType<express.Express["listen"]>> = [];
   afterEach(async () => { for (const server of servers.splice(0)) await new Promise<void>(resolve => server.close(() => resolve())); });
-  async function setup() {
+  async function setup(fundingConfig: FundingConfig = config) {
     let attempt: FundingAttempt | null = null;
     const provider = { createOrder: vi.fn().mockResolvedValue({ order: structuredClone(order), paymentLink: { url: "https://pay.coinbase.com/checkout" }, userAuthToken: "never-return-this" }), createSession: vi.fn().mockResolvedValue({ session: { onrampUrl: "https://pay.coinbase.com/buy?sessionToken=secret" } }), getOrder: vi.fn().mockResolvedValue(structuredClone(order)) };
     const store = {
@@ -92,10 +92,11 @@ describe("checkout HTTP and idempotency", () => {
     const context = { apiKeys: loadApiKeys({ API_LAYER_KEYS_JSON: JSON.stringify({
       buyer: { label: "buyer", fundingUserId: user, walletAddress: wallet },
       deputy: { label: "mismatched deputy", fundingUserId: user, walletAddress: "0x00000000000000000000000000000000000000bb" },
-    }) }), rateLimiter: new RateLimiter(), config: { chainId: 84532 } } as unknown as ApiExecutionContext;
+    }) }), rateLimiter: new RateLimiter(), config: { chainId: fundingConfig.mode === "live" ? 8453 : 84532 } } as unknown as ApiExecutionContext;
     const app = express(); app.use(express.json());
-    const inspectChain = vi.fn().mockResolvedValue({ chainId: 84532, token: BASE_SEPOLIA_USDC });
-    app.use(createFundingRouter(context, { config, inspectChain, checkout: { provider, store } }));
+    const chainId = fundingConfig.mode === "live" ? 8453 : 84532;
+    const inspectChain = vi.fn().mockResolvedValue({ chainId, token: chainId === 8453 ? BASE_USDC : BASE_SEPOLIA_USDC });
+    app.use(createFundingRouter(context, { config: fundingConfig, inspectChain, checkout: { provider, store } }));
     const server = app.listen(0); servers.push(server); await new Promise<void>(resolve => server.once("listening", resolve));
     const port = (server.address() as import("node:net").AddressInfo).port;
     async function call(path: string, body?: unknown, headers: Record<string,string> = {}) {
@@ -110,6 +111,20 @@ describe("checkout HTTP and idempotency", () => {
     const server = app.listen(0); servers.push(server); await new Promise<void>(resolve => server.once("listening", resolve));
     const port = (server.address() as import("node:net").AddressInfo).port;
     expect((await fetch(`http://127.0.0.1:${port}/v1/funding/history`)).status).toBe(404);
+  });
+  it("mounts checkout routes with the default provider and store adapters", () => {
+    const context = { apiKeys: {}, rateLimiter: new RateLimiter(), config: { chainId: 84532 } } as unknown as ApiExecutionContext;
+    const router = createCheckoutRouter(context, config, vi.fn());
+    const paths = (router as unknown as { stack: Array<{ route?: { path: string } }> }).stack
+      .map(layer => layer.route?.path)
+      .filter((path): path is string => path !== undefined);
+
+    expect(paths).toEqual([
+      "/v1/funding/orders",
+      "/v1/funding/sessions",
+      "/v1/funding/history",
+      "/v1/funding/orders/:id",
+    ]);
   });
   it.each(["founder", "admin", "operator", "buyer", "seller", "licensee", "collaborator"])("denies role-only %s on both checkout writes", async role => {
     const { context, call, provider, store, inspectChain } = await setup(); context.apiKeys.buyer.roles=[role]; delete context.apiKeys.buyer.fundingUserId;
@@ -138,6 +153,20 @@ describe("checkout HTTP and idempotency", () => {
     expect(getAttempt()?.checkout_ciphertext).not.toContain("never-return-this");
     expect(provider.createOrder).toHaveBeenCalledWith(expect.objectContaining({ partnerOrderRef: id, partnerUserRef: ref, destinationAddress: expect.stringMatching(/^0x/i), purchaseAmount: "100.000000", domain: "app.example" }));
     expect(provider.createOrder.mock.calls[0][0]).not.toHaveProperty("email");
+  });
+  it("uses the unprefixed customer reference for live checkout sessions", async () => {
+    const { call, provider } = await setup({ ...config, mode: "live" });
+    const expectedRef = createHash("sha256").update(`uspeaks:${user}`).digest("hex").slice(0, 32);
+
+    expect(await call("sessions", {})).toMatchObject({ status: 200 });
+    expect(provider.createSession).toHaveBeenCalledWith(expect.objectContaining({ partnerUserRef: expectedRef }));
+  });
+  it("revalidates a stored order against the owner-bound sandbox customer reference", async () => {
+    const { call, provider } = await setup();
+    expect(await call("orders", { quoteId })).toMatchObject({ status: 200 });
+
+    expect(await call(`orders/${id}`)).toMatchObject({ status: 200 });
+    expect(provider.getOrder).toHaveBeenCalledWith(orderId);
   });
   it("uses the quoted payment amount and a stored provider customer reference", async () => {
     const { call, provider, store } = await setup();

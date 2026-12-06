@@ -498,8 +498,8 @@
           "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
           "result": "Verified the block-based ProposalFacet expiry change with the focused expiry-boundary test and the complete ProposalFacet Foundry test file on the exact PR head. All 56 tests passed. Contract hosted CI remains red before providing a clean all-green acceptance result; deployment and API aggregate proof remain absent.",
           "checks": [
-            "In isolated worktree at contract commit 2b19d9d730e49fc482398d7439fcfa041757bf35: forge test --match-path test/foundry/governance/ProposalFacet.t.sol --match-test test_QueueViewFunction_UsesBlockBasedExpiryWindow — 1 passed.",
-            "In the same exact-source worktree: forge test --match-path test/foundry/governance/ProposalFacet.t.sol — 56 passed, 0 failed.",
+            "In isolated worktree at contract commit 2b19d9d730e49fc482398d7439fcfa041757bf35: forge test --match-path test/foundry/governance/ProposalFacet.t.sol --match-test test_QueueViewFunction_UsesBlockBasedExpiryWindow \u2014 1 passed.",
+            "In the same exact-source worktree: forge test --match-path test/foundry/governance/ProposalFacet.t.sol \u2014 56 passed, 0 failed.",
             "Hosted Foundry Tests run 47066471447 failed at repository-wide lint before the test gate. Hosted Security run 47066471471 failed at Aderyn setup and SARIF upload. No hosted successful complete workflow is evidenced."
           ],
           "limitation": "Source-level Foundry tests do not prove contract review/merge, deployed ABI or revision, deployment transaction/block, or the API-04 safe-read aggregate against the deployed fix. API-04 remains waiting_dependency."
@@ -1650,7 +1650,7 @@
           "artifactSha256": "bcd604ebd5c1fe8827b4cccd62a9fab5dda02ce54f51544cf3da781cbc2f9bdd",
           "result": "The isolated-fork contract integration suite passed its regression that detects the vesting release custody deficit and verifies revoke accounting. This reconfirms an existing deployed economic defect; it does not prove a corrected beneficiary payout.",
           "checks": [
-            "The test “detects the vesting release custody deficit and proves revoke accounting on an isolated fork” passed in both HTTP proof attempts.",
+            "The test \u201cdetects the vesting release custody deficit and proves revoke accounting on an isolated fork\u201d passed in both HTTP proof attempts.",
             "All writes were confined to the disposable loopback fork; live opt-ins were false.",
             "The local-fork report and exact-source hosted CI are linked above; report SHA-256 bcd604ebd5c1fe8827b4cccd62a9fab5dda02ce54f51544cf3da781cbc2f9bdd."
           ],
@@ -1788,7 +1788,7 @@
           "url": "https://github.com/chefbc2k/api-layer/pull/16",
           "result": "The user authorized the two fixture-backed Base Sepolia workflows conditional on API-04 completion. This records the limited write authorization; it does not establish approved RPC configuration, funded actors, or workflow execution.",
           "checks": [
-            "Conversation decision: user replied “1” to the explicit question asking authorization for the two fixture-backed Base Sepolia workflows.",
+            "Conversation decision: user replied \u201c1\u201d to the explicit question asking authorization for the two fixture-backed Base Sepolia workflows.",
             "No live RPC request or testnet transaction was performed during this verification."
           ]
         },
@@ -5510,7 +5510,7 @@
             "https://github.com/chefbc2k/api-layer/actions/runs/47247261299",
             "Pinned local-fork run: safe reads/events 414/446 passed, 32 gaps; aggregate failed with 41 gaps."
           ],
-          "limitation": "Hosted quality gates passing does not meet TEST-01’s frozen 100% coverage requirement or interval-wide meaningful-gap review. TEST-01 remains open."
+          "limitation": "Hosted quality gates passing does not meet TEST-01\u2019s frozen 100% coverage requirement or interval-wide meaningful-gap review. TEST-01 remains open."
         },
         {
           "sourceCommit": "5f6f8b0fab46b72e5f40973421ce27f24d0748a5",
@@ -5778,6 +5778,16 @@
             "All configured API quality gates passed, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
           ],
           "limitation": "This green workflow does not change the acceptance result: the local-fork aggregate remains failed, API-05 is 126/260, coverage is below 100%, and the external deployment/owner evidence remains open."
+        },
+        {
+          "sourceCommit": "eb1e34f04c3d980fa4331d7b09400b29667bcc2a",
+          "artifact": "packages/api/src/funding/checkout.test.ts",
+          "result": "Added three focused checkout regressions: default-adapter route mounting, live-mode opaque customer reference, and stored-order retrieval. Expanded the helper to configure Base mainnet inspection for live mode. Focused checkout suite passes 55/55.",
+          "checks": [
+            "pnpm exec vitest run packages/api/src/funding/checkout.test.ts --maxWorkers 1: 55 passed.",
+            "git diff --check: passed."
+          ],
+          "limitation": "This evidence is from uncommitted candidate worktree changes; source delivery and exact-head hosted CI are pending. TEST-01 stays open because canonical whole-repository coverage is 99.87% statements, 99.52% branches, 99.87% functions, and 99.91% lines, below the frozen 100% threshold; interval-wide meaningful behavior-gap review also remains incomplete."
         }
       ],
       "deliveredCommit": null,
@@ -5851,7 +5861,7 @@
         {
           "sourceCommit": "de30173757e86a81193d99c2d817c34e6553fe34",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/46583971262",
-          "result": "Resolved the newly surfaced critical cross-spawn advisory with a pnpm override to 7.1.0 and passed the exact-source critical dependency audit in hosted CI. This does not satisfy C20’s existing compatible SDK/Zod backport review or integrated migration/runtime release acceptance; C20 remains blocked_external.",
+          "result": "Resolved the newly surfaced critical cross-spawn advisory with a pnpm override to 7.1.0 and passed the exact-source critical dependency audit in hosted CI. This does not satisfy C20\u2019s existing compatible SDK/Zod backport review or integrated migration/runtime release acceptance; C20 remains blocked_external.",
           "advisory": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
           "checks": [
             "Critical audit: 0 critical advisories after remediation.",
@@ -7872,7 +7882,7 @@
           },
           {
             "identifier": "OPS-29",
-            "title": "Wave 1 – Low-risk cron batch (draft)",
+            "title": "Wave 1 \u2013 Low-risk cron batch (draft)",
             "status": "blocked"
           }
         ]
