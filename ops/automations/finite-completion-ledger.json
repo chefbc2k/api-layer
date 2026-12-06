@@ -2131,6 +2131,21 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "1b7af61697416012242084deda98560f90fdf4a7",
+          "artifact": "verify-base-sepolia-promotion-output.json",
+          "artifactSha256": "2c3107d67938bace9d41c62814013ade7eac8243bcf06960d7545a9158281ba8",
+          "result": "Fresh read-only promotion preflight found configured Base Sepolia network/chain, direct non-loopback RPC endpoints, a valid diamond address, and all founder/seller/buyer identity, distinctness, and sender-match checks ready. The only failed readiness check is the explicit API_LAYER_BASE_SEPOLIA_PROMOTION_READY opt-in. The preflight exited before any live-target RPC query; no scenario setup or transaction was attempted. API-07 remains waiting_dependency on explicit opt-in and API-04 queue fix acceptance.",
+          "checks": [
+            "Readiness: 9/10 checks passed; explicit-live-opt-in is false.",
+            "liveTarget.checked=false; txHashes=0; scenarios=0.",
+            "RPC origins were redacted in the committed artifact; no private-key values are stored in the artifact."
+          ],
+          "blocker": {
+            "owner": "API release operator",
+            "action": "After API-04 is accepted, explicitly enable the promotion opt-in through the approved secure config profile before running the two previously authorized fixture-backed workflows."
+          }
+        },
+        {
           "sourceCommit": "9141515f9c64297f257fa8103ab275ba14f080c8",
           "url": "https://github.com/chefbc2k/api-layer/commit/9141515f9c64297f257fa8103ab275ba14f080c8",
           "artifact": ".runtime/aggregate-evidence-recheck/report.json",

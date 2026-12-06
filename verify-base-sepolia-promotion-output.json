@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-24T12:49:56.064Z",
+  "generatedAt": "2026-12-06T19:22:06.930Z",
   "target": {
     "network": "base-sepolia",
     "chainId": 84532,
-    "rpcOrigin": "http://127.0.0.1:8548",
+    "rpcOrigin": "[redacted]",
     "diamondAddress": "0xa14088AcbF0639EF1C3655768a3001E6B8DC9669"
   },
   "readiness": {
@@ -31,13 +31,13 @@
       },
       {
         "name": "direct-live-rpc",
-        "ready": false,
-        "detail": "RPC origin is http://127.0.0.1:8548 (loopback is not allowed)"
+        "ready": true,
+        "detail": "configured non-loopback endpoint; origin redacted"
       },
       {
         "name": "direct-diagnostics-rpc",
-        "ready": false,
-        "detail": "Alchemy RPC origin is http://127.0.0.1:8548 (loopback is not allowed)"
+        "ready": true,
+        "detail": "configured non-loopback endpoint; origin redacted"
       },
       {
         "name": "diamond-address",
@@ -61,9 +61,7 @@
       }
     ],
     "blockers": [
-      "explicit-live-opt-in: set API_LAYER_BASE_SEPOLIA_PROMOTION_READY=true in .env",
-      "direct-live-rpc: RPC origin is http://127.0.0.1:8548 (loopback is not allowed)",
-      "direct-diagnostics-rpc: Alchemy RPC origin is http://127.0.0.1:8548 (loopback is not allowed)"
+      "explicit-live-opt-in: set API_LAYER_BASE_SEPOLIA_PROMOTION_READY=true in .env"
     ]
   },
   "liveTarget": {
