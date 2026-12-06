@@ -5802,6 +5802,22 @@
             "Retained artifact 15981996231 contains canonical coverage summary and fork proof."
           ],
           "limitation": "TEST-01 remains open: whole-repository coverage remains below the frozen 100% threshold, and interval-wide meaningful behavior-gap review remains incomplete. This evidence does not close any deployment-dependent acceptance item."
+        },
+        {
+          "sourceCommit": "9ceee4522593bb3afaf98fe76cec77e4c89176b3",
+          "url": "https://github.com/chefbc2k/api-layer/commit/9ceee4522593bb3afaf98fe76cec77e4c89176b3",
+          "artifact": "coverage/coverage-summary.json",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47637569493",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47637569493/artifacts/15981859731",
+          "result": "Closed vesting-helper log edge coverage: numeric released/revoked values and revoked-log transaction-hash mismatch are tested; removed an unreachable empty-word guard because the preceding minimum-length check guarantees one full uint256 word. The helper has 100% statements, branches, functions, and lines. Full canonical coverage passes with 7,331/7,339 statements (99.89%), 6,326/6,351 branches (99.60%), 1,642/1,644 functions (99.87%), and 6,855/6,860 lines (99.92%).",
+          "checks": [
+            "pnpm exec vitest run packages/api/src/workflows/vesting-helpers.test.ts --maxWorkers 1: 18 passed.",
+            "Focused Istanbul coverage for vesting-helpers.ts: 100% statements, branches, functions, and lines.",
+            "pnpm run test:coverage: passed; coverage summary SHA-256 063945bae519927adbfae7485e0351c980a430c4163f46948986cf3c35948cd7.",
+            "Exact-head hosted API quality workflow 47637569493 passed dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Retained artifact 15981859731 contains exact-head canonical coverage summary and fork proof."
+          ],
+          "limitation": "TEST-01 remains open: 8 statements, 25 branch outcomes, and 2 functions remain uncovered in the canonical repository report. Whole-repository coverage is below 100%, and the frozen interval-wide meaningful behavior-gap review is incomplete."
         }
       ],
       "deliveredCommit": null,
