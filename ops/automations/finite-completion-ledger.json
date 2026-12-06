@@ -631,6 +631,18 @@
             "GitHub Actions run 47651625307 identifies exact head 30e0abb0f0215abc18c7df30ff178670dd43dc3a."
           ],
           "limitation": "Pending CI is not a green result and does not close API-04."
+        },
+        {
+          "sourceCommit": "3ed81cb5f943b0c19e4b54beced5a5a71f893518",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47651974208",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47651974208/artifacts/15988808861",
+          "result": "Exact-head hosted API quality CI passed on commit 3ed81cb5f943b0c19e4b54beced5a5a71f893518. All configured API quality gates passed and the retained artifact is linked. This does not resolve the remote ProposalFacet.queue defect or close API-04.",
+          "checks": [
+            "GitHub Actions run 47651974208 completed successfully on exact head 3ed81cb5f943b0c19e4b54beced5a5a71f893518.",
+            "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed.",
+            "Retained artifact 15988808861 (api-quality-76b155e539bb412ac9ad26104b91d943b495d197) is linked."
+          ],
+          "limitation": "Configured CI passing does not satisfy the corrected contract deployment and green safe-read aggregate required to accept API-04."
         }
       ],
       "deliveredCommit": null,
