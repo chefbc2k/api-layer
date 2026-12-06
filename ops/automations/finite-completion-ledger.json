@@ -589,6 +589,17 @@
             "Retained artifact 15986385446 contains coverage/coverage-summary.json and exact-head API quality evidence.",
             "Configured dependency audit, codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
           ]
+        },
+        {
+          "sourceCommit": "a631ecbc26384d1dabc900a164e1b5c657e19954",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47648876642",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47648876642/artifacts/15987650856",
+          "result": "Exact-head API quality CI passed on ledger commit a631ecb. All configured API quality workflow gates passed.",
+          "checks": [
+            "GitHub Actions run 47648876642 completed successfully on exact head a631ecbc26384d1dabc900a164e1b5c657e19954.",
+            "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
+          ],
+          "limitation": "This CI result verifies configured gates only. It does not resolve the ProposalFacet.queue gap, add new exact API-05 write-method evidence, meet the frozen 100% coverage requirement, provide deployed privacy/economic evidence, or deliver the candidate to default."
         }
       ],
       "deliveredCommit": null,
@@ -1455,6 +1466,17 @@
             "Retained artifact 15986385446 contains coverage/coverage-summary.json and exact-head API quality evidence.",
             "Configured dependency audit, codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
           ]
+        },
+        {
+          "sourceCommit": "a631ecbc26384d1dabc900a164e1b5c657e19954",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47648876642",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47648876642/artifacts/15987650856",
+          "result": "Exact-head API quality CI passed on ledger commit a631ecb. All configured API quality workflow gates passed.",
+          "checks": [
+            "GitHub Actions run 47648876642 completed successfully on exact head a631ecbc26384d1dabc900a164e1b5c657e19954.",
+            "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
+          ],
+          "limitation": "This CI result verifies configured gates only. It does not resolve the ProposalFacet.queue gap, add new exact API-05 write-method evidence, meet the frozen 100% coverage requirement, provide deployed privacy/economic evidence, or deliver the candidate to default."
         }
       ],
       "deliveredCommit": null,
@@ -3221,6 +3243,17 @@
             "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
           ],
           "limitation": "TEST-01 remains open because the frozen interval-wide meaningful-gap audit and 100% coverage threshold are incomplete. API-08 remains open for 100% coverage and backend privacy/deployment acceptance."
+        },
+        {
+          "sourceCommit": "a631ecbc26384d1dabc900a164e1b5c657e19954",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47648876642",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47648876642/artifacts/15987650856",
+          "result": "Exact-head API quality CI passed on ledger commit a631ecb. All configured API quality workflow gates passed.",
+          "checks": [
+            "GitHub Actions run 47648876642 completed successfully on exact head a631ecbc26384d1dabc900a164e1b5c657e19954.",
+            "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
+          ],
+          "limitation": "This CI result verifies configured gates only. It does not resolve the ProposalFacet.queue gap, add new exact API-05 write-method evidence, meet the frozen 100% coverage requirement, provide deployed privacy/economic evidence, or deliver the candidate to default."
         }
       ],
       "deliveredCommit": null,
@@ -4723,6 +4756,17 @@
             "Retained artifact 15986385446 contains coverage/coverage-summary.json and exact-head API quality evidence.",
             "Configured dependency audit, codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
           ]
+        },
+        {
+          "sourceCommit": "a631ecbc26384d1dabc900a164e1b5c657e19954",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47648876642",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47648876642/artifacts/15987650856",
+          "result": "Exact-head API quality CI passed on ledger commit a631ecb. All configured API quality workflow gates passed.",
+          "checks": [
+            "GitHub Actions run 47648876642 completed successfully on exact head a631ecbc26384d1dabc900a164e1b5c657e19954.",
+            "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
+          ],
+          "limitation": "This CI result verifies configured gates only. It does not resolve the ProposalFacet.queue gap, add new exact API-05 write-method evidence, meet the frozen 100% coverage requirement, provide deployed privacy/economic evidence, or deliver the candidate to default."
         }
       ],
       "deliveredCommit": null,
@@ -6006,6 +6050,17 @@
             "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
           ],
           "limitation": "TEST-01 remains open because the frozen interval-wide meaningful-gap audit and 100% coverage threshold are incomplete. API-08 remains open for 100% coverage and backend privacy/deployment acceptance."
+        },
+        {
+          "sourceCommit": "a631ecbc26384d1dabc900a164e1b5c657e19954",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47648876642",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47648876642/artifacts/15987650856",
+          "result": "Exact-head API quality CI passed on ledger commit a631ecb. All configured API quality workflow gates passed.",
+          "checks": [
+            "GitHub Actions run 47648876642 completed successfully on exact head a631ecbc26384d1dabc900a164e1b5c657e19954.",
+            "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
+          ],
+          "limitation": "This CI result verifies configured gates only. It does not resolve the ProposalFacet.queue gap, add new exact API-05 write-method evidence, meet the frozen 100% coverage requirement, provide deployed privacy/economic evidence, or deliver the candidate to default."
         }
       ],
       "deliveredCommit": null,
