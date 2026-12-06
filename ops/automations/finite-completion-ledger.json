@@ -5788,6 +5788,20 @@
             "git diff --check: passed."
           ],
           "limitation": "This evidence is from uncommitted candidate worktree changes; source delivery and exact-head hosted CI are pending. TEST-01 stays open because canonical whole-repository coverage is 99.87% statements, 99.52% branches, 99.87% functions, and 99.91% lines, below the frozen 100% threshold; interval-wide meaningful behavior-gap review also remains incomplete."
+        },
+        {
+          "sourceCommit": "2178c8d4442a839ce2478f47ec26d31664217b53",
+          "url": "https://github.com/chefbc2k/api-layer/commit/2178c8d4442a839ce2478f47ec26d31664217b53",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47635131854",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47635131854/artifacts/15981996231",
+          "artifact": "coverage/coverage-summary.json",
+          "result": "The exact-head API quality workflow passed on the updated checkout regressions. Canonical checkout.ts coverage reached 100% for statements (105/105), branches (94/94), functions (11/11), and lines (95/95). Repository coverage improved to 99.87% statements (7331/7340), 99.57% branches (6326/6353), 99.87% functions (1642/1644), and 99.91% lines (6855/6861).",
+          "checks": [
+            "pnpm exec vitest run packages/api/src/funding/checkout.test.ts --maxWorkers 1: 55 passed.",
+            "Exact-head hosted workflow 47635131854 passed all configured gates: dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Retained artifact 15981996231 contains canonical coverage summary and fork proof."
+          ],
+          "limitation": "TEST-01 remains open: whole-repository coverage remains below the frozen 100% threshold, and interval-wide meaningful behavior-gap review remains incomplete. This evidence does not close any deployment-dependent acceptance item."
         }
       ],
       "deliveredCommit": null,
