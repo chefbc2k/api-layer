@@ -655,6 +655,21 @@
             "Retained artifact 15989760661 (api-quality-3e894a0ef5c13ba2f0331597baf3785c1a2be8a0) is linked."
           ],
           "limitation": "Configured CI success does not establish corrected ProposalFacet.queue deployment or acceptance aggregate."
+        },
+        {
+          "contractRepo": "chefbc2k/CONTRACTS",
+          "contractDefaultBranch": "Main",
+          "contractDefaultCommit": "dda484e5568db61fa96bd10e6837614b7aa9bd1c",
+          "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "contractPullRequestHead": "2b19d9d730e49fc482398d7439fcfa041757bf35",
+          "result": "Read-only inspection of the current CONTRACTS default branch and release paths found no corrected ProposalFacet.queue deployment attestation. ProposalFacet.queue still calls the expiry helper with block.timestamp. The tracked deployment log is dated 2025-04-24 and does not establish the current facet revision or a deployment transaction for the proposed correction. PR #189 remains open and draft.",
+          "checks": [
+            "Fetched and inspected origin/Main at dda484e5568db61fa96bd10e6837614b7aa9bd1c.",
+            "Reviewed contracts/governance/dao/ProposalFacet.sol: queue passes block.timestamp to _validateProposalExpiry.",
+            "Searched the tracked release/deployment inventory; only logs/deployment-2025-04-24.json is a deployment log, with no current corrected-facet revision/transaction evidence.",
+            "PR #189 remains open, draft, at 2b19d9d730e49fc482398d7439fcfa041757bf35."
+          ],
+          "limitation": "API-04 remains waiting_dependency pending contract-owner review/deployment evidence and a clean exact-source API fork aggregate."
         }
       ],
       "deliveredCommit": null,
@@ -1568,30 +1583,42 @@
             "Artifact 15989264250 (api-quality-5a985d6e56974547bd12648306f86df0da31f6a9) is retained."
           ],
           "limitation": "Configured CI does not close the exact-method, frozen 100% coverage, full interval review, deployment-dependent acceptance, or delivery requirements."
-    },
-    {
-      "sourceCommit": "2e7c724c2f854516f9cf013d2121ec33854c6f3e",
-      "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47654659230",
-      "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47654659230/artifacts/15989758081",
-      "result": "Exact-head API quality CI passed on ledger commit 2e7c724c. All configured gates passed and the evidence artifact is retained.",
-      "checks": [
-        "Run 47654659230 completed successfully on exact head 2e7c724c2f854516f9cf013d2121ec33854c6f3e.",
-        "Dependency audit, codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed.",
-        "Artifact 15989758081 (api-quality-cf2be2bd4455294a6f641582e2d7f9ffc3798765) is retained."
-      ],
-      "limitation": "Configured CI does not close exact-method evidence, the frozen 100% coverage threshold, full interval review, deployment-dependent acceptance, or delivery requirements."
-    },
-    {
-      "sourceCommit": "967c5240ca74dab49e037d1b5ee61b4bd69d8a4b",
-      "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47655666072",
-      "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47655666072/artifacts/15990716560",
-      "result": "Exact-head API quality CI passed on ledger commit 967c524. All configured gates passed and the evidence artifact is retained.",
-      "checks": [
-        "Run 47655666072 completed successfully on exact head 967c5240ca74dab49e037d1b5ee61b4bd69d8a4b.",
-        "Dependency audit, codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed.",
-        "Artifact 15990716560 (api-quality-b5117013a50137f000e03a64524e66840d5f265f) is retained."
-      ],
-      "limitation": "Configured CI does not close exact-method evidence, the frozen 100% coverage threshold, full interval review, deployment-dependent acceptance, or delivery requirements."
+        },
+        {
+          "sourceCommit": "2e7c724c2f854516f9cf013d2121ec33854c6f3e",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47654659230",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47654659230/artifacts/15989758081",
+          "result": "Exact-head API quality CI passed on ledger commit 2e7c724c. All configured gates passed and the evidence artifact is retained.",
+          "checks": [
+            "Run 47654659230 completed successfully on exact head 2e7c724c2f854516f9cf013d2121ec33854c6f3e.",
+            "Dependency audit, codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed.",
+            "Artifact 15989758081 (api-quality-cf2be2bd4455294a6f641582e2d7f9ffc3798765) is retained."
+          ],
+          "limitation": "Configured CI does not close exact-method evidence, the frozen 100% coverage threshold, full interval review, deployment-dependent acceptance, or delivery requirements."
+        },
+        {
+          "sourceCommit": "967c5240ca74dab49e037d1b5ee61b4bd69d8a4b",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47655666072",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47655666072/artifacts/15990716560",
+          "result": "Exact-head API quality CI passed on ledger commit 967c524. All configured gates passed and the evidence artifact is retained.",
+          "checks": [
+            "Run 47655666072 completed successfully on exact head 967c5240ca74dab49e037d1b5ee61b4bd69d8a4b.",
+            "Dependency audit, codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed.",
+            "Artifact 15990716560 (api-quality-b5117013a50137f000e03a64524e66840d5f265f) is retained."
+          ],
+          "limitation": "Configured CI does not close exact-method evidence, the frozen 100% coverage threshold, full interval review, deployment-dependent acceptance, or delivery requirements."
+        },
+        {
+          "sourceCommit": "d80fa07c91c5e0442d2fdc0e278028a5d049b634",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47656829589",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47656829589/artifacts/15990803719",
+          "result": "Exact-head API quality CI passed on d80fa07, the current ledger candidate before this evidence reconciliation. All configured gates passed and the artifact is retained.",
+          "checks": [
+            "Run 47656829589 completed successfully on exact head d80fa07c91c5e0442d2fdc0e278028a5d049b634.",
+            "Dependency audit, codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed.",
+            "Artifact 15990803719 (api-quality-51243d22af421eb461aab8efba14589e2281db0c) is retained."
+          ],
+          "limitation": "Configured CI does not close exact-method evidence, the frozen 100% coverage threshold, full interval review, deployment-dependent acceptance, or delivery requirements."
         }
       ],
       "deliveredCommit": null,
@@ -1889,6 +1916,19 @@
             "No public RPC query or transaction was performed."
           ],
           "limitation": "API-06 still requires authorized role administration and signers, deployed approval observability, and deployed vesting beneficiary credit proof."
+        },
+        {
+          "contractRepo": "chefbc2k/CONTRACTS",
+          "contractDefaultBranch": "Main",
+          "contractDefaultCommit": "dda484e5568db61fa96bd10e6837614b7aa9bd1c",
+          "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "result": "Read-only scan of current contract default-branch source and tracked deployment/release artifacts found no deployed MultisigWithdrawalApprovalRecorded observability, treasury-role administration attestation, or beneficiary liquid-balance payout proof. The tracked deployment log is historical and does not establish current deployment state.",
+          "checks": [
+            "Inspected origin/Main at dda484e5568db61fa96bd10e6837614b7aa9bd1c and searched for approval event, treasury role, and beneficiary payout/credit deployment evidence.",
+            "Tracked deployment inventory contains only logs/deployment-2025-04-24.json; no current deployment receipt or revision attestation was found.",
+            "API-06 remains in progress pending authorized treasury role/signer administration, deployed approval observability, and deployed beneficiary credit proof."
+          ],
+          "limitation": "A source and repository-record search cannot prove a live chain state. The required role, observability, and payout evidence must come from the deployment owner or chain-backed verification."
         }
       ],
       "deliveredCommit": null,
@@ -3439,6 +3479,32 @@
             "Artifact 15989264250 (api-quality-5a985d6e56974547bd12648306f86df0da31f6a9) is retained."
           ],
           "limitation": "Configured CI does not close the exact-method, frozen 100% coverage, full interval review, deployment-dependent acceptance, or delivery requirements."
+        },
+        {
+          "sourceCommit": "967c5240ca74dab49e037d1b5ee61b4bd69d8a4b",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47655666072",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47655666072/artifacts/15990716560",
+          "artifactPath": "coverage/coverage-summary.json",
+          "artifactSha256": "aa248341d7e2ed59a0b2e9f43d5e02d50491ebf44384b04342046ce4ac1dadde",
+          "result": "Downloaded and SHA-256 verified the canonical exact-run coverage artifact. Whole-repository coverage remains below the frozen 100% release criterion.",
+          "coveragePercent": {
+            "statements": 99.89,
+            "branches": 99.6,
+            "functions": 99.87,
+            "lines": 99.92
+          },
+          "coverageCounts": {
+            "statements": "7331/7339",
+            "branches": "6326/6351",
+            "functions": "1642/1644",
+            "lines": "6855/6860"
+          },
+          "checks": [
+            "Exact-head run 47655666072 succeeded on 967c5240ca74dab49e037d1b5ee61b4bd69d8a4b.",
+            "Downloaded retained artifact 15990716560 and verified SHA-256 aa248341d7e2ed59a0b2e9f43d5e02d50491ebf44384b04342046ce4ac1dadde.",
+            "The configured coverage gate passed; the release requirement is a distinct 100% threshold."
+          ],
+          "limitation": "The exact 100% repository coverage criterion is not met. TEST-01 also still requires the frozen interval-wide meaningful behavior-gap review."
         }
       ],
       "deliveredCommit": null,
@@ -6315,6 +6381,32 @@
             "Artifact 15989264250 (api-quality-5a985d6e56974547bd12648306f86df0da31f6a9) is retained."
           ],
           "limitation": "Configured CI does not close the exact-method, frozen 100% coverage, full interval review, deployment-dependent acceptance, or delivery requirements."
+        },
+        {
+          "sourceCommit": "967c5240ca74dab49e037d1b5ee61b4bd69d8a4b",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47655666072",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47655666072/artifacts/15990716560",
+          "artifactPath": "coverage/coverage-summary.json",
+          "artifactSha256": "aa248341d7e2ed59a0b2e9f43d5e02d50491ebf44384b04342046ce4ac1dadde",
+          "result": "Downloaded and SHA-256 verified the canonical exact-run coverage artifact. Whole-repository coverage remains below the frozen 100% release criterion.",
+          "coveragePercent": {
+            "statements": 99.89,
+            "branches": 99.6,
+            "functions": 99.87,
+            "lines": 99.92
+          },
+          "coverageCounts": {
+            "statements": "7331/7339",
+            "branches": "6326/6351",
+            "functions": "1642/1644",
+            "lines": "6855/6860"
+          },
+          "checks": [
+            "Exact-head run 47655666072 succeeded on 967c5240ca74dab49e037d1b5ee61b4bd69d8a4b.",
+            "Downloaded retained artifact 15990716560 and verified SHA-256 aa248341d7e2ed59a0b2e9f43d5e02d50491ebf44384b04342046ce4ac1dadde.",
+            "The configured coverage gate passed; the release requirement is a distinct 100% threshold."
+          ],
+          "limitation": "The exact 100% repository coverage criterion is not met. TEST-01 also still requires the frozen interval-wide meaningful behavior-gap review."
         }
       ],
       "deliveredCommit": null,
