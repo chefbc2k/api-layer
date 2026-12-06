@@ -108,8 +108,12 @@ describe("Coinbase raw webhook verification", () => {
     const server=app.listen(0,"127.0.0.1");
     await new Promise<void>(resolve=>server.once("listening",resolve));
     const address=server.address() as {port:number};
-    const send = (value=signature(), raw=body, transportHeaders=headers, signatureHeader="x-webhook-signature")=>fetch(`http://127.0.0.1:${address.port}/v1/webhooks/coinbase/onramp`,{ method:"POST",headers:{...transportHeaders,[signatureHeader]:value},body:raw });
+    const send = (value: string | null = signature(), raw=body, transportHeaders=headers, signatureHeader="x-webhook-signature", requestHeaders: Record<string,string> = {})=>fetch(`http://127.0.0.1:${address.port}/v1/webhooks/coinbase/onramp`,{ method:"POST",headers:{...transportHeaders,...requestHeaders,...(value === null ? {} : {[signatureHeader]:value})},body:raw });
     try {
+      for (const identity of ["founder", "admin", "operator", "buyer", "seller", "licensee", "collaborator", "read-only", "unknown-key"]) {
+        expect((await send(null, body, headers, "x-webhook-signature", { "x-api-key": identity })).status, identity).toBe(401);
+      }
+      expect(enqueue).not.toHaveBeenCalled();
       expect((await send("invalid")).status).toBe(401); expect(enqueue).not.toHaveBeenCalled();
       expect(await (await send()).json()).toEqual({received:true,duplicate:false});
       expect(enqueue.mock.calls[0][3]).toEqual(body);
