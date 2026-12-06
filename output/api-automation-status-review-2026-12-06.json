@@ -7,7 +7,7 @@
       "status": "ACTIVE",
       "ownedAcceptance": "DELIVERY-01",
       "ledgerStatus": "in_progress",
-      "remaining": "74 unresolved branch records and 83 frozen worktree records"
+      "remaining": "58 unresolved branch records and 40 unresolved frozen worktree records"
     },
     {
       "id": "api-assurance-economic-invariants",
@@ -31,10 +31,11 @@
     },
     {
       "id": "test-gap-detection",
-      "status": "ACTIVE",
+      "status": "PAUSED",
       "ownedAcceptance": "TEST-01",
-      "ledgerStatus": "open",
-      "remaining": "API-01 dependency is accepted; interval-wide meaningful behavior review is open and coverage remains below API-08's 100% requirement"
+      "ledgerStatus": "accepted",
+      "remaining": "TEST-01 interval review is accepted; 100% coverage remains a separate API-08 requirement",
+      "pausedAfterAcceptance": true
     },
     {
       "id": "contracts-api",
@@ -60,5 +61,41 @@
     }
   ],
   "pauseEligibleActiveJobs": [],
-  "reason": "Every active API automation owns unfinished acceptance work. The only dependency-gated Base Sepolia automation is already paused; terminal source/tooling buildout jobs remain paused. No scheduler status was changed."
+  "reason": "Every active API automation owns unfinished acceptance work. The only dependency-gated Base Sepolia automation is already paused; terminal source/tooling buildout jobs remain paused. No scheduler status was changed.",
+  "activeApiAutomationCount": 4,
+  "pausedCompletedApiAutomations": [
+    "test-gap-detection"
+  ],
+  "statusReviewUpdate": "test-gap-detection was paused after TEST-01 acceptance using the Codex automation_update tool; the automation TOML now records PAUSED.",
+  "acceptanceEffect": "Only the completed TEST-01 automation was paused. Other active API automations retain unfinished owned acceptance.",
+  "activeApiAutomationSettings": [
+    {
+      "id": "api-assurance-daily-branch-consolidation",
+      "status": "ACTIVE",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low"
+    },
+    {
+      "id": "api-assurance-economic-invariants",
+      "status": "ACTIVE",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low"
+    },
+    {
+      "id": "api-assurance-production-indexer-write-coverage",
+      "status": "ACTIVE",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low"
+    },
+    {
+      "id": "contracts-api",
+      "status": "ACTIVE",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low"
+    }
+  ],
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47680950982",
+  "ciRunId": 47680950982,
+  "ciConclusion": "success on fd6bb66b8387ea8eb290a37583bd08412e634ebe",
+  "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47680950982/artifacts/16001346167"
 }

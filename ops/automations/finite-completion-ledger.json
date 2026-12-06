@@ -7013,6 +7013,14 @@
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47675689577",
           "ciConclusion": "success on 428ed54a980cca96e497a6b19f179e18c041ab5f",
           "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47675689577/artifacts/15998832968"
+        },
+        {
+          "sourceCommit": "fd6bb66b8387ea8eb290a37583bd08412e634ebe",
+          "artifact": "output/api-automation-status-review-2026-12-06.json",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47680950982",
+          "ciRunId": 47680950982,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47680950982/artifacts/16001346167",
+          "result": "Refreshed automation ownership after TEST-01 acceptance and DELIVERY-01 duplicate dispositions. The completed test-gap-detection automation was paused. The four remaining active API automations use gpt-6-luna with low reasoning and still own unfinished acceptance. Base Sepolia promotion remains paused. Exact-head API quality CI passed; COORD-01 remains open until the API release work completes."
         }
       ],
       "deliveredCommit": null,
