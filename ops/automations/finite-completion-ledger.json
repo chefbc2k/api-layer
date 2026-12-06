@@ -577,6 +577,18 @@
             "Sanitized summary delivered in commit b2f4f92227abef1732747756bcff01cc7da8a1c5; raw runner report with credential-bearing upstream RPC URL was not committed."
           ],
           "limitation": "API-04 remains waiting_dependency until the contract owner corrects and deploys ProposalFacet.queue and supplies deployment evidence."
+        },
+        {
+          "sourceCommit": "1e74f79bdaaa3a169d5ca64a1b615dcf49b1e4c0",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47645220259",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47645220259/artifacts/15986385446",
+          "artifact": "coverage/coverage-summary.json",
+          "result": "Exact-head hosted API quality workflow passed on candidate 1e74f79. Canonical repository coverage is 99.89% statements (7331/7339), 99.60% branches (6326/6351), 99.87% functions (1642/1644), and 99.92% lines (6855/6860). This is configured hosted CI evidence only; the separate local-fork aggregate still records the ProposalFacet.queue HTTP 500 read gap and remains waiting on the corrected deployed facet.",
+          "checks": [
+            "GitHub Actions run 47645220259 passed on exact head 1e74f79bdaaa3a169d5ca64a1b615dcf49b1e4c0.",
+            "Retained artifact 15986385446 contains coverage/coverage-summary.json and exact-head API quality evidence.",
+            "Configured dependency audit, codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -1431,6 +1443,18 @@
             "Durable refreshed artifacts delivered in commit b2f4f92227abef1732747756bcff01cc7da8a1c5."
           ],
           "limitation": "API-05 remains in_progress. The automation quota was 34 new distinct methods for this run; zero were newly credited. The original acceptance still requires full method-level receipt/post-state/PostgreSQL/replay proof or explicit reviewed contract-only policy for every fixed mounted write key."
+        },
+        {
+          "sourceCommit": "1e74f79bdaaa3a169d5ca64a1b615dcf49b1e4c0",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47645220259",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47645220259/artifacts/15986385446",
+          "artifact": "coverage/coverage-summary.json",
+          "result": "Exact-head hosted API quality workflow passed on candidate 1e74f79. Canonical repository coverage is 99.89% statements (7331/7339), 99.60% branches (6326/6351), 99.87% functions (1642/1644), and 99.92% lines (6855/6860). This does not add any new exact write-method acceptance; the durable local-fork indexer remains at 126/260 proven methods with 134 open.",
+          "checks": [
+            "GitHub Actions run 47645220259 passed on exact head 1e74f79bdaaa3a169d5ca64a1b615dcf49b1e4c0.",
+            "Retained artifact 15986385446 contains coverage/coverage-summary.json and exact-head API quality evidence.",
+            "Configured dependency audit, codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -3159,6 +3183,18 @@
             "All configured API quality gates passed, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
           ],
           "limitation": "This green workflow does not change the acceptance result: the local-fork aggregate remains failed, API-05 is 126/260, coverage is below 100%, and the external deployment/owner evidence remains open."
+        },
+        {
+          "sourceCommit": "1e74f79bdaaa3a169d5ca64a1b615dcf49b1e4c0",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47645220259",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47645220259/artifacts/15986385446",
+          "artifact": "coverage/coverage-summary.json",
+          "result": "Exact-head hosted API quality workflow passed on candidate 1e74f79. Canonical repository coverage is 99.89% statements (7331/7339), 99.60% branches (6326/6351), 99.87% functions (1642/1644), and 99.92% lines (6855/6860). The frozen 100% coverage criterion and actual backend privacy/deployment release acceptance remain open.",
+          "checks": [
+            "GitHub Actions run 47645220259 passed on exact head 1e74f79bdaaa3a169d5ca64a1b615dcf49b1e4c0.",
+            "Retained artifact 15986385446 contains coverage/coverage-summary.json and exact-head API quality evidence.",
+            "Configured dependency audit, codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -4649,6 +4685,18 @@
             "All configured API quality gates passed, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
           ],
           "limitation": "This green workflow does not change the acceptance result: the local-fork aggregate remains failed, API-05 is 126/260, coverage is below 100%, and the external deployment/owner evidence remains open."
+        },
+        {
+          "sourceCommit": "1e74f79bdaaa3a169d5ca64a1b615dcf49b1e4c0",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47645220259",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47645220259/artifacts/15986385446",
+          "artifact": "coverage/coverage-summary.json",
+          "result": "Exact-head hosted API quality workflow passed on candidate 1e74f79. Canonical repository coverage is 99.89% statements (7331/7339), 99.60% branches (6326/6351), 99.87% functions (1642/1644), and 99.92% lines (6855/6860). PR #16 remains open and draft; candidate acceptance and delivery to default are not complete.",
+          "checks": [
+            "GitHub Actions run 47645220259 passed on exact head 1e74f79bdaaa3a169d5ca64a1b615dcf49b1e4c0.",
+            "Retained artifact 15986385446 contains coverage/coverage-summary.json and exact-head API quality evidence.",
+            "Configured dependency audit, codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -5894,6 +5942,18 @@
             "Fork proof artifact confirms disposable fork execution with productionTransfers=0."
           ],
           "limitation": "TEST-01 remains open: the frozen acceptance requires 100% whole-repository coverage and completion of the interval-wide meaningful behavior-gap review. This exact-head run does not meet that threshold."
+        },
+        {
+          "sourceCommit": "1e74f79bdaaa3a169d5ca64a1b615dcf49b1e4c0",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47645220259",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47645220259/artifacts/15986385446",
+          "artifact": "coverage/coverage-summary.json",
+          "result": "Exact-head hosted API quality workflow passed on candidate 1e74f79. Canonical repository coverage is 99.89% statements (7331/7339), 99.60% branches (6326/6351), 99.87% functions (1642/1644), and 99.92% lines (6855/6860). Eight statements, 25 branch outcomes, and two functions remain uncovered; frozen-interval meaningful-gap review is incomplete.",
+          "checks": [
+            "GitHub Actions run 47645220259 passed on exact head 1e74f79bdaaa3a169d5ca64a1b615dcf49b1e4c0.",
+            "Retained artifact 15986385446 contains coverage/coverage-summary.json and exact-head API quality evidence.",
+            "Configured dependency audit, codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation gates passed."
+          ]
         }
       ],
       "deliveredCommit": null,
