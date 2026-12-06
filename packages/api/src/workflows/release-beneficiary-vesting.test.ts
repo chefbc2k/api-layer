@@ -38,16 +38,18 @@ describe("runReleaseBeneficiaryVestingWorkflow", () => {
     vi.clearAllMocks();
   });
 
-  it("releases standard vesting for a beneficiary and confirms released amounts", async () => {
+  it("waits for the vesting readback to converge before confirming released amounts", async () => {
     const sequence: string[] = [];
     mocks.createTokenomicsPrimitiveService.mockReturnValue({
       ...tokenEconomics("100", "120"),
-      hasVestingSchedule: vi.fn()
-        .mockImplementationOnce(async () => ({ statusCode: 200, body: true }))
-        .mockImplementationOnce(async () => ({ statusCode: 200, body: true })),
+      hasVestingSchedule: vi.fn().mockResolvedValue({ statusCode: 200, body: true }),
       getStandardVestingSchedule: vi.fn()
         .mockImplementationOnce(async () => {
           sequence.push("schedule-before");
+          return { statusCode: 200, body: { releasedAmount: "50", totalAmount: "1000", revoked: false } };
+        })
+        .mockImplementationOnce(async () => {
+          sequence.push("schedule-after-stale");
           return { statusCode: 200, body: { releasedAmount: "50", totalAmount: "1000", revoked: false } };
         })
         .mockImplementationOnce(async () => {
@@ -56,6 +58,7 @@ describe("runReleaseBeneficiaryVestingWorkflow", () => {
         }),
       getVestingDetails: vi.fn()
         .mockResolvedValueOnce({ statusCode: 200, body: { releasedAmount: "50" } })
+        .mockResolvedValueOnce({ statusCode: 200, body: { releasedAmount: "50" } })
         .mockResolvedValueOnce({ statusCode: 200, body: { releasedAmount: "70" } }),
       getVestingReleasableAmount: vi.fn()
         .mockImplementationOnce(async () => {
@@ -63,10 +66,15 @@ describe("runReleaseBeneficiaryVestingWorkflow", () => {
           return { statusCode: 200, body: "20" };
         })
         .mockImplementationOnce(async () => {
+          sequence.push("releasable-after-stale");
+          return { statusCode: 200, body: "20" };
+        })
+        .mockImplementationOnce(async () => {
           sequence.push("releasable-after");
           return { statusCode: 200, body: "0" };
         }),
       getVestingTotalAmount: vi.fn()
+        .mockResolvedValueOnce({ statusCode: 200, body: { totalVested: "200", totalReleased: "50", releasable: "20" } })
         .mockResolvedValueOnce({ statusCode: 200, body: { totalVested: "200", totalReleased: "50", releasable: "20" } })
         .mockResolvedValueOnce({ statusCode: 200, body: { totalVested: "220", totalReleased: "70", releasable: "0" } }),
       releaseStandardVestingFor: vi.fn().mockImplementation(async () => {
@@ -106,6 +114,8 @@ describe("runReleaseBeneficiaryVestingWorkflow", () => {
       "wait-release",
       "receipt:workflow.releaseBeneficiaryVesting.for.receipt",
       "release-events",
+      "schedule-after-stale",
+      "releasable-after-stale",
       "schedule-after",
       "releasable-after",
     ]);
