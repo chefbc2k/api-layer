@@ -5149,19 +5149,22 @@
             "path": "/private/tmp/api-layer-office-gap",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": null,
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Frozen commit 66bf0e188ca505aa1dc157c063ba72b2ae2f6d85 is identical to branch refs already classified superseded (codex/autosave-20261109-root-assurance, codex/contracts-api-20261110, codex/office-gap-build-20261109\u2026). Worktree path is absent at reconciliation; no files or refs were changed."
           },
           {
             "path": "/private/tmp/api-layer-office-gap-20261112-run",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": null,
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Frozen commit 66bf0e188ca505aa1dc157c063ba72b2ae2f6d85 is identical to branch refs already classified superseded (codex/autosave-20261109-root-assurance, codex/contracts-api-20261110, codex/office-gap-build-20261109\u2026). Worktree path is absent at reconciliation; no files or refs were changed."
           },
           {
             "path": "/private/tmp/api-layer-office-gap-20261113",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": null,
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Frozen commit 66bf0e188ca505aa1dc157c063ba72b2ae2f6d85 is identical to branch refs already classified superseded (codex/autosave-20261109-root-assurance, codex/contracts-api-20261110, codex/office-gap-build-20261109\u2026). Worktree path is absent at reconciliation; no files or refs were changed."
           },
           {
             "path": "/private/tmp/api-local-fork-automation-20261115/master",
@@ -5207,7 +5210,8 @@
             "path": "/private/tmp/office-gap-check-20261114-current",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
             "branch": null,
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Frozen commit e74cae8794e7633ef3a44f9a691010d4df3e6876 is identical to branch refs already classified superseded (codex/autosave-20261114-root-assurance, codex/office-gap-builder-20261114, codex/office-gap-builder-20261114-fresh\u2026). Worktree path is absent at reconciliation; no files or refs were changed."
           },
           {
             "path": "/private/tmp/office-gap-check-20261114-run2",
@@ -5220,13 +5224,15 @@
             "path": "/private/tmp/office-gap-check-20261115",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
             "branch": null,
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Frozen commit e74cae8794e7633ef3a44f9a691010d4df3e6876 is identical to branch refs already classified superseded (codex/autosave-20261114-root-assurance, codex/office-gap-builder-20261114, codex/office-gap-builder-20261114-fresh\u2026). Worktree path is absent at reconciliation; no files or refs were changed."
           },
           {
             "path": "/private/tmp/office-gap-run-20261115",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
             "branch": null,
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Frozen commit e74cae8794e7633ef3a44f9a691010d4df3e6876 is identical to branch refs already classified superseded (codex/autosave-20261114-root-assurance, codex/office-gap-builder-20261114, codex/office-gap-builder-20261114-fresh\u2026). Worktree path is absent at reconciliation; no files or refs were changed."
           },
           {
             "path": "/private/tmp/red-team-harness-20261115",
