@@ -945,6 +945,19 @@
       },
       "evidence": [
         {
+          "sourceCommit": "d99e8092be6640a3575b1c4ac1ad343c5a157668",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47706945251",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47706945251",
+          "ciRunId": 47706945251,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47706945251/artifacts/16012365212",
+          "artifactId": 16012365212,
+          "ciConclusion": "success",
+          "result": "Exact-head API quality CI passed all configured assurance gates on d99e809. The cumulative local-fork receipt proof remains 127/260 exact mounted write methods, with 133 outstanding; the run adds no method-level receipt/post-state/PostgreSQL/replay evidence.",
+          "checks": [
+            "Regression, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ]
+        },
+        {
           "sourceCommit": "51cd8b6ec1e106c168eada5cf5bf895598b78544",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/47706061310",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47706061310",
@@ -2278,6 +2291,13 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "d99e8092be6640a3575b1c4ac1ad343c5a157668",
+          "url": "https://github.com/chefbc2k/api-layer/blob/d99e8092be6640a3575b1c4ac1ad343c5a157668/verify-base-sepolia-promotion-output.json",
+          "artifact": "verify-base-sepolia-promotion-output.json",
+          "command": "pnpm exec tsx scripts/promote-base-sepolia-scenarios.ts --preflight",
+          "result": "Fresh read-only promotion preflight at 2026-12-06T22:02:30Z exited blocked before checking the live target. The report records 10 failed readiness checks: missing .env, explicit opt-in, network, chain id, RPC_URL/CBDP_RPC_URL, ALCHEMY_RPC_URL, diamond address, founder/seller/buyer keys and distinctness, and SENDER/PRIVATE_KEY match. No transaction hashes or actors were produced. API-07 remains waiting_dependency."
+        },
+        {
           "sourceCommit": "1b7af61697416012242084deda98560f90fdf4a7",
           "artifact": "verify-base-sepolia-promotion-output.json",
           "artifactSha256": "2c3107d67938bace9d41c62814013ade7eac8243bcf06960d7545a9158281ba8",
@@ -2467,6 +2487,21 @@
       "acceptance": "Verify frozen API-only release criteria and original coverage requirement, with actual backend privacy/release acceptance and evidence. Do not wait for excluded frontend/company work; do not manufacture production proof.",
       "baseline": null,
       "evidence": [
+        {
+          "sourceCommit": "d99e8092be6640a3575b1c4ac1ad343c5a157668",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47706945251",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47706945251",
+          "ciRunId": 47706945251,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47706945251/artifacts/16012365212",
+          "artifactId": 16012365212,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "e9dffbc61f3c78cf7e69812013318205627b249d21bb38a2ea91c9a9388896e1",
+          "ciConclusion": "success",
+          "result": "Exact-head API quality CI passed on d99e809. Coverage remains 99.92% lines (6858/6863), 99.89% statements (7334/7342), 99.87% functions (1643/1645), and 99.57% branches (6329/6356). API-08 remains open below its frozen 100% threshold.",
+          "checks": [
+            "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ]
+        },
         {
           "sourceCommit": "51cd8b6ec1e106c168eada5cf5bf895598b78544",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/47706061310",
