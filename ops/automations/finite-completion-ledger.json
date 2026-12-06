@@ -5142,7 +5142,8 @@
             "path": "/private/tmp/api-layer-gap-20261115",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
             "branch": "refs/heads/codex/test-gap-20261115",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Same frozen commit e74cae8794e7633ef3a44f9a691010d4df3e6876 as branch codex/test-gap-20261115, whose disposition is superseded. Frozen worktree path is absent at reconciliation; no files or refs were changed."
           },
           {
             "path": "/private/tmp/api-layer-office-gap",
@@ -5178,25 +5179,29 @@
             "path": "/private/tmp/office-gap-builder-20261114",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
             "branch": "refs/heads/codex/office-gap-builder-20261114",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Same frozen commit e74cae8794e7633ef3a44f9a691010d4df3e6876 as branch codex/office-gap-builder-20261114, whose disposition is superseded. Frozen worktree path is absent at reconciliation; no files or refs were changed."
           },
           {
             "path": "/private/tmp/office-gap-builder-20261114-fresh",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
             "branch": "refs/heads/codex/office-gap-builder-20261114-fresh",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Same frozen commit e74cae8794e7633ef3a44f9a691010d4df3e6876 as branch codex/office-gap-builder-20261114-fresh, whose disposition is superseded. Frozen worktree path still exists at reconciliation; no files or refs were changed."
           },
           {
             "path": "/private/tmp/office-gap-builder-20261115",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
             "branch": "refs/heads/codex/office-gap-builder-20261115",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Same frozen commit e74cae8794e7633ef3a44f9a691010d4df3e6876 as branch codex/office-gap-builder-20261115, whose disposition is superseded. Frozen worktree path still exists at reconciliation; no files or refs were changed."
           },
           {
             "path": "/private/tmp/office-gap-check-20261114",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
             "branch": "refs/heads/codex/office-gap-check-20261114",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Same frozen commit e74cae8794e7633ef3a44f9a691010d4df3e6876 as branch codex/office-gap-check-20261114, whose disposition is superseded. Frozen worktree path is absent at reconciliation; no files or refs were changed."
           },
           {
             "path": "/private/tmp/office-gap-check-20261114-current",
@@ -5208,7 +5213,8 @@
             "path": "/private/tmp/office-gap-check-20261114-run2",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
             "branch": "refs/heads/codex/office-gap-check-20261114-run2",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Same frozen commit e74cae8794e7633ef3a44f9a691010d4df3e6876 as branch codex/office-gap-check-20261114-run2, whose disposition is superseded. Frozen worktree path is absent at reconciliation; no files or refs were changed."
           },
           {
             "path": "/private/tmp/office-gap-check-20261115",
@@ -5232,7 +5238,8 @@
             "path": "/private/tmp/test-gap-detection-20261112",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/test-gap-detection-20261112",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Same frozen commit 66bf0e188ca505aa1dc157c063ba72b2ae2f6d85 as branch codex/test-gap-detection-20261112, whose disposition is superseded. Frozen worktree path is absent at reconciliation; no files or refs were changed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/abi-gap-report-20261028/api-layer",
@@ -5416,7 +5423,8 @@
             "path": "/Users/chef/.codex/worktrees/office-gap-build-20261112-run",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": "refs/heads/codex/office-gap-build-20261112-run",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Same frozen commit 66bf0e188ca505aa1dc157c063ba72b2ae2f6d85 as branch codex/office-gap-build-20261112-run, whose disposition is superseded. Frozen worktree path still exists at reconciliation; no files or refs were changed."
           },
           {
             "path": "/Users/chef/.codex/worktrees/office-gap-builder-20261113",
@@ -5614,7 +5622,8 @@
             "path": "/Users/chef/Public/api-layer-economic-invariants-20261012",
             "commit": "754ade06a27fb58c4211f181fb8e9b5e8003eff2",
             "branch": "refs/heads/codex/economic-invariants-20261012",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Same frozen commit 754ade06a27fb58c4211f181fb8e9b5e8003eff2 as branch codex/economic-invariants-20261012, whose disposition is superseded. Frozen worktree path still exists at reconciliation; no files or refs were changed."
           },
           {
             "path": "/Users/chef/Public/api-layer-event-indexer-proof-20261012",
