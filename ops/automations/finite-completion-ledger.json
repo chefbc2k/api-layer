@@ -670,6 +670,21 @@
             "PR #189 remains open, draft, at 2b19d9d730e49fc482398d7439fcfa041757bf35."
           ],
           "limitation": "API-04 remains waiting_dependency pending contract-owner review/deployment evidence and a clean exact-source API fork aggregate."
+        },
+        {
+          "contractRepo": "chefbc2k/CONTRACTS",
+          "contractDefaultBranch": "Main",
+          "contractDefaultCommit": "dda484e5568db61fa96bd10e6837614b7aa9bd1c",
+          "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "contractPullRequestHead": "2b19d9d730e49fc482398d7439fcfa041757bf35",
+          "result": "Revalidated the current remote CONTRACTS default branch and PR state. The corrected block-based queue fix is still not merged or deployed; queue expiry validation still receives block.timestamp. No newer deployment evidence was found.",
+          "checks": [
+            "Fetched origin/Main and verified head dda484e5568db61fa96bd10e6837614b7aa9bd1c.",
+            "git grep on origin/Main shows ProposalFacet.queue at line 1048 calls _validateProposalExpiry(proposal, block.timestamp); queueTime records timestamp at line 572 and queueBlock at line 573.",
+            "Tracked logs contain only logs/deployment-2025-04-24.json; no corrected ProposalFacet revision/deployment receipt is recorded.",
+            "PR #189 remains OPEN and draft at 2b19d9d730e49fc482398d7439fcfa041757bf35; Foundry Tests, Slither, and Aderyn checks failed; Halmos was skipped."
+          ],
+          "limitation": "API-04 remains waiting_dependency until contract review/merge/deployment, treasury and vesting deployment evidence, and the clean exact-source API fork aggregate are provided."
         }
       ],
       "deliveredCommit": null,
@@ -5132,6 +5147,23 @@
             "Exact-head hosted API quality run 47659710645 passed on 8d548fb; retained artifact 15992506575."
           ],
           "limitation": "Only this branch commit was dispositioned. Remaining frozen candidates still need review; API-05 and TEST-01 remain open."
+        },
+        {
+          "sourceCommit": "4a505ac7cbe2d94163b51ecd9f66834b8b04f387",
+          "url": "https://github.com/chefbc2k/api-layer/commit/4a505ac7cbe2d94163b51ecd9f66834b8b04f387",
+          "artifact": "output/delivery-01-current-state-2026-12-06.json",
+          "artifactSha256": "2f3009f42e3657cc1c1f025e57c314d2275add72ea1ebbfca715f890525fe79e",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47659710645",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47659710645/artifacts/15992506575",
+          "result": "Reviewed frozen contracts/API candidate c6a5334 and superseded its branch record with the later verified API release candidate. Kept the associated unreadable worktree unchanged and unresolved.",
+          "checks": [
+            "Compared all 33 frozen changed paths against current release candidate 4a505ac: 19 paths are byte-identical; differing test/tooling and generated evidence paths reflect later release state.",
+            "Verified the branch’s exact API read fixtures and command-safety suites are present; candidate adds fuller API surface overload and gap-builder CLI regression coverage.",
+            "Verified current candidate explicitly excludes AccessControlFacet.setPaused because the current contract target’s emergency self-call fails; the exclusion has a dedicated safety regression and reviewed API manifest.",
+            "Current candidate source passed exact-head API quality CI run 47659710645, retaining artifact 15992506575.",
+            "Preserved /private/tmp/contracts-api-20261115: frozen worktree record is unreadable and remains unresolved."
+          ],
+          "limitation": "This dispositions one branch record only. The associated unreadable worktree, remaining frozen branch/worktree rows, and API release acceptance items remain open."
         }
       ],
       "deliveredCommit": null,

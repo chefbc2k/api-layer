@@ -3255,12 +3255,27 @@
         "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
         "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts"
       ],
-      "reviewStatus": "content review and final disposition outstanding",
+      "reviewStatus": "reviewed_branch_superseded_worktree_unreadable_preserved",
       "releaseCandidateComparison": {
-        "candidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
-        "result": "mixed_changed_path_identity",
-        "equalChangedPaths": 21,
-        "differentChangedPaths": 12
+        "candidateCommit": "4a505ac7cbe2d94163b51ecd9f66834b8b04f387",
+        "result": "reviewed_superseded_by_later_candidate",
+        "equalChangedPaths": 19,
+        "differentChangedPaths": 14
+      },
+      "review": {
+        "reviewedAgainst": "4a505ac7cbe2d94163b51ecd9f66834b8b04f387",
+        "disposition": "superseded",
+        "rationale": "All 19 frozen API read-fixture and command-safety test/source paths are byte-identical in the release candidate. The differing test/tooling paths are newer in the candidate: it retains the branch’s API surface overload-path regression and fuller gap-builder/CLI cases, and event-assurance counts match current source. The branch’s extra AccessControlFacet.setPaused exposure was removed in the candidate because its emergency self-call fails on the current contract target; the API surface generator and reviewed manifest preserve that explicit exclusion. Changelog, generated gap inventories/plans, and package scripts reflect later release state. No branch-only API implementation or test behavior remains to port.",
+        "evidence": [
+          "git diff origin/master...codex/contracts-api-20261115 lists 33 frozen changed paths.",
+          "Direct blob comparison against release candidate: 19/33 paths are byte-identical; remaining paths are newer release reports/configuration or later API/test behavior.",
+          "Current candidate keeps 19 branch API/test source files exactly; the 5 differing TypeScript paths have later tests, assurance counts, or the contract-target setPaused exclusion.",
+          "Existing access-control exclusion safety regression: packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts.",
+          "The only frozen worktree row for this commit is still unreadable and was preserved without modification."
+        ],
+        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47659710645",
+        "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47659710645/artifacts/15992506575",
+        "worktreeDisposition": "unreadable_checkout_preserved_unresolved"
       }
     },
     {
@@ -5380,6 +5395,20 @@
         "typecheckPassed": true,
         "eslintPassed": true
       }
+    },
+    {
+      "commit": "c6a5334b88ad5dcd07508d15769879f5adef14b0",
+      "mergeBase": "86f58fab72a93abe524dfbc7810c75ec06e51238",
+      "releaseCandidate": "4a505ac7cbe2d94163b51ecd9f66834b8b04f387",
+      "branchRecordCount": 1,
+      "worktreeRecordCount": 1,
+      "changedPathCount": 33,
+      "candidateIdenticalPathCount": 19,
+      "candidateDifferentPathCount": 14,
+      "disposition": "branch_superseded; unreadable_worktree_preserved_unresolved",
+      "rationale": "All 19 frozen API read-fixture and command-safety test/source paths are byte-identical in the release candidate. The differing test/tooling paths are newer in the candidate: it retains the branch’s API surface overload-path regression and fuller gap-builder/CLI cases, and event-assurance counts match current source. The branch’s extra AccessControlFacet.setPaused exposure was removed in the candidate because its emergency self-call fails on the current contract target; the API surface generator and reviewed manifest preserve that explicit exclusion. Changelog, generated gap inventories/plans, and package scripts reflect later release state. No branch-only API implementation or test behavior remains to port.",
+      "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47659710645",
+      "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47659710645/artifacts/15992506575"
     }
   ]
 }
