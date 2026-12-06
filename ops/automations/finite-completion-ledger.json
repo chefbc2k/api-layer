@@ -3632,7 +3632,8 @@
           {
             "name": "codex/api-assurance-gap-completion-20261015",
             "commit": "d28cafd0f8d95b81a2da155eb6cf8f580e0e7c9f",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit d28cafd0f8d95b81a2da155eb6cf8f580e0e7c9f is also recorded by codex/api-assurance-gap-completion-20261014. It contains no independent commit delta; review remains assigned to the representative branch entry."
           },
           {
             "name": "codex/api-assurance-gap-completion-20261016",
@@ -3657,7 +3658,8 @@
           {
             "name": "codex/api-assurance-gap-completion-20261023",
             "commit": "e1e32ef3f7fb9fb9dd66474189788b0e5a12c3e2",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit e1e32ef3f7fb9fb9dd66474189788b0e5a12c3e2 is also recorded by codex/api-assurance-event-indexer-proof-20261021. It contains no independent commit delta; review remains assigned to the representative branch entry."
           },
           {
             "name": "codex/api-assurance-gap-completion-20261024",
@@ -3682,7 +3684,8 @@
           {
             "name": "codex/api-assurance-indexer-proof-20260927",
             "commit": "4153f961e73245321ce0fc11809fe88589ecdd4d",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit 4153f961e73245321ce0fc11809fe88589ecdd4d is also recorded by codex/api-assurance-event-indexer-proof-20260922. It contains no independent commit delta; review remains assigned to the representative branch entry."
           },
           {
             "name": "codex/autosave-20260909-unresolved-master-merge",
@@ -3782,7 +3785,8 @@
           {
             "name": "codex/autosave-20261017-api-assurance-gap-completion",
             "commit": "74ab0b542d44eb605072d4217e68429c18c67f9c",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit 74ab0b542d44eb605072d4217e68429c18c67f9c is also recorded by codex/api-assurance-gap-completion-20261017. It contains no independent commit delta; review remains assigned to the representative branch entry."
           },
           {
             "name": "codex/autosave-20261017-local-fork-automation",
@@ -3797,7 +3801,8 @@
           {
             "name": "codex/autosave-20261018-api-assurance-gap-completion-2",
             "commit": "efd1c8f6f2d4c0298c0e7d6c29a9d07a12b562c2",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit efd1c8f6f2d4c0298c0e7d6c29a9d07a12b562c2 is also recorded by codex/api-assurance-gap-completion-20261019. It contains no independent commit delta; review remains assigned to the representative branch entry."
           },
           {
             "name": "codex/autosave-20261018-local-fork-automation",
@@ -3807,17 +3812,20 @@
           {
             "name": "codex/autosave-20261019-api-assurance-gap-completion-2",
             "commit": "6ebdb8e9a32bb500aa869c8721ce667d10802981",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit 6ebdb8e9a32bb500aa869c8721ce667d10802981 is also recorded by codex/api-assurance-gap-completion-20261020. It contains no independent commit delta; review remains assigned to the representative branch entry."
           },
           {
             "name": "codex/autosave-20261019-preflight-recovered",
             "commit": "efd1c8f6f2d4c0298c0e7d6c29a9d07a12b562c2",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit efd1c8f6f2d4c0298c0e7d6c29a9d07a12b562c2 is also recorded by codex/api-assurance-gap-completion-20261019. It contains no independent commit delta; review remains assigned to the representative branch entry."
           },
           {
             "name": "codex/autosave-20261020-api-assurance-gap-completion",
             "commit": "e1e32ef3f7fb9fb9dd66474189788b0e5a12c3e2",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit e1e32ef3f7fb9fb9dd66474189788b0e5a12c3e2 is also recorded by codex/api-assurance-event-indexer-proof-20261021. It contains no independent commit delta; review remains assigned to the representative branch entry."
           },
           {
             "name": "codex/autosave-20261020-daily-consolidation-primary",
@@ -3947,7 +3955,8 @@
           {
             "name": "codex/autosave-20261028-api-assurance-gap-completion",
             "commit": "134b44bb90bdff11f7466c7727af8603c730a2e7",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit 134b44bb90bdff11f7466c7727af8603c730a2e7 is also recorded by codex/api-assurance-gap-completion-20261028. It contains no independent commit delta; review remains assigned to the representative branch entry."
           },
           {
             "name": "codex/autosave-20261028-api-assurance-gap-completion-late",
@@ -4054,7 +4063,8 @@
           {
             "name": "codex/coinbase-usdc-20261021",
             "commit": "c46f44a5149ee8fad30719ebfca693339322f100",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit c46f44a5149ee8fad30719ebfca693339322f100 is also recorded by codex/autosave-20261021-coinbase-usdc. It contains no independent commit delta; review remains assigned to the representative branch entry."
           },
           {
             "name": "codex/coinbase-usdc-20261023-recovery",
@@ -4075,7 +4085,8 @@
           {
             "name": "codex/economic-invariants",
             "commit": "313cb543fe6d38cdf5e1e85ec768b9b12e8d3557",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit 313cb543fe6d38cdf5e1e85ec768b9b12e8d3557 is also recorded by codex/autosave-20261001-economic-invariants. It contains no independent commit delta; review remains assigned to the representative branch entry."
           },
           {
             "name": "codex/economic-invariants-20261012",
@@ -4193,22 +4204,26 @@
           {
             "name": "codex/office-gap-builder-20261114",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit e74cae8794e7633ef3a44f9a691010d4df3e6876 is also recorded by codex/autosave-20261114-root-assurance. It contains no independent commit delta; review remains assigned to the representative branch entry."
           },
           {
             "name": "codex/office-gap-builder-20261114-fresh",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit e74cae8794e7633ef3a44f9a691010d4df3e6876 is also recorded by codex/autosave-20261114-root-assurance. It contains no independent commit delta; review remains assigned to the representative branch entry."
           },
           {
             "name": "codex/office-gap-builder-20261115",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit e74cae8794e7633ef3a44f9a691010d4df3e6876 is also recorded by codex/autosave-20261114-root-assurance. It contains no independent commit delta; review remains assigned to the representative branch entry."
           },
           {
             "name": "codex/office-gap-builder-20261115-run",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit e74cae8794e7633ef3a44f9a691010d4df3e6876 is also recorded by codex/autosave-20261114-root-assurance. It contains no independent commit delta; review remains assigned to the representative branch entry."
           },
           {
             "name": "codex/office-gap-check-20261109",
@@ -4243,12 +4258,14 @@
           {
             "name": "codex/office-gap-check-20261114",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit e74cae8794e7633ef3a44f9a691010d4df3e6876 is also recorded by codex/autosave-20261114-root-assurance. It contains no independent commit delta; review remains assigned to the representative branch entry."
           },
           {
             "name": "codex/office-gap-check-20261114-run2",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit e74cae8794e7633ef3a44f9a691010d4df3e6876 is also recorded by codex/autosave-20261114-root-assurance. It contains no independent commit delta; review remains assigned to the representative branch entry."
           },
           {
             "name": "codex/office-gap-check-rerun-20261110",
@@ -4259,12 +4276,14 @@
           {
             "name": "codex/production-indexer-write-coverage-20261028",
             "commit": "3c1f50bd8eb560b17d29c826ad635cd1ee0bd7a0",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit 3c1f50bd8eb560b17d29c826ad635cd1ee0bd7a0 is also recorded by codex/autosave-20261026-api-assurance-gap-completion. It contains no independent commit delta; review remains assigned to the representative branch entry."
           },
           {
             "name": "codex/test-gap-20261115",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit e74cae8794e7633ef3a44f9a691010d4df3e6876 is also recorded by codex/autosave-20261114-root-assurance. It contains no independent commit delta; review remains assigned to the representative branch entry."
           },
           {
             "name": "codex/test-gap-detection-20261112",
@@ -5211,6 +5230,16 @@
           "limitation": "API-05 remains at 126/260 with 134 exact write method keys unproven. DELIVERY-01 still has other frozen branch/worktree records to review.",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47661555272",
           "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47661555272/artifacts/15993416753"
+        },
+        {
+          "sourceCommit": "10639ccf3dfb286f4b510f9a1dc0febba911e6cb",
+          "artifact": "output/delivery-01-duplicate-branch-aliases-2026-12-06.json",
+          "result": "Disposed 19 duplicate frozen branch aliases by exact commit identity. 83 unique commit representatives remain unresolved for content review; no refs were changed.",
+          "checks": [
+            "Compared frozen commit IDs for all branch entries with empty dispositions: 19 alias entries share 12 exact commit groups with another branch name.",
+            "Each alias now points to its same-commit representative; unique commit content review is still required.",
+            "No branch or worktree was deleted, merged, or modified."
+          ]
         }
       ],
       "deliveredCommit": null,
