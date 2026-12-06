@@ -3795,7 +3795,8 @@
           {
             "name": "codex/autosave-20261008-event-indexer-proof",
             "commit": "0eca0ddc207c624f44392342bd42fa54f1eff4bd",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Reviewed in output/delivery-01-indexer-proof-branch-review-2026-12-06.json. All 106 historical method keys are in the current cumulative 126-method report; 134 of 260 remain open."
           },
           {
             "name": "codex/autosave-20261008-local-fork-automation",
@@ -3928,7 +3929,8 @@
           {
             "name": "codex/autosave-20261021-event-indexer-proof",
             "commit": "34a75fa1b9ce5b72501102e26fb41b82d5a358e9",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Reviewed in output/delivery-01-nonportable-branch-review-2026-12-06.json. Three node_modules paths are absolute machine-specific symlinks; other change is generated timestamp churn."
           },
           {
             "name": "codex/autosave-20261022-abi-gap-report",
@@ -4017,7 +4019,8 @@
           {
             "name": "codex/autosave-20261026-local-fork-automation",
             "commit": "fbfc686d4aa7847780b8e84e38858e0ed46abf13",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Reviewed in output/delivery-01-local-fork-nonce-branch-review-2026-12-06.json. The current candidate contains the nonce behavior/tests and every old proof method key is present in current cumulative evidence."
           },
           {
             "name": "codex/autosave-20261027-actor-negative-paths",
@@ -4032,7 +4035,8 @@
           {
             "name": "codex/autosave-20261027-local-fork-automation",
             "commit": "385a8e1d28c508542ddebacdd2d7bbeb95dd5437",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Reviewed in output/delivery-01-local-fork-nonce-branch-review-2026-12-06.json. The current candidate contains the nonce behavior/tests and every old proof method key is present in current cumulative evidence."
           },
           {
             "name": "codex/autosave-20261027-transaction-request-privacy",
@@ -5443,6 +5447,31 @@
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/47682150551",
           "ciRunId": 47682150551,
           "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47682150551/artifacts/16001438117"
+        },
+        {
+          "sourceCommit": "cd1120cbfa070f28be0d146adea4e383ae45859c",
+          "artifact": "output/delivery-01-indexer-proof-branch-review-2026-12-06.json",
+          "result": "Reviewed the old trace-attribution proof branch. Its 106 methods and receipt evidence are superseded by current cumulative proof for the same keys; API-05 remains 134 methods open."
+        },
+        {
+          "sourceCommit": "9e62270dd8cf1107467d18c68385745a855f5c29",
+          "artifact": "output/delivery-01-nonportable-branch-review-2026-12-06.json",
+          "result": "Reviewed one tooling branch whose only passengers are absolute local node_modules symlinks and generated timestamp churn. No implementation or test work is dropped; DELIVERY-01 remains in progress."
+        },
+        {
+          "sourceCommit": "9e62270dd8cf1107467d18c68385745a855f5c29",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47683388782",
+          "ciRunId": 47683388782,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47683388782/artifacts/16002302054",
+          "result": "Exact-head API quality workflow passed on 9e62270. DELIVERY-01 branch dispositions and audit artifacts are validated; 49 branch records and 40 worktrees remain unresolved.",
+          "artifactName": "api-quality-19ee56cdb0b3cd31d51c440b43cf0dbc9a585684",
+          "artifactId": 16002302054,
+          "ciConclusion": "success"
+        },
+        {
+          "sourceCommit": "9e62270dd8cf1107467d18c68385745a855f5c29",
+          "artifact": "output/delivery-01-local-fork-nonce-branch-review-2026-12-06.json",
+          "result": "Reviewed two more nonce recovery branches and compared their 107-method reports against current cumulative evidence; no unique method keys or source/test cases remain. DELIVERY-01 remains in progress."
         }
       ],
       "deliveredCommit": null,
@@ -5451,7 +5480,7 @@
     {
       "id": "TEST-01",
       "ownerAutomationId": "test-gap-detection",
-      "status": "accepted",
+      "status": "in_progress",
       "dependsOn": [
         "API-01"
       ],
@@ -6863,6 +6892,21 @@
           "ciRunId": 47679298855,
           "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47679298855/artifacts/15999864359",
           "result": "Follow-up exact-head API quality CI passed after the interval review and TEST-01 acceptance entry were recorded."
+        },
+        {
+          "sourceCommit": "9e62270dd8cf1107467d18c68385745a855f5c29",
+          "artifact": "output/test-gap-interval-review-2026-12-06.json",
+          "result": "A follow-up branch audit found a missing successful StakingFacet.setStakingPaused receipt/event lifecycle test. The test has been added to the live fork integration suite, but this environment has no configured RPC URLs or diamond address, and the suite is gated. TEST-01 returns to in_progress pending execution evidence."
+        },
+        {
+          "sourceCommit": "9e62270dd8cf1107467d18c68385745a855f5c29",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47683388782",
+          "ciRunId": 47683388782,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47683388782/artifacts/16002302054",
+          "result": "Exact-head API quality CI passed with the added integration case source, but the workflow does not set API_LAYER_RUN_CONTRACT_INTEGRATION or a deployed diamond address. The staking pause receipt/event scenario was therefore not executed; TEST-01 remains in progress pending configured fork proof.",
+          "artifactName": "api-quality-19ee56cdb0b3cd31d51c440b43cf0dbc9a585684",
+          "artifactId": 16002302054,
+          "ciConclusion": "success"
         }
       ],
       "deliveredCommit": null,
@@ -7049,6 +7093,20 @@
           "ciRunId": 47682150551,
           "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47682150551/artifacts/16001438117",
           "result": "The active API automations remain aligned to unfinished acceptance, except the completed TEST-01 owner which is paused. Daily consolidation now tracks 51 branch and 40 worktree records. The four remaining active API automations use gpt-6-luna/low. Exact-head API quality CI passed; COORD-01 remains open."
+        },
+        {
+          "sourceCommit": "9e62270dd8cf1107467d18c68385745a855f5c29",
+          "artifact": "output/api-automation-status-review-2026-12-06.json",
+          "result": "A follow-up review reopened TEST-01 after finding a missing staking pause receipt/event case. The previously completed test-gap-detection automation remains PAUSED as terminal; the current release gate owns the added test and execution evidence. Other active API jobs still own unfinished ledger items."
+        },
+        {
+          "sourceCommit": "9e62270dd8cf1107467d18c68385745a855f5c29",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47683388782",
+          "ciRunId": 47683388782,
+          "result": "Exact-head API quality workflow passed. The four remaining active API automations own incomplete acceptance; test-gap-detection remains paused as terminal despite the reopened TEST-01 gate. No automation is eligible for pausing based on this checkpoint.",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47683388782/artifacts/16002302054",
+          "artifactId": 16002302054,
+          "ciConclusion": "success"
         }
       ],
       "deliveredCommit": null,

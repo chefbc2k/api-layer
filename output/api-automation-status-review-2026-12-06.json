@@ -7,7 +7,7 @@
       "status": "ACTIVE",
       "ownedAcceptance": "DELIVERY-01",
       "ledgerStatus": "in_progress",
-      "remaining": "51 unresolved branch records and 40 unresolved frozen worktree records"
+      "remaining": "49 unresolved branch records and 40 unresolved frozen worktree records"
     },
     {
       "id": "api-assurance-economic-invariants",
@@ -33,8 +33,8 @@
       "id": "test-gap-detection",
       "status": "PAUSED",
       "ownedAcceptance": "TEST-01",
-      "ledgerStatus": "accepted",
-      "remaining": "TEST-01 interval review is accepted; 100% coverage remains a separate API-08 requirement",
+      "ledgerStatus": "in_progress",
+      "remaining": "A follow-up branch review found a missing successful StakingFacet.setStakingPaused receipt/event test; source test is added locally and awaits configured fork execution. The completed automation remains paused; verification is handled in the owning release gate.",
       "pausedAfterAcceptance": true
     },
     {
@@ -66,8 +66,8 @@
   "pausedCompletedApiAutomations": [
     "test-gap-detection"
   ],
-  "statusReviewUpdate": "test-gap-detection was paused after TEST-01 acceptance using the Codex automation_update tool; the automation TOML now records PAUSED.",
-  "acceptanceEffect": "Only the completed TEST-01 automation was paused. Other active API automations retain unfinished owned acceptance.",
+  "statusReviewUpdate": "TEST-01 was initially accepted and test-gap-detection was paused. Follow-up branch review uncovered one additional meaningful integration case, so TEST-01 is in progress again; the completed automation remains paused while the owning release gate verifies the added test.",
+  "acceptanceEffect": "No active automation was restarted. The paused test-gap automation remains terminal; API release coordination owns the newly found case.",
   "activeApiAutomationSettings": [
     {
       "id": "api-assurance-daily-branch-consolidation",
@@ -94,8 +94,8 @@
       "reasoningEffort": "low"
     }
   ],
-  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47682150551",
-  "ciRunId": 47682150551,
-  "ciConclusion": "success on cd1120cbfa070f28be0d146adea4e383ae45859c",
-  "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47682150551/artifacts/16001438117"
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47683388782",
+  "ciRunId": 47683388782,
+  "ciConclusion": "success on 9e62270dd8cf1107467d18c68385745a855f5c29",
+  "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47683388782/artifacts/16002302054"
 }

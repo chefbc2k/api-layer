@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "reviewedCandidateCommit": "cd1120cbfa070f28be0d146adea4e383ae45859c",
+  "sourceReportCommit": "0eca0ddc207c624f44392342bd42fa54f1eff4bd",
+  "branchTotals": {
+    "writeMethods": 106,
+    "indexedReceipts": 384
+  },
+  "currentReportTotals": {
+    "writeMethods": 126,
+    "catalogWriteMethods": 260,
+    "remainingWriteMethods": 134,
+    "indexedReceipts": 2634
+  },
+  "missingMethodKeys": 0,
+  "reviews": [
+    {
+      "branch": "codex/autosave-20261008-event-indexer-proof",
+      "commit": "0eca0ddc207c624f44392342bd42fa54f1eff4bd",
+      "url": "https://github.com/chefbc2k/api-layer/commit/0eca0ddc207c624f44392342bd42fa54f1eff4bd",
+      "changedPaths": [
+        "reviewed/reviewed-api-surface.json",
+        "scripts/indexer-receipt-proof-lib.test.ts",
+        "scripts/indexer-receipt-proof-lib.ts",
+        "scripts/run-local-fork-indexer-proof.ts",
+        "verify-local-fork-indexer-output.json"
+      ],
+      "changedPathClass": "source_tests_and_generated_proof",
+      "currentLedgerMapping": "API-05 / DELIVERY-01",
+      "disposition": "superseded",
+      "review": "The branch adds selector/call-trace attribution for local-fork receipt proofs and 41 lines of focused tests; its generated report proves 106 write methods with 384 receipts. Every one of the 106 method keys appears in the current cumulative report, which has 126 proven methods and 2,634 receipts. The report\u2019s old ephemeral transactions are historical; the current report independently provides current receipts/projections for those method keys. No unique API behavior or proof method key is dropped, and API-05 remains 134 methods open."
+    }
+  ],
+  "acceptanceEffect": "Disposition only; API-05 remains in progress."
+}

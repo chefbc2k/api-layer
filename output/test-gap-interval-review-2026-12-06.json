@@ -247,10 +247,21 @@
       "review": "Direct unit coverage exists for the changed helper libraries and major scenario utilities. Orchestrators and generated-report scripts are additionally exercised by their named CI gates. The current full local-fork runner was attempted but requires CBDP_RPC_URL, ALCHEMY_RPC_URL and DIAMOND_ADDRESS; prior 12/12 local-fork execution is at source commit 5f2b6aea93b26d0626e4519b158f5cadd3936521, and the local-fork orchestration files in this review were unchanged after that run."
     }
   ],
-  "result": "No unresolved meaningful behavior-test gap was identified in the frozen source interval. Aggregate uncovered counters remain separately tracked under API-08 and are not waived. The isolated full local-fork rerun could not be repeated because required RPC/deployment configuration is absent; prior 12/12 runner evidence is cited and runner sources are unchanged since that run.",
+  "result": "The interval review uncovered one meaningful happy-path gap in the mounted StakingFacet.setStakingPaused receipt/event lifecycle. A fork-backed test has now been added to app.contract-integration.test.ts, but that suite is gated by API_LAYER_RUN_CONTRACT_INTEGRATION and a configured DIAMOND_ADDRESS; the current local environment lacks CBDP_RPC_URL, ALCHEMY_RPC_URL and DIAMOND_ADDRESS, so the new test has not yet executed. Keep TEST-01 in progress until this or equivalent runnable evidence passes. Aggregate uncovered counters remain separately tracked under API-08 and are not waived.",
   "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47677895319",
   "ciRunId": 47677895319,
   "ciConclusion": "success",
   "ciCommit": "8695c573ed11ae652f715d529e55f9150e564511",
-  "acceptanceEffect": "Supports TEST-01 only. It does not close API-04, API-05, API-08, or any deployment-dependent item."
+  "acceptanceEffect": "Supports TEST-01 only. It does not close API-04, API-05, API-08, or any deployment-dependent item.",
+  "followUpFinding": {
+    "source": "codex/autosave-20261020-daily-consolidation-primary",
+    "commit": "769c2d5dcefd24fd84efdd9ae8bdac026a7da771",
+    "missingBehavior": "Successful setStakingPaused(true/false), receipt StakingPaused args, and event query returns the transaction.",
+    "candidateChange": "packages/api/src/app.contract-integration.test.ts",
+    "verificationState": "added locally; exact-head CI pending and live integration gated on external config",
+    "relatedExistingUnitCoverage": [
+      "packages/api/src/workflows/rights-staking-token-command-safety.integration.test.ts",
+      "packages/indexer/src/event-assurance.test.ts"
+    ]
+  }
 }
