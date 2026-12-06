@@ -3662,12 +3662,14 @@
           {
             "name": "codex/api-assurance-event-indexer-proof-20260922",
             "commit": "4153f961e73245321ce0fc11809fe88589ecdd4d",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit 4153f961e73245321ce0fc11809fe88589ecdd4d is also recorded by codex/api-assurance-indexer-proof-20260927, whose disposition is superseded. The two refs point to the identical commit and contain no independent delta; review remains assigned to the representative entry."
           },
           {
             "name": "codex/api-assurance-event-indexer-proof-20261021",
             "commit": "e1e32ef3f7fb9fb9dd66474189788b0e5a12c3e2",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit e1e32ef3f7fb9fb9dd66474189788b0e5a12c3e2 is also recorded by codex/api-assurance-gap-completion-20261023, whose disposition is superseded. The two refs point to the identical commit and contain no independent delta; review remains assigned to the representative entry."
           },
           {
             "name": "codex/api-assurance-event-indexer-proof-20261026",
@@ -3694,7 +3696,8 @@
           {
             "name": "codex/api-assurance-gap-completion-20261014",
             "commit": "d28cafd0f8d95b81a2da155eb6cf8f580e0e7c9f",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit d28cafd0f8d95b81a2da155eb6cf8f580e0e7c9f is also recorded by codex/api-assurance-gap-completion-20261015, whose disposition is superseded. The two refs point to the identical commit and contain no independent delta; review remains assigned to the representative entry."
           },
           {
             "name": "codex/api-assurance-gap-completion-20261015",
@@ -3710,17 +3713,20 @@
           {
             "name": "codex/api-assurance-gap-completion-20261017",
             "commit": "74ab0b542d44eb605072d4217e68429c18c67f9c",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit 74ab0b542d44eb605072d4217e68429c18c67f9c is also recorded by codex/autosave-20261017-api-assurance-gap-completion, whose disposition is superseded. The two refs point to the identical commit and contain no independent delta; review remains assigned to the representative entry."
           },
           {
             "name": "codex/api-assurance-gap-completion-20261019",
             "commit": "efd1c8f6f2d4c0298c0e7d6c29a9d07a12b562c2",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit efd1c8f6f2d4c0298c0e7d6c29a9d07a12b562c2 is also recorded by codex/autosave-20261018-api-assurance-gap-completion-2, whose disposition is superseded. The two refs point to the identical commit and contain no independent delta; review remains assigned to the representative entry."
           },
           {
             "name": "codex/api-assurance-gap-completion-20261020",
             "commit": "6ebdb8e9a32bb500aa869c8721ce667d10802981",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit 6ebdb8e9a32bb500aa869c8721ce667d10802981 is also recorded by codex/autosave-20261019-api-assurance-gap-completion-2, whose disposition is superseded. The two refs point to the identical commit and contain no independent delta; review remains assigned to the representative entry."
           },
           {
             "name": "codex/api-assurance-gap-completion-20261023",
@@ -3746,7 +3752,8 @@
           {
             "name": "codex/api-assurance-gap-completion-20261028",
             "commit": "134b44bb90bdff11f7466c7727af8603c730a2e7",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit 134b44bb90bdff11f7466c7727af8603c730a2e7 is also recorded by codex/autosave-20261028-api-assurance-gap-completion, whose disposition is superseded. The two refs point to the identical commit and contain no independent delta; review remains assigned to the representative entry."
           },
           {
             "name": "codex/api-assurance-indexer-proof-20260927",
@@ -3777,7 +3784,8 @@
           {
             "name": "codex/autosave-20261001-economic-invariants",
             "commit": "313cb543fe6d38cdf5e1e85ec768b9b12e8d3557",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit 313cb543fe6d38cdf5e1e85ec768b9b12e8d3557 is also recorded by codex/economic-invariants, whose disposition is superseded. The two refs point to the identical commit and contain no independent delta; review remains assigned to the representative entry."
           },
           {
             "name": "codex/autosave-20261008-actor-negative-paths",
@@ -3907,7 +3915,8 @@
           {
             "name": "codex/autosave-20261021-coinbase-usdc",
             "commit": "c46f44a5149ee8fad30719ebfca693339322f100",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit c46f44a5149ee8fad30719ebfca693339322f100 is also recorded by codex/coinbase-usdc-20261021, whose disposition is superseded. The two refs point to the identical commit and contain no independent delta; review remains assigned to the representative entry."
           },
           {
             "name": "codex/autosave-20261021-daily-consolidation-primary",
@@ -3993,7 +4002,8 @@
           {
             "name": "codex/autosave-20261026-api-assurance-gap-completion",
             "commit": "3c1f50bd8eb560b17d29c826ad635cd1ee0bd7a0",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit 3c1f50bd8eb560b17d29c826ad635cd1ee0bd7a0 is also recorded by codex/production-indexer-write-coverage-20261028, whose disposition is superseded. The two refs point to the identical commit and contain no independent delta; review remains assigned to the representative entry."
           },
           {
             "name": "codex/autosave-20261026-concurrent-checkout-test",
@@ -4098,7 +4108,8 @@
           {
             "name": "codex/autosave-20261114-root-assurance",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Duplicate frozen branch ref: exact commit e74cae8794e7633ef3a44f9a691010d4df3e6876 is also recorded by codex/office-gap-builder-20261114, whose disposition is superseded. The two refs point to the identical commit and contain no independent delta; review remains assigned to the representative entry."
           },
           {
             "name": "codex/base-sepolia-promotion",
@@ -5386,6 +5397,14 @@
           "ciRunId": 47676952677,
           "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47676952677/artifacts/15999272579",
           "result": "The local-fork evidence branch disposition and ledger update passed exact-head API quality CI. Run includes test, coverage, API surface, actor, red-team and indexer assurance gates. This verifies the disposition change only; 70 branch records and 83 frozen worktree records remain unresolved."
+        },
+        {
+          "sourceCommit": "314cc72c84dcf0474e02f8ff960d451e514b7848",
+          "artifact": "output/delivery-01-duplicate-branch-review-2026-12-06.json",
+          "result": "Reviewed exact-commit duplicate refs against already-dispositioned representatives and marked 11 duplicates superseded; no unique work is dropped. Exact-head API quality CI passed. 58 branch entries and 83 worktree entries remain unresolved; DELIVERY-01 stays in progress.",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47679298855",
+          "ciRunId": 47679298855,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47679298855/artifacts/15999864359"
         }
       ],
       "deliveredCommit": null,
@@ -6799,6 +6818,13 @@
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/47677895319",
           "ciRunId": 47677895319,
           "result": "Completed the frozen interval-wide source-to-test review across 37 runtime/tooling source files and 44 changed test files. Every production behavior change has focused tests or integration coverage; changed release tooling maps to direct helper tests or its dedicated API-quality CI gate. No unresolved meaningful behavior-test gap was identified. The 100% coverage counters remain an independent API-08 requirement and were not waived."
+        },
+        {
+          "sourceCommit": "314cc72c84dcf0474e02f8ff960d451e514b7848",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47679298855",
+          "ciRunId": 47679298855,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47679298855/artifacts/15999864359",
+          "result": "Follow-up exact-head API quality CI passed after the interval review and TEST-01 acceptance entry were recorded."
         }
       ],
       "deliveredCommit": null,
