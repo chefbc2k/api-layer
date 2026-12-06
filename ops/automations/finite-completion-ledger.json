@@ -5824,10 +5824,10 @@
           "url": "https://github.com/chefbc2k/api-layer/commit/aed982360edf1de7fc03ee363c6579616c36313e",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47641153156",
           "artifact": "packages/api/src/funding/reconciliation.test.ts",
-          "result": "Added explicit provider status mapping assertions for IN_PROGRESS→PROCESSING and FAILED→FAILED, preserving the existing terminal-state behavior. Focused reconciliation suite passes 38/38.",
+          "result": "Added explicit provider status mapping assertions for IN_PROGRESS→PROCESSING and FAILED→FAILED, preserving the existing terminal-state behavior. Focused reconciliation suite passes 38/38. Exact-head CI passed all configured API quality gates.",
           "checks": [
             "pnpm exec vitest run packages/api/src/funding/reconciliation.test.ts --maxWorkers 1: 38 passed.",
-            "Exact-head API quality CI: run 47641153156 pending at ledger update."
+            "Exact-head hosted API quality workflow 47641688798 passed on source and ledger commit 240ab1a6b97fbdca2aac4fe64707278e89a41770. Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
           ],
           "limitation": "The accepted API release gate remains open. Latest full canonical coverage evidence (on 9ceee45) is 99.89% statements, 99.60% branches, 99.87% functions, and 99.92% lines; this focused suite did not rerun whole-repository coverage or complete the frozen interval-wide review. TEST-01 remains open."
         }
