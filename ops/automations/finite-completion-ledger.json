@@ -5273,9 +5273,9 @@
             "The red-team privacy test is byte-identical to current candidate; branch package manifest is an older dependency/script state.",
             "No worktree entries match these branch names; no refs were deleted or modified. No API acceptance item was closed."
           ],
-          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47672076997",
-          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47672076997/artifacts/15997472929",
-          "ciConclusion": "success on 0e2d6643dcb9f90c3335515fad3ed25485da6f71"
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47673018999",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47673018999/artifacts/15997338813",
+          "ciConclusion": "success on 8749ce9fd0245f6d3392e425e2da3f797dd20bc5"
         }
       ],
       "deliveredCommit": null,
