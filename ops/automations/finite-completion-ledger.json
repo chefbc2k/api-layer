@@ -1921,6 +1921,17 @@
             "Exact-head API quality workflow succeeded on d78f4b75159d52c8d4d4eb5c0a2ece2959d31764.",
             "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
           ]
+        },
+        {
+          "sourceCommit": "deec42f101e6fed5d28ef5511bbf931cd66c8d8c",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47710556475",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47710556475",
+          "ciRunId": 47710556475,
+          "ciConclusion": "success",
+          "result": "Exact-head API quality and indexer assurance passed on deec42f. The cumulative durable receipt/indexer proof remains 127/260 mounted write methods, with 133 outstanding; this CI run adds no method-level receipt/post-state/PostgreSQL/replay evidence.",
+          "checks": [
+            "Indexer assurance completed successfully on exact head deec42f."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -2549,6 +2560,21 @@
       "acceptance": "Verify frozen API-only release criteria and original coverage requirement, with actual backend privacy/release acceptance and evidence. Do not wait for excluded frontend/company work; do not manufacture production proof.",
       "baseline": null,
       "evidence": [
+        {
+          "sourceCommit": "deec42f101e6fed5d28ef5511bbf931cd66c8d8c",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47710556475",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47710556475",
+          "ciRunId": 47710556475,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47710556475/artifacts/16014045380",
+          "artifactId": 16014045380,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "e9dffbc61f3c78cf7e69812013318205627b249d21bb38a2ea91c9a9388896e1",
+          "ciConclusion": "success",
+          "result": "Exact-head API quality CI passed on deec42f. Coverage is 99.92% lines (6858/6863), 99.89% statements (7334/7342), 99.87% functions (1643/1645), and 99.57% branches (6329/6356); API-08 remains open below its frozen 100% requirement.",
+          "checks": [
+            "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ]
+        },
         {
           "sourceCommit": "feed46ed839fe0021c32a25713ceef554dc1dfcc",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/47709473645",
@@ -7951,6 +7977,15 @@
           "checks": [
             "Exact-head API quality workflow succeeded on d78f4b75159d52c8d4d4eb5c0a2ece2959d31764.",
             "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ]
+        },
+        {
+          "sourceCommit": "deec42f101e6fed5d28ef5511bbf931cd66c8d8c",
+          "artifact": "output/api-automation-status-review-2026-12-06.json",
+          "result": "Reviewed current local automation TOMLs and their ledger ownership. Four API automations remain ACTIVE: daily branch consolidation (DELIVERY-01 in_progress), production indexer/write coverage (API-04 waiting_dependency and API-05 in_progress), economic invariants (API-06 in_progress), and contracts-api (API-08/PRIV-ROLLOUT/COORD-01 open or blocked_external). Base Sepolia promotion and test-gap-detection are PAUSED. No active automation has completed all owned acceptance, so none is eligible to pause as completed.",
+          "checks": [
+            "All four active API automations use gpt-6-luna with low reasoning effort.",
+            "Base Sepolia promotion remains paused behind API-04; no scheduler state was changed."
           ]
         }
       ],
