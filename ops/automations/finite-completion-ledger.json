@@ -5830,6 +5830,21 @@
             "Exact-head hosted API quality workflow 47641688798 passed on source and ledger commit 240ab1a6b97fbdca2aac4fe64707278e89a41770. Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
           ],
           "limitation": "The accepted API release gate remains open. Latest full canonical coverage evidence (on 9ceee45) is 99.89% statements, 99.60% branches, 99.87% functions, and 99.92% lines; this focused suite did not rerun whole-repository coverage or complete the frozen interval-wide review. TEST-01 remains open."
+        },
+        {
+          "sourceCommit": "a3b91cb469fdf5acc587235147bb5ffb7b04431b",
+          "url": "https://github.com/chefbc2k/api-layer/commit/a3b91cb469fdf5acc587235147bb5ffb7b04431b",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47642632479",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47642632479/artifacts/15985016724",
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "aa248341d7e2ed59a0b2e9f43d5e02d50491ebf44384b04342046ce4ac1dadde",
+          "result": "Exact-head API quality workflow passed all configured gates. Retained canonical coverage artifact reports 7,331/7,339 statements (99.89%), 6,326/6,351 branches (99.60%), 1,642/1,644 functions (99.87%), and 6,855/6,860 lines (99.92%). The retained disposable Base Sepolia fork proof reports zero production transfers.",
+          "checks": [
+            "Exact-head hosted workflow 47642632479 passed dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Coverage artifact 15985016724 SHA-256 aa248341d7e2ed59a0b2e9f43d5e02d50491ebf44384b04342046ce4ac1dadde: 8 statements, 25 branch outcomes, and 2 functions remain uncovered.",
+            "Fork proof artifact confirms disposable fork execution with productionTransfers=0."
+          ],
+          "limitation": "TEST-01 remains open: the frozen acceptance requires 100% whole-repository coverage and completion of the interval-wide meaningful behavior-gap review. This exact-head run does not meet that threshold."
         }
       ],
       "deliveredCommit": null,
