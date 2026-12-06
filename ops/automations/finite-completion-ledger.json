@@ -1932,6 +1932,17 @@
           "checks": [
             "Indexer assurance completed successfully on exact head deec42f."
           ]
+        },
+        {
+          "sourceCommit": "c53aa5b1397bd437dbc2b8d22b3df7ec13f15eac",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47711890337",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47711890337",
+          "ciRunId": 47711890337,
+          "ciConclusion": "success",
+          "result": "Exact-head API quality and indexer assurance passed on c53aa5b. The cumulative durable receipt/indexer proof remains 127/260 mounted write methods, with 133 outstanding; this CI run adds no method-level receipt/post-state/PostgreSQL/replay evidence.",
+          "checks": [
+            "Indexer assurance completed successfully on exact head c53aa5b."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -2333,6 +2344,39 @@
             "npm run lint: reproduced exit 1; four pre-existing gas-indexed-events errors are in contracts/token/staking/storage/StakingStorage.sol:209, outside this PR diff."
           ],
           "limitation": "The PR source adds approval event/getter observability, but hosted contract checks are red. No merge, deployment, mounted API ABI, role provisioning, deployed payout proof, or API/PostgreSQL/replay acceptance is established; API-06 remains in_progress."
+        },
+        {
+          "sourceCommit": "ddfd79841ac1b605dc52a94d6141a1e2f951ce84",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "contractCommits": [
+            "5ea35ab5f62cac94d0a7b6818a6c789d6496b33c",
+            "e7a2af9750b382007f489675ad7b326a20ea61ae",
+            "f411684781e8a3906de006fe7b0faa43c2d37096",
+            "ddfd79841ac1b605dc52a94d6141a1e2f951ce84"
+          ],
+          "contractChecks": [
+            {
+              "runId": 47711631468,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/47711631468",
+              "conclusion": "failure",
+              "detail": "Run Foundry Tests stopped at npm run lint:all; its NatSpec phase failed compiling voice-domain sources with Stack too deep before Foundry build/tests."
+            },
+            {
+              "runId": 47711631459,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/47711631459",
+              "conclusion": "success",
+              "detail": "Slither and Aderyn completed successfully; Halmos was skipped by workflow condition."
+            }
+          ],
+          "localChecks": [
+            "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol --match-test test_TreasuryWithdrawal_MultisigApproval -vv: 2 passed, 0 failed.",
+            "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol: 36 passed, 0 failed.",
+            "npm run lint after the scoped StakingStorage gas-indexed-events suppression: 0 errors, 2853 warnings.",
+            "The NatSpec checker was reproduced with viaIR-enabled compilation: 91 existing missing-doc findings across token/governance/voice; no findings were suppressed or removed."
+          ],
+          "result": "Treasury approval observability source and regression tests are in draft PR #190. The workflow action reference was corrected and security analysis passes. Hosted Foundry tests remain blocked by the repository-wide NatSpec baseline; no merge/deployment, mounted ABI, treasury role provisioning, deployed vesting payout proof, or API/PostgreSQL/replay acceptance is established.",
+          "limitation": "API-06 remains in_progress pending authorized deployed-role/admin evidence, deployed observability, API-level receipt/PostgreSQL/replay evidence and deployed vesting beneficiary-credit proof. Contract PR #190 still has a failing Foundry check."
         }
       ],
       "deliveredCommit": null,
@@ -2560,6 +2604,21 @@
       "acceptance": "Verify frozen API-only release criteria and original coverage requirement, with actual backend privacy/release acceptance and evidence. Do not wait for excluded frontend/company work; do not manufacture production proof.",
       "baseline": null,
       "evidence": [
+        {
+          "sourceCommit": "c53aa5b1397bd437dbc2b8d22b3df7ec13f15eac",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47711890337",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47711890337",
+          "ciRunId": 47711890337,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47711890337/artifacts/16013164879",
+          "artifactId": 16013164879,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "e9dffbc61f3c78cf7e69812013318205627b249d21bb38a2ea91c9a9388896e1",
+          "ciConclusion": "success",
+          "result": "Exact-head API quality CI passed on c53aa5b. Coverage is 99.92% lines (6858/6863), 99.89% statements (7334/7342), 99.87% functions (1643/1645), and 99.57% branches (6329/6356); API-08 remains open below its frozen 100% requirement.",
+          "checks": [
+            "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ]
+        },
         {
           "sourceCommit": "deec42f101e6fed5d28ef5511bbf931cd66c8d8c",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/47710556475",
