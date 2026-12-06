@@ -3996,6 +3996,17 @@
             "Full hosted coverage stage passed without changing thresholds or exclusions.",
             "Totals confirmed from coverage/coverage-summary.json in the preserved CI artifact."
           ]
+        },
+        {
+          "sourceCommit": "18315fa5816f3e066aa91e8674d5c44356e88767",
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47702611676/artifacts/16009777320",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47702611676",
+          "result": "Exact-head API quality CI passed on the latest PR head. The actor-negative-path branch review and webhook API-key denial passenger are verified in the candidate, but remain pending delivery to actual default.",
+          "checks": [
+            "Run 47702611676 completed success on 18315fa5816f3e066aa91e8674d5c44356e88767.",
+            "All configured gates passed, including regression, coverage, API surface, actor boundaries, red team, and indexer assurance.",
+            "API-08 remains open at the recorded 99.92%/99.89%/99.87%/99.57% coverage totals. DELIVERY-01 branch disposition remains pending actual default delivery."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -5980,6 +5991,17 @@
             "pnpm exec vitest run packages/api/src/funding/webhook.test.ts --maxWorkers 1: 13 passed on implementation commit f365a4d.",
             "Hosted CI 47701715477 passed on 5848c2c: dependency audit, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
             "Coverage artifact remains 99.92% lines, 99.89% statements, 99.87% functions, and 99.57% branches; API-08 remains open."
+          ]
+        },
+        {
+          "sourceCommit": "18315fa5816f3e066aa91e8674d5c44356e88767",
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47702611676/artifacts/16009777320",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47702611676",
+          "result": "Exact-head API quality CI passed on the latest PR head. The actor-negative-path branch review and webhook API-key denial passenger are verified in the candidate, but remain pending delivery to actual default.",
+          "checks": [
+            "Run 47702611676 completed success on 18315fa5816f3e066aa91e8674d5c44356e88767.",
+            "All configured gates passed, including regression, coverage, API surface, actor boundaries, red team, and indexer assurance.",
+            "API-08 remains open at the recorded 99.92%/99.89%/99.87%/99.57% coverage totals. DELIVERY-01 branch disposition remains pending actual default delivery."
           ]
         }
       ],

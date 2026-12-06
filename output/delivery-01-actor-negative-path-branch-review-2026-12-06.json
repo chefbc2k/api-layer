@@ -45,10 +45,10 @@
   "sourceCommit": "f365a4d2bffa007ef584e121f5b232b5bc15a85e",
   "ci": {
     "status": "success",
-    "runId": 47701715477,
-    "url": "https://github.com/chefbc2k/api-layer/actions/runs/47701715477",
-    "headCommit": "5848c2c43cce461cd20a592e21a5d68357c9888d",
-    "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47701715477/artifacts/16010100055"
+    "runId": 47702611676,
+    "url": "https://github.com/chefbc2k/api-layer/actions/runs/47702611676",
+    "headCommit": "18315fa5816f3e066aa91e8674d5c44356e88767",
+    "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47702611676/artifacts/16009777320"
   },
   "disposition": "reviewed_unique_passenger_in_release_candidate_pending_default_delivery",
   "acceptanceEffect": "No DELIVERY-01 frozen branch disposition is closed yet. Five path behaviors are already present on origin/master; the unique webhook assertion is implemented on the release candidate. Keep the branch record unresolved until the release candidate is delivered to actual default and exact-head CI passes.",
@@ -58,5 +58,12 @@
     "functions": "1643/1645 (99.87%)",
     "branches": "6329/6356 (99.57%)",
     "note": "API-08 frozen 100% requirement remains open."
+  },
+  "previousCI": {
+    "status": "success",
+    "runId": 47701715477,
+    "url": "https://github.com/chefbc2k/api-layer/actions/runs/47701715477",
+    "headCommit": "5848c2c43cce461cd20a592e21a5d68357c9888d",
+    "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47701715477/artifacts/16010100055"
   }
 }
