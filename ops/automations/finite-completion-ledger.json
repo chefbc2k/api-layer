@@ -2297,6 +2297,31 @@
             "Exact-head API quality workflow succeeded on d78f4b75159d52c8d4d4eb5c0a2ece2959d31764.",
             "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
           ]
+        },
+        {
+          "sourceCommit": "e7a2af9750b382007f489675ad7b326a20ea61ae",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "contractChecks": [
+            {
+              "runId": 47709703307,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/47709703307",
+              "conclusion": "failure",
+              "detail": "Run linting failed before Foundry build/tests."
+            },
+            {
+              "runId": 47709703380,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/47709703380",
+              "conclusion": "failure",
+              "detail": "Aderyn setup could not resolve cyfrin/aderyn-ci@v1; Slither SARIF upload failed because GitHub integration access was denied; Halmos skipped."
+            }
+          ],
+          "localChecks": [
+            "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol --match-test test_TreasuryWithdrawal_MultisigApproval -vv: 2 passed, 0 failed.",
+            "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol: 36 passed, 0 failed.",
+            "npm run lint: reproduced exit 1; four pre-existing gas-indexed-events errors are in contracts/token/staking/storage/StakingStorage.sol:209, outside this PR diff."
+          ],
+          "limitation": "The PR source adds approval event/getter observability, but hosted contract checks are red. No merge, deployment, mounted API ABI, role provisioning, deployed payout proof, or API/PostgreSQL/replay acceptance is established; API-06 remains in_progress."
         }
       ],
       "deliveredCommit": null,
@@ -2524,6 +2549,21 @@
       "acceptance": "Verify frozen API-only release criteria and original coverage requirement, with actual backend privacy/release acceptance and evidence. Do not wait for excluded frontend/company work; do not manufacture production proof.",
       "baseline": null,
       "evidence": [
+        {
+          "sourceCommit": "feed46ed839fe0021c32a25713ceef554dc1dfcc",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47709473645",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47709473645",
+          "ciRunId": 47709473645,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47709473645/artifacts/16012798919",
+          "artifactId": 16012798919,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "e9dffbc61f3c78cf7e69812013318205627b249d21bb38a2ea91c9a9388896e1",
+          "ciConclusion": "success",
+          "result": "Exact-head API quality CI passed on feed46e. Coverage is 99.92% lines (6858/6863), 99.89% statements (7334/7342), 99.87% functions (1643/1645), and 99.57% branches (6329/6356); API-08 remains open below its frozen 100% requirement.",
+          "checks": [
+            "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ]
+        },
         {
           "sourceCommit": "a908f0a766f4f87f7cf7fd724a994397d76bee75",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/47707767171",
