@@ -700,6 +700,14 @@
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47675689577",
           "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47675689577/artifacts/15998832968",
           "ciConclusion": "success on 428ed54a980cca96e497a6b19f179e18c041ab5f"
+        },
+        {
+          "sourceCommit": "01784c61844b6efa52c06dedc06c13ce8403d562",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47676952677",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47676952677",
+          "ciRunId": 47676952677,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47676952677/artifacts/15999272579",
+          "result": "Exact-head API quality CI passed, including disposable PostgreSQL/native USDC fork, API surface and indexer assurance. The separate full local-fork assurance run passed 12/12 stages with ProposalFacet.queue as the remaining safe-read gap. No contract fix deployment or corrected queue proof is present; API-04 remains waiting_dependency."
         }
       ],
       "deliveredCommit": null,
@@ -1707,6 +1715,14 @@
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47675689577",
           "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47675689577/artifacts/15998832968",
           "ciConclusion": "success on 428ed54a980cca96e497a6b19f179e18c041ab5f"
+        },
+        {
+          "sourceCommit": "01784c61844b6efa52c06dedc06c13ce8403d562",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47676952677",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47676952677",
+          "ciRunId": 47676952677,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47676952677/artifacts/15999272579",
+          "result": "Exact-head API quality CI passed all stages including indexer assurance. The current cumulative local-fork report covers 126/260 mounted write methods (134 remain); this validates the API test suite and preserves partial evidence, but does not provide exact-method proof for the remaining methods or accept API-05."
         }
       ],
       "deliveredCommit": null,
@@ -3607,6 +3623,13 @@
             "The configured coverage gate passed; the release requirement is a distinct 100% threshold."
           ],
           "limitation": "The exact 100% repository coverage criterion is not met. TEST-01 also still requires the frozen interval-wide meaningful behavior-gap review."
+        },
+        {
+          "sourceCommit": "01784c61844b6efa52c06dedc06c13ce8403d562",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47676952677/artifacts/15999272579",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47676952677",
+          "ciRunId": 47676952677,
+          "result": "Exact-head CI uploaded coverage summary: statements 7334/7342 (99.89%), branches 6329/6356 (99.57%), functions 1643/1645 (99.87%), lines 6858/6863 (99.92%). Original 100% whole-repository threshold is still unmet; release dependencies also remain open."
         }
       ],
       "deliveredCommit": null,
@@ -5355,6 +5378,14 @@
             "Historical proof counters and non-ready planner batches are preserved in the review artifact; none is credited as API-05 exact receipt/indexer evidence.",
             "No source/test passenger, branch ref deletion, or worktree mutation."
           ]
+        },
+        {
+          "sourceCommit": "01784c61844b6efa52c06dedc06c13ce8403d562",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47676952677",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47676952677",
+          "ciRunId": 47676952677,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47676952677/artifacts/15999272579",
+          "result": "The local-fork evidence branch disposition and ledger update passed exact-head API quality CI. Run includes test, coverage, API surface, actor, red-team and indexer assurance gates. This verifies the disposition change only; 70 branch records and 83 frozen worktree records remain unresolved."
         }
       ],
       "deliveredCommit": null,
