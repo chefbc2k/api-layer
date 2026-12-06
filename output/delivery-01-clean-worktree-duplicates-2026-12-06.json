@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "disposition": "superseded_worktree_duplicates",
+  "reviewedWorktrees": [
+    {
+      "path": "/Users/chef/.codex/worktrees/api-assurance-abi-gap-report-20261025",
+      "branch": "codex/abi-gap-report-20261025",
+      "commit": "3012c100463875a728f3fa4793388e39e0bcdd14",
+      "branchDisposition": null
+    },
+    {
+      "path": "/Users/chef/.codex/worktrees/api-assurance-event-indexer-proof-20261026",
+      "branch": "codex/api-assurance-event-indexer-proof-20261026",
+      "commit": "dcbba7320b839a5e90b1f2df3dd2fbc9c2b21492",
+      "branchDisposition": null
+    },
+    {
+      "path": "/Users/chef/.codex/worktrees/api-assurance-gap-20261023/api-layer",
+      "branch": "codex/autosave-20261024-api-assurance-gap-generated-reports",
+      "commit": "68abf8abfc814431c3f3544185e06b814a1d9af3",
+      "branchDisposition": null
+    },
+    {
+      "path": "/Users/chef/.codex/worktrees/api-assurance-gap-completion-20261026-daily",
+      "branch": "codex/autosave-20261027-gap-completion-daily",
+      "commit": "b4cf76b7ff6bffeca21dab0459b6377af9a369d2",
+      "branchDisposition": null
+    },
+    {
+      "path": "/Users/chef/.codex/worktrees/production-indexer-write-coverage-20261104/api-layer",
+      "branch": "codex/autosave-20261105-production-indexer-write-coverage",
+      "commit": "17d2cb851433b43f8f3d7cf387dbfd4f63d02a72",
+      "branchDisposition": null
+    },
+    {
+      "path": "/Users/chef/Public/api-layer-api-assurance-gap-completion-20261020",
+      "branch": "codex/autosave-20261022-api-assurance-event-indexer-proof",
+      "commit": "3f0e1a224746700045502e04055e20257ef03e74",
+      "branchDisposition": null
+    },
+    {
+      "path": "/Users/chef/Public/api-layer-api-assurance-gap-completion-20261021",
+      "branch": "codex/autosave-20261022-api-assurance-gap-completion",
+      "commit": "23d204bc11e936d8355ee507f7ab10611e59d265",
+      "branchDisposition": null
+    },
+    {
+      "path": "/Users/chef/Public/api-layer-base-sepolia-promotion-20261010",
+      "branch": "codex/autosave-20261013-base-sepolia-promotion",
+      "commit": "c88bfcf109e6575c17ff007b73b4f75dabe23430",
+      "branchDisposition": "superseded"
+    },
+    {
+      "path": "/Users/chef/Public/api-layer-event-indexer-proof-20261012",
+      "branch": "codex/autosave-20261021-event-indexer-proof",
+      "commit": "34a75fa1b9ce5b72501102e26fb41b82d5a358e9",
+      "branchDisposition": "superseded"
+    },
+    {
+      "path": "/Users/chef/Public/api-layer-write-invariants-20261012",
+      "branch": "codex/autosave-20261104-event-indexer-proof",
+      "commit": "867131ed53871658890a686c5fb78c145fdbcd64",
+      "branchDisposition": null
+    }
+  ],
+  "decision": "Each listed worktree is clean and its current HEAD and branch match the frozen baseline record exactly. No worktree-specific passenger exists; its corresponding branch record remains the sole content-review candidate. Branch records were not changed by this report. The ledger disposition is limited to the ten entries recorded in the matching DELIVERY-01 evidence; no total unresolved count is asserted.",
+  "verification": [
+    "git status --porcelain",
+    "git rev-parse HEAD",
+    "git branch --show-current"
+  ]
+}

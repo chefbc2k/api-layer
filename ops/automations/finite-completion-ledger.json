@@ -4909,7 +4909,8 @@
             "path": "/Users/chef/.codex/worktrees/api-assurance-abi-gap-report-20261025",
             "commit": "3012c100463875a728f3fa4793388e39e0bcdd14",
             "branch": "refs/heads/codex/abi-gap-report-20261025",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Clean exact duplicate of frozen branch record codex/abi-gap-report-20261025 at 3012c100463875a728f3fa4793388e39e0bcdd14; verified current HEAD and branch match the worktree snapshot and git status is empty. No unique worktree passenger. See output/delivery-01-clean-worktree-duplicates-2026-12-06.json; branch-level content review remains open."
           },
           {
             "path": "/Users/chef/.codex/worktrees/api-assurance-abi-gap-report-20261027",
@@ -4927,7 +4928,8 @@
             "path": "/Users/chef/.codex/worktrees/api-assurance-event-indexer-proof-20261026",
             "commit": "dcbba7320b839a5e90b1f2df3dd2fbc9c2b21492",
             "branch": "refs/heads/codex/api-assurance-event-indexer-proof-20261026",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Clean exact duplicate of frozen branch record codex/api-assurance-event-indexer-proof-20261026 at dcbba7320b839a5e90b1f2df3dd2fbc9c2b21492; verified current HEAD and branch match the worktree snapshot and git status is empty. No unique worktree passenger. See output/delivery-01-clean-worktree-duplicates-2026-12-06.json; branch-level content review remains open."
           },
           {
             "path": "/Users/chef/.codex/worktrees/api-assurance-gap-20261022/api-layer",
@@ -4939,13 +4941,15 @@
             "path": "/Users/chef/.codex/worktrees/api-assurance-gap-20261023/api-layer",
             "commit": "68abf8abfc814431c3f3544185e06b814a1d9af3",
             "branch": "refs/heads/codex/autosave-20261024-api-assurance-gap-generated-reports",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Clean exact duplicate of frozen branch record codex/autosave-20261024-api-assurance-gap-generated-reports at 68abf8abfc814431c3f3544185e06b814a1d9af3; verified current HEAD and branch match the worktree snapshot and git status is empty. No unique worktree passenger. See output/delivery-01-clean-worktree-duplicates-2026-12-06.json; branch-level content review remains open."
           },
           {
             "path": "/Users/chef/.codex/worktrees/api-assurance-gap-completion-20261026-daily",
             "commit": "b4cf76b7ff6bffeca21dab0459b6377af9a369d2",
             "branch": "refs/heads/codex/autosave-20261027-gap-completion-daily",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Clean exact duplicate of frozen branch record codex/autosave-20261027-gap-completion-daily at b4cf76b7ff6bffeca21dab0459b6377af9a369d2; verified current HEAD and branch match the worktree snapshot and git status is empty. No unique worktree passenger. See output/delivery-01-clean-worktree-duplicates-2026-12-06.json; branch-level content review remains open."
           },
           {
             "path": "/Users/chef/.codex/worktrees/api-consolidation-20261108",
@@ -5154,7 +5158,8 @@
             "path": "/Users/chef/.codex/worktrees/production-indexer-write-coverage-20261104/api-layer",
             "commit": "17d2cb851433b43f8f3d7cf387dbfd4f63d02a72",
             "branch": "refs/heads/codex/autosave-20261105-production-indexer-write-coverage",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Clean exact duplicate of frozen branch record codex/autosave-20261105-production-indexer-write-coverage at 17d2cb851433b43f8f3d7cf387dbfd4f63d02a72; verified current HEAD and branch match the worktree snapshot and git status is empty. No unique worktree passenger. See output/delivery-01-clean-worktree-duplicates-2026-12-06.json; branch-level content review remains open."
           },
           {
             "path": "/Users/chef/.codex/worktrees/production-indexer-write-coverage-20261105/api-layer",
@@ -5216,19 +5221,22 @@
             "path": "/Users/chef/Public/api-layer-api-assurance-gap-completion-20261020",
             "commit": "3f0e1a224746700045502e04055e20257ef03e74",
             "branch": "refs/heads/codex/autosave-20261022-api-assurance-event-indexer-proof",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Clean exact duplicate of frozen branch record codex/autosave-20261022-api-assurance-event-indexer-proof at 3f0e1a224746700045502e04055e20257ef03e74; verified current HEAD and branch match the worktree snapshot and git status is empty. No unique worktree passenger. See output/delivery-01-clean-worktree-duplicates-2026-12-06.json; branch-level content review remains open."
           },
           {
             "path": "/Users/chef/Public/api-layer-api-assurance-gap-completion-20261021",
             "commit": "23d204bc11e936d8355ee507f7ab10611e59d265",
             "branch": "refs/heads/codex/autosave-20261022-api-assurance-gap-completion",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Clean exact duplicate of frozen branch record codex/autosave-20261022-api-assurance-gap-completion at 23d204bc11e936d8355ee507f7ab10611e59d265; verified current HEAD and branch match the worktree snapshot and git status is empty. No unique worktree passenger. See output/delivery-01-clean-worktree-duplicates-2026-12-06.json; branch-level content review remains open."
           },
           {
             "path": "/Users/chef/Public/api-layer-base-sepolia-promotion-20261010",
             "commit": "c88bfcf109e6575c17ff007b73b4f75dabe23430",
             "branch": "refs/heads/codex/autosave-20261013-base-sepolia-promotion",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Clean exact duplicate of frozen branch record codex/autosave-20261013-base-sepolia-promotion at c88bfcf109e6575c17ff007b73b4f75dabe23430; verified current HEAD and branch match the worktree snapshot and git status is empty. No unique worktree passenger. See output/delivery-01-clean-worktree-duplicates-2026-12-06.json; branch-level content review remains open."
           },
           {
             "path": "/Users/chef/Public/api-layer-base-sepolia-promotion-20261015",
@@ -5246,7 +5254,8 @@
             "path": "/Users/chef/Public/api-layer-event-indexer-proof-20261012",
             "commit": "34a75fa1b9ce5b72501102e26fb41b82d5a358e9",
             "branch": "refs/heads/codex/autosave-20261021-event-indexer-proof",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Clean exact duplicate of frozen branch record codex/autosave-20261021-event-indexer-proof at 34a75fa1b9ce5b72501102e26fb41b82d5a358e9; verified current HEAD and branch match the worktree snapshot and git status is empty. No unique worktree passenger. See output/delivery-01-clean-worktree-duplicates-2026-12-06.json; branch-level content review remains open."
           },
           {
             "path": "/Users/chef/Public/api-layer-local-fork-automation",
@@ -5264,7 +5273,8 @@
             "path": "/Users/chef/Public/api-layer-write-invariants-20261012",
             "commit": "867131ed53871658890a686c5fb78c145fdbcd64",
             "branch": "refs/heads/codex/autosave-20261104-event-indexer-proof",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Clean exact duplicate of frozen branch record codex/autosave-20261104-event-indexer-proof at 867131ed53871658890a686c5fb78c145fdbcd64; verified current HEAD and branch match the worktree snapshot and git status is empty. No unique worktree passenger. See output/delivery-01-clean-worktree-duplicates-2026-12-06.json; branch-level content review remains open."
           }
         ],
         "unrelatedDirtyWorkMustBePreserved": true
@@ -5904,6 +5914,15 @@
           "checks": [
             "Exact-head API quality workflow succeeded on d78f4b75159d52c8d4d4eb5c0a2ece2959d31764.",
             "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ]
+        },
+        {
+          "sourceCommit": null,
+          "artifact": "output/delivery-01-clean-worktree-duplicates-2026-12-06.json",
+          "result": "Dispositioned 10 clean worktrees as exact duplicates of separately inventoried branch refs. No branch records or source changes were accepted. DELIVERY-01 remains in_progress; all other unresolved worktrees and every unresolved branch remain open.",
+          "checks": [
+            "All 10 worktrees matched frozen path, branch, and commit; each had empty git status.",
+            "The ten corresponding branch records remain independently open or superseded; this disposition closes only duplicate worktree entries."
           ]
         }
       ],
