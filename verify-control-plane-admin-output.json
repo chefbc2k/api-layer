@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T11:36:40.585Z",
+  "generatedAt": "2026-12-06T15:40:00.304Z",
   "summary": "proven working",
   "reports": {
     "control-plane-admin-writes": {
@@ -24,14 +24,14 @@
           "route": "POST /v1/diamond-admin/admin/set-trusted-init-contract",
           "actor": "control-plane-proof-a-key",
           "status": 202,
-          "txHash": "0xa0a8ab1b7228aa254b1ebaadaa82c520257bbe5f2d244f0531ef073bcf770683",
+          "txHash": "0x522196c1889a7d36c6220c5cc2c3d9d8fe035388adb78876cf05f0d5503cae3f",
           "receiptStatus": 1
         },
         {
           "route": "POST /v1/diamond-admin/admin/set-trusted-init-selector",
           "actor": "control-plane-proof-a-key",
           "status": 202,
-          "txHash": "0x04bf2139ec566e13774d6da2317bda7b0ca02dcc48934202bfe18676d18eb714",
+          "txHash": "0x43c9c9d6e84359e316fe514ac7ee50ccfa1c2cf05d6f502472ceb378d14b5eae",
           "receiptStatus": 1,
           "readback": {
             "getter": "isTrustedInitSelector",
@@ -44,12 +44,12 @@
           "route": "POST /v1/diamond-admin/admin/set-trusted-init-codehash",
           "actor": "control-plane-proof-a-key",
           "status": 202,
-          "txHash": "0x99f46b0c520ce31c529c012ed5d9501666aa968ea5eceb70c2f038d4367dd1db",
+          "txHash": "0x441218658e483e7230ab3b3426d4f3676e644a6684f2225e3fe5fb64d247f649",
           "receiptStatus": 1,
           "readback": {
             "getter": "getTrustedInitCodehash",
             "before": "0x0000000000000000000000000000000000000000000000000000000000000000",
-            "after": "0xf87ba83d581b8c478bc0cc102cd2c97a186496e4b5dd7f5b3331df19ae89d1f8",
+            "after": "0xb13bfe5c8005942a2b6340ba955f2ffc5df737065d8bd3f37cf9c5895132f147",
             "changed": true
           }
         },
@@ -77,7 +77,7 @@
           "route": "POST /v1/emergency/admin/set-recipient-whitelist",
           "actor": "control-plane-proof-b-key",
           "status": 202,
-          "txHash": "0x77073d1d95f1337b10032cfee38b9d51dda256d9c07eba5ce3ddfc68b73133c9",
+          "txHash": "0xaa07ae2c2e8d195eb06f8621ee3563d5d6ee9e0b5e9baccc7adb04bc6cabf8d6",
           "receiptStatus": 1,
           "readback": {
             "getter": "isRecipientWhitelisted",

@@ -222,9 +222,9 @@ export async function resolveRuntimeConfig(
       ? inferBaseSepoliaPublicRpcUrl(env)
       : null;
     const fallbackRpcUrl =
-      (fixtureRpcUrl && !isLoopbackRpcUrl(fixtureRpcUrl) ? fixtureRpcUrl : null)
+      publicRpcUrl
+      ?? (fixtureRpcUrl && !isLoopbackRpcUrl(fixtureRpcUrl) ? fixtureRpcUrl : null)
       ?? (contractsRpcUrl && !isLoopbackRpcUrl(contractsRpcUrl) ? contractsRpcUrl : null)
-      ?? publicRpcUrl
       ?? fixtureRpcUrl;
 
     if (!fallbackRpcUrl || fallbackRpcUrl === config.cbdpRpcUrl) {
@@ -304,7 +304,7 @@ export async function startLocalForkIfNeeded(
         "--prune-history",
         "512",
         "--fork-url",
-        runtimeConfig.config.cbdpRpcUrl,
+        runtimeConfig.rpcResolution.effectiveRpcUrl,
       ],
       {
         stdio: ["ignore", "pipe", "pipe"],
