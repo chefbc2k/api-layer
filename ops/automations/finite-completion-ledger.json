@@ -1723,6 +1723,19 @@
           "ciRunId": 47676952677,
           "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47676952677/artifacts/15999272579",
           "result": "Exact-head API quality CI passed all stages including indexer assurance. The current cumulative local-fork report covers 126/260 mounted write methods (134 remain); this validates the API test suite and preserves partial evidence, but does not provide exact-method proof for the remaining methods or accept API-05."
+        },
+        {
+          "sourceCommit": "55edf7bb497eb3be35cff69996bc8d49368f35fa",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47684549792",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47684549792",
+          "ciRunId": 47684549792,
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47684549792/artifacts/16002861161",
+          "artifactId": 16002861161,
+          "result": "Exact-head CI passed the configured indexer assurance gate; cumulative mounted-write report remains 126/260, with 134 methods unproven.",
+          "checks": [
+            "GitHub API quality run 47684549792 succeeded on exact commit 55edf7bb497eb3be35cff69996bc8d49368f35fa.",
+            "Pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, evidence preservation."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -3630,6 +3643,19 @@
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47676952677",
           "ciRunId": 47676952677,
           "result": "Exact-head CI uploaded coverage summary: statements 7334/7342 (99.89%), branches 6329/6356 (99.57%), functions 1643/1645 (99.87%), lines 6858/6863 (99.92%). Original 100% whole-repository threshold is still unmet; release dependencies also remain open."
+        },
+        {
+          "sourceCommit": "55edf7bb497eb3be35cff69996bc8d49368f35fa",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47684549792",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47684549792",
+          "ciRunId": 47684549792,
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47684549792/artifacts/16002861161",
+          "artifactId": 16002861161,
+          "result": "Exact-head CI passed, but frozen whole-repository 100% coverage is still unmet: Statements 7334/7342 (99.89%); branches 6329/6356 (99.57%); functions 1643/1645 (99.87%); lines 6858/6863 (99.92%). Privacy/deployed runtime release acceptance also remains outstanding.",
+          "checks": [
+            "GitHub API quality run 47684549792 succeeded on exact commit 55edf7bb497eb3be35cff69996bc8d49368f35fa.",
+            "Pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, evidence preservation."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -5472,6 +5498,19 @@
           "sourceCommit": "9e62270dd8cf1107467d18c68385745a855f5c29",
           "artifact": "output/delivery-01-local-fork-nonce-branch-review-2026-12-06.json",
           "result": "Reviewed two more nonce recovery branches and compared their 107-method reports against current cumulative evidence; no unique method keys or source/test cases remain. DELIVERY-01 remains in progress."
+        },
+        {
+          "sourceCommit": "55edf7bb497eb3be35cff69996bc8d49368f35fa",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47684549792",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47684549792",
+          "ciRunId": 47684549792,
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47684549792/artifacts/16002861161",
+          "artifactId": 16002861161,
+          "result": "Exact-head CI passed after branch disposition updates; branch/worktree inventory remains in progress.",
+          "checks": [
+            "GitHub API quality run 47684549792 succeeded on exact commit 55edf7bb497eb3be35cff69996bc8d49368f35fa.",
+            "Pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, evidence preservation."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -6907,6 +6946,19 @@
           "artifactName": "api-quality-19ee56cdb0b3cd31d51c440b43cf0dbc9a585684",
           "artifactId": 16002302054,
           "ciConclusion": "success"
+        },
+        {
+          "sourceCommit": "55edf7bb497eb3be35cff69996bc8d49368f35fa",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47684549792",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47684549792",
+          "ciRunId": 47684549792,
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47684549792/artifacts/16002861161",
+          "artifactId": 16002861161,
+          "result": "Exact-head CI passed, but the newly added staking pause live receipt/event test is gated and was not executed by this workflow. Fork-backed proof remains required.",
+          "checks": [
+            "GitHub API quality run 47684549792 succeeded on exact commit 55edf7bb497eb3be35cff69996bc8d49368f35fa.",
+            "Pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, evidence preservation."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -7107,6 +7159,19 @@
           "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47683388782/artifacts/16002302054",
           "artifactId": 16002302054,
           "ciConclusion": "success"
+        },
+        {
+          "sourceCommit": "55edf7bb497eb3be35cff69996bc8d49368f35fa",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47684549792",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47684549792",
+          "ciRunId": 47684549792,
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47684549792/artifacts/16002861161",
+          "artifactId": 16002861161,
+          "result": "Exact-head API quality CI passed; release coordination remains open for unfinished ledger items and owner evidence.",
+          "checks": [
+            "GitHub API quality run 47684549792 succeeded on exact commit 55edf7bb497eb3be35cff69996bc8d49368f35fa.",
+            "Pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, evidence preservation."
+          ]
         }
       ],
       "deliveredCommit": null,
