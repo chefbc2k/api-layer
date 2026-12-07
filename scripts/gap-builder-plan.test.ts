@@ -104,6 +104,12 @@ describe("gap-builder plan", () => {
     ]);
   });
 
+  it("raises percentage targets to the required minimum batch size", () => {
+    const plan = buildGapBuilderPlan(report(), { maxItems: 40, minBatchItems: 4, targetPercent: 1 });
+
+    expect(plan.totals).toMatchObject({ nonReady: 6, selected: 4 });
+  });
+
   it("builds required work and verification for every blocker class and gap signal",()=>{
     const data=report();
     data.facets[0].functions.push(

@@ -143,6 +143,7 @@ function requiredWorkFor(item: GapItem): string[] {
 function verificationFor(items: GapItem[]): string[] {
   const commands = new Set<string>([
     "pnpm run test:gap-report",
+    "pnpm run test:gap-builder",
     "pnpm run coverage:check",
   ]);
   if (items.some((item) => item.classification === "needs indexer proof" || item.kind === "event")) {
@@ -161,9 +162,13 @@ export function buildGapBuilderPlan(report: GapReport, options: GapBuilderPlanOp
     .filter((item) => item.classification !== "ready")
     .filter((item) => !focus || item.id.toLowerCase().includes(focus) || item.facetName.toLowerCase().includes(focus))
     .sort(compareGapItems);
-  const targetCount = options.targetPercent
+  const requestedTargetCount = options.targetPercent
     ? Math.ceil(allItems.length * (options.targetPercent / 100))
     : options.maxItems;
+  const targetCount = options.targetPercent
+    && allItems.length >= options.minBatchItems
+    ? Math.max(requestedTargetCount, options.minBatchItems)
+    : requestedTargetCount;
   const selected = selectGroupedItems(allItems, targetCount, Boolean(options.targetPercent));
   if (
     selected.length > 0
