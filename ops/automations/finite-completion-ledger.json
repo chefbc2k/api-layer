@@ -5215,7 +5215,8 @@
           {
             "name": "codex/autosave-20261028-coinbase-usdc",
             "commit": "b1b25f3452fe78f224050a0305e2057545048499",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "Funding API implementation and migration passenger are superseded by the evolved candidate funding module and ordered migrations. Branch test behavior is present in current funding suites; the old unknown-state test is covered by current persisted/incoming unsupported-state cases, with additional timestamp, transaction, and amount-conservation coverage. Exact-head CI 47762020709 passed the candidate gates. Review: output/delivery-01-20261028-coinbase-funding-branch-review-2026-12-07.json. API-06 and C19 remain open on external deployed/provider acceptance."
           },
           {
             "name": "codex/autosave-20261028-production-indexer-write-coverage",
