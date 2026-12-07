@@ -120,6 +120,33 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "2b19d9d730e49fc482398d7439fcfa041757bf35",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "localTestCommand": "forge test --match-path test/foundry/governance/ProposalFacet.t.sol -vv",
+          "localTestResult": "passed: 56 tests, 0 failed, on the exact PR head in an isolated worktree at 2b19d9d730e49fc482398d7439fcfa041757bf35.",
+          "contractChecks": [
+            {
+              "runId": 47066471447,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/47066471447",
+              "conclusion": "failure",
+              "detail": "Foundry workflow stopped in npm lint preflight; focused Foundry suite subsequently passed locally on exact PR head."
+            },
+            {
+              "runId": 47066471471,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/47066471471",
+              "conclusion": "failure",
+              "detail": "Security workflow failed; not a passing contract security gate."
+            }
+          ],
+          "result": "The exact PR head passes the focused ProposalFacet Foundry suite including the block-based queue expiry regression. PR #189 remains open/draft with failing hosted lint/security checks and has no review, deployment, ABI/revision, or transaction evidence; API-04 remains waiting_dependency.",
+          "checks": [
+            "Exact PR head source was tested in /Users/chef/.codex/worktrees/api-release-contracts/CONTRACTS.",
+            "The suite includes test_QueueViewFunction_UsesBlockBasedExpiryWindow.",
+            "The separate contracts Main checkout was left untouched."
+          ]
+        },
+        {
           "sourceCommit": "3114992c21bf553e86505c90a1c76e5bdc6816c7",
           "url": "https://github.com/chefbc2k/api-layer/blob/3114992c21bf553e86505c90a1c76e5bdc6816c7/scripts/run-local-fork-assurance.ts",
           "result": "The disposable Base Sepolia fork passed generated inventory and fixture setup with zero setup blockers. The first HTTP contract pass recorded 35 passes and one failure: the license creation receipt was confirmed but the verifier queried an obsolete unqualified LicenseCreated path and received HTTP 404. The follow-up resolves the mounted route from the diamond log topic and requires the exact transaction in the response. The aggregate proof remains open.",
@@ -2647,6 +2674,23 @@
       "acceptance": "Verify frozen API-only release criteria and original coverage requirement, with actual backend privacy/release acceptance and evidence. Do not wait for excluded frontend/company work; do not manufacture production proof.",
       "baseline": null,
       "evidence": [
+        {
+          "sourceCommit": "fec3f459b97646e6b043db0771f6414d385fa653",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47768429893",
+          "ciRunId": 47768429893,
+          "ciConclusion": "success",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47768429893/artifacts/16038370267",
+          "artifactId": 16038370267,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "c2d98d3840faef0c3278f42452a80945eb9c38c79ef38ce907f4cb75ea3cadaf",
+          "result": "Exact-head API quality CI passed all configured gates. Direct coverage measured 99.92% lines (6879/6884), 99.90% statements (7357/7364), 100% functions (1648/1648), 99.60% branches (6344/6369); API-08 remains open below the frozen 100% line, statement, and branch thresholds and with raw-counter integrity unresolved.",
+          "checks": [
+            "Exact-head hosted workflow 47768429893 passed on fec3f459b97646e6b043db0771f6414d385fa653.",
+            "Coverage summary downloaded from artifact 16038370267 and SHA-256 verified.",
+            "Local pnpm run test:redteam passed 332 tests across 17 files.",
+            "API-08 remains open; no counters were normalized or inferred."
+          ]
+        },
         {
           "sourceCommit": "14fa69fa1429ad85bc5a05ebc4158a6550a8185a",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47758007567",
@@ -6139,6 +6183,26 @@
         "lastReviewCommit": "bb806b25988c7875b4a8957f79dc118db29410e5"
       },
       "evidence": [
+        {
+          "sourceCommit": "fec3f459b97646e6b043db0771f6414d385fa653",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47768429893",
+          "ciRunId": 47768429893,
+          "result": "Exact-head API quality workflow passed after the gap-builder batch/report validation fixes. The current exact candidate head is hosted-verified; default delivery, API-05 proofs, and remaining frozen branch dispositions remain open.",
+          "checks": [
+            "All configured hosted gates passed.",
+            "Coverage artifact 16038370267 SHA-256 verified as c2d98d3840faef0c3278f42452a80945eb9c38c79ef38ce907f4cb75ea3cadaf."
+          ],
+          "artifactId": 16038370267
+        },
+        {
+          "sourceCommit": "fec3f459b97646e6b043db0771f6414d385fa653",
+          "branchCommit": "5b9170ee8b9c0eae07f68f2b4f74484b9d47db9c",
+          "artifact": "output/delivery-01-20261016-red-team-canonical-signature-branch-review-2026-12-07.json",
+          "result": "Dispositioned the frozen security branch signature-hardening passenger: ECDSA scalar canonicality, low-s, recovery-id, role-ID, and signed-domain checks are verified in the current candidate and focused suite. This does not close other release gates.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47768429893",
+          "ciRunId": 47768429893,
+          "ciConclusion": "success"
+        },
         {
           "sourceCommit": "eddebfe9415fae354396964c2841507c90188f14",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47722568047",
