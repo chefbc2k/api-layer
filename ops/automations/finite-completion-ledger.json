@@ -4501,6 +4501,37 @@
           "ledgerCommit": "994dcb3f4684339de2250ca0806943e4060c6ab6",
           "ledgerCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/47730202503",
           "ledgerCiConclusion": "success"
+        },
+        {
+          "sourceCommit": "2e199f368af6b8c2df73aa9b0cdadc20af6d323c",
+          "url": "https://github.com/chefbc2k/api-layer/commit/2e199f368af6b8c2df73aa9b0cdadc20af6d323c",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47732148062",
+          "ciRunId": 47732148062,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47732148062/artifacts/16022448007",
+          "artifactId": 16022448007,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5",
+          "ciConclusion": "success",
+          "coverageCounts": {
+            "lines": "6862/6866",
+            "statements": "7339/7345",
+            "functions": "1645/1645",
+            "branches": "6332/6356"
+          },
+          "coveragePercent": {
+            "lines": 99.94,
+            "statements": 99.91,
+            "functions": 100,
+            "branches": 99.62
+          },
+          "result": "Restored runtime-over-file configuration precedence in the gated Base Sepolia promotion runner. Runtime overrides now govern readiness, RPC/diamond selection and child commands. A mocked --preflight regression proves runtime RPC precedence; it makes no network request. Exact-head hosted API quality CI passed on this commit; whole-repository line, statement and branch coverage remain below the frozen 100% API-08 threshold.",
+          "checks": [
+            "pnpm exec vitest run scripts/promote-base-sepolia-scenarios.test.ts --maxWorkers 1: 47/47 passed.",
+            "pnpm exec tsc -b --pretty false and focused ESLint passed.",
+            "Exact-head GitHub Actions run 47732148062 succeeded, including Regression, Coverage, API surface, Actor boundaries, Red team, and Indexer assurance.",
+            "Downloaded artifact 16022448007 coverage/coverage-summary.json; SHA-256 1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5 verified. Hosted totals: lines 6862/6866 (99.94%), statements 7339/7345 (99.91%), functions 1645/1645 (100%), branches 6332/6356 (99.62%)."
+          ],
+          "limitation": "No live Base Sepolia setup or scenario was executed. API-07 remains gated on API-04, approved readiness configuration, and fixture funding; API-08 remains open below 100% repository coverage and pending deployed privacy/release acceptance."
         }
       ],
       "deliveredCommit": null,
@@ -4649,7 +4680,8 @@
           {
             "name": "codex/autosave-20260928-base-sepolia-promotion",
             "commit": "5a5641c18fd11346fcd04bb677ca48affa315693",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by the tested promotion runner in API candidate 2e199f3 and exact-head CI 47732148062. Current code preserves the original direct-target opt-in, distinct actors, env-file handling, and transaction/evidence extraction; it restores the frozen branch\u2019s explicit runtime-over-file precedence and adds stricter blocked-readiness, read-only preflight, fixture refresh, artifact freshness, sanitization, cleanup, and safe-output checks. The full current promotion suite passed 47/47 locally and Regression/Coverage passed hosted. This dispositions only the old automation-code snapshot; it does not claim Base Sepolia scenarios executed or deliver the candidate to default."
           },
           {
             "name": "codex/autosave-20261001-economic-invariants",
@@ -4994,27 +5026,32 @@
           {
             "name": "codex/base-sepolia-promotion",
             "commit": "7c080bb7d91d1018bdb668126dd98faed1a79a7a",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by the tested promotion runner in API candidate 2e199f3 and exact-head CI 47732148062. Current code preserves the original direct-target opt-in, distinct actors, env-file handling, and transaction/evidence extraction; it restores the frozen branch\u2019s explicit runtime-over-file precedence and adds stricter blocked-readiness, read-only preflight, fixture refresh, artifact freshness, sanitization, cleanup, and safe-output checks. The full current promotion suite passed 47/47 locally and Regression/Coverage passed hosted. This dispositions only the old automation-code snapshot; it does not claim Base Sepolia scenarios executed or deliver the candidate to default."
           },
           {
             "name": "codex/base-sepolia-promotion-20260811",
             "commit": "e72e2dfe017942b417ab8e5126ff63b5091e6bc5",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by the tested promotion runner in API candidate 2e199f3 and exact-head CI 47732148062. Current code preserves the original direct-target opt-in, distinct actors, env-file handling, and transaction/evidence extraction; it restores the frozen branch\u2019s explicit runtime-over-file precedence and adds stricter blocked-readiness, read-only preflight, fixture refresh, artifact freshness, sanitization, cleanup, and safe-output checks. The full current promotion suite passed 47/47 locally and Regression/Coverage passed hosted. This dispositions only the old automation-code snapshot; it does not claim Base Sepolia scenarios executed or deliver the candidate to default."
           },
           {
             "name": "codex/base-sepolia-promotion-20260818",
             "commit": "7225d512fbd80bb5f611aaf981b2cb2db17e4a5b",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by the tested promotion runner in API candidate 2e199f3 and exact-head CI 47732148062. Current code preserves the original direct-target opt-in, distinct actors, env-file handling, and transaction/evidence extraction; it restores the frozen branch\u2019s explicit runtime-over-file precedence and adds stricter blocked-readiness, read-only preflight, fixture refresh, artifact freshness, sanitization, cleanup, and safe-output checks. The full current promotion suite passed 47/47 locally and Regression/Coverage passed hosted. This dispositions only the old automation-code snapshot; it does not claim Base Sepolia scenarios executed or deliver the candidate to default."
           },
           {
             "name": "codex/base-sepolia-promotion-20260825",
             "commit": "1072fde3a5e8b3b8cfd601b7b0d6a6b9e567d423",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by the tested promotion runner in API candidate 2e199f3 and exact-head CI 47732148062. Current code preserves the original direct-target opt-in, distinct actors, env-file handling, and transaction/evidence extraction; it restores the frozen branch\u2019s explicit runtime-over-file precedence and adds stricter blocked-readiness, read-only preflight, fixture refresh, artifact freshness, sanitization, cleanup, and safe-output checks. The full current promotion suite passed 47/47 locally and Regression/Coverage passed hosted. This dispositions only the old automation-code snapshot; it does not claim Base Sepolia scenarios executed or deliver the candidate to default."
           },
           {
             "name": "codex/base-sepolia-promotion-20260927",
             "commit": "30a770f06eda59c2997908184851a359b92624e3",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by the tested promotion runner in API candidate 2e199f3 and exact-head CI 47732148062. Current code preserves the original direct-target opt-in, distinct actors, env-file handling, and transaction/evidence extraction; it restores the frozen branch\u2019s explicit runtime-over-file precedence and adds stricter blocked-readiness, read-only preflight, fixture refresh, artifact freshness, sanitization, cleanup, and safe-output checks. The full current promotion suite passed 47/47 locally and Regression/Coverage passed hosted. This dispositions only the old automation-code snapshot; it does not claim Base Sepolia scenarios executed or deliver the candidate to default."
           },
           {
             "name": "codex/base-sepolia-promotion-20261010",
@@ -6557,6 +6594,28 @@
             "Run 47730202503 passed dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, and indexer assurance.",
             "Worktree commit/status inspection was read-only. No candidate path was staged, stashed, deleted, or merged.",
             "Current source and status observations are preserved in ops/automations/finite-completion-ledger.json; the follow-up ledger commit is documentation-only."
+          ]
+        },
+        {
+          "sourceCommit": "2e199f368af6b8c2df73aa9b0cdadc20af6d323c",
+          "url": "https://github.com/chefbc2k/api-layer/commit/2e199f368af6b8c2df73aa9b0cdadc20af6d323c",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47732148062",
+          "ciRunId": 47732148062,
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47732148062/artifacts/16022448007",
+          "promotionBranches": {
+            "codex/autosave-20260928-base-sepolia-promotion": "5a5641c18fd11346fcd04bb677ca48affa315693",
+            "codex/base-sepolia-promotion": "7c080bb7d91d1018bdb668126dd98faed1a79a7a",
+            "codex/base-sepolia-promotion-20260811": "e72e2dfe017942b417ab8e5126ff63b5091e6bc5",
+            "codex/base-sepolia-promotion-20260818": "7225d512fbd80bb5f611aaf981b2cb2db17e4a5b",
+            "codex/base-sepolia-promotion-20260825": "1072fde3a5e8b3b8cfd601b7b0d6a6b9e567d423",
+            "codex/base-sepolia-promotion-20260927": "30a770f06eda59c2997908184851a359b92624e3"
+          },
+          "result": "Reviewed and superseded six frozen Base Sepolia promotion-runner branches with the current gated runner after restoring explicit runtime configuration precedence. Current checks prove safe preflight and fixture-gated execution logic; no live scenario transaction is claimed. Forty-six unresolved branches before this review are reduced by six, leaving 40 frozen branches unresolved; all nine frozen worktree records are dispositioned.",
+          "checks": [
+            "Current promotion runner suite: 47/47 passed; focused TypeScript build and ESLint passed.",
+            "Hosted exact-head run 47732148062 passed Regression, Coverage, API surface, Actor boundaries, Red team, and Indexer assurance.",
+            "Coverage artifact 16022448007 verified; API-08 remains below 100% on lines, statements, and branches.",
+            "Promotion remains gated; no RPC query or Base Sepolia transaction was performed."
           ]
         }
       ],
