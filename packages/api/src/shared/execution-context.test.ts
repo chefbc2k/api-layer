@@ -1319,7 +1319,9 @@ describe("executeHttpMethodDefinition", () => {
     process.env.API_LAYER_SIGNER_MAP_JSON = JSON.stringify({ founder: privateKey });
     const context = buildContext();
     const queueKey = __testOnly.signerQueueKey("primary", `wallet:${privateKey}`);
-    context.signerQueues.set(queueKey, Promise.reject(new Error("prior failure")).catch(() => undefined));
+    const priorFailure = Promise.reject(new Error("prior failure"));
+    void priorFailure.catch(() => undefined);
+    context.signerQueues.set(queueKey, priorFailure);
     mocked.decodeParamsFromWire.mockReturnValueOnce(["0x0000000000000000000000000000000000000001", true]);
     mocked.serializeResultToWire.mockReturnValueOnce(true);
 
