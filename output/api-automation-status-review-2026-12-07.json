@@ -1,0 +1,108 @@
+{
+  "observedAt": "2026-12-07T02:23:12.600782+00:00",
+  "remoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "releaseCandidateSourceCommit": "2e199f368af6b8c2df73aa9b0cdadc20af6d323c",
+  "ledgerCommitAtReview": "b6bf711dac1e4e1d24072dac68a6b153d79d81bf",
+  "apiQualityRun": "https://github.com/chefbc2k/api-layer/actions/runs/47735110029",
+  "activeAutomations": [
+    {
+      "id": "api-assurance-daily-branch-consolidation",
+      "status": "ACTIVE",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "ownedItems": {
+        "DELIVERY-01": "in_progress"
+      }
+    },
+    {
+      "id": "api-assurance-economic-invariants",
+      "status": "ACTIVE",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "ownedItems": {
+        "API-06": "in_progress"
+      }
+    },
+    {
+      "id": "api-assurance-production-indexer-write-coverage",
+      "status": "ACTIVE",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "ownedItems": {
+        "API-04": "waiting_dependency",
+        "API-05": "in_progress"
+      }
+    },
+    {
+      "id": "contracts-api",
+      "status": "ACTIVE",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "ownedItems": {
+        "API-08": "open",
+        "PRIV-ROLLOUT": "blocked_external",
+        "COORD-01": "open"
+      }
+    }
+  ],
+  "pausedAutomations": [
+    {
+      "id": "api-assurance-abi-gap-report",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "ownedItems": []
+    },
+    {
+      "id": "api-assurance-actor-negative-paths",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "ownedItems": []
+    },
+    {
+      "id": "api-assurance-base-sepolia-promotion",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "ownedItems": []
+    },
+    {
+      "id": "api-assurance-event-indexer-proof",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "ownedItems": []
+    },
+    {
+      "id": "api-assurance-local-fork-automation",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "ownedItems": []
+    },
+    {
+      "id": "api-assurance-red-team-harness",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "ownedItems": []
+    },
+    {
+      "id": "api-assurance-report-driven-gap-completion",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "ownedItems": []
+    },
+    {
+      "id": "api-assurance-write-invariants",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "ownedItems": []
+    }
+  ],
+  "completedActiveAutomationsEligibleToPause": [],
+  "conclusion": "Four API automations remain ACTIVE and each owns at least one non-accepted criterion. Eight other API-assurance automations are PAUSED. No status was changed because no active owner has completed all assigned acceptance items."
+}

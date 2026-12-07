@@ -4532,8 +4532,8 @@
             "Downloaded artifact 16022448007 coverage/coverage-summary.json; SHA-256 1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5 verified. Hosted totals: lines 6862/6866 (99.94%), statements 7339/7345 (99.91%), functions 1645/1645 (100%), branches 6332/6356 (99.62%)."
           ],
           "limitation": "No live Base Sepolia setup or scenario was executed. API-07 remains gated on API-04, approved readiness configuration, and fixture funding; API-08 remains open below 100% repository coverage and pending deployed privacy/release acceptance.",
-          "ledgerCommit": "10f0b3a24925c262cb5d1cf304a20fe908318d68",
-          "ledgerCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/47734161346",
+          "ledgerCommit": "b6bf711dac1e4e1d24072dac68a6b153d79d81bf",
+          "ledgerCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/47735110029",
           "ledgerCiConclusion": "success"
         }
       ],
@@ -5034,26 +5034,26 @@
           {
             "name": "codex/base-sepolia-promotion",
             "commit": "7c080bb7d91d1018bdb668126dd98faed1a79a7a",
-            "disposition": "superseded",
-            "dispositionEvidence": "Superseded by the tested promotion runner in API candidate 2e199f3 and exact-head CI 47732148062. Current code preserves the original direct-target opt-in, distinct actors, env-file handling, and transaction/evidence extraction; it restores the frozen branch\u2019s explicit runtime-over-file precedence and adds stricter blocked-readiness, read-only preflight, fixture refresh, artifact freshness, sanitization, cleanup, and safe-output checks. The full current promotion suite passed 47/47 locally and Regression/Coverage passed hosted. This dispositions only the old automation-code snapshot; it does not claim Base Sepolia scenarios executed or deliver the candidate to default."
+            "disposition": "already-delivered",
+            "dispositionEvidence": "The frozen promotion runner source and test files are byte-identical to origin/master 67feb5d720f24c8519d326eb29bae24c257d0503. The branch package script entries are present on master; its historical output artifact is superseded by the later default-branch readiness report. No branch-only runtime or test behavior remains; no transaction execution is claimed."
           },
           {
             "name": "codex/base-sepolia-promotion-20260811",
             "commit": "e72e2dfe017942b417ab8e5126ff63b5091e6bc5",
-            "disposition": "superseded",
-            "dispositionEvidence": "Superseded by the tested promotion runner in API candidate 2e199f3 and exact-head CI 47732148062. Current code preserves the original direct-target opt-in, distinct actors, env-file handling, and transaction/evidence extraction; it restores the frozen branch\u2019s explicit runtime-over-file precedence and adds stricter blocked-readiness, read-only preflight, fixture refresh, artifact freshness, sanitization, cleanup, and safe-output checks. The full current promotion suite passed 47/47 locally and Regression/Coverage passed hosted. This dispositions only the old automation-code snapshot; it does not claim Base Sepolia scenarios executed or deliver the candidate to default."
+            "disposition": "already-delivered",
+            "dispositionEvidence": "The frozen promotion runner source and test files are byte-identical to origin/master 67feb5d720f24c8519d326eb29bae24c257d0503. The branch package script entries are present on master; its historical output artifact is superseded by the later default-branch readiness report. No branch-only runtime or test behavior remains; no transaction execution is claimed."
           },
           {
             "name": "codex/base-sepolia-promotion-20260818",
             "commit": "7225d512fbd80bb5f611aaf981b2cb2db17e4a5b",
-            "disposition": "superseded",
-            "dispositionEvidence": "Superseded by the tested promotion runner in API candidate 2e199f3 and exact-head CI 47732148062. Current code preserves the original direct-target opt-in, distinct actors, env-file handling, and transaction/evidence extraction; it restores the frozen branch\u2019s explicit runtime-over-file precedence and adds stricter blocked-readiness, read-only preflight, fixture refresh, artifact freshness, sanitization, cleanup, and safe-output checks. The full current promotion suite passed 47/47 locally and Regression/Coverage passed hosted. This dispositions only the old automation-code snapshot; it does not claim Base Sepolia scenarios executed or deliver the candidate to default."
+            "disposition": "already-delivered",
+            "dispositionEvidence": "The frozen promotion runner source and test files are byte-identical to origin/master 67feb5d720f24c8519d326eb29bae24c257d0503. The branch package script entries are present on master; its historical output artifact is superseded by the later default-branch readiness report. No branch-only runtime or test behavior remains; no transaction execution is claimed."
           },
           {
             "name": "codex/base-sepolia-promotion-20260825",
             "commit": "1072fde3a5e8b3b8cfd601b7b0d6a6b9e567d423",
-            "disposition": "superseded",
-            "dispositionEvidence": "Superseded by the tested promotion runner in API candidate 2e199f3 and exact-head CI 47732148062. Current code preserves the original direct-target opt-in, distinct actors, env-file handling, and transaction/evidence extraction; it restores the frozen branch\u2019s explicit runtime-over-file precedence and adds stricter blocked-readiness, read-only preflight, fixture refresh, artifact freshness, sanitization, cleanup, and safe-output checks. The full current promotion suite passed 47/47 locally and Regression/Coverage passed hosted. This dispositions only the old automation-code snapshot; it does not claim Base Sepolia scenarios executed or deliver the candidate to default."
+            "disposition": "already-delivered",
+            "dispositionEvidence": "The frozen promotion runner source and test files are byte-identical to origin/master 67feb5d720f24c8519d326eb29bae24c257d0503. The branch package script entries are present on master; its historical output artifact is superseded by the later default-branch readiness report. No branch-only runtime or test behavior remains; no transaction execution is claimed."
           },
           {
             "name": "codex/base-sepolia-promotion-20260927",
@@ -6661,10 +6661,23 @@
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/47734161346",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47734161346",
           "ciRunId": 47734161346,
-          "result": "Exact-head API quality CI passed on ledger head 10f0b3a. The ledger points to source candidate 2e199f3 based on frozen remote default 67feb5d720f24c8519d326eb29bae24c257d0503. Current branch/worktree disposition counts are 36 unresolved branch refs and zero unresolved worktree snapshots; delivery remains open until all candidate dispositions and approved passengers reach default.",
+          "result": "Reviewed six frozen Base Sepolia promotion-runner branch snapshots: four branches have source/tests already byte-identical to actual remote default and their old readiness artifacts are superseded; the remaining two branches\u2019 explicit runtime-over-file configuration behavior is restored and regression-tested in candidate 2e199f3. No live scenario transaction is claimed. Forty frozen branch refs remain unresolved and all nine frozen worktree records are dispositioned.",
           "checks": [
-            "Run 47734161346 completed successfully on exact ledger head 10f0b3a, including all configured regression, coverage, API, actor, red-team, and indexer gates.",
-            "PR #16 remains open and not merged; remote master remains unchanged."
+            "Four branch source/test pairs match actual origin/master 67feb5d720f24c8519d326eb29bae24c257d0503 exactly; both promotion package commands are present on default, while old output artifacts are superseded by a later default report.",
+            "The two remaining runtime-precedence snapshots are superseded by candidate 2e199f3, whose focused promotion suite passed 47/47 and whose exact-head hosted CI run 47732148062 succeeded.",
+            "No Base Sepolia scenario was executed. Current readiness, API-04, explicit promotion enablement, and fixture funding remain release gates."
+          ]
+        },
+        {
+          "sourceCommit": "b6bf711dac1e4e1d24072dac68a6b153d79d81bf",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47735110029",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47735110029",
+          "ciRunId": 47735110029,
+          "result": "Exact-head CI passed on ledger head b6bf711. The refreshed audit distinguishes four already-delivered promotion runner snapshots, two promotion snapshots superseded in the current candidate, and four actor snapshots superseded in the current candidate. There are 36 unresolved frozen branch refs and zero unresolved worktree records; PR #16 remains unmerged.",
+          "checks": [
+            "Run 47735110029 completed successfully, including Regression, Coverage, Actor boundaries, Red team, and Indexer assurance.",
+            "Remote default master remains 67feb5d720f24c8519d326eb29bae24c257d0503; candidate source pointer is 2e199f368af6b8c2df73aa9b0cdadc20af6d323c.",
+            "Current automation status artifact output/api-automation-status-review-2026-12-07.json records four active unfinished automations and eight paused automations; no status changes were made."
           ]
         }
       ],
@@ -8413,6 +8426,21 @@
             "All four active API automations use gpt-6-luna with low reasoning effort.",
             "Base Sepolia promotion remains paused behind API-04; no scheduler state was changed."
           ]
+        },
+        {
+          "sourceCommit": "b6bf711dac1e4e1d24072dac68a6b153d79d81bf",
+          "artifact": "output/api-automation-status-review-2026-12-07.json",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47735110029",
+          "result": "Re-read current automation TOMLs and matched active owners to current acceptance ledger statuses. Four API automations remain active; each owns unfinished criteria. Eight other API assurance automations are already paused. None of the active jobs is eligible to pause as completed.",
+          "checks": [
+            "Daily branch consolidation owns DELIVERY-01, now in_progress with 36 unresolved frozen branch dispositions and no default delivery.",
+            "Production indexer/write coverage owns API-04 waiting_dependency and API-05 in_progress with exact-method proof outstanding.",
+            "Economic invariants owns API-06 in_progress pending deployed treasury/approval/payout evidence.",
+            "contracts-api owns API-08 open, PRIV-ROLLOUT blocked_external, and COORD-01 open.",
+            "All listed automations use gpt-6-luna at low reasoning effort; no automation status was changed.",
+            "Current ledger head b6bf711 passed exact-head API quality CI run 47735110029."
+          ],
+          "ciConclusion": "success"
         }
       ],
       "deliveredCommit": null,
