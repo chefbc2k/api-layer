@@ -771,6 +771,27 @@
             "Exact-head API quality workflow succeeded on d78f4b75159d52c8d4d4eb5c0a2ece2959d31764.",
             "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
           ]
+        },
+        {
+          "sourceCommit": "2b19d9d730e49fc482398d7439fcfa041757bf35",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "contractChecks": [
+            {
+              "runId": 47066471447,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/47066471447",
+              "conclusion": "failure",
+              "detail": "Foundry Tests workflow failed during its npm lint preflight; Foundry test execution was not reached."
+            },
+            {
+              "runId": 47066471471,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/47066471471",
+              "conclusion": "failure",
+              "detail": "Security workflow failed; Slither reported 139 findings and the workflow ended with resource-access errors while publishing/checking results. Aderyn also failed; Halmos was skipped."
+            }
+          ],
+          "result": "Rechecked the current PR head 2b19d9d. PR #189 is still open and draft; latest observed Foundry and Security checks fail, so the expiry fix is not accepted or deployed.",
+          "limitation": "No successful contract review gates or deployed ABI/revision/transaction evidence; API-04 remains waiting_dependency."
         }
       ],
       "deliveredCommit": null,
@@ -2369,6 +2390,27 @@
           ],
           "result": "Treasury approval observability source and regression tests are in draft PR #190. The workflow action reference was corrected and security analysis passes. Hosted Foundry tests remain blocked by the repository-wide NatSpec baseline; no merge/deployment, mounted ABI, treasury role provisioning, deployed vesting payout proof, or API/PostgreSQL/replay acceptance is established.",
           "limitation": "API-06 remains in_progress pending authorized deployed-role/admin evidence, deployed observability, API-level receipt/PostgreSQL/replay evidence and deployed vesting beneficiary-credit proof. Contract PR #190 still has a failing Foundry check."
+        },
+        {
+          "sourceCommit": "ddfd79841ac1b605dc52a94d6141a1e2f951ce84",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "contractChecks": [
+            {
+              "runId": 47711631468,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/47711631468",
+              "conclusion": "failure",
+              "detail": "Foundry Tests workflow failed in npm lint:all during NatSpec analysis with a Solidity 0.8.28 Stack too deep compiler error."
+            },
+            {
+              "runId": 47711631459,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/47711631459",
+              "conclusion": "success",
+              "detail": "Slither and Aderyn passed; Halmos was skipped."
+            }
+          ],
+          "result": "Rechecked the current PR head ddfd798. PR #190 is still open and draft; security analyzers pass but the Foundry Tests workflow fails before tests run.",
+          "limitation": "No merged/deployed approval observability, mounted ABI, provisioned treasury signers, payout proof, or API/PostgreSQL/replay acceptance. API-06 remains in_progress."
         }
       ],
       "deliveredCommit": null,
@@ -4397,39 +4439,8 @@
             "API-08 remains open at the recorded 99.92%/99.89%/99.87%/99.57% coverage totals. DELIVERY-01 branch disposition remains pending actual default delivery."
           ]
         },
-    {
-      "sourceCommit": "14a45becc3ab02ebaf89a27c961e6b72a0138bf9",
-      "url": "https://github.com/chefbc2k/api-layer/commit/14a45becc3ab02ebaf89a27c961e6b72a0138bf9",
-      "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47727462430",
-      "ciRunId": 47727462430,
-      "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47727462430/artifacts/16019849801",
-      "artifactId": 16019849801,
-      "artifact": "coverage/coverage-summary.json",
-      "artifactSha256": "9d7e5fa0c47ee1506c4ac7f1d689186a5c0140d807dd6ead922ff2722a65c886",
-      "ciConclusion": "success",
-      "coverageCounts": {
-        "lines": "6860/6864",
-        "statements": "7337/7343",
-        "functions": "1644/1644",
-        "branches": "6332/6355"
-      },
-      "coveragePercent": {
-        "lines": 99.94,
-        "statements": 99.91,
-        "functions": 100,
-        "branches": 99.63
-      },
-      "result": "Exact-head API quality CI passed on 14a45be. New execution-context and reconciliation regressions cover numeric nonce validation, invalid request rejection before storage access, missing-signer diagnostics, and preserving the original transaction error when rollback also fails. The hosted coverage artifact is downloaded and SHA-256 verified. Functions now measure 100%; whole-repository lines, statements, and branches remain below the frozen 100% API-08 criterion.",
-      "checks": [
-        "Exact-head GitHub Actions run 47727462430 succeeded; dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed.",
-        "Artifact 16019849801 coverage/coverage-summary.json SHA-256 verified as 9d7e5fa0c47ee1506c4ac7f1d689186a5c0140d807dd6ead922ff2722a65c886.",
-        "Hosted canonical totals: lines 6860/6864 (99.94%), statements 7337/7343 (99.91%), functions 1644/1644 (100%), branches 6332/6355 (99.63%).",
-        "Focused execution-context suite: 93/93 passed with 100% isolated line, statement, function, and branch coverage; focused reconciliation suite: 40/40 passed with 100% functions. pnpm exec tsc -b --pretty false and focused ESLint passed."
-      ],
-      "limitation": "Coverage remains below the frozen 100% whole-repository requirement for lines, statements, and branches. Deployed contract, economic, privacy/release, promotion, and default-branch delivery evidence is also still outstanding; API-08 remains open."
-    },
-    {
-      "sourceCommit": "aa509bf6710901fa3a7da0f4466e66072ff9ef48",
+        {
+          "sourceCommit": "aa509bf6710901fa3a7da0f4466e66072ff9ef48",
           "url": "https://github.com/chefbc2k/api-layer/commit/aa509bf6710901fa3a7da0f4466e66072ff9ef48",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47724415307",
           "ciRunId": 47724415307,
@@ -4456,6 +4467,40 @@
             "Exact-head GitHub Actions run 47724415307 succeeded on aa509bf; dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed.",
             "Downloaded artifact 16019337928 coverage/coverage-summary.json and verified SHA-256 326b16d5792c36fa0cd08a42be48598b45339ea0b23ded5677063fc6ddcf65b9."
           ]
+        },
+        {
+          "sourceCommit": "14a45becc3ab02ebaf89a27c961e6b72a0138bf9",
+          "url": "https://github.com/chefbc2k/api-layer/commit/14a45becc3ab02ebaf89a27c961e6b72a0138bf9",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47727462430",
+          "ciRunId": 47727462430,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47727462430/artifacts/16019849801",
+          "artifactId": 16019849801,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "9d7e5fa0c47ee1506c4ac7f1d689186a5c0140d807dd6ead922ff2722a65c886",
+          "ciConclusion": "success",
+          "coverageCounts": {
+            "lines": "6860/6864",
+            "statements": "7337/7343",
+            "functions": "1644/1644",
+            "branches": "6332/6355"
+          },
+          "coveragePercent": {
+            "lines": 99.94,
+            "statements": 99.91,
+            "functions": 100,
+            "branches": 99.63
+          },
+          "result": "Exact-head API quality CI passed on 14a45be. New execution-context and reconciliation regressions cover numeric nonce validation, invalid request rejection before storage access, missing-signer diagnostics, and preserving the original transaction error when rollback also fails. The hosted coverage artifact is downloaded and SHA-256 verified. Functions now measure 100%; whole-repository lines, statements, and branches remain below the frozen 100% API-08 criterion.",
+          "checks": [
+            "Exact-head GitHub Actions run 47727462430 succeeded; dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed.",
+            "Artifact 16019849801 coverage/coverage-summary.json SHA-256 verified as 9d7e5fa0c47ee1506c4ac7f1d689186a5c0140d807dd6ead922ff2722a65c886.",
+            "Hosted canonical totals: lines 6860/6864 (99.94%), statements 7337/7343 (99.91%), functions 1644/1644 (100%), branches 6332/6355 (99.63%).",
+            "Focused execution-context suite: 93/93 passed with 100% isolated line, statement, function, and branch coverage; focused reconciliation suite: 40/40 passed with 100% functions. pnpm exec tsc -b --pretty false and focused ESLint passed."
+          ],
+          "limitation": "Coverage remains below the frozen 100% whole-repository requirement for lines, statements, and branches. Deployed contract, economic, privacy/release, promotion, and default-branch delivery evidence is also still outstanding; API-08 remains open.",
+          "ledgerCommit": "58742eed6b8a0bf713ced04a35f3643ba196568f",
+          "ledgerCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/47728637311",
+          "ledgerCiConclusion": "success"
         }
       ],
       "deliveredCommit": null,
