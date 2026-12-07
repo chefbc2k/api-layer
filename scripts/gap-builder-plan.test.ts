@@ -97,6 +97,11 @@ describe("gap-builder plan", () => {
       .toThrow("below minimum batch size");
   });
 
+  it("fails when facet grouping leaves the selected batch below the minimum", () => {
+    expect(() => buildGapBuilderPlan(report(), { maxItems: 3, minBatchItems: 3 }))
+      .toThrow("gap-builder selected 2 items, below minimum batch size 3");
+  });
+
   it("rejects contradictory fixed batch limits before producing an empty selection", () => {
     const data = report();
     data.facets[0].functions.push(
