@@ -4537,6 +4537,41 @@
           "ledgerCiConclusion": "success",
           "ledgerArtifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47736427895/artifacts/16023829261",
           "ledgerArtifactSha256": "1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5"
+        },
+        {
+          "sourceCommit": "2e199f368af6b8c2df73aa9b0cdadc20af6d323c",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47737926883",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47737926883",
+          "ciRunId": 47737926883,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47737926883/artifacts/16025360453",
+          "artifactId": 16025360453,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5",
+          "ciConclusion": "success",
+          "coverageCounts": {
+            "lines": "6862/6866",
+            "statements": "7339/7345",
+            "functions": "1645/1645",
+            "branches": "6332/6356"
+          },
+          "coveragePercent": {
+            "lines": 99.94,
+            "statements": 99.91,
+            "functions": 100,
+            "branches": 99.62
+          },
+          "result": "Exact-head API quality CI passed on ledger head 7ce0613. Coverage is measured from the uploaded artifact; line, statement, and branch results remain below the frozen 100% API-08 target.",
+          "checks": [
+            "Regression passed",
+            "Coverage gate passed",
+            "API surface passed",
+            "Actor boundaries passed",
+            "Red team passed",
+            "Indexer assurance passed",
+            "Measured evidence preservation passed"
+          ],
+          "limitation": "This CI result does not satisfy API-08 whole-repository 100% coverage or deployed privacy/release acceptance.",
+          "ledgerCommit": "7ce0613b8e55c92d555c4cfbfab10e81430507d1"
         }
       ],
       "deliveredCommit": null,
@@ -6727,6 +6762,14 @@
             "The frozen transaction-request privacy branch is superseded by default delivery; production privacy deployment and runtime proof remain open under PRIV-ROLLOUT.",
             "No default merge or release acceptance is claimed."
           ]
+        },
+        {
+          "sourceCommit": "7ce0613b8e55c92d555c4cfbfab10e81430507d1",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47737926883",
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47737926883/artifacts/16025360453",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47737926883",
+          "ciRunId": 47737926883,
+          "result": "Exact-head API quality CI passed on ledger head 7ce0613. The frozen worktree entries remain dispositioned, 34 frozen branch refs remain unresolved, and the API candidate has not been delivered to actual remote default."
         }
       ],
       "deliveredCommit": null,
