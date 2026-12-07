@@ -4531,7 +4531,10 @@
             "Exact-head GitHub Actions run 47732148062 succeeded, including Regression, Coverage, API surface, Actor boundaries, Red team, and Indexer assurance.",
             "Downloaded artifact 16022448007 coverage/coverage-summary.json; SHA-256 1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5 verified. Hosted totals: lines 6862/6866 (99.94%), statements 7339/7345 (99.91%), functions 1645/1645 (100%), branches 6332/6356 (99.62%)."
           ],
-          "limitation": "No live Base Sepolia setup or scenario was executed. API-07 remains gated on API-04, approved readiness configuration, and fixture funding; API-08 remains open below 100% repository coverage and pending deployed privacy/release acceptance."
+          "limitation": "No live Base Sepolia setup or scenario was executed. API-07 remains gated on API-04, approved readiness configuration, and fixture funding; API-08 remains open below 100% repository coverage and pending deployed privacy/release acceptance.",
+          "ledgerCommit": "3ac3d20e14c490a9019872686e27b1690ea9df7b",
+          "ledgerCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/47733183521",
+          "ledgerCiConclusion": "success"
         }
       ],
       "deliveredCommit": null,
@@ -4558,7 +4561,9 @@
           },
           {
             "name": "codex/actor-negative-paths-20261104",
-            "commit": "81ddf13586db8eaa89563522127b8a6413be26ff"
+            "commit": "81ddf13586db8eaa89563522127b8a6413be26ff",
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by the API actor-boundary and funding implementation in candidate 2e199f3, verified by exact-head hosted CI 47732148062. Reviewed frozen branch paths cover API-key signer/wallet binding, read-only-key write denial, funding actor ownership, idempotent checkout/provider identity, and negative-path inventory generation. Current candidate has the evolved auth, execution-context, funding/checkout/webhook tests, generated actor-negative-path suite, and reviewed API surface. Hosted actor-boundary and regression gates passed. No actor passenger is considered delivered to default until PR #16 lands."
           },
           {
             "name": "codex/api-assurance-event-indexer-proof-20260922",
@@ -4692,7 +4697,8 @@
           {
             "name": "codex/autosave-20261008-actor-negative-paths",
             "commit": "71aeb9f078b2cf87445f212b2b7401112f8b1ce6",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by the API actor-boundary and funding implementation in candidate 2e199f3, verified by exact-head hosted CI 47732148062. Reviewed frozen branch paths cover API-key signer/wallet binding, read-only-key write denial, funding actor ownership, idempotent checkout/provider identity, and negative-path inventory generation. Current candidate has the evolved auth, execution-context, funding/checkout/webhook tests, generated actor-negative-path suite, and reviewed API surface. Hosted actor-boundary and regression gates passed. No actor passenger is considered delivered to default until PR #16 lands."
           },
           {
             "name": "codex/autosave-20261008-event-indexer-proof",
@@ -4928,8 +4934,9 @@
           {
             "name": "codex/autosave-20261027-actor-negative-paths",
             "commit": "823fdcaba61a629b042ae633b5fd557e41d9661d",
-            "disposition": null,
-            "reviewNote": "Reviewed against origin/master 67feb5d and release candidate f365a4d. Five of six path behaviors already exist on origin/master. The unique API-key-only webhook denial test is on PR #16 but awaits delivery to actual default; keep disposition null until default delivery and exact-head CI. See output/delivery-01-actor-negative-path-branch-review-2026-12-06.json."
+            "disposition": "superseded",
+            "reviewNote": "Reviewed against origin/master 67feb5d and release candidate f365a4d. Five of six path behaviors already exist on origin/master. The unique API-key-only webhook denial test is on PR #16 but awaits delivery to actual default; keep disposition null until default delivery and exact-head CI. See output/delivery-01-actor-negative-path-branch-review-2026-12-06.json.",
+            "dispositionEvidence": "Superseded by the API actor-boundary and funding implementation in candidate 2e199f3, verified by exact-head hosted CI 47732148062. Reviewed frozen branch paths cover API-key signer/wallet binding, read-only-key write denial, funding actor ownership, idempotent checkout/provider identity, and negative-path inventory generation. Current candidate has the evolved auth, execution-context, funding/checkout/webhook tests, generated actor-negative-path suite, and reviewed API surface. Hosted actor-boundary and regression gates passed. No actor passenger is considered delivered to default until PR #16 lands."
           },
           {
             "name": "codex/autosave-20261027-gap-completion-daily",
@@ -4978,7 +4985,8 @@
           {
             "name": "codex/autosave-20261029-actor-negative-paths",
             "commit": "2eb706de1675e9c13e82bc0548e674d816d2ac80",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by the API actor-boundary and funding implementation in candidate 2e199f3, verified by exact-head hosted CI 47732148062. Reviewed frozen branch paths cover API-key signer/wallet binding, read-only-key write denial, funding actor ownership, idempotent checkout/provider identity, and negative-path inventory generation. Current candidate has the evolved auth, execution-context, funding/checkout/webhook tests, generated actor-negative-path suite, and reviewed API surface. Hosted actor-boundary and regression gates passed. No actor passenger is considered delivered to default until PR #16 lands."
           },
           {
             "name": "codex/autosave-20261029-api-assurance-gap-completion-late",
@@ -6616,6 +6624,36 @@
             "Hosted exact-head run 47732148062 passed Regression, Coverage, API surface, Actor boundaries, Red team, and Indexer assurance.",
             "Coverage artifact 16022448007 verified; API-08 remains below 100% on lines, statements, and branches.",
             "Promotion remains gated; no RPC query or Base Sepolia transaction was performed."
+          ]
+        },
+        {
+          "sourceCommit": "2e199f368af6b8c2df73aa9b0cdadc20af6d323c",
+          "url": "https://github.com/chefbc2k/api-layer/pull/16",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47732148062",
+          "actorBranches": {
+            "codex/actor-negative-paths-20261104": "81ddf13586db8eaa89563522127b8a6413be26ff",
+            "codex/autosave-20261008-actor-negative-paths": "71aeb9f078b2cf87445f212b2b7401112f8b1ce6",
+            "codex/autosave-20261027-actor-negative-paths": "823fdcaba61a629b042ae633b5fd557e41d9661d",
+            "codex/autosave-20261029-actor-negative-paths": "2eb706de1675e9c13e82bc0548e674d816d2ac80"
+          },
+          "disposition": "superseded_in_candidate_pending_default_delivery",
+          "result": "Reviewed four frozen actor-negative-path branch snapshots; current actor/auth/funding implementation and generated safety suite supersede their branch-only behavior. The release candidate remains open and no branch has been delivered to default by this disposition.",
+          "checks": [
+            "Compared branch file deltas against current auth, execution-context, funding routes/checkout/webhook, actor report generator, and reviewed API surface.",
+            "Exact-head API quality CI 47732148062 passed Regression, Coverage, Actor boundaries, Red team, and Indexer assurance.",
+            "No frozen worktree or user change was modified."
+          ]
+        },
+        {
+          "sourceCommit": "3ac3d20e14c490a9019872686e27b1690ea9df7b",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47733183521",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47733183521",
+          "ciRunId": 47733183521,
+          "result": "The API candidate and prior ledger commit passed exact-head CI. Four actor-negative-path branches and six Base Sepolia promotion-runner branches have candidate-level dispositions as superseded; all nine frozen worktrees are dispositioned and preserved. Forty frozen branch refs remain for content disposition; API candidate passengers still await default-branch delivery.",
+          "checks": [
+            "Exact-head API quality run 47733183521 succeeded on ledger head 3ac3d20.",
+            "Actor boundary, Regression, Coverage, Red team, and Indexer assurance passed.",
+            "No default-branch delivery, deployed contract acceptance, privacy rollout, or live promotion is claimed."
           ]
         }
       ],
