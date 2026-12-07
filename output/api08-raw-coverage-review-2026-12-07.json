@@ -710,5 +710,29 @@
       "normalizedCounter": 0
     }
   ],
-  "integrityFinding": "The coverage runner’s normalizeMergedCoverageArtifacts changes zero execution counters to one for selected source locations. The reported normalized summary therefore overstates directly measured execution. Keep API-08 open; do not treat the normalized percentage as 100% acceptance."
+  "integrityFinding": "The coverage runner\u2019s normalizeMergedCoverageArtifacts changes zero execution counters to one for selected source locations. The reported normalized summary therefore overstates directly measured execution. Keep API-08 open; do not treat the normalized percentage as 100% acceptance.",
+  "providerPilot": {
+    "provider": "v8",
+    "scope": "Focused diagnostics only; not an acceptance run.",
+    "command": "pnpm exec vitest run scripts/alchemy-debug-lib.test.ts packages/api/src/workflows/release-beneficiary-vesting.test.ts packages/api/src/workflows/revoke-beneficiary-vesting.test.ts --coverage.enabled --coverage.provider=v8 --coverage.include=scripts/alchemy-debug-lib.ts --coverage.include=packages/api/src/workflows/release-beneficiary-vesting.ts --coverage.include=packages/api/src/workflows/revoke-beneficiary-vesting.ts --coverage.reporter=json --coverage.reportsDirectory=/tmp/api08-v8-pilot --coverage.clean=true --maxWorkers 1",
+    "testsPassed": 64,
+    "results": {
+      "release-beneficiary-vesting.ts": {
+        "statements": "162/164 (98.78%)",
+        "functions": "4/4 (100%)",
+        "branches": "30/31 (96.77%)"
+      },
+      "revoke-beneficiary-vesting.ts": {
+        "statements": "179/181 (98.90%)",
+        "functions": "3/3 (100%)",
+        "branches": "20/23 (86.96%)"
+      },
+      "alchemy-debug-lib.ts": {
+        "statements": "432/432 (100%)",
+        "functions": "18/18 (100%)",
+        "branches": "143/148 (96.62%)"
+      }
+    },
+    "result": "Focused V8 instrumentation avoids the Istanbul counter normalizer but also reports real uncovered control-flow paths in these selected files. This pilot does not establish full-suite coverage or satisfy API-08."
+  }
 }

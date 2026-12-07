@@ -4621,7 +4621,7 @@
           "ciConclusion": "success",
           "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47743156127/artifacts/16027247283",
           "coverageAuditArtifact": "output/api08-raw-coverage-review-2026-12-07.json",
-          "coverageAuditSha256": "330f2b86060e1c2dd258b54be57a51b12cb29a47a86e56a514387e2d8599c725",
+          "coverageAuditSha256": "736556a3a78c0a34b742097be6b9b0aa9f0f6d46a15882c8619fe30d6a271aac",
           "result": "Exact-head API quality CI passed. The uploaded summary is normalized by scripts/run-test-coverage.ts, which changes zero counters to one for 1 statement and 20 branch arms. Merging the exact head\u2019s 189 raw shard fragments without normalization yielded 99.94% lines, 99.90% statements, 100% functions, and 99.30% branches. API-08 remains open; neither report meets the original 100% coverage requirement.",
           "checks": [
             "Exact-head workflow 47743156127 passed all configured gates.",
@@ -5118,7 +5118,8 @@
           {
             "name": "codex/autosave-20261105-production-indexer-write-coverage",
             "commit": "17d2cb851433b43f8f3d7cf387dbfd4f63d02a72",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "Historical branch report proves 107 methods/528 receipts; all 107 method keys remain in the current 127-method candidate report with current evidence. Reviewed source delta: generated primitive snapshots and inventories only, no unique test behavior. Review: output/delivery-01-20261105-production-indexer-branch-review-2026-12-07.json (SHA256 b349955f80c839bbb9f86834eb74f6eba39007006e600fd9c73105d3d4958dfa). Exact-head candidate CI 47743156127 succeeded; actual default delivery remains pending and API-05 remains open for 133 methods."
           },
           {
             "name": "codex/autosave-20261109-root-assurance",
@@ -5978,7 +5979,7 @@
           }
         ],
         "unrelatedDirtyWorkMustBePreserved": true,
-        "reviewedCandidateHead": "ac5e2328bf67193003b1aa09eea9d74ccc269ea2",
+        "reviewedCandidateHead": "475888607344a8a7a52c37e571d29018031b3daa",
         "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47743156127",
         "lastReviewCommit": "bb806b25988c7875b4a8957f79dc118db29410e5"
       },

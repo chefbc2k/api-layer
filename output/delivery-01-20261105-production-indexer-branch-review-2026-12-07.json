@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "branch": "codex/autosave-20261105-production-indexer-write-coverage",
+  "branchCommit": "17d2cb851433b43f8f3d7cf387dbfd4f63d02a72",
+  "reviewedReleaseHead": "475888607344a8a7a52c37e571d29018031b3daa",
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "changedPathClasses": [
+    "generated API primitive mappings/controllers/dtos/routes/schemas/services",
+    "reviewed API inventory and policies",
+    "historical assurance reports"
+  ],
+  "historicalProofTotals": {
+    "artifactTransactionHashes": 528,
+    "includedArtifacts": 5,
+    "skippedArtifacts": 0,
+    "indexedReceipts": 528,
+    "provenWriteMethods": 107,
+    "catalogWriteMethods": 260,
+    "remainingWriteMethods": 153,
+    "rawEvents": 793,
+    "projectionRows": 517
+  },
+  "currentCandidateProofTotals": {
+    "artifactTransactionHashes": 2803,
+    "includedArtifacts": 6,
+    "skippedArtifacts": 0,
+    "indexedReceipts": 2803,
+    "provenWriteMethods": 127,
+    "catalogWriteMethods": 260,
+    "remainingWriteMethods": 133,
+    "rawEvents": 4237,
+    "projectionRows": 2812
+  },
+  "historicalMethodKeys": 107,
+  "historicalKeysPresentInCurrentReport": 107,
+  "missingMethodKeys": [],
+  "sourcePassengerReview": "The branch adds no behavior-test source files; its source delta consists of generated API layer snapshots and reviewed inventories. The candidate has regenerated pinned sources, the current 127-method cumulative report, and exact-head API quality gates. Every historical 107 method key is retained in the current report; historical receipts are not double-counted.",
+  "disposition": "superseded_in_candidate_pending_default_delivery",
+  "acceptanceEffect": "Disposition only. API-05 remains open for 133 methods and default delivery remains pending."
+}
