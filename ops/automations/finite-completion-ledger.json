@@ -2675,6 +2675,22 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "e82967b9a799c70e14304e5f77614e71c2fbb615",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47889694979",
+          "ciRunId": 47889694979,
+          "ciConclusion": "success",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47889694979/artifacts/16091832030",
+          "artifactId": 16091832030,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "fcdfdd74d6fa48b3b0e392b5519b3423bb0364df009896c7be77962558e90027",
+          "result": "Exact-head API quality CI passed on the ledger commit. Hosted artifact reports 99.94% lines (6880/6884), 99.91% statements (7358/7364), 100% functions (1648/1648), and 99.62% branches (6345/6369). These measured counters still miss the frozen 100% line, statement, and branch requirements, so API-08 remains open.",
+          "checks": [
+            "All hosted API quality gates passed on exact source commit e82967b9a799c70e14304e5f77614e71c2fbb615.",
+            "Coverage artifact 16091832030 was downloaded; summary SHA-256 verified as fcdfdd74d6fa48b3b0e392b5519b3423bb0364df009896c7be77962558e90027.",
+            "No production or testnet proof is inferred from this CI run."
+          ]
+        },
+        {
           "sourceCommit": "7bd166f0ab3edd96fcb5c83a94fadff3e3d69ecd",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47856220844",
           "ciRunId": 47856220844,
