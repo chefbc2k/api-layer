@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "branch": "codex/autosave-20260909-unresolved-master-merge",
+  "branchCommit": "e30ad5f69cf509ed73109a0f401212321147a98c",
+  "reviewedReleaseHead": "113a45661750412708e655fb32218828d97c644a",
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "firstParentDelta": [
+    "CHANGELOG.md",
+    "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md",
+    "output/actor-negative-path-report.json",
+    "output/actor-negative-path-report.md",
+    "packages/api/src/app.contract-integration.test.ts",
+    "reviewed/reviewed-api-surface.json",
+    "reviewed/reviewed-write-invariants.json"
+  ],
+  "passengerReview": {
+    "contractIntegration": "The 132-line added reversible payment-configuration receipt scenario is retained as a current integration test with the same title, payment-proof-key, and state-restore assertions. The candidate version is expanded and runs against the current route/fixture layer.",
+    "reportsAndPolicy": "Actor/API-surface/write-invariant snapshots and docs are regenerated later in candidate. Historical receipt totals are not counted as current proof."
+  },
+  "disposition": "superseded_in_candidate_pending_default_delivery",
+  "acceptanceEffect": "The passenger test is present in the candidate and included in the full regression path; the exact-head CI 47750422776 passed. API-05 acceptance and actual default delivery remain open."
+}

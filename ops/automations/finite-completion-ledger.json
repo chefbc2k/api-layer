@@ -4688,6 +4688,21 @@
             "All hosted dependency, type, build, regression, coverage, API-surface, actor, red-team, indexer, and evidence-preservation steps passed.",
             "Artifact 16030347829 coverage summary SHA-256 independently verified."
           ]
+        },
+        {
+          "sourceCommit": "3b0f0364c7ec138d9beb265f67914765ca2bd618",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47751678744",
+          "ciRunId": 47751678744,
+          "ciConclusion": "success",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47751678744/artifacts/16030647626",
+          "artifactId": 16030647626,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5",
+          "result": "Exact-head API quality CI passed all configured gates. Coverage remains 99.94% lines (6862/6866), 99.91% statements (7339/7345), 100% functions (1645/1645), and 99.62% branches (6332/6356). API-08 remains open below the frozen line/statement/branch thresholds; the raw-counter integrity finding is unresolved.",
+          "checks": [
+            "All hosted dependency, type, build, regression, coverage, API-surface, actor, red-team, indexer, and evidence-preservation steps passed.",
+            "Artifact 16030647626 coverage summary SHA-256 independently verified."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -4831,7 +4846,8 @@
           {
             "name": "codex/autosave-20260909-unresolved-master-merge",
             "commit": "e30ad5f69cf509ed73109a0f401212321147a98c",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "The 132-line reversible payment-configuration receipt scenario is retained as a current candidate integration test with the same title, payment-proof-key, and restore assertions; the candidate version is expanded on current fixtures. The API/report/policy snapshots and docs are regenerated later. Historical receipt totals are not counted as current proof. Review: output/delivery-01-20260909-unresolved-merge-branch-review-2026-12-07.json. Exact-head candidate CI 47751678744 succeeded; default delivery remains open."
           },
           {
             "name": "codex/autosave-20260915-api-assurance-conflict-state",
@@ -6044,8 +6060,8 @@
           }
         ],
         "unrelatedDirtyWorkMustBePreserved": true,
-        "reviewedCandidateHead": "5a90b4c891158af903dd94e154795141831e9eb8",
-        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47750422776",
+        "reviewedCandidateHead": "3b0f0364c7ec138d9beb265f67914765ca2bd618",
+        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47751678744",
         "lastReviewCommit": "bb806b25988c7875b4a8957f79dc118db29410e5"
       },
       "evidence": [
@@ -6962,6 +6978,17 @@
             "Artifact 16030347829 coverage summary SHA-256 verified as 1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5."
           ],
           "artifactId": 16030347829
+        },
+        {
+          "sourceCommit": "3b0f0364c7ec138d9beb265f67914765ca2bd618",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47751678744",
+          "ciRunId": 47751678744,
+          "result": "Exact-head API quality workflow passed on 3b0f03. A frozen unresolved-merge branch's payment integration passenger is retained in current candidate; report and policy snapshots are superseded. API-05 remaining method proofs and default delivery are open.",
+          "checks": [
+            "All hosted assurance steps succeeded.",
+            "Artifact 16030647626 coverage summary SHA-256 verified as 1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5."
+          ],
+          "artifactId": 16030647626
         }
       ],
       "deliveredCommit": null,
