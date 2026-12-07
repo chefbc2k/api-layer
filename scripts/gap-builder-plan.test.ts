@@ -43,6 +43,7 @@ function report() {
     facets: [{
       facetName: "PaymentFacet",
       functions: [
+        item("PaymentFacet.ready", "ready"),
         item("PaymentFacet.distributePayment", "needs fixture"),
         item("PaymentFacet.setPaymentPaused", "needs fixture"),
         item("PaymentFacet.emergencyWithdraw", "unsafe on live network"),
@@ -57,6 +58,17 @@ function report() {
       events: [],
     }],
   };
+}
+
+function refreshClassificationCounts(data: ReturnType<typeof report>) {
+  const counts = Object.fromEntries(
+    ["ready", "needs fixture", "unsafe on live network", "needs contract change", "needs API guard", "needs indexer proof"]
+      .map((classification) => [classification, 0]),
+  ) as Record<string, number>;
+  for (const entry of data.facets.flatMap((facet) => [...facet.functions, ...facet.events])) {
+    counts[entry.classification] += 1;
+  }
+  data.totals.classificationCounts = counts as typeof data.totals.classificationCounts;
 }
 
 afterEach(async () => {
@@ -85,6 +97,17 @@ describe("gap-builder plan", () => {
       .toThrow("below minimum batch size");
   });
 
+  it("rejects contradictory fixed batch limits before producing an empty selection", () => {
+    const data = report();
+    data.facets[0].functions.push(
+      ...Array.from({ length: 4 }, (_, index) => item(`PaymentFacet.extraOperation${index}`, "needs fixture")),
+    );
+    refreshClassificationCounts(data);
+
+    expect(() => buildGapBuilderPlan(data, { maxItems: 0, minBatchItems: 10 }))
+      .toThrow("max items 0 is below minimum batch size 10");
+  });
+
   it("selects every remaining item when fewer than the minimum batch size remain", () => {
     const plan = buildGapBuilderPlan(report(), { maxItems: 40, minBatchItems: 10 });
 
@@ -110,6 +133,12 @@ describe("gap-builder plan", () => {
     expect(plan.totals).toMatchObject({ nonReady: 6, selected: 4 });
   });
 
+  it("selects all remaining items when a percentage target leaves fewer than the minimum batch size", () => {
+    const plan = buildGapBuilderPlan(report(), { maxItems: 40, minBatchItems: 10, targetPercent: 1 });
+
+    expect(plan.totals).toMatchObject({ nonReady: 6, selected: 6 });
+  });
+
   it("builds required work and verification for every blocker class and gap signal",()=>{
     const data=report();
     data.facets[0].functions.push(
@@ -117,6 +146,7 @@ describe("gap-builder plan", () => {
       {...item("PaymentFacet.contract","needs contract change"),gaps:[]},
       {...item("PaymentFacet.read","needs fixture"),category:"read",gaps:[]},
     );
+    refreshClassificationCounts(data);
     const plan=buildGapBuilderPlan(data,{maxItems:20,minBatchItems:1,focus:"paymentfacet"});
     const byId=new Map(plan.batches.flatMap(batch=>batch.items).map(entry=>[entry.id,entry]));
     expect(byId.get("PaymentFacet.guarded")?.requiredWork).toEqual([
@@ -126,7 +156,9 @@ describe("gap-builder plan", () => {
       "Add explicit unauthorized, stale-state, or replay rejection coverage.",
     ]);
     expect(byId.get("PaymentFacet.read")?.requiredWork).toContain("Add a direct unit or workflow fixture that exercises the read with realistic state.");
-    expect(byId.get("PaymentFacet.contract")?.requiredWork).toEqual([]);
+    expect(byId.get("PaymentFacet.contract")?.requiredWork).toEqual([
+      "Add or restore the ABI-backed RPC registry/wrapper entry before exposing or proving this surface.",
+    ]);
     expect(plan.batches.flatMap(batch=>batch.verification)).toContain("pnpm run test:indexer:assurance");
     expect(plan.batches.flatMap(batch=>batch.verification)).toContain("pnpm run test:actor-negative-paths");
   });
@@ -134,6 +166,7 @@ describe("gap-builder plan", () => {
   it("uses read fixtures without requesting write actor checks and renders ABI-only singleton batches",()=>{
     const data=report();
     data.facets=[{facetName:"ReadFacet",functions:[{...item("ReadFacet.lookup","needs fixture"),category:"read",endpoint:null}],events:[]}];
+    refreshClassificationCounts(data);
     const plan=buildGapBuilderPlan(data,{maxItems:1,minBatchItems:1});
     expect(plan.batches[0].objective).toContain("1 gap item.");
     expect(plan.batches[0].verification).not.toContain("pnpm run test:actor-negative-paths");
@@ -284,6 +317,7 @@ describe("gap-builder plan", () => {
     const reportPath = path.join(tempDir, "report.json");
     const cleanReport = report();
     cleanReport.facets = [];
+    refreshClassificationCounts(cleanReport);
     await writeFile(reportPath, JSON.stringify(cleanReport), "utf8");
 
     await expect(main([
@@ -294,5 +328,13 @@ describe("gap-builder plan", () => {
 
     const plan = JSON.parse(await readFile(path.join(tempDir, "gap-builder-plan.json"), "utf8"));
     expect(plan.totals).toMatchObject({ nonReady: 0, selected: 0 });
+  });
+
+  it("rejects stale classification totals that disagree with facet items", () => {
+    const staleReport = report();
+    staleReport.totals.classificationCounts["needs fixture"] = 0;
+
+    expect(() => buildGapBuilderPlan(staleReport, { maxItems: 40, minBatchItems: 10 }))
+      .toThrow("needs fixture: reported 0, actual 3");
   });
 });
