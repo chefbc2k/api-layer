@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "reviewedCandidateCommit": "2e199f368af6b8c2df73aa9b0cdadc20af6d323c",
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "currentIndexerReport": {
+    "path": "verify-local-fork-indexer-output.json",
+    "sha256": "8246270cdaecb38479aabd30f379ddeac8420b9c48feda524d6bb3ed237d5262",
+    "totals": {
+      "provenWriteMethods": 127,
+      "catalogWriteMethods": 260,
+      "remainingWriteMethods": 133,
+      "indexedReceipts": 2803,
+      "rawEvents": 4237,
+      "projectionRows": 2812
+    }
+  },
+  "reviews": [
+    {
+      "branch": "codex/autosave-20260915-local-fork-review",
+      "commit": "abdcf6a1376083ab1be1b7041763f12e6dc9cb50",
+      "changedPaths": [
+        "reviewed/reviewed-api-surface.json"
+      ],
+      "sourceTestPassenger": null,
+      "disposition": "superseded",
+      "dispositionEvidence": "The branch delta changes only the generatedAt timestamp in the reviewed API surface inventory. The frozen surface and route paths are stale relative to current default/candidate; the current candidate uses the regenerated exact-overload inventory and event-route collision resolver covered by the API surface gate and exact-head CI. No source behavior, tests, or proof artifact unique to the branch is dropped.",
+      "acceptanceEffect": "Disposition only."
+    },
+    {
+      "branch": "codex/autosave-20261008-local-fork-automation",
+      "commit": "46cc8ed3814a42be52e5834fb7cf7b837345fca6",
+      "changedPaths": [
+        "reviewed/reviewed-api-surface.json",
+        "verify-local-fork-indexer-output.json"
+      ],
+      "branchReportTotals": {
+        "provenWriteMethods": 105,
+        "indexedReceipts": 217,
+        "rawEvents": 333,
+        "projectionRows": 216
+      },
+      "branchMethodKeysPresentInCurrent": 105,
+      "missingMethodKeys": 0,
+      "disposition": "superseded",
+      "dispositionEvidence": "This snapshot changes no API implementation or test source. Its generated surface timestamp and historical local-fork report are superseded by the current regenerated inventory and durable report. All 105 historical method keys are present in the current candidate report with fresh evidence; current totals are 127 methods, 2,803 receipts, 4,237 raw events, and 2,812 projection rows. Historical fork receipts are not added to current acceptance.",
+      "acceptanceEffect": "Disposition only; API-05 remains open for 133 methods."
+    },
+    {
+      "branch": "codex/autosave-20261013-local-fork-automation",
+      "commit": "40f765e6719b77b928faee2a318e3852a0b71140",
+      "changedPaths": [
+        "reviewed/reviewed-api-surface.json"
+      ],
+      "sourceTestPassenger": null,
+      "disposition": "superseded",
+      "dispositionEvidence": "The branch delta changes only the generatedAt timestamp in the reviewed API surface inventory; it contains no source or test passenger. Its frozen surface predates current default/candidate route metadata. The current candidate has the regenerated exact-overload inventory and event-route collision resolver covered by hosted API surface CI.",
+      "acceptanceEffect": "Disposition only."
+    },
+    {
+      "branch": "codex/autosave-20261029-event-indexer-proof",
+      "commit": "be95e0f2db9c257303662ece3f7dbdfd37598b60",
+      "changedPaths": [
+        "scripts/indexer-receipt-proof-lib.ts",
+        "scripts/indexer-receipt-proof-lib.test.ts",
+        "output/api-test-gap-report.json",
+        "output/gap-builder-plan.json",
+        "verify-local-fork-indexer-output.json"
+      ],
+      "branchReportTotals": {
+        "provenWriteMethods": 109,
+        "indexedReceipts": 560
+      },
+      "branchMethodKeysPresentInCurrent": 109,
+      "missingMethodKeys": 0,
+      "uniquePassenger": "The branch added a staking-indexer-receipts.json artifact producer and durable-report consistency checks.",
+      "disposition": "superseded_in_candidate_pending_default_delivery",
+      "dispositionEvidence": "The candidate integration suite writes the generic http-contract-receipts.json artifact from all confirmed transaction hashes, including staking lifecycle receipts. The current report includes all 109 historical method keys with fresh evidence and retains monotonic merge, prior-report, normalized hash, malformed evidence, and safe-total checks. The branch-only named artifact is unnecessary for current producers; its old transaction receipts are not separately counted.",
+      "acceptanceEffect": "Disposition only; API-05 remains open for 133 methods."
+    },
+    {
+      "branch": "codex/autosave-20261104-event-indexer-proof",
+      "commit": "867131ed53871658890a686c5fb78c145fdbcd64",
+      "changedPaths": [
+        "packages/api/src/app.contract-integration.test.ts",
+        "packages/indexer/src/event-assurance.test.ts",
+        "scripts/indexer-receipt-proof-lib.ts",
+        "scripts/indexer-receipt-proof-lib.test.ts",
+        "verify-local-fork-indexer-output.json"
+      ],
+      "uniquePassenger": "StakingFacet.setStakingPaused(true/false) HTTP receipt/event/indexed-event-query lifecycle.",
+      "currentSourcePath": "packages/api/src/app.contract-integration.test.ts",
+      "currentReportMethodKey": "StakingFacet.setStakingPaused",
+      "currentReportEvidenceCount": 2,
+      "localForkEvidence": {
+        "path": "output/api-release-local-fork-assurance-2026-12-06-run2.json",
+        "sha256": "0add96cc312d1ab1ff4fff15425645a6ac26290430a973fa32735b884bc1da1b",
+        "stages": {
+          "total": 12,
+          "passed": 12,
+          "failed": 0,
+          "allSingleAttempt": true
+        }
+      },
+      "disposition": "superseded_in_candidate_pending_default_delivery",
+      "dispositionEvidence": "The exact true/false lifecycle, receipt and event-argument assertions, plus the mounted indexed-event query, are present in the candidate integration suite. The current durable report includes the exact method key with two receipt proofs. The local fork assurance run passed all 12 stages on the first attempt and recorded this method. The historical branch proof is not separately added to current totals.",
+      "acceptanceEffect": "Disposition only; API-05 remains open for 133 methods."
+    }
+  ],
+  "overallDisposition": "Both unresolved indexer branch passengers reviewed and present in the release candidate or superseded by its generic receipt artifact/current durable-report checks. No default delivery is claimed; API-05 still has 133 unproven write methods.",
+  "reviewedReleaseHead": "70ad593ca8f7da0cbe2268fd1cacf28c504b2150"
+}

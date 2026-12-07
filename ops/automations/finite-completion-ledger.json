@@ -4587,7 +4587,7 @@
           "uncoveredStatements": 6,
           "uncoveredFunctions": 0,
           "uncoveredBranches": 24,
-          "result": "Exact-head hosted CI passed on b66fec6; a full local run of the same coverage command completed successfully and produced the detailed uncovered-counter report. Coverage remains 99.94% lines, 99.91% statements, 100% functions, and 99.62% branches, below API-08’s frozen 100% target.",
+          "result": "Exact-head hosted CI passed on b66fec6; a full local run of the same coverage command completed successfully and produced the detailed uncovered-counter report. Coverage remains 99.94% lines, 99.91% statements, 100% functions, and 99.62% branches, below API-08\u2019s frozen 100% target.",
           "checks": [
             "Full command pnpm run test:coverage exited successfully across all discovered coverage shards.",
             "Local merged coverage totals match the hosted artifact from run 47737926883.",
@@ -4757,7 +4757,7 @@
             "name": "codex/autosave-20261008-actor-negative-paths",
             "commit": "71aeb9f078b2cf87445f212b2b7401112f8b1ce6",
             "disposition": "superseded",
-            "dispositionEvidence": "Superseded by the API actor-boundary and funding implementation in candidate 2e199f3, verified by exact-head hosted CI 47732148062. Reviewed frozen branch paths cover API-key signer/wallet binding, read-only-key write denial, funding actor ownership, idempotent checkout/provider identity, and negative-path inventory generation. Current candidate has the evolved auth, execution-context, funding/checkout/webhook tests, generated actor-negative-path suite, and reviewed API surface. Hosted actor-boundary and regression gates passed. No actor passenger is considered delivered to default until PR #16 lands."
+            "dispositionEvidence": "Superseded by the API actor-boundary and funding implementation in candidate 2e199f3, verified by exact-head hosted CI 47732148062. Reviewed frozen branch paths cover API-key signer/wallet binding, read-only-key write denial, funding actor ownership, idempotent checkout/provider identity, and negative-path inventory generation. Current candidate has the evolved auth, execution-context, funding/checkout/webhook tests, generated actor-negative-path suite, and reviewed API surface. Hosted actor-boundary and regression gates passed. No actor passenger is considered delivered to default until PR #16 lands. Updated review artifact output/delivery-01-actor-negative-path-branch-review-2026-12-07.json (SHA256 04646ac4bf49e5bb37a2757de518a5876f84a36fe3c24133d4f2ee8ad0101c48); candidate head 70ad593 and exact-head CI 47741520257 is running. Default delivery remains unclaimed."
           },
           {
             "name": "codex/autosave-20261008-event-indexer-proof",
@@ -5057,12 +5057,14 @@
           {
             "name": "codex/autosave-20261029-event-indexer-proof",
             "commit": "be95e0f2db9c257303662ece3f7dbdfd37598b60",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "Current candidate 70ad593 includes the generic http-contract-receipts.json producer that captures confirmed hashes, including staking, and the current durable report retains the branch's monotonic merge, prior-report, normalized hash, malformed evidence, and safe-total checks. All 109 historical method keys remain in the 127-method report; old receipts are not added to current acceptance. Review: output/delivery-01-event-indexer-branch-review-2026-12-07.json (SHA256 d9e4ceb769a20fd927a7ee046530a3e86848b352dc236d40d9e4f863eab20c8e). Actual remote default 67feb5d does not yet include this release candidate; API-05 remains open for 133 methods."
           },
           {
             "name": "codex/autosave-20261104-event-indexer-proof",
             "commit": "867131ed53871658890a686c5fb78c145fdbcd64",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "The candidate integration suite contains the StakingFacet.setStakingPaused(true/false) receipt/event/indexed-query lifecycle; current durable report includes two proofs, and local fork assurance passed 12/12 stages first attempt. Historical branch receipts are not counted anew. Review: output/delivery-01-event-indexer-branch-review-2026-12-07.json (SHA256 d9e4ceb769a20fd927a7ee046530a3e86848b352dc236d40d9e4f863eab20c8e). Actual remote default 67feb5d does not yet include this release candidate; API-05 remains open for 133 methods."
           },
           {
             "name": "codex/autosave-20261104-red-team-harness",
@@ -5937,7 +5939,9 @@
             "dispositionEvidence": "Clean exact duplicate of frozen branch record codex/autosave-20261104-event-indexer-proof at 867131ed53871658890a686c5fb78c145fdbcd64; verified current HEAD and branch match the worktree snapshot and git status is empty. No unique worktree passenger. See output/delivery-01-clean-worktree-duplicates-2026-12-06.json; branch-level content review remains open."
           }
         ],
-        "unrelatedDirtyWorkMustBePreserved": true
+        "unrelatedDirtyWorkMustBePreserved": true,
+        "reviewedCandidateHead": "70ad593ca8f7da0cbe2268fd1cacf28c504b2150",
+        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47741520257"
       },
       "evidence": [
         {

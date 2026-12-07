@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "reviewedCandidateSourceCommit": "2e199f368af6b8c2df73aa9b0cdadc20af6d323c",
+  "reviewedReleaseHead": "70ad593ca8f7da0cbe2268fd1cacf28c504b2150",
+  "branch": "codex/autosave-20261008-actor-negative-paths",
+  "branchCommit": "71aeb9f078b2cf87445f212b2b7401112f8b1ce6",
+  "changedPaths": [
+    "output/actor-negative-path-report.json",
+    "output/actor-negative-path-report.md",
+    "packages/api/src/shared/auth.test.ts",
+    "packages/api/src/shared/auth.ts",
+    "packages/api/src/shared/execution-context.test.ts",
+    "packages/api/src/shared/execution-context.ts",
+    "scripts/actor-negative-paths-lib.test.ts",
+    "scripts/actor-negative-paths-lib.ts",
+    "scripts/generate-actor-negative-path-report.ts"
+  ],
+  "uniquePassenger": "An API-key-bound wallet must match x-wallet-address on every write before wire decoding, provider access, transaction storage, or smart-wallet submission.",
+  "currentSource": {
+    "authPath": "packages/api/src/shared/auth.ts",
+    "executionContextPath": "packages/api/src/shared/execution-context.ts",
+    "guardBeforeDecode": true,
+    "guardedWriteDefinitions": 259
+  },
+  "currentTests": {
+    "authPath": "packages/api/src/shared/auth.test.ts",
+    "executionContextPath": "packages/api/src/shared/execution-context.test.ts",
+    "test": "rejects configured-wallet mismatch for every write and proves there is no decode, provider, tx-store, or smart-wallet side effect"
+  },
+  "currentEvidence": {
+    "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47740345269",
+    "ciHead": "f7cec857cc5c7760d9a8d754beea621012599b53",
+    "ciConclusion": "success",
+    "gates": [
+      "Actor boundaries",
+      "Regression",
+      "API surface",
+      "Coverage",
+      "Red team",
+      "Indexer assurance"
+    ]
+  },
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "remoteDefaultHasPassenger": false,
+  "disposition": "superseded_in_candidate_pending_default_delivery",
+  "dispositionEvidence": "The current release candidate contains and tests the full actor wallet-binding guard. The exact-head CI actor-boundary gate passed. The actual remote default still lacks this passenger, and PR #16 remains open, so this review claims candidate preservation only and no default delivery.",
+  "acceptanceEffect": "Disposition only; no API acceptance status changes.",
+  "latestCandidateCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/47741520257"
+}
