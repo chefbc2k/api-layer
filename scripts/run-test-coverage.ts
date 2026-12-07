@@ -42,9 +42,27 @@ export type CoverageShard = {
   files: string[];
 };
 
-const dedicatedCoverageShardFiles = [
+export const dedicatedCoverageShardFiles = [
+  "packages/api/src/shared/alchemy-diagnostics.test.ts",
+  "packages/api/src/funding/approval.test.ts",
+  "packages/api/src/funding/checkout.test.ts",
+  "packages/api/src/funding/reconciliation.test.ts",
+  "packages/api/src/shared/execution-context.test.ts",
   "packages/api/src/workflows/catalog-listing-operations.test.ts",
+  "packages/api/src/workflows/collaborator-license-lifecycle.test.ts",
+  "packages/api/src/workflows/multisig-protocol-change-helpers.test.ts",
+  "packages/api/src/workflows/recover-from-emergency.test.ts",
+  "packages/api/src/workflows/register-whisper-block.test.ts",
+  "packages/api/src/workflows/reward-campaign-helpers.test.ts",
+  "packages/api/src/workflows/claim-reward-campaign.test.ts",
+  "packages/api/src/workflows/release-beneficiary-vesting.test.ts",
+  "packages/api/src/workflows/stake-and-delegate.test.ts",
+  "packages/api/src/workflows/vesting-admin-policy.test.ts",
+  "packages/api/src/workflows/vesting-helpers.test.ts",
+  "scripts/alchemy-debug-lib.test.ts",
   "scripts/gap-builder-plan.test.ts",
+  "scripts/api-surface-lib.test.ts",
+  "scripts/base-sepolia-operator-setup.test.ts",
 ] as const;
 
 const excludedCoverageTestPatterns = [
@@ -304,7 +322,7 @@ export async function discoverCoverageShards(
   const dedicatedCoverageShards = dedicatedCoverageShardFiles
     .filter((file) => discovered.includes(file))
     .map((file, index) => ({
-      name: `workflow-unit-dedicated-${String(index + 1).padStart(2, "0")}`,
+      name: `coverage-dedicated-${String(index + 1).padStart(2, "0")}`,
       files: [file],
     }));
   const dedicatedFileSet = new Set(dedicatedCoverageShards.flatMap((shard) => shard.files));

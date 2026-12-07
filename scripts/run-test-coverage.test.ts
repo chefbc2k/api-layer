@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   buildCoverageEnv,
   discoverCoverageShards,
+  dedicatedCoverageShardFiles,
   coverageVitestArgs,
   normalizeMergedCoverageArtifacts,
   resetCoverageDir,
@@ -485,8 +486,8 @@ describe("run-test-coverage helpers", () => {
       }) as any;
 
     await expect(discoverCoverageShards(readdirFn)).resolves.toEqual([
-      { name: "workflow-unit-dedicated-01", files: ["packages/api/src/workflows/catalog-listing-operations.test.ts"] },
-      { name: "workflow-unit-dedicated-02", files: ["scripts/gap-builder-plan.test.ts"] },
+      { name: "coverage-dedicated-01", files: ["packages/api/src/workflows/catalog-listing-operations.test.ts"] },
+      { name: "coverage-dedicated-02", files: ["scripts/gap-builder-plan.test.ts"] },
       { name: "workflow-unit-01", files: ["packages/api/src/workflows/alpha.test.ts"] },
       { name: "workflow-unit-02", files: ["packages/api/src/workflows/beta.test.ts"] },
       { name: "workflow-integration-01", files: ["packages/api/src/workflows/gamma.integration.test.ts"] },
@@ -494,6 +495,15 @@ describe("run-test-coverage helpers", () => {
       { name: "non-workflow-02", files: ["packages/api/src/shared/epsilon.test.ts"] },
       { name: "non-workflow-03", files: ["packages/api/src/shared/zeta.test.ts"] },
     ]);
+  });
+
+  it("runs coverage-attribution-sensitive tests exactly once in dedicated shards", async () => {
+    const shards = await discoverCoverageShards();
+    for (const file of dedicatedCoverageShardFiles) {
+      const matches = shards.filter((shard) => shard.files.includes(file));
+      expect(matches).toHaveLength(1);
+      expect(matches[0]?.name).toMatch(/^coverage-dedicated-/u);
+    }
   });
 
   it("excludes live contract-integration suites from the standard coverage sweep", async () => {
