@@ -2648,6 +2648,22 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "14fa69fa1429ad85bc5a05ebc4158a6550a8185a",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47758007567",
+          "ciRunId": 47758007567,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47758007567/artifacts/16033780907",
+          "artifactId": 16033780907,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "ec0ae56461bef665a7db932c7e469fbab66b9dd186de3e3db18f69783ef001c7",
+          "ciConclusion": "success",
+          "result": "Exact-head API quality CI passed all configured gates. Directly measured coverage remains 99.94% lines (6863/6867), 99.91% statements (7340/7346), 100% functions (1645/1645), and 99.62% branches (6336/6360); API-08 remains open below the frozen thresholds.",
+          "checks": [
+            "Hosted dependency, type, build, regression, coverage, API-surface, actor, red-team, indexer, and evidence-preservation steps passed.",
+            "pnpm run test:gap-builder passed locally: 21 tests.",
+            "Coverage summary downloaded from the hosted run and SHA-256 verified."
+          ]
+        },
+        {
           "sourceCommit": "eddebfe9415fae354396964c2841507c90188f14",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47722568047",
           "ciRunId": 47722568047,
@@ -5107,7 +5123,8 @@
           {
             "name": "codex/autosave-20261023-production-worktree",
             "commit": "7aedc40a83f4dd550114d32ea1f18b0d9e90e4cb",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "The branch's percentage-target minimum-batch behavior and generated test:gap-builder verification command are present in candidate 14fa69fa1429ad85bc5a05ebc4158a6550a8185a. Focused test:gap-builder passed 21 tests; exact-head hosted CI 47758007567 passed all configured gates. Review: output/delivery-01-gap-builder-min-batch-branch-review-2026-12-07.json. Default delivery remains open."
           },
           {
             "name": "codex/autosave-20261024-api-assurance-gap-completion",

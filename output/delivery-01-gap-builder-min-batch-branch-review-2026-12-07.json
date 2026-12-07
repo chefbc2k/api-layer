@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "branch": "codex/autosave-20261023-production-worktree",
+  "branchCommit": "7aedc40a83f4dd550114d32ea1f18b0d9e90e4cb",
+  "reviewedCandidateCommit": "14fa69fa1429ad85bc5a05ebc4158a6550a8185a",
+  "uniquePassenger": "Percentage-targeted gap-builder batches could select fewer items than minBatchItems and then throw, despite enough actionable inventory. The branch also included the gap-builder test command in generated verification instructions.",
+  "candidateDisposition": "The behavior and focused verification command are now present in scripts/gap-builder-plan.ts. The focused regression in scripts/gap-builder-plan.test.ts verifies a 1% request over six remaining items with minimum batch size four selects four. The gap-builder test command is included in every generated verification plan.",
+  "verification": [
+    {
+      "command": "pnpm run test:gap-builder",
+      "result": "passed: 21 tests"
+    },
+    {
+      "url": "https://github.com/chefbc2k/api-layer/actions/runs/47758007567",
+      "result": "success",
+      "headCommit": "14fa69fa1429ad85bc5a05ebc4158a6550a8185a",
+      "artifactId": 16033780907
+    }
+  ],
+  "acceptanceEffect": "The branch-only behavior passenger is verified in the release candidate. DELIVERY-01 remains in progress because the candidate has not been delivered to default and other frozen branch/worktree dispositions remain open. API-08 also remains open because the measured coverage artifact is below the frozen 100% line, statement, function, and branch thresholds."
+}
