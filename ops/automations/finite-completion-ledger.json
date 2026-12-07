@@ -4498,8 +4498,8 @@
             "Focused execution-context suite: 93/93 passed with 100% isolated line, statement, function, and branch coverage; focused reconciliation suite: 40/40 passed with 100% functions. pnpm exec tsc -b --pretty false and focused ESLint passed."
           ],
           "limitation": "Coverage remains below the frozen 100% whole-repository requirement for lines, statements, and branches. Deployed contract, economic, privacy/release, promotion, and default-branch delivery evidence is also still outstanding; API-08 remains open.",
-          "ledgerCommit": "58742eed6b8a0bf713ced04a35f3643ba196568f",
-          "ledgerCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/47728637311",
+          "ledgerCommit": "994dcb3f4684339de2250ca0806943e4060c6ab6",
+          "ledgerCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/47730202503",
           "ledgerCiConclusion": "success"
         }
       ],
@@ -5341,7 +5341,8 @@
             "path": "/private/tmp/contracts-api-20261115",
             "commit": "c6a5334b88ad5dcd07508d15769879f5adef14b0",
             "branch": "refs/heads/codex/contracts-api-20261115",
-            "disposition": null
+            "disposition": "retained user work",
+            "dispositionEvidence": "Frozen path still contains local node_modules and packages directories but no Git metadata (fatal: not a git repository (or any of the parent directories): .git). Preserved without changes; commit/status cannot be verified and no passenger is credited."
           },
           {
             "path": "/private/tmp/office-gap-builder-20261114",
@@ -5403,7 +5404,8 @@
             "path": "/private/tmp/red-team-harness-20261115",
             "commit": "1b1e0700edcd53d0ed9d51aa383d2ce47d57a9ca",
             "branch": "refs/heads/codex/red-team-harness-20261115",
-            "disposition": null
+            "disposition": "retained user work",
+            "dispositionEvidence": "Current worktree at 1b1e0700edcd53d0ed9d51aa383d2ce47d57a9ca has 791 uncommitted status entries (.github/workflows/api-quality.yml, .gitignore, .npm/_update-notifier-last-checked, .tmp/check.ts, .tmp/find-error.js, CHANGELOG.md, \"Library/Application Support/hardhat-nodejs/analytics.json\", Library/Preferences/hardhat-nodejs/vars.json\u2026). Preserved without staging, stashing, deleting, or merging; no passenger is credited from this dirty snapshot."
           },
           {
             "path": "/private/tmp/test-gap-detection-20261112",
@@ -5429,7 +5431,8 @@
             "path": "/Users/chef/.codex/worktrees/api-assurance-20261110",
             "commit": "178e465a4132d6087c0c0ec0d5ac591f753ada61",
             "branch": "refs/heads/codex/api-assurance-gap-completion-20261110",
-            "disposition": null
+            "disposition": "retained user work",
+            "dispositionEvidence": "Current worktree at 178e465a4132d6087c0c0ec0d5ac591f753ada61 has 2 uncommitted status entries (CHANGELOG.md, docs/API_TESTING_AND_RED_TEAM_ROADMAP.md). Preserved without staging, stashing, deleting, or merging; no passenger is credited from this dirty snapshot."
           },
           {
             "path": "/Users/chef/.codex/worktrees/api-assurance-20261111",
@@ -5441,7 +5444,8 @@
             "path": "/Users/chef/.codex/worktrees/api-assurance-20261113",
             "commit": "bfb0bfa981bba6582bdc478ed6b9dbb225f1764f",
             "branch": "refs/heads/codex/api-assurance-gap-completion-20261113",
-            "disposition": null
+            "disposition": "retained user work",
+            "dispositionEvidence": "Current worktree at bfb0bfa981bba6582bdc478ed6b9dbb225f1764f has 1 uncommitted status entries (reviewed/reviewed-method-policy.json). Preserved without staging, stashing, deleting, or merging; no passenger is credited from this dirty snapshot."
           },
           {
             "path": "/Users/chef/.codex/worktrees/api-assurance-20261114",
@@ -5466,7 +5470,8 @@
             "path": "/Users/chef/.codex/worktrees/api-assurance-actor-negative-paths-20261111",
             "commit": "86f58fab72a93abe524dfbc7810c75ec06e51238",
             "branch": "refs/heads/codex/actor-negative-paths-20261111",
-            "disposition": null
+            "disposition": "retained user work",
+            "dispositionEvidence": "Current worktree at 86f58fab72a93abe524dfbc7810c75ec06e51238 has 1 uncommitted status entries (docs/API_TESTING_AND_RED_TEAM_ROADMAP.md). Preserved without staging, stashing, deleting, or merging; no passenger is credited from this dirty snapshot."
           },
           {
             "path": "/Users/chef/.codex/worktrees/api-assurance-event-indexer-proof-20261026",
@@ -5710,7 +5715,8 @@
             "path": "/Users/chef/.codex/worktrees/production-indexer-write-coverage-20261105/api-layer",
             "commit": "a9657c39a4c824789d02ba2706a9c1d6155d043b",
             "branch": "refs/heads/codex/production-indexer-write-coverage-20261105",
-            "disposition": null
+            "disposition": "retained user work",
+            "dispositionEvidence": "Current worktree at a9657c39a4c824789d02ba2706a9c1d6155d043b has 5 uncommitted status entries (reviewed/reviewed-method-policy.json, verify-control-plane-admin-output.json, generated, generated.local-20261105/, output/production-indexer-write-coverage-run-ledger-2026-11-05.json). Preserved without staging, stashing, deleting, or merging; no passenger is credited from this dirty snapshot."
           },
           {
             "path": "/Users/chef/.codex/worktrees/red-team-harness-20261026/api-layer",
@@ -5722,7 +5728,8 @@
             "path": "/Users/chef/.codex/worktrees/red-team-harness-20261113",
             "commit": "86f58fab72a93abe524dfbc7810c75ec06e51238",
             "branch": "refs/heads/codex/red-team-harness-20261113",
-            "disposition": null
+            "disposition": "retained user work",
+            "dispositionEvidence": "Current worktree at 86f58fab72a93abe524dfbc7810c75ec06e51238 has 2 uncommitted status entries (CHANGELOG.md, docs/API_TESTING_AND_RED_TEAM_ROADMAP.md). Preserved without staging, stashing, deleting, or merging; no passenger is credited from this dirty snapshot."
           },
           {
             "path": "/Users/chef/.codex/worktrees/transaction-request-privacy-20261026/api-layer",
@@ -5787,7 +5794,8 @@
             "path": "/Users/chef/Public/api-layer-base-sepolia-promotion-20261015",
             "commit": "712aa3467f5169b0f2ae777943012486d500576a",
             "branch": "refs/heads/codex/base-sepolia-promotion-20261029",
-            "disposition": null
+            "disposition": "retained user work",
+            "dispositionEvidence": "Current worktree at 712aa3467f5169b0f2ae777943012486d500576a has 3 uncommitted status entries (CHANGELOG.md, docs/API_TESTING_AND_RED_TEAM_ROADMAP.md, verify-base-sepolia-promotion-output.json). Preserved without staging, stashing, deleting, or merging; no passenger is credited from this dirty snapshot."
           },
           {
             "path": "/Users/chef/Public/api-layer-economic-invariants-20261012",
@@ -5807,7 +5815,8 @@
             "path": "/Users/chef/Public/api-layer-local-fork-automation",
             "commit": "90a62e2ab8d401eddd9f2e015b542881ce22377d",
             "branch": "refs/heads/codex/local-fork-automation-20261105",
-            "disposition": null
+            "disposition": "retained user work",
+            "dispositionEvidence": "Current worktree at 90a62e2ab8d401eddd9f2e015b542881ce22377d has 5 uncommitted status entries (packages/api/src/app.contract-integration.test.ts, packages/api/src/shared/execution-context.test.ts, packages/api/src/shared/execution-context.ts, reviewed/reviewed-api-surface.json, verify-control-plane-admin-output.json). Preserved without staging, stashing, deleting, or merging; no passenger is credited from this dirty snapshot."
           },
           {
             "path": "/Users/chef/Public/api-layer-red-team-harness-20261011",
@@ -6537,6 +6546,18 @@
             "Run 47702611676 completed success on 18315fa5816f3e066aa91e8674d5c44356e88767.",
             "All configured gates passed, including regression, coverage, API surface, actor boundaries, red team, and indexer assurance.",
             "API-08 remains open at the recorded 99.92%/99.89%/99.87%/99.57% coverage totals. DELIVERY-01 branch disposition remains pending actual default delivery."
+          ]
+        },
+        {
+          "sourceCommit": "994dcb3f4684339de2250ca0806943e4060c6ab6",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47730202503",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47730202503",
+          "ciRunId": 47730202503,
+          "result": "Exact-head API quality CI passed on 994dcb3. Reconciled the nine frozen worktree records: eight contain uncommitted changes preserved untouched, and one residual directory has no Git metadata and was preserved without claiming a passenger. The frozen worktree disposition count is now 0 unresolved. Forty-six frozen branch refs remain without final content disposition, and no passenger/default-branch delivery is claimed.",
+          "checks": [
+            "Run 47730202503 passed dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, and indexer assurance.",
+            "Worktree commit/status inspection was read-only. No candidate path was staged, stashed, deleted, or merged.",
+            "Current source and status observations are preserved in ops/automations/finite-completion-ledger.json; the follow-up ledger commit is documentation-only."
           ]
         }
       ],
