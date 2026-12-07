@@ -2675,6 +2675,22 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "2700100adbd24feb54656c222dc3718312ac4da1",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47897576632",
+          "ciRunId": 47897576632,
+          "ciConclusion": "success",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47897576632/artifacts/16096085809",
+          "artifactId": 16096085809,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "fcdfdd74d6fa48b3b0e392b5519b3423bb0364df009896c7be77962558e90027",
+          "result": "Exact-head API quality CI passed on the current ledger commit. Coverage remains 99.94% lines (6880/6884), 99.91% statements (7358/7364), 100% functions (1648/1648), and 99.62% branches (6345/6369), below the frozen 100% line, statement, and branch thresholds. API-08 remains open.",
+          "checks": [
+            "Exact-head hosted workflow 47897576632 succeeded on 2700100adbd24feb54656c222dc3718312ac4da1.",
+            "Hosted coverage artifact 16096085809 checksum verified.",
+            "No counter normalization is treated as acceptance; unresolved raw coverage integrity and remaining execution gaps keep API-08 open."
+          ]
+        },
+        {
           "sourceCommit": "e82967b9a799c70e14304e5f77614e71c2fbb615",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47889694979",
           "ciRunId": 47889694979,
