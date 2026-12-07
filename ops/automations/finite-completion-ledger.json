@@ -1956,6 +1956,15 @@
           "checks": [
             "Indexer assurance completed successfully on exact head c53aa5b."
           ]
+        },
+        {
+          "sourceCommit": "bb806b25988c7875b4a8957f79dc118db29410e5",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47742191449",
+          "result": "The current candidate ledger/report consistency test is in this tested head; full exact-method production and default delivery criteria remain open.",
+          "checks": [
+            "Exact-head API quality workflow passed: dependency audit, generated source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, measured evidence preservation."
+          ],
+          "artifactId": "16026424481"
         }
       ],
       "deliveredCommit": null,
@@ -4594,6 +4603,15 @@
             "The report records 6 uncovered statements, 24 uncovered branch outcomes, and no uncovered functions."
           ],
           "limitation": "The report is diagnostic evidence, not acceptance. No coverage counters were altered or suppressed."
+        },
+        {
+          "sourceCommit": "bb806b25988c7875b4a8957f79dc118db29410e5",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47742191449",
+          "result": "Coverage and API quality gates pass on candidate head; numerical coverage remains below original 100% threshold and deployed privacy/release acceptance is still absent.",
+          "checks": [
+            "Exact-head API quality workflow passed: dependency audit, generated source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, measured evidence preservation."
+          ],
+          "artifactId": "16026424481"
         }
       ],
       "deliveredCommit": null,
@@ -5941,7 +5959,8 @@
         ],
         "unrelatedDirtyWorkMustBePreserved": true,
         "reviewedCandidateHead": "70ad593ca8f7da0cbe2268fd1cacf28c504b2150",
-        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47741520257"
+        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47742191449",
+        "lastReviewCommit": "bb806b25988c7875b4a8957f79dc118db29410e5"
       },
       "evidence": [
         {
@@ -6804,6 +6823,15 @@
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47739338539",
           "ciRunId": 47739338539,
           "result": "Exact-head hosted API quality CI passed on ledger commit b66fec6. All configured gates succeeded. PR #16 remains open and the API candidate has not been delivered to actual remote default."
+        },
+        {
+          "sourceCommit": "bb806b25988c7875b4a8957f79dc118db29410e5",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47742191449",
+          "result": "Two unresolved event-indexer branch refs were reviewed and dispositioned in candidate; actual default delivery and remaining branch/worktree reviews are still open.",
+          "checks": [
+            "Exact-head API quality workflow passed: dependency audit, generated source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, measured evidence preservation."
+          ],
+          "artifactId": "16026424481"
         }
       ],
       "deliveredCommit": null,
