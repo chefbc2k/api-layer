@@ -4532,9 +4532,11 @@
             "Downloaded artifact 16022448007 coverage/coverage-summary.json; SHA-256 1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5 verified. Hosted totals: lines 6862/6866 (99.94%), statements 7339/7345 (99.91%), functions 1645/1645 (100%), branches 6332/6356 (99.62%)."
           ],
           "limitation": "No live Base Sepolia setup or scenario was executed. API-07 remains gated on API-04, approved readiness configuration, and fixture funding; API-08 remains open below 100% repository coverage and pending deployed privacy/release acceptance.",
-          "ledgerCommit": "b6bf711dac1e4e1d24072dac68a6b153d79d81bf",
-          "ledgerCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/47735110029",
-          "ledgerCiConclusion": "success"
+          "ledgerCommit": "83c38f377b6aa4629ad3936e52bc8efe186788b3",
+          "ledgerCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/47736427895",
+          "ledgerCiConclusion": "success",
+          "ledgerArtifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47736427895/artifacts/16023829261",
+          "ledgerArtifactSha256": "1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5"
         }
       ],
       "deliveredCommit": null,
@@ -4715,7 +4717,8 @@
           {
             "name": "codex/autosave-20261008-write-invariants",
             "commit": "0e9239e84a75000ef06a4242220ba4f296f819c7",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by current candidate write-invariant generator at 2e199f3. The historical branch\u2019s projection-only merge behavior remains in current source; the candidate adds a fail-closed merge helper, updates the EmergencyFacet.setEmergencyTimeout event inventory, and derives the AccessControlFacet.setPaused role, delegated readback, and event invariant. Its write-invariant tests remain in the candidate and current Regression/Coverage gates passed. The old node_modules links and dated generated reports are not release passengers."
           },
           {
             "name": "codex/autosave-20261011-abi-gap-report",
@@ -6696,6 +6699,34 @@
             "Transaction request privacy route suite passed 19/19 on delivered source; the current default test contains a newer principal/fallback namespace mutation case.",
             "No production deployment, database mutation, or rollback verification is claimed."
           ]
+        },
+        {
+          "sourceCommit": "2e199f368af6b8c2df73aa9b0cdadc20af6d323c",
+          "url": "https://github.com/chefbc2k/api-layer/commit/2e199f368af6b8c2df73aa9b0cdadc20af6d323c",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47732148062",
+          "branch": "codex/autosave-20261008-write-invariants",
+          "branchCommit": "0e9239e84a75000ef06a4242220ba4f296f819c7",
+          "disposition": "superseded_in_candidate_pending_default_delivery",
+          "result": "Compared the frozen write-invariant branch with current default and candidate. The candidate retains its projection-only metadata behavior and includes stronger handling for the AccessControl pause method and a direct regression; the frozen branch has no remaining source/test passenger to port.",
+          "checks": [
+            "Current candidate source and tests contain projectionOnly invariant merging plus branch-specific AccessControlFacet.setPaused role/readback/event behavior.",
+            "Exact-head API quality CI 47732148062 passed Regression, Coverage, and all remaining workflow gates.",
+            "No default delivery is claimed for candidate-only changes; PR #16 remains open."
+          ]
+        },
+        {
+          "sourceCommit": "83c38f377b6aa4629ad3936e52bc8efe186788b3",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47736427895",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47736427895",
+          "ciRunId": 47736427895,
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47736427895/artifacts/16023829261",
+          "result": "Exact-head CI passed on ledger head 83c38f3. Remote-default and candidate code were rechecked; the privacy source and four promotion snapshots are already represented on default, two promotion and four actor snapshots are superseded in the current candidate, and the write-invariant snapshot is superseded by later candidate metadata logic. Thirty-four frozen branch refs remain unresolved, all frozen worktree entries are dispositioned, and the API candidate has not been delivered to default.",
+          "checks": [
+            "Run 47736427895 passed Regression, Coverage, API surface, Actor boundaries, Red team, and Indexer assurance.",
+            "Exact artifact 16023829261 coverage summary SHA-256 verified as 1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5; totals remain 99.94% lines, 99.91% statements, 100% functions, 99.62% branches.",
+            "The frozen transaction-request privacy branch is superseded by default delivery; production privacy deployment and runtime proof remain open under PRIV-ROLLOUT.",
+            "No default merge or release acceptance is claimed."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -8458,6 +8489,17 @@
             "Current ledger head b6bf711 passed exact-head API quality CI run 47735110029."
           ],
           "ciConclusion": "success"
+        },
+        {
+          "sourceCommit": "83c38f377b6aa4629ad3936e52bc8efe186788b3",
+          "artifact": "output/api-automation-status-review-2026-12-07.json",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47736427895",
+          "result": "The automation audit remains current and was revalidated alongside the refreshed branch ledger. Four automations remain ACTIVE with unfinished criteria; eight API assurance automations are PAUSED; no active automation is eligible to pause as completed.",
+          "checks": [
+            "Exact-head API quality CI 47736427895 succeeded on ledger head 83c38f3.",
+            "Status audit uses local automation TOMLs and the current finite-completion ledger; all listed models remain gpt-6-luna at low reasoning effort.",
+            "No automation status was changed."
+          ]
         }
       ],
       "deliveredCommit": null,
