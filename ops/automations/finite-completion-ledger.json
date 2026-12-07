@@ -4647,7 +4647,8 @@
           {
             "name": "codex/abi-gap-report-20261025",
             "commit": "3012c100463875a728f3fa4793388e39e0bcdd14",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "Historical branch label is misleading: its 327-line test delta is a voice-asset authorization/transfer safety suite. Its four exact facet-qualified method keys and mounted-route safety cases are represented in the candidate's voice-asset-command-safety.integration.test.ts and voice-asset-transfer-command-safety.integration.test.ts; both are included by test:actor-negative-paths. The old combined suite has been split into these current suites. Review: output/delivery-01-20261025-voice-transfer-branch-review-2026-12-07.json. Exact-head actor-boundary/regression CI for 52dd9b6 is pending; default delivery remains open."
           },
           {
             "name": "codex/actor-negative-paths-20260926",
@@ -5979,8 +5980,8 @@
           }
         ],
         "unrelatedDirtyWorkMustBePreserved": true,
-        "reviewedCandidateHead": "475888607344a8a7a52c37e571d29018031b3daa",
-        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47743156127",
+        "reviewedCandidateHead": "52dd9b6d86d2affb2cd7d0e7704606b943562b4b",
+        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47745815798",
         "lastReviewCommit": "bb806b25988c7875b4a8957f79dc118db29410e5"
       },
       "evidence": [
