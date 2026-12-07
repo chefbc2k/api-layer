@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "reviewedCandidateCommit": "7d57c519848c61bd2d3a76ff0322c0a42a68279c",
+  "branches": [
+    {
+      "name": "codex/api-assurance-gap-completion-20261024",
+      "commit": "35e67183d2d66d1a4cc1d81f2d0844812f1d4ced",
+      "scope": "API command-safety suites, selected read fixtures, voice asset read cases, event assurance, and one local-fork control-plane scenario, plus generated reports and scripts.",
+      "review": "Candidate retains the branch test suites. Exact test-title comparison found the old selected control-plane gap-batch title replaced by a stronger eight-write mounted HTTP proof with successful receipts, event assertions, and post-state readbacks. The frozen commit changes test/report/script artifacts, not API runtime implementation."
+    },
+    {
+      "name": "codex/autosave-20261025-api-assurance-gap-completion",
+      "commit": "8ea77e4581a018902e84c74bfc636dfdc3a7be81",
+      "scope": "Additional voice-dataset-license metadata and voting-power/whisperblock command-safety cases.",
+      "review": "The candidate contains the branch's added test cases; all extracted branch test titles are present in the current suites."
+    },
+    {
+      "name": "codex/indexer-withdraw-deadline-20261011",
+      "commit": "3c96389f962f9923c5c497f467dff1b9ae98d03c",
+      "scope": "Local-fork runner fixture provisioning, manifest pinning, status-artifact validation, safe-read fixture selection, and control-plane receipt evidence.",
+      "review": "The evolved candidate retains these behaviors in scripts/verify-local-fork-lib.ts, scripts/verify-local-fork-safe-read-values.ts, scripts/provision-local-fork-read-fixtures.ts, and their tests. A candidate local-fork artifact records provision-read-fixtures and probe-safe-reads as passed, while the overall aggregate remained failed on separate HTTP/governance/ProposalFacet.queue blockers; this review does not treat that artifact as API-04 acceptance."
+    }
+  ],
+  "verification": {
+    "ciUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47762020709",
+    "ciResult": "success",
+    "ciHeadCommit": "7d57c519848c61bd2d3a76ff0322c0a42a68279c",
+    "checks": [
+      "Regression and coverage passed.",
+      "Actor-boundary and indexer-assurance gates passed.",
+      "The local-fork artifact's fixture-provisioning and safe-read stages passed, but its aggregate failed on distinct acceptance gaps."
+    ]
+  },
+  "acceptanceEffect": "These three automation passengers are superseded by the current candidate. DELIVERY-01 remains open for other frozen dispositions and default delivery. API-04 remains waiting on deployed ProposalFacet.queue correction and aggregate rerun; API-05 remains short of full mounted-method evidence."
+}

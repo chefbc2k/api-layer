@@ -4878,7 +4878,8 @@
           {
             "name": "codex/api-assurance-gap-completion-20261024",
             "commit": "35e67183d2d66d1a4cc1d81f2d0844812f1d4ced",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "The branch's API command-safety, selected read-fixture, voice-asset read, event-assurance, and local-fork HTTP proof tests are retained in the evolved candidate. Frozen test names were compared against current test suites; the selected control-plane batch proof is expanded into the candidate's eight-write receipt/event/state-readback proof. Exact-head CI 47762020709 passed. Review: output/delivery-01-20261024-assurance-test-branches-review-2026-12-07.json."
           },
           {
             "name": "codex/api-assurance-gap-completion-20261025",
@@ -5148,7 +5149,8 @@
           {
             "name": "codex/autosave-20261025-api-assurance-gap-completion",
             "commit": "8ea77e4581a018902e84c74bfc636dfdc3a7be81",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "The branch adds 43 lines to voice-dataset-license-metadata and voting-power/whisperblock command-safety tests. All branch test titles are present in the candidate; exact-head CI 47762020709 passed regression and actor-boundary gates. Review: output/delivery-01-20261024-assurance-test-branches-review-2026-12-07.json."
           },
           {
             "name": "codex/autosave-20261025-api-assurance-gap-completion-conflicted",
@@ -5363,7 +5365,8 @@
           {
             "name": "codex/indexer-withdraw-deadline-20261011",
             "commit": "3c96389f962f9923c5c497f467dff1b9ae98d03c",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "The local-fork verifier's deployment pinning, explicit fixture-provisioning stage, status-artifact validation, fixture-selected vesting beneficiary, and receipt/block-bound licensing reads are present in current scripts and tests. The feature is retained in the candidate; its earlier local aggregate recorded the fixture-provisioning and safe-read stages as passed but the aggregate itself failed unrelated HTTP/governance/queue checks. Exact-head CI 47762020709 passed. Review: output/delivery-01-20261024-assurance-test-branches-review-2026-12-07.json."
           },
           {
             "name": "codex/local-fork-automation-20261004",
