@@ -2597,6 +2597,20 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "fc1af544432dfb885e87b78d1d990bad10ca36ac",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47718688494",
+          "ciRunId": 47718688494,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47718688494/artifacts/16016932659",
+          "artifactId": 16016932659,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "aca817770a158656c9a9e9d7cfedf7d9683b4f15787f84180c0e24c3f430d10f",
+          "ciConclusion": "success",
+          "result": "Exact-head API quality CI passed on fc1af54. Aggregate coverage remains 99.92% lines (6859/6864), 99.89% statements (7335/7343), 99.87% functions (1642/1644), and 99.57% branches (6329/6356); API-08 remains open below its frozen 100% requirement.",
+          "checks": [
+            "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ]
+        },
+        {
           "sourceCommit": "f32163750e19ed0af9cb00971378daf062865740",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/47716066549",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47716066549",
@@ -5661,6 +5675,16 @@
         "unrelatedDirtyWorkMustBePreserved": true
       },
       "evidence": [
+        {
+          "sourceCommit": "fc1af544432dfb885e87b78d1d990bad10ca36ac",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47718688494",
+          "ciRunId": 47718688494,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47718688494/artifacts/16016932659",
+          "artifactId": 16016932659,
+          "artifactSha256": "aca817770a158656c9a9e9d7cfedf7d9683b4f15787f84180c0e24c3f430d10f",
+          "result": "Exact-head CI passed on fc1af54 after deterministic delivery-ledger reconciliation. API-05 remains 127/260 with 133 open methods. DELIVERY-01 has 46 unresolved distinct branches and 13 unresolved worktree rows; 15 worktree rows were classified superseded from exact duplicate-commit evidence while preserving all paths and refs.",
+          "limitation": "CI verifies configured gates but does not close API-05 write proof or DELIVERY-01's remaining frozen candidates."
+        },
         {
           "sourceCommit": "b7c1b2c7f1b27182d63afc5a098b1dc75d44eb86",
           "url": "https://github.com/chefbc2k/api-layer/commit/b7c1b2c7f1b27182d63afc5a098b1dc75d44eb86",
