@@ -453,6 +453,9 @@ describe("run-test-coverage helpers", () => {
         if (target.endsWith("/packages")) {
           return [{ name: "api", isDirectory: () => true }] as any;
         }
+        if (target.endsWith("/scripts")) {
+          return [{ name: "gap-builder-plan.test.ts", isDirectory: () => false }] as any;
+        }
         if (target.endsWith("/packages/api")) {
           return [{ name: "src", isDirectory: () => true }] as any;
         }
@@ -483,6 +486,7 @@ describe("run-test-coverage helpers", () => {
 
     await expect(discoverCoverageShards(readdirFn)).resolves.toEqual([
       { name: "workflow-unit-dedicated-01", files: ["packages/api/src/workflows/catalog-listing-operations.test.ts"] },
+      { name: "workflow-unit-dedicated-02", files: ["scripts/gap-builder-plan.test.ts"] },
       { name: "workflow-unit-01", files: ["packages/api/src/workflows/alpha.test.ts"] },
       { name: "workflow-unit-02", files: ["packages/api/src/workflows/beta.test.ts"] },
       { name: "workflow-integration-01", files: ["packages/api/src/workflows/gamma.integration.test.ts"] },

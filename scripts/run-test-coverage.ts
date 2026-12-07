@@ -44,6 +44,7 @@ export type CoverageShard = {
 
 const dedicatedCoverageShardFiles = [
   "packages/api/src/workflows/catalog-listing-operations.test.ts",
+  "scripts/gap-builder-plan.test.ts",
 ] as const;
 
 const excludedCoverageTestPatterns = [
@@ -314,7 +315,10 @@ export async function discoverCoverageShards(
     && !dedicatedFileSet.has(file)
   ));
   const workflowIntegration = discovered.filter((file) => file.includes("packages/api/src/workflows/") && file.includes(".integration."));
-  const everythingElse = discovered.filter((file) => !file.includes("packages/api/src/workflows/"));
+  const everythingElse = discovered.filter((file) => (
+    !file.includes("packages/api/src/workflows/")
+    && !dedicatedFileSet.has(file)
+  ));
 
   return [
     ...dedicatedCoverageShards,
