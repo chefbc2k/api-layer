@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "reviewedReleaseHead": "3b0f0364c7ec138d9beb265f67914765ca2bd618",
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "reviews": [
+    {
+      "branch": "codex/autosave-20261022-coinbase-usdc",
+      "branchCommit": "da253366520b95068c0f88ec89882ed10b4858ea",
+      "delta": "One reviewed API-surface report snapshot line; current candidate has a later generated surface snapshot. No source/test behavior or release proof."
+    },
+    {
+      "branch": "codex/autosave-20261022-production-worktree",
+      "branchCommit": "d5b69c397dbae937c4979080e58ff69eea3a1faa",
+      "delta": "Changelog, generated API test-gap/gap-builder reports, and package script additions including actor-negative-path coverage plus a focused control-plane guard command. The current candidate does not retain that package alias, but it includes the same control-plane-admin-safety integration test in the broader actor-negative-path command and CI actor-boundary gate. Report snapshots are regenerated later."
+    }
+  ],
+  "disposition": "superseded_in_candidate_pending_default_delivery",
+  "acceptanceEffect": "Historical inventories do not count as API-05 exact-method proof. Current candidate verification is evidenced by exact-head CI 47751678744; actual default delivery remains open."
+}

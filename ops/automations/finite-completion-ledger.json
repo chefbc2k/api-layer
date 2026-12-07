@@ -4703,6 +4703,21 @@
             "All hosted dependency, type, build, regression, coverage, API-surface, actor, red-team, indexer, and evidence-preservation steps passed.",
             "Artifact 16030647626 coverage summary SHA-256 independently verified."
           ]
+        },
+        {
+          "sourceCommit": "b7116dcad1cbf9ae4c85451382fccd8a98105494",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47752851788",
+          "ciRunId": 47752851788,
+          "ciConclusion": "success",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47752851788/artifacts/16031057895",
+          "artifactId": 16031057895,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5",
+          "result": "Exact-head API quality CI passed all configured gates. Coverage remains 99.94% lines (6862/6866), 99.91% statements (7339/7345), 100% functions (1645/1645), and 99.62% branches (6332/6356). API-08 remains open below the frozen line/statement/branch thresholds and with the raw-counter integrity finding unresolved.",
+          "checks": [
+            "All hosted dependency, type, build, regression, coverage, API-surface, actor, red-team, indexer, and evidence-preservation steps passed.",
+            "Artifact 16031057895 coverage summary SHA-256 independently verified."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -5038,7 +5053,8 @@
           {
             "name": "codex/autosave-20261022-coinbase-usdc",
             "commit": "da253366520b95068c0f88ec89882ed10b4858ea",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "One reviewed API-surface report snapshot line is superseded by the current generated surface report; no source/test behavior or release proof. See output/delivery-01-20261022-report-only-branches-review-2026-12-07.json. Exact-head candidate CI 47752851788 succeeded; default delivery remains open."
           },
           {
             "name": "codex/autosave-20261022-local-fork-automation",
@@ -5049,7 +5065,8 @@
           {
             "name": "codex/autosave-20261022-production-worktree",
             "commit": "d5b69c397dbae937c4979080e58ff69eea3a1faa",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "This branch changes changelog/generated test-gap/gap-builder reports and package scripts including a focused control-plane guard alias. The candidate does not retain that alias, but includes the same control-plane-admin-safety integration test in the broader actor-negative-path command and hosted actor-boundary gate. Report snapshots are regenerated. No unique source/test passenger remains. See output/delivery-01-20261022-report-only-branches-review-2026-12-07.json. Exact-head candidate CI 47752851788 succeeded; default delivery remains open."
           },
           {
             "name": "codex/autosave-20261022-production-worktree-2",
@@ -6060,8 +6077,8 @@
           }
         ],
         "unrelatedDirtyWorkMustBePreserved": true,
-        "reviewedCandidateHead": "3b0f0364c7ec138d9beb265f67914765ca2bd618",
-        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47751678744",
+        "reviewedCandidateHead": "b7116dcad1cbf9ae4c85451382fccd8a98105494",
+        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47752851788",
         "lastReviewCommit": "bb806b25988c7875b4a8957f79dc118db29410e5"
       },
       "evidence": [
@@ -6989,6 +7006,17 @@
             "Artifact 16030647626 coverage summary SHA-256 verified as 1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5."
           ],
           "artifactId": 16030647626
+        },
+        {
+          "sourceCommit": "b7116dcad1cbf9ae4c85451382fccd8a98105494",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47752851788",
+          "ciRunId": 47752851788,
+          "result": "Exact-head API quality workflow passed on b7116dc. Two report/snapshot-only branches were dispositioned in candidate. API-05 method proof completion and actual default delivery remain open.",
+          "checks": [
+            "All hosted assurance steps succeeded.",
+            "Artifact 16031057895 coverage summary SHA-256 verified as 1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5."
+          ],
+          "artifactId": 16031057895
         }
       ],
       "deliveredCommit": null,
