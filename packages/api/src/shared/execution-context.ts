@@ -393,8 +393,8 @@ async function staticCallPreview(
   definition: HttpMethodDefinition,
   runtimeArgs: unknown[],
   auth: AuthContext,
-  walletAddress?: string,
-  enforceSignerBinding = false,
+  walletAddress: string | undefined,
+  enforceSignerBinding: boolean,
 ): Promise<unknown> {
   return context.providerRouter.withProvider("read", `${definition.key}.preview`, async (provider: Provider, providerName) => {
     const signer = await signerRunnerFor(context, auth, provider, providerName);

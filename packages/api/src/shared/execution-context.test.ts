@@ -605,6 +605,19 @@ describe("__testOnly helpers", () => {
     )).toThrow("API key not permitted: signerId founder does not match x-wallet-address");
   });
 
+  it("reports wallet mismatches when a signer identity is absent", () => {
+    expect(() => __testOnly.assertRequestedWalletMatchesSigner(
+      {
+        apiKey: "unbound-key",
+        label: "unbound",
+        allowGasless: false,
+        roles: ["service"],
+      },
+      "0x00000000000000000000000000000000000000aa",
+      "0x00000000000000000000000000000000000000bb",
+    )).toThrow("API key not permitted: signerId <none> does not match x-wallet-address");
+  });
+
   it("accepts an omitted or matching direct-write wallet identity", () => {
     const auth = {
       apiKey: "seller-key",
@@ -623,6 +636,22 @@ describe("__testOnly helpers", () => {
       "0x00000000000000000000000000000000000000aA",
       "0x00000000000000000000000000000000000000Aa",
     )).not.toThrow();
+  });
+
+  it("accepts numeric and rejects negative pending nonces from raw loopback RPC", async () => {
+    const numericProvider = { send: vi.fn().mockResolvedValue(4) };
+    await expect(__testOnly.readPendingNonce(
+      numericProvider as never,
+      "0x0000000000000000000000000000000000000001",
+      true,
+    )).resolves.toBe(4);
+
+    const negativeProvider = { send: vi.fn().mockResolvedValue(-1) };
+    await expect(__testOnly.readPendingNonce(
+      negativeProvider as never,
+      "0x0000000000000000000000000000000000000001",
+      true,
+    )).rejects.toThrow("invalid pending nonce returned by loopback RPC: -1");
   });
 
   it("surfaces unmapped signer ids directly from signerRunnerFor", async () => {
@@ -2817,6 +2846,24 @@ describe("getTransactionRequest", () => {
 
     await expect(getTransactionRequest(context as never, "11111111-1111-4111-8111-111111111111", "founder-key"))
       .rejects.toMatchObject({ statusCode: 503, message: "Transaction request lookup unavailable" });
+  });
+
+  it("rejects a malformed request ID before private storage access", async () => {
+    const context = buildContext({
+      apiKeys: {
+        "reader-key": {
+          apiKey: "reader-key",
+          label: "reader",
+          roles: ["read-only"],
+          allowGasless: false,
+        },
+      },
+    });
+
+    await expect(getTransactionRequest(context as never, "not-a-uuid", "reader-key"))
+      .rejects.toMatchObject({ statusCode: 400, message: "Invalid transaction request ID" });
+    expect(context.rateLimiter.enforce).toHaveBeenCalledWith("read", expect.stringMatching(/^tx-request:/u));
+    expect(context.txStore.getOwned).not.toHaveBeenCalled();
   });
 });
 

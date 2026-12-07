@@ -256,3 +256,20 @@ describe("reconciliation provider boundary",()=>{
     expect(query).toHaveBeenCalledWith(expect.stringContaining("INSERT INTO funding_subscription_health"),[id,"unavailable"]);
   });
 });
+
+describe("funding reconciliation cleanup",()=>{
+  it("preserves the original connection failure when rollback also fails",async()=>{
+    const originalError=new Error("begin failed");
+    const client={
+      query:vi.fn().mockRejectedValueOnce(originalError).mockRejectedValueOnce(new Error("rollback failed")),
+      release:vi.fn(),
+    };
+    const pool={connect:vi.fn().mockResolvedValue(client)};
+    const worker=new FundingReconciler(pool as never,{} as never);
+
+    await expect(worker.runOne()).rejects.toBe(originalError);
+    expect(client.query).toHaveBeenNthCalledWith(1,"BEGIN");
+    expect(client.query).toHaveBeenNthCalledWith(2,"ROLLBACK");
+    expect(client.release).toHaveBeenCalledOnce();
+  });
+});
