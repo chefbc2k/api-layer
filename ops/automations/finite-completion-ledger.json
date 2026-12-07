@@ -4628,6 +4628,21 @@
             "Local pnpm run test:coverage emitted the expected 7 shard / 189 raw-fragment coverage set.",
             "Raw and normalized results, all zero counters, and a content hash manifest are recorded in the linked audit artifact."
           ]
+        },
+        {
+          "sourceCommit": "113a45661750412708e655fb32218828d97c644a",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47746591497",
+          "ciRunId": 47746591497,
+          "ciConclusion": "success",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47746591497/artifacts/16029105374",
+          "artifactId": 16029105374,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5",
+          "result": "Exact-head API quality CI passed all configured gates. Coverage is 99.94% lines (6862/6866), 99.91% statements (7339/7345), 100% functions (1645/1645), and 99.62% branches (6332/6356). API-08 remains open because the frozen direct-measurement thresholds for lines, statements, and branches are 100%; the separate raw-counter integrity finding remains unresolved.",
+          "checks": [
+            "Dependency audit, pinned source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed.",
+            "The coverage artifact SHA-256 was independently verified after downloading artifact 16029105374."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -5980,8 +5995,8 @@
           }
         ],
         "unrelatedDirtyWorkMustBePreserved": true,
-        "reviewedCandidateHead": "52dd9b6d86d2affb2cd7d0e7704606b943562b4b",
-        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47745815798",
+        "reviewedCandidateHead": "113a45661750412708e655fb32218828d97c644a",
+        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47746591497",
         "lastReviewCommit": "bb806b25988c7875b4a8957f79dc118db29410e5"
       },
       "evidence": [
@@ -6854,6 +6869,17 @@
             "Exact-head API quality workflow passed: dependency audit, generated source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, measured evidence preservation."
           ],
           "artifactId": "16026424481"
+        },
+        {
+          "sourceCommit": "113a45661750412708e655fb32218828d97c644a",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47746591497",
+          "ciRunId": 47746591497,
+          "result": "Exact-head API quality workflow passed on the current candidate. Regression, coverage, actor boundaries, indexer assurance, and all remaining configured gates succeeded. The frozen voice-asset transfer branch review is recorded at output/delivery-01-20261025-voice-transfer-branch-review-2026-12-07.json; API-05 method proof completion and actual default delivery remain open.",
+          "checks": [
+            "Workflow artifact 16029105374 coverage summary SHA-256 verified as 1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5.",
+            "Run 47746591497 completed success on exact head 113a45661750412708e655fb32218828d97c644a."
+          ],
+          "artifactId": 16029105374
         }
       ],
       "deliveredCommit": null,
