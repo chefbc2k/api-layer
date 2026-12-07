@@ -4733,6 +4733,21 @@
             "All hosted dependency, type, build, regression, coverage, API-surface, actor, red-team, indexer, and evidence-preservation steps passed.",
             "Artifact 16031018845 coverage summary SHA-256 independently verified."
           ]
+        },
+        {
+          "sourceCommit": "a1553d78ade92b830b8a815f49687ebc5382ba7d",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47755685478",
+          "ciRunId": 47755685478,
+          "ciConclusion": "success",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47755685478/artifacts/16032641027",
+          "artifactId": 16032641027,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5",
+          "result": "Exact-head API quality CI passed all configured gates. Coverage remains 99.94% lines (6862/6866), 99.91% statements (7339/7345), 100% functions (1645/1645), and 99.62% branches (6332/6356). API-08 remains open below the frozen thresholds and with the raw-counter integrity finding unresolved.",
+          "checks": [
+            "All hosted dependency, type, build, regression, coverage, API-surface, actor, red-team, indexer, and evidence-preservation steps passed.",
+            "Artifact 16032641027 coverage-summary.json SHA-256 independently verified."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -6093,8 +6108,8 @@
           }
         ],
         "unrelatedDirtyWorkMustBePreserved": true,
-        "reviewedCandidateHead": "f40235a37682a950aad8a27869dbd648b135f844",
-        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47754162341",
+        "reviewedCandidateHead": "a1553d78ade92b830b8a815f49687ebc5382ba7d",
+        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47755685478",
         "lastReviewCommit": "bb806b25988c7875b4a8957f79dc118db29410e5"
       },
       "evidence": [
@@ -7044,6 +7059,17 @@
             "Artifact 16031018845 coverage summary SHA-256 verified as 1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5."
           ],
           "artifactId": 16031018845
+        },
+        {
+          "sourceCommit": "a1553d78ade92b830b8a815f49687ebc5382ba7d",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47755685478",
+          "ciRunId": 47755685478,
+          "result": "Exact-head API quality workflow passed on a1553d7. It verifies the latest ledger and marketplace withdrawal mode review; default delivery and API-05 exact-method completion remain open.",
+          "checks": [
+            "All hosted assurance steps succeeded.",
+            "Artifact 16032641027 coverage summary SHA-256 verified as 1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5."
+          ],
+          "artifactId": 16032641027
         }
       ],
       "deliveredCommit": null,
