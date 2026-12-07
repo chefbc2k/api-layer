@@ -3,7 +3,7 @@
   "createdOn": "2026-11-15",
   "timezone": "America/Chicago",
   "releaseBaselineCommit": "e7dab3b4639ea971a6d7c5d42cc205f31ebc3b65",
-  "releaseCandidateCommit": "aed982360edf1de7fc03ee363c6579616c36313e",
+  "releaseCandidateCommit": "2e199f368af6b8c2df73aa9b0cdadc20af6d323c",
   "percentagePolicy": "Only evidence-accepted items count; nested fixed method/project criteria retain their original denominators. Ticket closure is not product acceptance. Do not average heterogeneous criteria into production readiness.",
   "allowedItemStatuses": [
     "open",
@@ -4532,8 +4532,8 @@
             "Downloaded artifact 16022448007 coverage/coverage-summary.json; SHA-256 1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5 verified. Hosted totals: lines 6862/6866 (99.94%), statements 7339/7345 (99.91%), functions 1645/1645 (100%), branches 6332/6356 (99.62%)."
           ],
           "limitation": "No live Base Sepolia setup or scenario was executed. API-07 remains gated on API-04, approved readiness configuration, and fixture funding; API-08 remains open below 100% repository coverage and pending deployed privacy/release acceptance.",
-          "ledgerCommit": "3ac3d20e14c490a9019872686e27b1690ea9df7b",
-          "ledgerCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/47733183521",
+          "ledgerCommit": "10f0b3a24925c262cb5d1cf304a20fe908318d68",
+          "ledgerCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/47734161346",
           "ledgerCiConclusion": "success"
         }
       ],
@@ -6654,6 +6654,17 @@
             "Exact-head API quality run 47733183521 succeeded on ledger head 3ac3d20.",
             "Actor boundary, Regression, Coverage, Red team, and Indexer assurance passed.",
             "No default-branch delivery, deployed contract acceptance, privacy rollout, or live promotion is claimed."
+          ]
+        },
+        {
+          "sourceCommit": "10f0b3a24925c262cb5d1cf304a20fe908318d68",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47734161346",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47734161346",
+          "ciRunId": 47734161346,
+          "result": "Exact-head API quality CI passed on ledger head 10f0b3a. The ledger points to source candidate 2e199f3 based on frozen remote default 67feb5d720f24c8519d326eb29bae24c257d0503. Current branch/worktree disposition counts are 36 unresolved branch refs and zero unresolved worktree snapshots; delivery remains open until all candidate dispositions and approved passengers reach default.",
+          "checks": [
+            "Run 47734161346 completed successfully on exact ledger head 10f0b3a, including all configured regression, coverage, API, actor, red-team, and indexer gates.",
+            "PR #16 remains open and not merged; remote master remains unchanged."
           ]
         }
       ],
