@@ -2597,6 +2597,20 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "79f1059c0be358503d4574e3fb9e77b8be0d499b",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47721155986",
+          "ciRunId": 47721155986,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47721155986/artifacts/16016834010",
+          "artifactId": 16016834010,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "aca817770a158656c9a9e9d7cfedf7d9683b4f15787f84180c0e24c3f430d10f",
+          "ciConclusion": "success",
+          "result": "Exact-head API quality CI passed on 79f1059. Aggregate coverage remains 99.92% lines (6859/6864), 99.89% statements (7335/7343), 99.87% functions (1642/1644), and 99.57% branches (6329/6356); API-08 remains open below its frozen 100% requirement.",
+          "checks": [
+            "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ]
+        },
+        {
           "sourceCommit": "9eecc827a556256f78919750deeacac39736c096",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47719967775",
           "ciRunId": 47719967775,
