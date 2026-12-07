@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "branch": "codex/api-assurance-event-indexer-proof-20261026",
+  "branchCommit": "dcbba7320b839a5e90b1f2df3dd2fbc9c2b21492",
+  "reviewedReleaseHead": "113a45661750412708e655fb32218828d97c644a",
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "firstParentDelta": {
+    "files": [
+      "CHANGELOG.md",
+      "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md",
+      "output/actor-negative-path-report.json",
+      "output/actor-negative-path-report.md"
+    ],
+    "summary": "18 lines of changelog/roadmap notes and a small actor-report snapshot refresh; no source or test files."
+  },
+  "dispositionReason": "The current candidate has later changelog, roadmap, and actor-negative-path report snapshots. This frozen merge commit contributes no unique executable behavior, test, or verified receipt evidence. The updated report is inventory context and is not API-05 transaction/post-state/indexer acceptance.",
+  "disposition": "superseded_in_candidate_pending_default_delivery",
+  "acceptanceEffect": "Disposition only. Exact-head CI 47746591497 passed on candidate 113a456; actual default delivery and API-05 exact-method proofs remain open."
+}

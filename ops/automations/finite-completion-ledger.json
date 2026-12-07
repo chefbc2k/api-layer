@@ -4643,6 +4643,21 @@
             "Dependency audit, pinned source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed.",
             "The coverage artifact SHA-256 was independently verified after downloading artifact 16029105374."
           ]
+        },
+        {
+          "sourceCommit": "5d7ce4438b5eb5d1cf65c6c6de0a670d750ece2a",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47748207581",
+          "ciRunId": 47748207581,
+          "ciConclusion": "success",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47748207581/artifacts/16029600436",
+          "artifactId": 16029600436,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5",
+          "result": "Exact-head API quality CI passed all gates. Coverage totals match the previous candidate artifact: 99.94% lines (6862/6866), 99.91% statements (7339/7345), 100% functions (1645/1645), and 99.62% branches (6332/6356). API-08 remains open under the frozen 100% line/statement/branch thresholds and raw-counter integrity finding.",
+          "checks": [
+            "All configured dependency, type, build, regression, coverage, API-surface, actor, red-team, indexer, and evidence-preservation checks passed.",
+            "Artifact 16029600436 coverage-summary.json SHA-256 independently verified."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -4692,7 +4707,8 @@
           {
             "name": "codex/api-assurance-event-indexer-proof-20261026",
             "commit": "dcbba7320b839a5e90b1f2df3dd2fbc9c2b21492",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "The merge commit's first-parent delta contains only changelog/roadmap notes and actor-negative-path report snapshots; no source or test files. The current candidate contains later versions of these artifacts. The snapshot is inventory context and does not count as API-05 method receipts. Review: output/delivery-01-20261026-event-indexer-merge-branch-review-2026-12-07.json. Exact-head CI 47746591497 passed; actual default delivery remains pending."
           },
           {
             "name": "codex/api-assurance-event-indexer-proof-20261028",
@@ -5129,7 +5145,8 @@
           {
             "name": "codex/autosave-20261105-daily-consolidation-root",
             "commit": "6541bb4f1e592ddae4d3f06f4ff083923b0eb611",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "Reviewed the generated report/plan snapshots, package/dependency manifest, generated mappings, and voice-asset read fixture. Its additional VoiceAssetFacet.getVoiceAssetsByOwner ABI-native fixture is retained in the candidate's current voice-asset-reads.test.ts; candidate generated reports, mappings and package manifest supersede the older snapshots. Review: output/delivery-01-20261105-consolidation-branch-review-2026-12-07.json. Exact-head CI 47746591497 succeeded; actual default delivery remains pending."
           },
           {
             "name": "codex/autosave-20261105-production-indexer-write-coverage",
@@ -5995,8 +6012,8 @@
           }
         ],
         "unrelatedDirtyWorkMustBePreserved": true,
-        "reviewedCandidateHead": "113a45661750412708e655fb32218828d97c644a",
-        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47746591497",
+        "reviewedCandidateHead": "5d7ce4438b5eb5d1cf65c6c6de0a670d750ece2a",
+        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47748207581",
         "lastReviewCommit": "bb806b25988c7875b4a8957f79dc118db29410e5"
       },
       "evidence": [
@@ -6880,6 +6897,17 @@
             "Run 47746591497 completed success on exact head 113a45661750412708e655fb32218828d97c644a."
           ],
           "artifactId": 16029105374
+        },
+        {
+          "sourceCommit": "5d7ce4438b5eb5d1cf65c6c6de0a670d750ece2a",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47748207581",
+          "ciRunId": 47748207581,
+          "result": "Exact-head API quality CI passed on 5d7ce44. All configured gates succeeded. Two frozen branch refs were dispositioned in candidate: the November 5 daily consolidation and October 26 event-indexer merge review. Actual remote default delivery and API-05 remaining exact-method proofs are still open.",
+          "checks": [
+            "All configured hosted assurance steps succeeded.",
+            "Coverage artifact 16029600436 SHA-256 verified as 1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5."
+          ],
+          "artifactId": 16029600436
         }
       ],
       "deliveredCommit": null,
