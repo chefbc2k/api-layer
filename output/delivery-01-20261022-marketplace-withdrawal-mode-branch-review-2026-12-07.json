@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "branch": "codex/autosave-20261022-production-worktree-2",
+  "branchCommit": "40fd3ea53e7585fb0054bc616a03b62437e2eb42",
+  "reviewedReleaseHead": "3b0f0364c7ec138d9beb265f67914765ca2bd618",
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "uniqueBranchDelta": [
+    "verify-marketplace-purchase-live.ts adds selectable standard/deadline withdrawal modes and records the chosen mode/deadline.",
+    "verify-marketplace-purchase-live.test.ts adds mode validation, deadline construction, missing-block failure, and output assertions.",
+    "Generated gap/API-surface snapshots change."
+  ],
+  "candidateEquivalent": "The current marketplace proof runner already reads the latest block, fails if it cannot resolve it, constructs an explicit deadline 3600 seconds ahead, submits it to withdraw-marketplace-payments, and records it in output. This preserves the live marketplace proof path with a wider deadline margin. The branch's additional standard mode selector is optional and not a frozen API acceptance requirement.",
+  "disposition": "superseded_in_candidate_pending_default_delivery",
+  "acceptanceEffect": "No required passenger is missing from the current release candidate. Optional mode selection is not counted as API acceptance. CI 47752851788 verifies the current candidate. Actual default delivery and API-07 testnet proof remain open."
+}
