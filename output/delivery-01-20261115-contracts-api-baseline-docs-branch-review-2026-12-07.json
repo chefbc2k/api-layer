@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "branch": "codex/contracts-api-20261115",
+  "branchCommit": "c6a5334b88ad5dcd07508d15769879f5adef14b0",
+  "reviewedCandidateCommit": "14fa69fa1429ad85bc5a05ebc4158a6550a8185a",
+  "delta": "The frozen branch changes only CHANGELOG.md with a historical Contracts API baseline audit: generated ABI artifacts were missing in that checkout, code generation stopped on stale write-invariant metadata, and no live transactions were attempted.",
+  "disposition": "The entry is a historical run note, not an implementation passenger. Current API quality CI passes the pinned canonical code generation and reports current coverage and deployment gaps directly in the acceptance ledger. No generated intermediate files or stale audit text were ported.",
+  "verification": {
+    "url": "https://github.com/chefbc2k/api-layer/actions/runs/47758007567",
+    "result": "success",
+    "headCommit": "14fa69fa1429ad85bc5a05ebc4158a6550a8185a",
+    "checks": [
+      "Pinned source bootstrap and TypeScript passed.",
+      "Build, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+    ]
+  },
+  "acceptanceEffect": "The historical docs-only branch is dispositioned against current candidate evidence. DELIVERY-01 remains in progress pending default delivery and remaining branch/worktree reviews."
+}

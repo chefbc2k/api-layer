@@ -5341,7 +5341,8 @@
           {
             "name": "codex/contracts-api-20261115",
             "commit": "c6a5334b88ad5dcd07508d15769879f5adef14b0",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "The branch changes only CHANGELOG.md with a historical baseline audit. Its codegen/coverage status is superseded by the current candidate's pinned codegen and exact-head API quality gates; the outstanding coverage, deployment, privacy, and API method evidence are tracked explicitly in the acceptance ledger. Review: output/delivery-01-20261115-contracts-api-baseline-docs-branch-review-2026-12-07.json. Default delivery remains open."
           },
           {
             "name": "codex/economic-invariants",
