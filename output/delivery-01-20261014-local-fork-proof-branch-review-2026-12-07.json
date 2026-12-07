@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "branch": "codex/api-assurance-gap-completion-20261016",
+  "branchCommit": "28376f7e77ecb2a8c17289f7deb7f7510d1b1df5",
+  "reviewedReleaseHead": "113a45661750412708e655fb32218828d97c644a",
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "reviewedDelta": {
+    "reportAndPlan": "Generated API gap reports/plans and roadmap/changelog snapshots are superseded by later candidate snapshots.",
+    "forkProof": "The historical verify-local-fork-indexer-output.json was expanded, but the candidate has a regenerated current local-fork report and the hosted disposable PostgreSQL/native USDC fork plus indexer-assurance gates pass. Historical output is not treated as current transaction acceptance.",
+    "contractIntegrationTest": "The branch's 14-line test delta added a named voting-power API key and applied it to the voting-power setup/role/multiplier calls. The current integration test executes those routes using its current founder-key fixture; actor-boundary suites cover auth failures. Current source and exact-head hosted regression supersede the stale fixture plumbing, while this branch's historical route assertions add no unique accepted method proof.",
+    "reviewedApiSurface": "Candidate generated API surface is later than this branch snapshot."
+  },
+  "disposition": "superseded_in_candidate_pending_default_delivery",
+  "acceptanceEffect": "Disposition only. Historical fork snapshots do not count as API-05 receipts; API release acceptance and actual default delivery remain open."
+}

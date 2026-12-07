@@ -4658,6 +4658,21 @@
             "All configured dependency, type, build, regression, coverage, API-surface, actor, red-team, indexer, and evidence-preservation checks passed.",
             "Artifact 16029600436 coverage-summary.json SHA-256 independently verified."
           ]
+        },
+        {
+          "sourceCommit": "cf324c9ba4d76b1579790523164aaf4e0fa9cb9b",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47749275576",
+          "ciRunId": 47749275576,
+          "ciConclusion": "success",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47749275576/artifacts/16029910982",
+          "artifactId": 16029910982,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5",
+          "result": "Exact-head API quality CI passed all configured gates. Coverage remains 99.94% lines, 99.91% statements, 100% functions, and 99.62% branches; API-08 remains open below its frozen direct-measurement thresholds and with the raw-counter integrity finding unresolved.",
+          "checks": [
+            "All configured hosted assurance checks passed.",
+            "Artifact 16029910982 coverage-summary.json SHA-256 independently verified."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -4678,7 +4693,7 @@
             "name": "codex/abi-gap-report-20261025",
             "commit": "3012c100463875a728f3fa4793388e39e0bcdd14",
             "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "Historical branch label is misleading: its 327-line test delta is a voice-asset authorization/transfer safety suite. Its four exact facet-qualified method keys and mounted-route safety cases are represented in the candidate's voice-asset-command-safety.integration.test.ts and voice-asset-transfer-command-safety.integration.test.ts; both are included by test:actor-negative-paths. The old combined suite has been split into these current suites. Review: output/delivery-01-20261025-voice-transfer-branch-review-2026-12-07.json. Exact-head actor-boundary/regression CI for 52dd9b6 is pending; default delivery remains open."
+            "dispositionEvidence": "Historical branch label is misleading: its 327-line test delta is a voice-asset authorization/transfer safety suite. Its four exact facet-qualified method keys and mounted-route safety cases are represented in the candidate's voice-asset-command-safety.integration.test.ts and voice-asset-transfer-command-safety.integration.test.ts; both are included by test:actor-negative-paths. The old combined suite has been split into these current suites. Review: output/delivery-01-20261025-voice-transfer-branch-review-2026-12-07.json. Exact-head candidate CI 47749275576 succeeded; default delivery remains open."
           },
           {
             "name": "codex/actor-negative-paths-20260926",
@@ -4742,7 +4757,8 @@
           {
             "name": "codex/api-assurance-gap-completion-20261016",
             "commit": "28376f7e77ecb2a8c17289f7deb7f7510d1b1df5",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "Reviewed the generated reports/plans, local-fork output, reviewed API-surface snapshot, and 14-line contract-test fixture change. Current API integration executes the same voting-power routes with the evolved founder-key fixture; actor-boundary suites separately cover authorization. Historical fork output is superseded and is not current API-05 method evidence. Review: output/delivery-01-20261014-local-fork-proof-branch-review-2026-12-07.json. Exact-head candidate CI 47746591497 succeeded; actual default delivery remains open."
           },
           {
             "name": "codex/api-assurance-gap-completion-20261017",
@@ -6012,8 +6028,8 @@
           }
         ],
         "unrelatedDirtyWorkMustBePreserved": true,
-        "reviewedCandidateHead": "5d7ce4438b5eb5d1cf65c6c6de0a670d750ece2a",
-        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47748207581",
+        "reviewedCandidateHead": "cf324c9ba4d76b1579790523164aaf4e0fa9cb9b",
+        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47749275576",
         "lastReviewCommit": "bb806b25988c7875b4a8957f79dc118db29410e5"
       },
       "evidence": [
@@ -6908,6 +6924,17 @@
             "Coverage artifact 16029600436 SHA-256 verified as 1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5."
           ],
           "artifactId": 16029600436
+        },
+        {
+          "sourceCommit": "cf324c9ba4d76b1579790523164aaf4e0fa9cb9b",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47749275576",
+          "ciRunId": 47749275576,
+          "result": "Exact-head API quality CI passed on cf324c9. It includes the branch disposition and live automation status reconciliation. Candidate default delivery and API-05 exact-method proof completion remain open.",
+          "checks": [
+            "All hosted assurance steps succeeded.",
+            "Artifact 16029910982 coverage summary SHA-256 verified as 1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5."
+          ],
+          "artifactId": 16029910982
         }
       ],
       "deliveredCommit": null,
