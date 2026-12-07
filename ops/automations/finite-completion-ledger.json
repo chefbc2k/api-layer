@@ -4397,8 +4397,39 @@
             "API-08 remains open at the recorded 99.92%/99.89%/99.87%/99.57% coverage totals. DELIVERY-01 branch disposition remains pending actual default delivery."
           ]
         },
-        {
-          "sourceCommit": "aa509bf6710901fa3a7da0f4466e66072ff9ef48",
+    {
+      "sourceCommit": "14a45becc3ab02ebaf89a27c961e6b72a0138bf9",
+      "url": "https://github.com/chefbc2k/api-layer/commit/14a45becc3ab02ebaf89a27c961e6b72a0138bf9",
+      "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47727462430",
+      "ciRunId": 47727462430,
+      "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47727462430/artifacts/16019849801",
+      "artifactId": 16019849801,
+      "artifact": "coverage/coverage-summary.json",
+      "artifactSha256": "9d7e5fa0c47ee1506c4ac7f1d689186a5c0140d807dd6ead922ff2722a65c886",
+      "ciConclusion": "success",
+      "coverageCounts": {
+        "lines": "6860/6864",
+        "statements": "7337/7343",
+        "functions": "1644/1644",
+        "branches": "6332/6355"
+      },
+      "coveragePercent": {
+        "lines": 99.94,
+        "statements": 99.91,
+        "functions": 100,
+        "branches": 99.63
+      },
+      "result": "Exact-head API quality CI passed on 14a45be. New execution-context and reconciliation regressions cover numeric nonce validation, invalid request rejection before storage access, missing-signer diagnostics, and preserving the original transaction error when rollback also fails. The hosted coverage artifact is downloaded and SHA-256 verified. Functions now measure 100%; whole-repository lines, statements, and branches remain below the frozen 100% API-08 criterion.",
+      "checks": [
+        "Exact-head GitHub Actions run 47727462430 succeeded; dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed.",
+        "Artifact 16019849801 coverage/coverage-summary.json SHA-256 verified as 9d7e5fa0c47ee1506c4ac7f1d689186a5c0140d807dd6ead922ff2722a65c886.",
+        "Hosted canonical totals: lines 6860/6864 (99.94%), statements 7337/7343 (99.91%), functions 1644/1644 (100%), branches 6332/6355 (99.63%).",
+        "Focused execution-context suite: 93/93 passed with 100% isolated line, statement, function, and branch coverage; focused reconciliation suite: 40/40 passed with 100% functions. pnpm exec tsc -b --pretty false and focused ESLint passed."
+      ],
+      "limitation": "Coverage remains below the frozen 100% whole-repository requirement for lines, statements, and branches. Deployed contract, economic, privacy/release, promotion, and default-branch delivery evidence is also still outstanding; API-08 remains open."
+    },
+    {
+      "sourceCommit": "aa509bf6710901fa3a7da0f4466e66072ff9ef48",
           "url": "https://github.com/chefbc2k/api-layer/commit/aa509bf6710901fa3a7da0f4466e66072ff9ef48",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47724415307",
           "ciRunId": 47724415307,
