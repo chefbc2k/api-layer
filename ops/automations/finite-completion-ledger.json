@@ -5072,7 +5072,8 @@
           {
             "name": "codex/autosave-20261021-daily-consolidation-primary",
             "commit": "bcb1ddc078e57b85bd58c3437c47dd0cfc1693e7",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "Frozen commit changes only the generated output/api-test-gap-report.json and .md snapshots. The current candidate has later regenerated reports and separately tracks exact-method acceptance evidence; no source or test passenger is present. Review: output/delivery-01-20261021-generated-report-branches-review-2026-12-07.json. Candidate default delivery remains open."
           },
           {
             "name": "codex/autosave-20261021-event-indexer-proof",
@@ -5135,7 +5136,8 @@
           {
             "name": "codex/autosave-20261024-api-assurance-gap-generated-reports",
             "commit": "68abf8abfc814431c3f3544185e06b814a1d9af3",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "Frozen commit changes only generated api-test-gap report snapshots, reviewed API-surface JSON, and verify-control-plane-guard-output.json. Current candidate artifacts were regenerated from current source; no source or test passenger is present. Review: output/delivery-01-20261021-generated-report-branches-review-2026-12-07.json. Candidate default delivery remains open."
           },
           {
             "name": "codex/autosave-20261024-local-fork-automation",

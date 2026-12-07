@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "reviewedCandidateCommit": "7d57c519848c61bd2d3a76ff0322c0a42a68279c",
+  "branches": [
+    {
+      "name": "codex/autosave-20261021-daily-consolidation-primary",
+      "commit": "bcb1ddc078e57b85bd58c3437c47dd0cfc1693e7",
+      "changedPaths": ["output/api-test-gap-report.json", "output/api-test-gap-report.md"],
+      "review": "Generated gap-report snapshots only; the candidate contains later regenerated snapshots and current API-05 method-level receipt/indexer evidence. No unique source or test behavior is present."
+    },
+    {
+      "name": "codex/autosave-20261024-api-assurance-gap-generated-reports",
+      "commit": "68abf8abfc814431c3f3544185e06b814a1d9af3",
+      "changedPaths": [
+        "output/api-test-gap-report.json",
+        "output/api-test-gap-report.md",
+        "reviewed/reviewed-api-surface.json",
+        "verify-control-plane-guard-output.json"
+      ],
+      "review": "Generated report and reviewed-surface snapshots only; current candidate artifacts are regenerated from current source. No unique source or test behavior is present."
+    }
+  ],
+  "verification": {
+    "url": "https://github.com/chefbc2k/api-layer/actions/runs/47762020709",
+    "result": "success",
+    "headCommit": "7d57c519848c61bd2d3a76ff0322c0a42a68279c",
+    "checks": [
+      "Exact-head API quality workflow passed all configured gates, including pinned codegen, regression, coverage, API surface, actor boundaries, red team, and indexer assurance."
+    ]
+  },
+  "acceptanceEffect": "Both frozen generated-report passengers are dispositioned as superseded in the current candidate. DELIVERY-01 remains in progress because default delivery and other branch/worktree reviews remain open; API acceptance counts remain governed by the current ledger, not historical reports."
+}
