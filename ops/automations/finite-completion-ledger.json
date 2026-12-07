@@ -4612,10 +4612,29 @@
             "Exact-head API quality workflow passed: dependency audit, generated source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, measured evidence preservation."
           ],
           "artifactId": "16026424481"
+        },
+        {
+          "sourceCommit": "ac5e2328bf67193003b1aa09eea9d74ccc269ea2",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47743156127",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47743156127",
+          "ciRunId": 47743156127,
+          "ciConclusion": "success",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47743156127/artifacts/16027247283",
+          "coverageAuditArtifact": "output/api08-raw-coverage-review-2026-12-07.json",
+          "coverageAuditSha256": "330f2b86060e1c2dd258b54be57a51b12cb29a47a86e56a514387e2d8599c725",
+          "result": "Exact-head API quality CI passed. The uploaded summary is normalized by scripts/run-test-coverage.ts, which changes zero counters to one for 1 statement and 20 branch arms. Merging the exact head\u2019s 189 raw shard fragments without normalization yielded 99.94% lines, 99.90% statements, 100% functions, and 99.30% branches. API-08 remains open; neither report meets the original 100% coverage requirement.",
+          "checks": [
+            "Exact-head workflow 47743156127 passed all configured gates.",
+            "Local pnpm run test:coverage emitted the expected 7 shard / 189 raw-fragment coverage set.",
+            "Raw and normalized results, all zero counters, and a content hash manifest are recorded in the linked audit artifact."
+          ]
         }
       ],
       "deliveredCommit": null,
-      "blocker": null
+      "blocker": {
+        "owner": "API quality/release owner",
+        "action": "Close the coverage-evidence integrity gap and reach the frozen 100% line, statement, function, and branch thresholds using directly measured execution. Do not use normalizeMergedCoverageArtifacts to convert unexecuted counters into covered results."
+      }
     },
     {
       "id": "DELIVERY-01",
@@ -4730,7 +4749,8 @@
           {
             "name": "codex/api-assurance-gap-completion-20261027",
             "commit": "568fb8e8f094892ba2c4193e14bf58af6a06367d",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "Focused source/test passenger review: rights/staking/token safety suite is byte-identical in the candidate; AccessControlFacet.setPaused policy has a separate focused exclusion suite; current admin safety matrix remains. Historical generated plans are superseded by current candidate evidence. Review artifact: output/delivery-01-20261027-gap-completion-branch-review-2026-12-07.json (SHA256 a097eb90f835db275c642799b1b67454235a10cd55335bc20b2e6639e14c267c). Exact-head API quality CI 47742191449 passed on candidate source head bb806b2; default delivery is still pending."
           },
           {
             "name": "codex/api-assurance-gap-completion-20261028",
@@ -5958,8 +5978,8 @@
           }
         ],
         "unrelatedDirtyWorkMustBePreserved": true,
-        "reviewedCandidateHead": "70ad593ca8f7da0cbe2268fd1cacf28c504b2150",
-        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47742191449",
+        "reviewedCandidateHead": "ac5e2328bf67193003b1aa09eea9d74ccc269ea2",
+        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47743156127",
         "lastReviewCommit": "bb806b25988c7875b4a8957f79dc118db29410e5"
       },
       "evidence": [

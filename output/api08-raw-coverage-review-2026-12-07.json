@@ -1,0 +1,714 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "sourceCommit": "ac5e2328bf67193003b1aa09eea9d74ccc269ea2",
+  "command": "pnpm run test:coverage",
+  "result": "all scheduled shards emitted coverage; generated final report available",
+  "shards": [
+    {
+      "name": "non-workflow-01",
+      "fragments": 31
+    },
+    {
+      "name": "non-workflow-02",
+      "fragments": 30
+    },
+    {
+      "name": "non-workflow-03",
+      "fragments": 25
+    },
+    {
+      "name": "workflow-integration-01",
+      "fragments": 47
+    },
+    {
+      "name": "workflow-unit-01",
+      "fragments": 28
+    },
+    {
+      "name": "workflow-unit-02",
+      "fragments": 27
+    },
+    {
+      "name": "workflow-unit-dedicated-01",
+      "fragments": 1
+    }
+  ],
+  "rawFragmentCount": 189,
+  "rawFragmentManifestSha256": "7810f618572ff7a93f5073fffac3a80a085d6e9a8fa590badfb7434ca4840831",
+  "rawSummary": {
+    "lines": {
+      "total": 6866,
+      "covered": 6862,
+      "skipped": 0,
+      "pct": 99.94
+    },
+    "statements": {
+      "total": 7345,
+      "covered": 7338,
+      "skipped": 0,
+      "pct": 99.9
+    },
+    "functions": {
+      "total": 1645,
+      "covered": 1645,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 6356,
+      "covered": 6312,
+      "skipped": 0,
+      "pct": 99.3
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": "Unknown"
+    }
+  },
+  "reportedNormalizedSummary": {
+    "lines": {
+      "total": 6866,
+      "covered": 6862,
+      "skipped": 0,
+      "pct": 99.94
+    },
+    "statements": {
+      "total": 7345,
+      "covered": 7339,
+      "skipped": 0,
+      "pct": 99.91
+    },
+    "functions": {
+      "total": 1645,
+      "covered": 1645,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 6356,
+      "covered": 6332,
+      "skipped": 0,
+      "pct": 99.62
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": "Unknown"
+    }
+  },
+  "normalizationDeltas": {
+    "counterCount": 21,
+    "byType": {
+      "s": 1,
+      "f": 0,
+      "b": 20
+    },
+    "details": [
+      {
+        "file": "packages/api/src/shared/alchemy-diagnostics.ts",
+        "type": "b",
+        "id": "19",
+        "arm": 1,
+        "line": 81,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "packages/api/src/funding/approval.ts",
+        "type": "b",
+        "id": "10",
+        "arm": 1,
+        "line": 69,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "packages/api/src/funding/approval.ts",
+        "type": "b",
+        "id": "11",
+        "arm": 0,
+        "line": 69,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "packages/api/src/funding/approval.ts",
+        "type": "b",
+        "id": "11",
+        "arm": 1,
+        "line": 69,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "packages/api/src/funding/checkout.ts",
+        "type": "s",
+        "id": "68",
+        "arm": 0,
+        "line": 124,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "packages/api/src/funding/checkout.ts",
+        "type": "b",
+        "id": "34",
+        "arm": 0,
+        "line": 124,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "packages/api/src/funding/checkout.ts",
+        "type": "b",
+        "id": "40",
+        "arm": 1,
+        "line": 158,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "packages/api/src/workflows/reward-campaign-helpers.ts",
+        "type": "b",
+        "id": "23",
+        "arm": 1,
+        "line": 87,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "packages/api/src/workflows/collaborator-license-lifecycle.ts",
+        "type": "b",
+        "id": "39",
+        "arm": 1,
+        "line": 415,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "packages/api/src/workflows/catalog-listing-operations.ts",
+        "type": "b",
+        "id": "14",
+        "arm": 1,
+        "line": 199,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "packages/api/src/workflows/catalog-listing-operations.ts",
+        "type": "b",
+        "id": "15",
+        "arm": 1,
+        "line": 200,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "packages/api/src/workflows/vesting-admin-policy.ts",
+        "type": "b",
+        "id": "27",
+        "arm": 1,
+        "line": 187,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "packages/api/src/workflows/register-whisper-block.ts",
+        "type": "b",
+        "id": "22",
+        "arm": 1,
+        "line": 139,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "packages/api/src/workflows/multisig-protocol-change-helpers.ts",
+        "type": "b",
+        "id": "40",
+        "arm": 1,
+        "line": 395,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "packages/api/src/workflows/multisig-protocol-change-helpers.ts",
+        "type": "b",
+        "id": "54",
+        "arm": 1,
+        "line": 439,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "packages/api/src/workflows/multisig-protocol-change-helpers.ts",
+        "type": "b",
+        "id": "57",
+        "arm": 1,
+        "line": 443,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "scripts/base-sepolia-operator-setup.ts",
+        "type": "b",
+        "id": "49",
+        "arm": 1,
+        "line": 181,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "scripts/base-sepolia-operator-setup.ts",
+        "type": "b",
+        "id": "71",
+        "arm": 0,
+        "line": 304,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "scripts/base-sepolia-operator-setup.ts",
+        "type": "b",
+        "id": "74",
+        "arm": 0,
+        "line": 315,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "scripts/base-sepolia-operator-setup.ts",
+        "type": "b",
+        "id": "95",
+        "arm": 1,
+        "line": 448,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "file": "scripts/api-surface-lib.ts",
+        "type": "b",
+        "id": "2",
+        "arm": 1,
+        "line": 98,
+        "from": 0,
+        "to": 1
+      }
+    ]
+  },
+  "rawUncoveredCount": 51,
+  "rawUncovered": [
+    {
+      "file": "packages/api/src/shared/alchemy-diagnostics.ts",
+      "type": "b",
+      "id": "19",
+      "arm": 1,
+      "line": 81,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "packages/api/src/funding/approval.ts",
+      "type": "b",
+      "id": "10",
+      "arm": 1,
+      "line": 69,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "packages/api/src/funding/approval.ts",
+      "type": "b",
+      "id": "11",
+      "arm": 0,
+      "line": 69,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "packages/api/src/funding/approval.ts",
+      "type": "b",
+      "id": "11",
+      "arm": 1,
+      "line": 69,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "packages/api/src/funding/checkout.ts",
+      "type": "s",
+      "id": "68",
+      "arm": 0,
+      "line": 124,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "packages/api/src/funding/checkout.ts",
+      "type": "b",
+      "id": "34",
+      "arm": 0,
+      "line": 124,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "packages/api/src/funding/checkout.ts",
+      "type": "b",
+      "id": "40",
+      "arm": 1,
+      "line": 158,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "packages/api/src/workflows/reward-campaign-helpers.ts",
+      "type": "b",
+      "id": "23",
+      "arm": 1,
+      "line": 87,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "packages/api/src/workflows/collaborator-license-lifecycle.ts",
+      "type": "b",
+      "id": "39",
+      "arm": 1,
+      "line": 415,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "packages/api/src/workflows/catalog-listing-operations.ts",
+      "type": "b",
+      "id": "14",
+      "arm": 1,
+      "line": 199,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "packages/api/src/workflows/catalog-listing-operations.ts",
+      "type": "b",
+      "id": "15",
+      "arm": 1,
+      "line": 200,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "packages/api/src/workflows/withdraw-marketplace-payments.ts",
+      "type": "s",
+      "id": "71",
+      "arm": 0,
+      "line": 244,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "packages/api/src/workflows/withdraw-marketplace-payments.ts",
+      "type": "b",
+      "id": "17",
+      "arm": 0,
+      "line": 243,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "packages/api/src/workflows/withdraw-marketplace-payments.ts",
+      "type": "b",
+      "id": "19",
+      "arm": 1,
+      "line": 254,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "packages/api/src/workflows/emergency-withdrawal-sequence.ts",
+      "type": "b",
+      "id": "0",
+      "arm": 1,
+      "line": 33,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "packages/api/src/workflows/emergency-withdrawal-sequence.ts",
+      "type": "b",
+      "id": "34",
+      "arm": 1,
+      "line": 336,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "packages/api/src/workflows/emergency-withdrawal-sequence.ts",
+      "type": "b",
+      "id": "37",
+      "arm": 1,
+      "line": 348,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "packages/api/src/workflows/stake-and-delegate.ts",
+      "type": "b",
+      "id": "33",
+      "arm": 1,
+      "line": 262,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "packages/api/src/workflows/vesting-admin-policy.ts",
+      "type": "b",
+      "id": "27",
+      "arm": 1,
+      "line": 187,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "packages/api/src/workflows/register-whisper-block.ts",
+      "type": "b",
+      "id": "22",
+      "arm": 1,
+      "line": 139,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "packages/api/src/workflows/multisig-protocol-change-helpers.ts",
+      "type": "b",
+      "id": "40",
+      "arm": 1,
+      "line": 395,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "packages/api/src/workflows/multisig-protocol-change-helpers.ts",
+      "type": "b",
+      "id": "54",
+      "arm": 1,
+      "line": 439,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "packages/api/src/workflows/multisig-protocol-change-helpers.ts",
+      "type": "b",
+      "id": "57",
+      "arm": 1,
+      "line": 443,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "packages/api/src/workflows/release-beneficiary-vesting.ts",
+      "type": "s",
+      "id": "34",
+      "arm": 0,
+      "line": 93,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "packages/api/src/workflows/release-beneficiary-vesting.ts",
+      "type": "b",
+      "id": "6",
+      "arm": 0,
+      "line": 92,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "packages/api/src/workflows/recover-from-emergency.ts",
+      "type": "b",
+      "id": "13",
+      "arm": 1,
+      "line": 148,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "packages/api/src/workflows/revoke-beneficiary-vesting.ts",
+      "type": "s",
+      "id": "6",
+      "arm": 0,
+      "line": 27,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "packages/api/src/workflows/revoke-beneficiary-vesting.ts",
+      "type": "b",
+      "id": "0",
+      "arm": 0,
+      "line": 26,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "scripts/alchemy-debug-lib.ts",
+      "type": "s",
+      "id": "111",
+      "arm": 0,
+      "line": 256,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "scripts/alchemy-debug-lib.ts",
+      "type": "b",
+      "id": "16",
+      "arm": 1,
+      "line": 122,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "scripts/alchemy-debug-lib.ts",
+      "type": "b",
+      "id": "17",
+      "arm": 1,
+      "line": 125,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "scripts/alchemy-debug-lib.ts",
+      "type": "b",
+      "id": "30",
+      "arm": 0,
+      "line": 153,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "scripts/alchemy-debug-lib.ts",
+      "type": "b",
+      "id": "31",
+      "arm": 1,
+      "line": 153,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "scripts/alchemy-debug-lib.ts",
+      "type": "b",
+      "id": "45",
+      "arm": 1,
+      "line": 289,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "scripts/base-sepolia-operator-setup.ts",
+      "type": "b",
+      "id": "49",
+      "arm": 1,
+      "line": 181,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "scripts/base-sepolia-operator-setup.ts",
+      "type": "b",
+      "id": "71",
+      "arm": 0,
+      "line": 304,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "scripts/base-sepolia-operator-setup.ts",
+      "type": "b",
+      "id": "74",
+      "arm": 0,
+      "line": 315,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "scripts/base-sepolia-operator-setup.ts",
+      "type": "b",
+      "id": "95",
+      "arm": 1,
+      "line": 448,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "scripts/base-sepolia-operator-setup.ts",
+      "type": "b",
+      "id": "150",
+      "arm": 1,
+      "line": 853,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "scripts/api-surface-lib.ts",
+      "type": "b",
+      "id": "2",
+      "arm": 1,
+      "line": 98,
+      "normalizedCounter": 1
+    },
+    {
+      "file": "scripts/promote-base-sepolia-scenarios.ts",
+      "type": "b",
+      "id": "3",
+      "arm": 0,
+      "line": 21,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "scripts/red-team-harness-lib.ts",
+      "type": "b",
+      "id": "49",
+      "arm": 1,
+      "line": 208,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "scripts/red-team-harness-lib.ts",
+      "type": "b",
+      "id": "72",
+      "arm": 1,
+      "line": 357,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "scripts/red-team-harness-lib.ts",
+      "type": "b",
+      "id": "73",
+      "arm": 1,
+      "line": 358,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "scripts/red-team-harness-lib.ts",
+      "type": "b",
+      "id": "75",
+      "arm": 1,
+      "line": 367,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "scripts/red-team-harness-lib.ts",
+      "type": "b",
+      "id": "77",
+      "arm": 1,
+      "line": 373,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "packages/api/src/funding/reconciliation.ts",
+      "type": "s",
+      "id": "52",
+      "arm": 0,
+      "line": 70,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "packages/api/src/funding/reconciliation.ts",
+      "type": "s",
+      "id": "76",
+      "arm": 0,
+      "line": 98,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "packages/api/src/funding/reconciliation.ts",
+      "type": "b",
+      "id": "11",
+      "arm": 1,
+      "line": 52,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "packages/api/src/funding/reconciliation.ts",
+      "type": "b",
+      "id": "21",
+      "arm": 0,
+      "line": 70,
+      "normalizedCounter": 0
+    },
+    {
+      "file": "packages/api/src/funding/reconciliation.ts",
+      "type": "b",
+      "id": "35",
+      "arm": 0,
+      "line": 98,
+      "normalizedCounter": 0
+    }
+  ],
+  "integrityFinding": "The coverage runner’s normalizeMergedCoverageArtifacts changes zero execution counters to one for selected source locations. The reported normalized summary therefore overstates directly measured execution. Keep API-08 open; do not treat the normalized percentage as 100% acceptance."
+}
