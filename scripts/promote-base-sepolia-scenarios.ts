@@ -102,6 +102,7 @@ export function createPromotionProvider(rpcUrl: string): PromotionRunnerProvider
 
 export type PromotionRunnerDependencies = {
   fileEnv: NodeJS.ProcessEnv;
+  runtimeEnv: NodeJS.ProcessEnv;
   envFilePresent: boolean;
   argv: string[];
   providerFactory: (rpcUrl: string) => PromotionRunnerProvider;
@@ -125,6 +126,13 @@ function envEnabled(value: string | undefined): boolean {
 
 export function resolvePromotionEnvPath(env: NodeJS.ProcessEnv = process.env): string {
   return path.resolve(env.API_LAYER_BASE_SEPOLIA_ENV_PATH?.trim() || ".env");
+}
+
+export function resolvePromotionEnv(
+  fileEnv: NodeJS.ProcessEnv,
+  runtimeEnv: NodeJS.ProcessEnv = process.env,
+): NodeJS.ProcessEnv {
+  return { ...fileEnv, ...runtimeEnv };
 }
 
 function rpcOrigin(value: string | undefined): string | null {
@@ -416,6 +424,7 @@ function baseOutput(env: NodeJS.ProcessEnv, readiness: PromotionReadiness): Prom
 export async function executePromotion(dependencies: PromotionRunnerDependencies): Promise<PromotionRunnerResult> {
   const {
     fileEnv,
+    runtimeEnv,
     envFilePresent,
     argv,
     providerFactory,
@@ -427,8 +436,9 @@ export async function executePromotion(dependencies: PromotionRunnerDependencies
     log,
     logError,
   } = dependencies;
-  const readiness = assessPromotionReadiness(fileEnv, envFilePresent);
-  const output = baseOutput(fileEnv, readiness);
+  const promotionEnv = resolvePromotionEnv(fileEnv, runtimeEnv);
+  const readiness = assessPromotionReadiness(promotionEnv, envFilePresent);
+  const output = baseOutput(promotionEnv, readiness);
 
   if (readiness.status !== "ready") {
     persistOutput(output);
@@ -436,8 +446,8 @@ export async function executePromotion(dependencies: PromotionRunnerDependencies
     return { output, exitCode: 2 };
   }
 
-  const rpcUrl = fileEnv.RPC_URL ?? fileEnv.CBDP_RPC_URL!;
-  const diamondAddress = fileEnv.DIAMOND_ADDRESS ?? fileEnv.API_LAYER_DIAMOND_ADDRESS!;
+  const rpcUrl = promotionEnv.RPC_URL ?? promotionEnv.CBDP_RPC_URL!;
+  const diamondAddress = promotionEnv.DIAMOND_ADDRESS ?? promotionEnv.API_LAYER_DIAMOND_ADDRESS!;
   const provider = providerFactory(rpcUrl);
   try {
     const [network, code] = await Promise.all([provider.getNetwork(), provider.getCode(diamondAddress)]);
@@ -477,7 +487,7 @@ export async function executePromotion(dependencies: PromotionRunnerDependencies
     return { output, exitCode: undefined };
   }
 
-  const childEnv = { ...process.env, ...fileEnv };
+  const childEnv = { ...process.env, ...fileEnv, ...runtimeEnv };
   const fixtureMtimeBefore = exists(FIXTURE_PATH) ? stat(FIXTURE_PATH).mtimeMs : 0;
   const setupExit = await invokeCommand("pnpm", ["run", "setup:base-sepolia"], childEnv);
   const fixtureWasRefreshed = exists(FIXTURE_PATH) && stat(FIXTURE_PATH).mtimeMs > fixtureMtimeBefore;
@@ -580,6 +590,7 @@ export async function main(options: PromotionMainOptions): Promise<void> {
   const fileEnv = envFilePresent ? parse(readFileSync(envPath, "utf8")) : {};
   const result = await executePromotion({
     fileEnv,
+    runtimeEnv: process.env,
     envFilePresent,
     argv: options.argv ?? process.argv,
     providerFactory: createPromotionProvider,

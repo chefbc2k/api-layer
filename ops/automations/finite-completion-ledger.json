@@ -4527,8 +4527,7 @@
           },
           {
             "name": "codex/actor-negative-paths-20261104",
-            "commit": "81ddf13586db8eaa89563522127b8a6413be26ff",
-            "disposition": null
+            "commit": "81ddf13586db8eaa89563522127b8a6413be26ff"
           },
           {
             "name": "codex/api-assurance-event-indexer-proof-20260922",

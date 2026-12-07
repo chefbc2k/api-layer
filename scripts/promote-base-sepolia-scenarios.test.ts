@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import path from "node:path";
 
-import { assessPromotionReadiness, collectPromotionEvidence, createPromotionProvider, executePromotion, isLoopbackRpcUrl, main, readJson, reportClassification, resolvePromotionEnvPath, runCommand, runDefaultPromotionMain, runPromotionCli, scenarioGate, writeOutput, type PromotionRunnerDependencies } from "./promote-base-sepolia-scenarios.js";
+import { assessPromotionReadiness, collectPromotionEvidence, createPromotionProvider, executePromotion, isLoopbackRpcUrl, main, readJson, reportClassification, resolvePromotionEnv, resolvePromotionEnvPath, runCommand, runDefaultPromotionMain, runPromotionCli, scenarioGate, writeOutput, type PromotionRunnerDependencies } from "./promote-base-sepolia-scenarios.js";
 
 const founder = Wallet.createRandom();
 const seller = Wallet.createRandom();
@@ -53,6 +53,7 @@ function runnerDependencies(overrides: Partial<PromotionRunnerDependencies> = {}
   const statCounts = new Map<string, number>();
   const dependencies: PromotionRunnerDependencies = {
     fileEnv: readyEnv(),
+    runtimeEnv: {},
     envFilePresent: true,
     argv: [],
     providerFactory: () => provider,
@@ -76,6 +77,36 @@ function runnerDependencies(overrides: Partial<PromotionRunnerDependencies> = {}
 }
 
 describe("Base Sepolia promotion readiness", () => {
+  it("lets explicit runtime configuration override file defaults", () => {
+    expect(resolvePromotionEnv(
+      { RPC_URL: "http://127.0.0.1:8548", NETWORK: "local" },
+      { RPC_URL: "https://sepolia.base.org", NETWORK: "base-sepolia", API_LAYER_BASE_SEPOLIA_PROMOTION_READY: "true" },
+    )).toEqual({
+      RPC_URL: "https://sepolia.base.org",
+      NETWORK: "base-sepolia",
+      API_LAYER_BASE_SEPOLIA_PROMOTION_READY: "true",
+    });
+  });
+
+  it("uses runtime RPC and diamond overrides for a read-only preflight", async () => {
+    const { dependencies } = runnerDependencies({
+      fileEnv: { ...readyEnv(), RPC_URL: "https://file-default.example.invalid/rpc", DIAMOND_ADDRESS: "0x0000000000000000000000000000000000000001" },
+      runtimeEnv: { ...readyEnv(), RPC_URL: "https://runtime-override.example.invalid/rpc", DIAMOND_ADDRESS: "0x0000000000000000000000000000000000000002" },
+      argv: ["--preflight"],
+      providerFactory: vi.fn(() => ({
+        getNetwork: async () => ({ chainId: 84532n }),
+        getCode: async () => "0x1234",
+        destroy: vi.fn(async () => undefined),
+      })),
+    });
+    const providerFactory = dependencies.providerFactory as ReturnType<typeof vi.fn>;
+
+    const result = await executePromotion(dependencies);
+
+    expect(result.output.finalClassification).toBe("semantically clarified but not fully proven");
+    expect(providerFactory).toHaveBeenCalledWith("https://runtime-override.example.invalid/rpc");
+  });
+
   it("supports an explicit env path for isolated automation worktrees", () => {
     expect(resolvePromotionEnvPath({ API_LAYER_BASE_SEPOLIA_ENV_PATH: "../api-layer/.env" })).toBe(
       path.resolve("../api-layer/.env"),
