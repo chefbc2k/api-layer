@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "branch": "codex/autosave-20261028-api-assurance-gap-completion-late",
+  "branchCommit": "bfdc89e80bf13f0e0235ceb9c98741c1a1c71e58",
+  "reviewedCandidateCommit": "7d57c519848c61bd2d3a76ff0322c0a42a68279c",
+  "delta": "The frozen commit deletes a table-driven checkout test that rejects a refreshed provider order with a mismatched provider order ID, destination wallet, or customer reference.",
+  "candidateDisposition": "The current candidate retains those mismatch regressions in packages/api/src/funding/checkout.test.ts and asserts the API returns 502 for an inconsistent refreshed provider order. The branch deletion is not accepted as a release passenger; the candidate keeps the security checks.",
+  "verification": {
+    "sourceFile": "packages/api/src/funding/checkout.test.ts",
+    "ciUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47762020709",
+    "ciResult": "success",
+    "ciHeadCommit": "7d57c519848c61bd2d3a76ff0322c0a42a68279c"
+  },
+  "acceptanceEffect": "The deletion branch is dispositioned as superseded. API-06 and C19 remain open on deployed treasury/vesting and provider acceptance evidence; this review does not close either item."
+}

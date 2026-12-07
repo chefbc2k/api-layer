@@ -5210,7 +5210,8 @@
           {
             "name": "codex/autosave-20261028-api-assurance-gap-completion-late",
             "commit": "bfdc89e80bf13f0e0235ceb9c98741c1a1c71e58",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "The frozen branch deletes a three-case checkout regression test for provider order ID, destination wallet, and customer-reference mismatch. The current candidate retains and executes the stricter mismatch cases in packages/api/src/funding/checkout.test.ts, asserting a 502 response for inconsistent refreshed orders. Exact-head API quality CI 47762020709 passed. Review: output/delivery-01-20261028-checkout-validation-deletion-branch-review-2026-12-07.json. Default delivery remains open."
           },
           {
             "name": "codex/autosave-20261028-coinbase-usdc",
