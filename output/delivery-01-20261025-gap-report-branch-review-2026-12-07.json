@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "branch": "codex/api-assurance-gap-completion-20261025",
+  "branchCommit": "bd0856924b362cbf8be8a630179e70f6e36e2029",
+  "reviewedReleaseHead": "113a45661750412708e655fb32218828d97c644a",
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "firstParentDelta": [
+    "CHANGELOG.md",
+    "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md",
+    "output/actor-negative-path-report.json",
+    "output/actor-negative-path-report.md",
+    "output/api-test-gap-report.json",
+    "output/api-test-gap-report.md",
+    "output/gap-builder-plan.json",
+    "output/gap-builder-plan.md"
+  ],
+  "reviewFinding": "The branch contains generated inventories/planner snapshots plus documentation and changelog notes; no runtime or test source paths are changed. The current candidate has later regenerated versions of all listed report/planner artifacts. Historical report classifications are not proof of API-05 executed receipts or release acceptance.",
+  "disposition": "superseded_in_candidate_pending_default_delivery",
+  "acceptanceEffect": "Disposition only. Candidate release acceptance and actual default delivery remain open."
+}

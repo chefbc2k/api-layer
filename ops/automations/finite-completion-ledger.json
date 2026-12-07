@@ -4673,6 +4673,21 @@
             "All configured hosted assurance checks passed.",
             "Artifact 16029910982 coverage-summary.json SHA-256 independently verified."
           ]
+        },
+        {
+          "sourceCommit": "5a90b4c891158af903dd94e154795141831e9eb8",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47750422776",
+          "ciRunId": 47750422776,
+          "ciConclusion": "success",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47750422776/artifacts/16030347829",
+          "artifactId": 16030347829,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5",
+          "result": "Exact-head API quality CI passed all configured gates. Coverage remains 99.94% lines (6862/6866), 99.91% statements (7339/7345), 100% functions (1645/1645), and 99.62% branches (6332/6356). API-08 remains open below the frozen 100% line/statement/branch thresholds and with the raw-counter integrity finding unresolved.",
+          "checks": [
+            "All hosted dependency, type, build, regression, coverage, API-surface, actor, red-team, indexer, and evidence-preservation steps passed.",
+            "Artifact 16030347829 coverage summary SHA-256 independently verified."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -4792,7 +4807,8 @@
           {
             "name": "codex/api-assurance-gap-completion-20261025",
             "commit": "bd0856924b362cbf8be8a630179e70f6e36e2029",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "This branch changes only changelog/roadmap notes and generated actor-negative-path, API gap, and gap-builder report/planner snapshots. The current candidate contains later regenerated versions of those artifacts; there are no runtime or test source passengers. Historical inventory classifications are not executed API-05 receipts. Review: output/delivery-01-20261025-gap-report-branch-review-2026-12-07.json. Exact-head candidate CI 47750422776 succeeded; actual default delivery remains open."
           },
           {
             "name": "codex/api-assurance-gap-completion-20261027",
@@ -6028,8 +6044,8 @@
           }
         ],
         "unrelatedDirtyWorkMustBePreserved": true,
-        "reviewedCandidateHead": "cf324c9ba4d76b1579790523164aaf4e0fa9cb9b",
-        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47749275576",
+        "reviewedCandidateHead": "5a90b4c891158af903dd94e154795141831e9eb8",
+        "latestExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/47750422776",
         "lastReviewCommit": "bb806b25988c7875b4a8957f79dc118db29410e5"
       },
       "evidence": [
@@ -6935,6 +6951,17 @@
             "Artifact 16029910982 coverage summary SHA-256 verified as 1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5."
           ],
           "artifactId": 16029910982
+        },
+        {
+          "sourceCommit": "5a90b4c891158af903dd94e154795141831e9eb8",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47750422776",
+          "ciRunId": 47750422776,
+          "result": "Exact-head API quality workflow passed on 5a90b4c. A report/planner-only frozen branch was reviewed and dispositioned; actual default delivery and API-05 exact-method evidence remain open.",
+          "checks": [
+            "All configured hosted assurance steps succeeded.",
+            "Artifact 16030347829 coverage summary SHA-256 verified as 1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5."
+          ],
+          "artifactId": 16030347829
         }
       ],
       "deliveredCommit": null,
