@@ -4572,6 +4572,28 @@
           ],
           "limitation": "This CI result does not satisfy API-08 whole-repository 100% coverage or deployed privacy/release acceptance.",
           "ledgerCommit": "7ce0613b8e55c92d555c4cfbfab10e81430507d1"
+        },
+        {
+          "sourceCommit": "2e199f368af6b8c2df73aa9b0cdadc20af6d323c",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47739338539",
+          "artifact": "output/api08-coverage-gap-review-2026-12-07.json",
+          "artifactSha256": "e1c2ee813ab2609389503b5dcfb0c648fa461b96e087686861f724a00dcf7b0f",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47739338539",
+          "ciRunId": 47739338539,
+          "ciConclusion": "success",
+          "localCommand": "pnpm run test:coverage",
+          "localResult": "passed",
+          "coverageSummarySha256": "1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5",
+          "uncoveredStatements": 6,
+          "uncoveredFunctions": 0,
+          "uncoveredBranches": 24,
+          "result": "Exact-head hosted CI passed on b66fec6; a full local run of the same coverage command completed successfully and produced the detailed uncovered-counter report. Coverage remains 99.94% lines, 99.91% statements, 100% functions, and 99.62% branches, below API-08’s frozen 100% target.",
+          "checks": [
+            "Full command pnpm run test:coverage exited successfully across all discovered coverage shards.",
+            "Local merged coverage totals match the hosted artifact from run 47737926883.",
+            "The report records 6 uncovered statements, 24 uncovered branch outcomes, and no uncovered functions."
+          ],
+          "limitation": "The report is diagnostic evidence, not acceptance. No coverage counters were altered or suppressed."
         }
       ],
       "deliveredCommit": null,
@@ -6770,6 +6792,14 @@
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47737926883",
           "ciRunId": 47737926883,
           "result": "Exact-head API quality CI passed on ledger head 7ce0613. The frozen worktree entries remain dispositioned, 34 frozen branch refs remain unresolved, and the API candidate has not been delivered to actual remote default."
+        },
+        {
+          "sourceCommit": "b66fec65ac11101f1fa483a936f87aa96ad1daa9",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/47739338539",
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/47739338539/artifacts",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47739338539",
+          "ciRunId": 47739338539,
+          "result": "Exact-head hosted API quality CI passed on ledger commit b66fec6. All configured gates succeeded. PR #16 remains open and the API candidate has not been delivered to actual remote default."
         }
       ],
       "deliveredCommit": null,
