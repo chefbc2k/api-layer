@@ -2675,6 +2675,40 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "7bd166f0ab3edd96fcb5c83a94fadff3e3d69ecd",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47856220844",
+          "ciRunId": 47856220844,
+          "ciConclusion": "success",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47856220844/artifacts/16076838211",
+          "artifactId": 16076838211,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "fcdfdd74d6fa48b3b0e392b5519b3423bb0364df009896c7be77962558e90027",
+          "result": "Exact-head API quality CI passed after isolating attribution-sensitive coverage test shards. Hosted artifact reports 99.94% lines (6880/6884), 99.91% statements (7358/7364), 100% functions (1648/1648), and 99.62% branches (6345/6369). This remains below the frozen 100% line, statement, and branch thresholds; API-08 stays open.",
+          "checks": [
+            "Exact-head API quality workflow 47856220844 passed on 7bd166f0ab3edd96fcb5c83a94fadff3e3d69ecd.",
+            "Hosted coverage artifact downloaded and summary counter totals verified.",
+            "Full local V8 experiment was rejected as a measurement basis because it uses the wrong inclusion scope/provider; no V8 changes were retained.",
+            "API-08 remains open; uncovered counters must be fixed on the frozen Istanbul/custom-provider basis without zero-to-one normalization."
+          ]
+        },
+        {
+          "sourceCommit": "c13efa490e46e0d0f2960cb1f7e0b2c56d8a7dc9",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47807382547",
+          "ciRunId": 47807382547,
+          "ciConclusion": "success",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47807382547/artifacts/16054063083",
+          "artifactId": 16054063083,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "fcdfdd74d6fa48b3b0e392b5519b3423bb0364df009896c7be77962558e90027",
+          "result": "Exact-head CI passed and the grouped minimum-batch rejection path now has a direct 25-test targeted coverage run with no uncovered statements or branches in scripts/gap-builder-plan.ts. Hosted coverage summary reports 99.94% lines, 99.91% statements, 100% functions, 99.62% branches. The full raw aggregate from parent d0a3f50 remains below the frozen thresholds: 99.92% lines, 99.89% statements, 100% functions, 99.29% branches; normalization integrity remains unresolved, so API-08 stays open.",
+          "checks": [
+            "Exact-head API quality workflow passed on c13efa490e46e0d0f2960cb1f7e0b2c56d8a7dc9.",
+            "pnpm run test:gap-builder passed: 25 tests.",
+            "Direct targeted Istanbul coverage after c13efa4 showed 0 uncovered statements and 0 uncovered branches in scripts/gap-builder-plan.ts.",
+            "Full local raw-fragment coverage review from d0a3f50 is recorded at output/api08-raw-coverage-review-2026-12-07-d0a3f50.json (SHA-256 7484b02811bf9bce5480aea78bcd3f3105801d01baf735b37db3da17ba7c80e6); raw branch total is 99.29%, with 21 zero-to-one normalization deltas in the runner."
+          ]
+        },
+        {
           "sourceCommit": "fec3f459b97646e6b043db0771f6414d385fa653",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47768429893",
           "ciRunId": 47768429893,
@@ -6183,6 +6217,18 @@
         "lastReviewCommit": "bb806b25988c7875b4a8957f79dc118db29410e5"
       },
       "evidence": [
+        {
+          "sourceCommit": "c13efa490e46e0d0f2960cb1f7e0b2c56d8a7dc9",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47807382547",
+          "ciRunId": 47807382547,
+          "result": "Exact-head API quality workflow passed on the candidate with the grouped minimum-batch rejection regression. Actual default delivery, remaining API-05 exact-method proofs, and frozen branch dispositions remain open.",
+          "checks": [
+            "All configured hosted assurance gates passed.",
+            "Coverage artifact 16054063083 SHA-256 verified as fcdfdd74d6fa48b3b0e392b5519b3423bb0364df009896c7be77962558e90027.",
+            "pnpm run test:gap-builder passed 25 tests."
+          ],
+          "artifactId": 16054063083
+        },
         {
           "sourceCommit": "fec3f459b97646e6b043db0771f6414d385fa653",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47768429893",
