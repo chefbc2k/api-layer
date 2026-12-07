@@ -120,6 +120,20 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "1d1ecf074ebaff7eb8db225559e4ce9b81a73d3c",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-07-1d1ecf0.json",
+          "artifactSha256": "48dad0e225c06c58281410746c6cc58f4f31a7bc3058f65675f7e4ccae2e79c6",
+          "runMode": "local-fork",
+          "result": "The exact-source 12-stage local-fork assurance completed with all stages passing. Safe-read/event probing passed 445/446 checks; ProposalFacet.queue remains the sole gap (HTTP 500). API-04 remains waiting_dependency pending the corrected contract deployment and a clean rerun.",
+          "checks": [
+            "Executed pnpm exec tsx scripts/run-local-fork-assurance.ts --output /tmp/api-release-assurance-1d1ecf0-rerun.json --continue-on-gap with the approved local profile and local Anvil fork; no live-run flags were enabled.",
+            "All 12 stages passed, including HTTP contract proof, event-indexer proof, and fixture-backed safe reads.",
+            "445/446 reviewed safe reads/events passed; ProposalFacet.queue is the only remaining gap and returned HTTP 500.",
+            "No Base Sepolia promotion transaction or production deployment was performed.",
+            "Focused proof-runner regression tests passed: pnpm exec vitest run scripts/indexer-receipt-proof-lib.test.ts scripts/verify-local-fork-lib.test.ts --maxWorkers 1 (34 tests)."
+          ]
+        },
+        {
           "sourceCommit": "2b19d9d730e49fc482398d7439fcfa041757bf35",
           "url": "https://github.com/chefbc2k/CONTRACTS/pull/189",
           "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
@@ -984,6 +998,28 @@
         }
       },
       "evidence": [
+        {
+          "sourceCommit": "1d1ecf074ebaff7eb8db225559e4ce9b81a73d3c",
+          "artifact": "verify-local-fork-indexer-output.json",
+          "artifactSha256": "35dedfaa117f42c57e78ba1bf843989231089d45377fa7b83ce0bf69016849eb",
+          "supplementalArtifacts": [
+            {
+              "path": "output/api-release-local-fork-assurance-2026-12-07-1d1ecf0.json",
+              "sha256": "48dad0e225c06c58281410746c6cc58f4f31a7bc3058f65675f7e4ccae2e79c6"
+            },
+            {
+              "path": "verify-control-plane-admin-output.json",
+              "sha256": "2574cb94371908f2b12ecaab4f1fb3d3ac4c345bbd31d8af8b6402acb47753fd"
+            }
+          ],
+          "result": "The current exact-source local-fork run passed its event-indexer stage and preserved the cumulative durable proof: 2,985 indexed receipts across 2,985 artifact transaction hashes, 4,516 raw events, 3,004 projections, and idempotent replay. The proof remains 127/260 mounted write methods, with 133 exact-method proofs still outstanding; API-05 remains in_progress.",
+          "checks": [
+            "The 12-stage local-fork assurance report records event-indexer-proof as passed on exact source commit 1d1ecf074ebaff7eb8db225559e4ce9b81a73d3c.",
+            "verify-local-fork-indexer-output.json reports 127/260 proven methods and 133 remaining; the proof total did not increase.",
+            "The indexed replay evidence reports unchanged persisted projections on replay.",
+            "Focused proof-runner regression tests passed: pnpm exec vitest run scripts/indexer-receipt-proof-lib.test.ts scripts/verify-local-fork-lib.test.ts --maxWorkers 1 (34 tests)."
+          ]
+        },
         {
           "sourceCommit": "a908f0a766f4f87f7cf7fd724a994397d76bee75",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/47707767171",
@@ -2738,7 +2774,9 @@
             "pnpm run test:gap-builder passed: 25 tests.",
             "Direct targeted Istanbul coverage after c13efa4 showed 0 uncovered statements and 0 uncovered branches in scripts/gap-builder-plan.ts.",
             "Full local raw-fragment coverage review from d0a3f50 is recorded at output/api08-raw-coverage-review-2026-12-07-d0a3f50.json (SHA-256 7484b02811bf9bce5480aea78bcd3f3105801d01baf735b37db3da17ba7c80e6); raw branch total is 99.29%, with 21 zero-to-one normalization deltas in the runner."
-          ]
+          ],
+          "rawReviewArtifact": "output/api08-raw-coverage-review-2026-12-07-c13efa4.json",
+          "rawReviewArtifactSha256": "311f5337faaf558d1914e0be1cb66244580bf10516c06d0f7618470c5a9d73b1"
         },
         {
           "sourceCommit": "fec3f459b97646e6b043db0771f6414d385fa653",
