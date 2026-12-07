@@ -5089,7 +5089,8 @@
           {
             "name": "codex/autosave-20261022-api-assurance-event-indexer-proof",
             "commit": "3f0e1a224746700045502e04055e20257ef03e74",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "The branch's selected control-plane local-fork proof is retained in the candidate as an expanded mounted HTTP control-plane admin-write proof with transaction receipts, expected events, and state readbacks. The candidate version is in packages/api/src/app.contract-integration.test.ts and passed exact-head API quality CI 47758007567 on 14fa69fa1429ad85bc5a05ebc4158a6550a8185a. Review: output/delivery-01-20261022-control-plane-proof-branch-review-2026-12-07.json. Default delivery remains open."
           },
           {
             "name": "codex/autosave-20261022-api-assurance-gap-completion",

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "branch": "codex/autosave-20261022-api-assurance-event-indexer-proof",
+  "branchCommit": "3f0e1a224746700045502e04055e20257ef03e74",
+  "reviewedCandidateCommit": "14fa69fa1429ad85bc5a05ebc4158a6550a8185a",
+  "uniquePassenger": "A local-fork contract integration proof that submits selected control-plane admin writes through mounted HTTP routes and checks successful transaction receipts and expected events.",
+  "candidateDisposition": "The candidate retains the mounted local-fork control-plane admin-write proof in packages/api/src/app.contract-integration.test.ts. It exercises the control-plane route families and strengthens the prior proof with explicit receipt status, expected-event assertions, before/after state readbacks, and structured evidence per route.",
+  "verification": [
+    {
+      "source": "packages/api/src/app.contract-integration.test.ts",
+      "result": "Compared the frozen branch scenario with the candidate's evolved scenario and confirmed the candidate retains the behavior in expanded form."
+    },
+    {
+      "url": "https://github.com/chefbc2k/api-layer/actions/runs/47758007567",
+      "result": "success",
+      "headCommit": "14fa69fa1429ad85bc5a05ebc4158a6550a8185a"
+    }
+  ],
+  "acceptanceEffect": "The branch's API control-plane proof passenger is verified in the release candidate. DELIVERY-01 remains in progress because the candidate is not delivered to default and other frozen branch/worktree dispositions remain open."
+}
