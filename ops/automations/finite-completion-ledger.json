@@ -4952,7 +4952,8 @@
           {
             "name": "codex/autosave-20261027-transaction-request-privacy",
             "commit": "36cceffbb4785112a4a857a6ed20bace4ff3cdf7",
-            "disposition": null
+            "disposition": "superseded",
+            "dispositionEvidence": "Superseded by privacy source-delivery commit d064acffb157ce47447b699923e4e0b8c3104b73, an ancestor of current remote master 67feb5d720f24c8519d326eb29bae24c257d0503. The migration, request-owner module, transaction store, and core app/test paths are on master; changed tests have a later owner-isolation case. The frozen privacy test suite passed 19/19 on delivered source commit 3114992c21bf553e86505c90a1c76e5bdc6816c7. Historical readiness/build-log docs are superseded by newer release/rollout records. Deployment/runtime privacy proof remains blocked under PRIV-ROLLOUT; this branch disposition does not accept that deployment."
           },
           {
             "name": "codex/autosave-20261028-api-assurance-gap-completion",
@@ -6678,6 +6679,22 @@
             "Run 47735110029 completed successfully, including Regression, Coverage, Actor boundaries, Red team, and Indexer assurance.",
             "Remote default master remains 67feb5d720f24c8519d326eb29bae24c257d0503; candidate source pointer is 2e199f368af6b8c2df73aa9b0cdadc20af6d323c.",
             "Current automation status artifact output/api-automation-status-review-2026-12-07.json records four active unfinished automations and eight paused automations; no status changes were made."
+          ]
+        },
+        {
+          "sourceCommit": "3114992c21bf553e86505c90a1c76e5bdc6816c7",
+          "url": "https://github.com/chefbc2k/api-layer/commit/3114992c21bf553e86505c90a1c76e5bdc6816c7",
+          "sourceDeliveryCommit": "d064acffb157ce47447b699923e4e0b8c3104b73",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/45108051977",
+          "branch": "codex/autosave-20261027-transaction-request-privacy",
+          "branchCommit": "36cceffbb4785112a4a857a6ed20bace4ff3cdf7",
+          "disposition": "superseded_by_default_branch_delivery",
+          "result": "Reviewed the frozen transaction-request privacy branch and verified its implementation passenger was delivered to actual remote master. The candidate migration and route/store source are on default; newer source adds namespace-isolation coverage. The separate production deployment/runtime acceptance remains outstanding under PRIV-ROLLOUT.",
+          "checks": [
+            "Current origin/master 67feb5d contains source delivery commit d064acff and later acceptance commit 3114992.",
+            "API quality CI 45108051977 succeeded on 3114992.",
+            "Transaction request privacy route suite passed 19/19 on delivered source; the current default test contains a newer principal/fallback namespace mutation case.",
+            "No production deployment, database mutation, or rollback verification is claimed."
           ]
         }
       ],
