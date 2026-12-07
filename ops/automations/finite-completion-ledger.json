@@ -2597,6 +2597,20 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "9eecc827a556256f78919750deeacac39736c096",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47719967775",
+          "ciRunId": 47719967775,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47719967775/artifacts/16018000119",
+          "artifactId": 16018000119,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "aca817770a158656c9a9e9d7cfedf7d9683b4f15787f84180c0e24c3f430d10f",
+          "ciConclusion": "success",
+          "result": "Exact-head API quality CI passed on 9eecc82. Coverage remains 99.92% lines (6859/6864), 99.89% statements (7335/7343), 99.87% functions (1642/1644), and 99.57% branches (6329/6356); API-08 remains open below its frozen 100% requirement.",
+          "checks": [
+            "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ]
+        },
+        {
           "sourceCommit": "fc1af544432dfb885e87b78d1d990bad10ca36ac",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47718688494",
           "ciRunId": 47718688494,
@@ -5675,6 +5689,12 @@
         "unrelatedDirtyWorkMustBePreserved": true
       },
       "evidence": [
+        {
+          "sourceCommit": "9eecc827a556256f78919750deeacac39736c096",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47719967775",
+          "ciRunId": 47719967775,
+          "result": "Exact-head API quality CI passed after DELIVERY-01 deterministic duplicate worktree dispositions. Current ledger counts remain 46 unresolved branch records and 13 unresolved worktree records; the release CI does not resolve these remaining candidates."
+        },
         {
           "sourceCommit": "fc1af544432dfb885e87b78d1d990bad10ca36ac",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47718688494",
