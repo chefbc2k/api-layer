@@ -271,6 +271,34 @@ describe("runWithdrawMarketplacePaymentsWorkflow", () => {
       {},
     )).rejects.toBe(failure);
     expect(marketplace.getPendingPayments).toHaveBeenCalledTimes(2);
+
+    marketplace.getPendingPayments
+      .mockReset()
+      .mockResolvedValueOnce({ statusCode: 200, body: "25" })
+      .mockResolvedValueOnce({ statusCode: 200, body: "25" });
+    marketplace.withdrawPayments.mockRejectedValueOnce(null);
+    await expect(runWithdrawMarketplacePaymentsWorkflow(
+      economicContext([100n, 5n, 100n, 5n]) as never,
+      auth as never,
+      "0x00000000000000000000000000000000000000aa",
+      {},
+    )).rejects.toBe(null);
+
+    marketplace.getPendingPayments
+      .mockReset()
+      .mockResolvedValueOnce({ statusCode: 200, body: "25" })
+      .mockResolvedValueOnce({ statusCode: 200, body: "25" });
+    const errorWithoutDiagnostics = { message: "execution reverted: MultisigRequired(25,10)" };
+    marketplace.withdrawPayments.mockRejectedValueOnce(errorWithoutDiagnostics);
+    await expect(runWithdrawMarketplacePaymentsWorkflow(
+      economicContext([100n, 5n, 100n, 5n]) as never,
+      auth as never,
+      "0x00000000000000000000000000000000000000aa",
+      {},
+    )).rejects.toMatchObject({
+      statusCode: 409,
+      diagnostics: undefined,
+    });
   });
 
   it("rejects a failed withdrawal response that hides partial token movement", async () => {
