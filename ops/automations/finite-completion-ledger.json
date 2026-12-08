@@ -2723,6 +2723,26 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "48392f7e88e7a18bbc8667c4bbe4c1444f09ac8e",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48001062050",
+          "ciRunId": 48001062050,
+          "ciConclusion": "success",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/48001062050/artifacts/16142125843",
+          "artifactId": 16142125843,
+          "artifact": "coverage/coverage-raw-final.json and coverage/coverage-raw-summary.json",
+          "rawFinalSha256": "6ebe5e63f6ec5186e5e9c1bebb030491956b9b9881d3bfb36d2ea3f3cc7197bb",
+          "rawSummarySha256": "2260e408ef47402ffd230349d9fc9f2137d2c0e2ed1fd5e2cac61bc3a461ad5c",
+          "normalizedSummarySha256": "1ded5ea0dad290f9dba349d0345b4327270604269949cb94d2875da43e5f4279",
+          "result": "Exact-head API quality CI passed on 48392f7e88e7a18bbc8667c4bbe4c1444f09ac8e. Independently downloaded coverage artifacts show raw coverage of 99.97% lines (6880/6882), 99.93% statements (7357/7362), 100% functions (1648/1648), and 99.34% branches (6325/6367). The legacy normalized summary reports 99.97% lines (6880/6882), 99.94% statements (7358/7362), 100% functions, and 99.65% branches (6345/6367). Raw-final counters contain five uncovered statements and 42 uncovered branches. API-08 remains open: repository-wide frozen coverage thresholds are not met, and the 1-statement/20-branch normalization delta confirms the integrity issue.",
+          "checks": [
+            "Exact-head hosted API quality workflow 48001062050 concluded success.",
+            "Hosted artifact 16142125843 was downloaded; raw-final SHA-256 6ebe5e63f6ec5186e5e9c1bebb030491956b9b9881d3bfb36d2ea3f3cc7197bb and raw-summary SHA-256 2260e408ef47402ffd230349d9fc9f2137d2c0e2ed1fd5e2cac61bc3a461ad5c verified locally.",
+            "Raw totals: 6880/6882 lines, 7357/7362 statements, 1648/1648 functions, 6325/6367 branches; raw-final includes 5 uncovered statement counters and 42 uncovered branch counters.",
+            "Legacy normalized summary SHA-256 1ded5ea0dad290f9dba349d0345b4327270604269949cb94d2875da43e5f4279; it reports one additional covered statement and 20 additional covered branches compared with raw summary.",
+            "Passing CI is recorded as delivery evidence only; it does not constitute API-08 acceptance."
+          ]
+        },
+        {
           "sourceCommit": "271b6d0f9888d61be20076256f7246780b37ca47",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47981764758",
           "ciRunId": 47981764758,
@@ -4948,7 +4968,7 @@
       "deliveredCommit": null,
       "blocker": {
         "owner": "API quality/release owner",
-        "action": "Close the coverage-evidence integrity gap and reach the frozen 100% line, statement, function, and branch thresholds using directly measured execution. Do not use normalizeMergedCoverageArtifacts to convert unexecuted counters into covered results."
+        "action": "Resolve the measured normalization integrity gap (one statement and 20 branches promoted from zero in the legacy summary), then close all five raw uncovered statements and 42 raw uncovered branches to meet the frozen 100% line, statement, function, and branch thresholds using directly measured execution. Do not treat normalized counters as acceptance."
       }
     },
     {
