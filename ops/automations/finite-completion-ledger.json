@@ -2738,6 +2738,24 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "6d1afd11c80ec02bc388ee96d40228f9f81afb11",
+          "url": "https://github.com/chefbc2k/api-layer/commit/6d1afd11c80ec02bc388ee96d40228f9f81afb11",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48051371057",
+          "ciRunId": 48051371057,
+          "ciConclusion": "success",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/48051371057/artifacts/16164196184",
+          "artifactId": 16164196184,
+          "artifactName": "api-quality-eb28ae10d4859645e4c4a9135e5c3266ba251c14",
+          "rawFinalSha256": "2b558403556adde2f06b91a855b89258edf6f5fd91d131f096c219a1d8e50aca",
+          "rawSummarySha256": "59c49dff8be653dbf13866c97d8ab7a4916fd5ef2a8a9b7e5e7574870d4af12f",
+          "result": "Exact-head API quality CI passed on 6d1afd11c80ec02bc388ee96d40228f9f81afb11. Independently downloaded CI coverage summary matches the local raw totals exactly: 99.97% lines (6832/6834), 99.97% statements (7360/7362), 100% functions (1648/1648), 99.38% branches (6328/6367). API-08 remains open because the frozen 100% statement/line/function/branch thresholds are not all met.",
+          "checks": [
+            "TypeScript, Vercel entrypoint types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance and evidence preservation all passed.",
+            "Downloaded coverage/coverage-raw-summary.json SHA-256 matches the local artifact; raw-final SHA is recorded for the CI artifact."
+          ],
+          "limitation": "Exact-head CI proves the current candidate gates but does not satisfy the remaining 100% coverage gaps or external release dependencies."
+        },
+        {
           "sourceCommit": "1fe196168e02a3e7dc75408667021ec1779b7f5f",
           "url": "https://github.com/chefbc2k/api-layer/commit/1fe196168e02a3e7dc75408667021ec1779b7f5f",
           "artifact": "output/api08-raw-coverage-merge-2026-12-08-1fe1961.json",
