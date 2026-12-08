@@ -2738,6 +2738,21 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "5ef127ce2c416639ac70e9362d9d9c165100d0f1",
+          "artifact": "local scoped Istanbul coverage/coverage-final.json (four focused test suites)",
+          "artifactSha256": "95ca709386b407f6b7a515433061493a4201dc7185100b1bb2abb050b087dc5f",
+          "testCommand": "pnpm exec vitest run packages/api/src/funding/checkout.test.ts packages/api/src/funding/reconciliation.test.ts packages/api/src/workflows/withdraw-marketplace-payments.test.ts scripts/alchemy-debug-lib.test.ts --maxWorkers 1 --coverage.enabled --coverage.provider=istanbul --coverage.reporter=json",
+          "result": "All 163 focused tests passed. Direct single-process Istanbul measurement disagrees with exact-head sharded raw CI for specific source locations: checkout.ts line 124 is executed (6 hits), reconciliation.ts candidate insertion and ready-state update paths are exercised, withdraw-marketplace-payments.ts snapshot verification path is exercised, and alchemy-debug-lib.ts fixture fallback return is exercised. This confirms the shard merge can lose or misattribute coverage counters. It is scoped evidence only and does not establish repository-wide acceptance.",
+          "checks": [
+            "checkout.test.ts: 55 passed; checkout.ts direct counters 104/105 statements, 11/11 functions, 92/94 branches; order-refresh guard at line 124 recorded 6 hits.",
+            "reconciliation.test.ts: 40 passed; reconciliation.ts direct counters 100/105 statements, 6/6 functions, 108/126 branches.",
+            "withdraw-marketplace-payments.test.ts: 14 passed; module counters 76/77 statements, 21/21 functions, 46/48 branches.",
+            "alchemy-debug-lib.test.ts: 54 passed; module counters 154/155 statements, 27/27 functions, 118/123 branches.",
+            "All four suites were run in a single Istanbul process; the scoped artifact is not a substitute for exact repository-wide merged coverage."
+          ],
+          "limitation": "The exact-head CI raw aggregate remains the release gate until the shard merge is corrected and repository-wide thresholds are verified directly."
+        },
+        {
           "sourceCommit": "48392f7e88e7a18bbc8667c4bbe4c1444f09ac8e",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48001062050",
           "ciRunId": 48001062050,
@@ -4983,7 +4998,7 @@
       "deliveredCommit": null,
       "blocker": {
         "owner": "API quality/release owner",
-        "action": "Resolve the measured normalization integrity gap (one statement and 20 branches promoted from zero in the legacy summary), then close all five raw uncovered statements and 42 raw uncovered branches to meet the frozen 100% line, statement, function, and branch thresholds using directly measured execution. Do not treat normalized counters as acceptance."
+        "action": "Correct the coverage-shard merge so counters from distinct instrumented maps are reconciled by stable source locations and execution evidence is preserved without zero-to-one normalization. Then run the complete repository suite and close all genuinely uncovered statements, functions, and branches to meet frozen 100% thresholds."
       }
     },
     {
