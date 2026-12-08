@@ -2167,6 +2167,21 @@
       },
       "evidence": [
         {
+          "sourceCommit": "ddfd79841ac1b605dc52a94d6141a1e2f951ce84",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "observedOn": "2026-12-08",
+          "result": "The contract change adds treasury approval observability at source level, but exact-head hosted validation is incomplete: Foundry failed while Slither and Aderyn passed; Halmos was skipped. PR #190 remains open/draft with no reviews and no deployment, ABI/revision, signer provisioning, or API/PostgreSQL/replay evidence. API-06 remains in_progress.",
+          "checks": [
+            "Foundry job failed: https://github.com/chefbc2k/CONTRACTS/actions/runs/47711631459/job/146278427278.",
+            "Slither job succeeded: https://github.com/chefbc2k/CONTRACTS/actions/runs/47711631459/job/146278427828.",
+            "Aderyn job succeeded: https://github.com/chefbc2k/CONTRACTS/actions/runs/47711631459/job/146278427646.",
+            "Halmos symbolic testing was skipped: https://github.com/chefbc2k/CONTRACTS/actions/runs/47711631459/job/146278428855.",
+            "PR metadata confirms draft/open with no reviews; no deployment or live transaction is claimed."
+          ],
+          "limitation": "This is a useful contract-source observability change only; it does not establish supported deployed treasury roles, approval readback, zero-movement approvals, threshold execution accounting, or actual beneficiary payout."
+        },
+        {
           "sourceCommit": "5ea35ab5f62cac94d0a7b6818a6c789d6496b33c",
           "url": "https://github.com/chefbc2k/CONTRACTS/commit/5ea35ab5f62cac94d0a7b6818a6c789d6496b33c",
           "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
