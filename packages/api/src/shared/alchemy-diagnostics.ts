@@ -159,7 +159,7 @@ function describeTrace(trace: DebugCallTrace | undefined) {
   };
 }
 
-function flattenTrace(trace: DebugCallTrace | undefined, depth = 0): AlchemyTraceReport["callTree"] {
+function flattenTrace(trace: DebugCallTrace | undefined, depth = 0): NonNullable<AlchemyTraceReport["callTree"]> {
   if (!trace) {
     return [];
   }
