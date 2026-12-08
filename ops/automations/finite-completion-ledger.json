@@ -5552,7 +5552,8 @@
           {
             "name": "codex/autosave-20261016-api-assurance-gap-completion",
             "commit": "5b9170ee8b9c0eae07f68f2b4f74484b9d47db9c",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "The branch\u2019s ECDSA canonicality passenger is present in candidate source fec3f459b97646e6b043db0771f6414d385fa653, an ancestor of the current release head. Review confirms scalar-range, high-s malleability, recovery-id, signed-domain, and role-ID checks; focused red-team tests passed 332 tests across 17 files and exact-head CI 47768429893 succeeded. Mark superseded in candidate pending default delivery; API-08 and release acceptance remain open. Review: output/delivery-01-20261016-red-team-canonical-signature-branch-review-2026-12-07.json. CI: https://github.com/chefbc2k/api-layer/actions/runs/47768429893."
           },
           {
             "name": "codex/autosave-20261016-base-sepolia-conflict-preserved",
@@ -5575,7 +5576,8 @@
           {
             "name": "codex/autosave-20261018-api-assurance-gap-completion",
             "commit": "7a9e4f323d7bc8fd7414ba5d189b81666928966e",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "The branch\u2019s direct MultiSigFacet storage seeding is not carried forward because the current candidate control-plane admin proof passes without manual storage mutation; the review artifact records this stage passing. Exact-head CI 47768429893 succeeded on reviewed candidate fec3f459b97646e6b043db0771f6414d385fa653, an ancestor of the current release head. Mark superseded in candidate pending default delivery; this does not accept API-04. Review: output/delivery-01-20261018-multisig-fixture-seed-branch-review-2026-12-07.json. CI: https://github.com/chefbc2k/api-layer/actions/runs/47768429893."
           },
           {
             "name": "codex/autosave-20261018-api-assurance-gap-completion-2",
@@ -5703,7 +5705,8 @@
           {
             "name": "codex/autosave-20261025-api-assurance-gap-completion-conflicted",
             "commit": "5c5611592df918b44e68f7bec15751564db9f567",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "Reviewed implementation and tests have evolved counterparts in the candidate; the legacy ProposalFacet.propose overload remains excluded by reviewed policy with a deny-by-absence regression. Exact-head CI 47768429893 succeeded on reviewed candidate fec3f459b97646e6b043db0771f6414d385fa653, an ancestor of the current release head. Mark superseded in candidate pending default delivery; API-04/API-05/API-06/API-08 remain open. Review: output/delivery-01-20261025-conflicted-assurance-branch-review-2026-12-07.json. CI: https://github.com/chefbc2k/api-layer/actions/runs/47768429893."
           },
           {
             "name": "codex/autosave-20261025-coinbase-usdc",
@@ -7676,6 +7679,19 @@
             "Artifact 16032641027 coverage summary SHA-256 verified as 1a2ee4d17412bb85b69046fb0824d9166875b4a75b7a24c69aef12b4ce352bb5."
           ],
           "artifactId": 16032641027
+        },
+        {
+          "sourceCommit": "3038ea9fac41933b3e19ba8302f936117ad9eae6",
+          "artifact": "output/delivery-01-20261016-red-team-canonical-signature-branch-review-2026-12-07.json; output/delivery-01-20261018-multisig-fixture-seed-branch-review-2026-12-07.json; output/delivery-01-20261025-conflicted-assurance-branch-review-2026-12-07.json",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47768429893",
+          "ciRunId": 47768429893,
+          "result": "Recorded three previously blank frozen branch dispositions from existing branch-specific content reviews. Each reviewed candidate revision is an ancestor of current release head 3038ea9; the exact reviewed candidate CI succeeded. All three are superseded in candidate pending verified default delivery; no API acceptance item is closed.",
+          "checks": [
+            "Verified exact frozen branch commit matches each review artifact.",
+            "Verified candidate fec3f459b97646e6b043db0771f6414d385fa653 is an ancestor of current release head.",
+            "Verified exact-head hosted API quality run 47768429893 succeeded."
+          ],
+          "limitation": "DELIVERY-01 remains in_progress; remaining frozen branches and default delivery are outstanding."
         }
       ],
       "deliveredCommit": null,
