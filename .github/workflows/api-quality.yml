@@ -79,4 +79,6 @@ jobs:
           path: |
             .runtime/dependency-audit.json
             coverage/coverage-summary.json
+            coverage/coverage-raw-summary.json
+            coverage/coverage-raw-final.json
             .runtime/funding-fork-proof.json

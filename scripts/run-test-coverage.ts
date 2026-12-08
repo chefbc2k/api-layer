@@ -473,7 +473,18 @@ async function mergeCoverageReports(
     throw new Error(`missing shard fragments and merged coverage artifact for ${shardName}`);
   }
 
-  const normalizedCoverage = normalizeMergedCoverageArtifacts(coverageMap.toJSON());
+  const rawCoverage = coverageMap.toJSON();
+  const rawSummary = coverageMap.getCoverageSummary().toJSON();
+  await writeFileFn(
+    path.join(coverageDir, "coverage-raw-final.json"),
+    JSON.stringify(rawCoverage, null, 2),
+  );
+  await writeFileFn(
+    path.join(coverageDir, "coverage-raw-summary.json"),
+    JSON.stringify({ total: rawSummary }, null, 2),
+  );
+
+  const normalizedCoverage = normalizeMergedCoverageArtifacts(rawCoverage);
 
   await writeFileFn(
     path.join(coverageDir, "coverage-final.json"),

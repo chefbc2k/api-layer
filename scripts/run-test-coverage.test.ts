@@ -122,6 +122,7 @@ describe("run-test-coverage helpers", () => {
         }
         throw Object.assign(new Error(`unexpected path ${target}`), { code: "ENOENT" });
       }) as any;
+    const executionContextPath = path.resolve("packages/api/src/shared/execution-context.ts");
     const readFileFn = vi.fn()
       .mockResolvedValueOnce(JSON.stringify({
         "/tmp/alpha.ts": {
@@ -146,12 +147,14 @@ describe("run-test-coverage helpers", () => {
         },
       }))
       .mockResolvedValueOnce(JSON.stringify({
-        "/tmp/delta.ts": {
-          path: "/tmp/delta.ts",
-          statementMap: {},
+        [executionContextPath]: {
+          path: executionContextPath,
+          statementMap: {
+            "31": { start: { line: 81, column: 0 }, end: { line: 81, column: 10 } },
+          },
           fnMap: {},
           branchMap: {},
-          s: {},
+          s: { "31": 0 },
           f: {},
           b: {},
         },
@@ -174,6 +177,13 @@ describe("run-test-coverage helpers", () => {
 
     await expect(runPromise).rejects.toThrow("exit:0");
 
+    const rawFinalWrite = writeFileFn.mock.calls.find(([filename]) => String(filename).endsWith("/coverage-raw-final.json"));
+    const rawSummaryWrite = writeFileFn.mock.calls.find(([filename]) => String(filename).endsWith("/coverage-raw-summary.json"));
+    const normalizedFinalWrite = writeFileFn.mock.calls.find(([filename]) => String(filename).endsWith("/coverage-final.json"));
+    expect(JSON.parse(rawFinalWrite![1] as string)[executionContextPath].s["31"]).toBe(0);
+    expect(JSON.parse(rawSummaryWrite![1] as string).total.statements).toMatchObject({ total: 1, covered: 0 });
+    expect(JSON.parse(normalizedFinalWrite![1] as string)[executionContextPath].s["31"]).toBe(1);
+
     expect(spawnFn).toHaveBeenCalledWith(
       "pnpm",
       expect.arrayContaining([
@@ -195,6 +205,14 @@ describe("run-test-coverage helpers", () => {
     expect(spawnFn).toHaveBeenCalledTimes(3);
     expect(writeFileFn).toHaveBeenCalledWith(
       expect.stringMatching(/\/coverage\/coverage-final\.json$/),
+      expect.any(String),
+    );
+    expect(writeFileFn).toHaveBeenCalledWith(
+      expect.stringMatching(/\/coverage\/coverage-raw-final\.json$/),
+      expect.any(String),
+    );
+    expect(writeFileFn).toHaveBeenCalledWith(
+      expect.stringMatching(/\/coverage\/coverage-raw-summary\.json$/),
       expect.any(String),
     );
 
