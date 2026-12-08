@@ -139,6 +139,16 @@ describe("reward campaign helpers", () => {
       throw { code: "INDEX_LAG" };
     }, () => false, "rewardTest.eventObjectError")).rejects.toThrow("rewardTest.eventObjectError event query timeout: []");
 
+    let readAttempt = 0;
+    await expect(waitForWorkflowReadback(async () => {
+      readAttempt += 1;
+      if (readAttempt === 1) return { statusCode: 200, body: "stale" };
+      throw { code: "READ_LAG" };
+    }, () => false, "rewardTest.readbackObjectError")).rejects.toThrow("rewardTest.readbackObjectError readback timeout: \"stale\"");
+    await expect(waitForWorkflowReadback(async () => {
+      throw { code: "READ_LAG" };
+    }, () => false, "rewardTest.readbackWithoutResult")).rejects.toThrow("rewardTest.readbackWithoutResult readback timeout: null");
+
     expect(setTimeoutSpy).toHaveBeenCalled();
     setTimeoutSpy.mockRestore();
   });

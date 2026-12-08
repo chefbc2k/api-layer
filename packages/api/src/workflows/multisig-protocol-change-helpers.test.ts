@@ -284,7 +284,9 @@ describe("multisig protocol change helper utilities", () => {
       { transactionHash: "0xother", actionIndex: "1", result: "0xskip" },
       { transactionHash: "0xexec", actionIndex: "9", result: "0xskip" },
       { transactionHash: "0xexec", actionIndex: "1", result: "0x" },
-    ], "0xexec", 2)).toEqual([UPGRADE_ID, "0x"]);
+      { transactionHash: "0xexec", actionIndex: "1", result: 42 },
+      { transactionHash: "0xexec", result: "missing-index" },
+    ], "0xexec", 2)).toEqual([UPGRADE_ID, null]);
   });
 
   it("handles optional event-log reads and consequence inspection branches", async () => {
@@ -350,7 +352,8 @@ describe("multisig protocol change helper utilities", () => {
         getUpgrade: vi
           .fn()
           .mockResolvedValueOnce({ statusCode: 200, body: ["0x00000000000000000000000000000000000000aa", "100", "2", true] })
-          .mockRejectedValueOnce(new Error("missing upgrade")),
+          .mockRejectedValueOnce(new Error("missing upgrade"))
+          .mockRejectedValueOnce("provider unavailable"),
       },
     } as never;
 
@@ -358,7 +361,7 @@ describe("multisig protocol change helper utilities", () => {
       services,
       auth,
       undefined,
-      [UPGRADE_ID, `0x${"c".repeat(64)}`],
+      [UPGRADE_ID, `0x${"c".repeat(64)}`, `0x${"d".repeat(64)}`],
     )).resolves.toEqual({
       controlStatus: { frozen: true },
       upgradeDelay: "60",
@@ -374,6 +377,10 @@ describe("multisig protocol change helper utilities", () => {
         {
           upgradeId: `0x${"c".repeat(64)}`,
           error: "missing upgrade",
+        },
+        {
+          upgradeId: `0x${"d".repeat(64)}`,
+          error: "provider unavailable",
         },
       ],
     });

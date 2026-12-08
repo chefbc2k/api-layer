@@ -88,6 +88,18 @@ describe("Base Sepolia promotion readiness", () => {
     });
   });
 
+  it("defaults the runtime environment to the process environment", () => {
+    const previous = process.env.API_LAYER_BASE_SEPOLIA_PROMOTION_READY;
+    process.env.API_LAYER_BASE_SEPOLIA_PROMOTION_READY = "true";
+    try {
+      expect(resolvePromotionEnv({ API_LAYER_BASE_SEPOLIA_PROMOTION_READY: "false" })
+        .API_LAYER_BASE_SEPOLIA_PROMOTION_READY).toBe("true");
+    } finally {
+      if (previous === undefined) delete process.env.API_LAYER_BASE_SEPOLIA_PROMOTION_READY;
+      else process.env.API_LAYER_BASE_SEPOLIA_PROMOTION_READY = previous;
+    }
+  });
+
   it("uses runtime RPC and diamond overrides for a read-only preflight", async () => {
     const { dependencies } = runnerDependencies({
       fileEnv: { ...readyEnv(), RPC_URL: "https://file-default.example.invalid/rpc", DIAMOND_ADDRESS: "0x0000000000000000000000000000000000000001" },

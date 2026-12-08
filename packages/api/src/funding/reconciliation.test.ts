@@ -1,4 +1,5 @@
 import {describe,it,expect,vi} from "vitest";
+import {createHash} from "node:crypto";
 import {CoinbaseFundingProvider} from "./provider.js";
 import {FundingReconciler,validateHealthSettings} from "./reconciliation.js";
 import type {FundingAttempt} from "./store.js";
@@ -158,6 +159,20 @@ describe("reconciliation provider boundary",()=>{
     expect(h.source.getOrder).toHaveBeenCalledWith(orderId);
     expect(h.queries.some(q=>q.values?.includes("ONRAMP_ORDER_STATUS_PROCESSING"))).toBe(true);
     expect(h.queries.some(q=>q.values?.includes(order.txHash))).toBe(true);
+  });
+  it.each([true,false])("derives the historical customer reference for a missing stored reference (sandbox=%s)",async sandbox=>{
+    const orderId="44444444-4444-4444-8444-444444444444";
+    const row=attempt({provider_order_id:orderId,provider_user_ref:null,sandbox});
+    const legacyRef=`${sandbox?"sandbox-":""}${createHash("sha256").update("uspeaks:owner").digest("hex").slice(0,32)}`;
+    const order={paymentTotal:"10.000000",paymentSubtotal:"10.000000",paymentCurrency:"USD" as const,
+      purchaseAmount:"10.000000",purchaseCurrency:"USDC" as const,destinationAddress:row.wallet_address,
+      destinationNetwork:"base" as const,fees:[],updatedAt:new Date(Date.now()-1_000).toISOString(),
+      txHash:`0x${"2".repeat(64)}`,orderId,partnerUserRef:legacyRef,status:"ONRAMP_ORDER_STATUS_PROCESSING" as const};
+    const h=workerHarness(row,{getOrder:vi.fn().mockResolvedValue(order)});
+
+    await expect(h.worker.runOne()).resolves.toBe("updated");
+
+    expect(h.source.getOrder).toHaveBeenCalledWith(orderId);
   });
   it("escalates a provider order without an observation timestamp",async()=>{
     const orderId="44444444-4444-4444-8444-444444444444";

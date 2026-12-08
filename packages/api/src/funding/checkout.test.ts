@@ -347,6 +347,28 @@ describe("checkout HTTP and idempotency", () => {
     provider.getOrder.mockResolvedValue({ ...order, status: "ONRAMP_ORDER_STATUS_COMPLETED" });
     expect(await call(`orders/${id}`)).toMatchObject({ status: 200, body: { status: "provider_completed", settlementStatus: "unverified" } });
   });
+  it("derives the saved customer's reference when an older order lacks it", async () => {
+    const { call, getAttempt, provider } = await setup();
+    await call("orders", { quoteId });
+    getAttempt()!.provider_user_ref = null;
+
+    expect((await call(`orders/${id}`)).status).toBe(200);
+    expect(provider.getOrder).toHaveBeenCalledWith(orderId);
+  });
+  it("derives an unprefixed customer reference for a live order missing its stored reference", async () => {
+    const liveRef = createHash("sha256").update(`uspeaks:${user}`).digest("hex").slice(0,32);
+    const liveOrder = { ...order, partnerUserRef: liveRef };
+    const { call, getAttempt, provider, store } = await setup({ ...config, mode: "live" });
+    store.getQuoteRecord.mockResolvedValue({ ...quoteRecord, chain_id: "8453", token_address: BASE_USDC, sandbox: false, quote: liveOrder });
+    provider.createOrder.mockResolvedValueOnce({ order: liveOrder, paymentLink: { url: "https://pay.coinbase.com/checkout" }, userAuthToken: "private" });
+    provider.getOrder.mockResolvedValue(liveOrder);
+
+    expect((await call("orders", { quoteId })).status).toBe(200);
+    getAttempt()!.provider_user_ref = null;
+    getAttempt()!.sandbox = false;
+    expect((await call(`orders/${id}`)).status).toBe(200);
+    expect(provider.createOrder).toHaveBeenCalledWith(expect.objectContaining({ partnerUserRef: liveRef }));
+  });
   it("returns a hosted session status without looking up a missing provider order", async () => {
     const { call, provider, getAttempt } = await setup();
     await call("sessions", {});

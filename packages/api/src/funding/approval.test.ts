@@ -51,6 +51,13 @@ describe("bounded customer approval handoff",()=>{
     try {
       const call=(key:string,extra={})=>fetch(`http://127.0.0.1:${port}/v1/funding/approval-requests`,{method:"POST",headers:{"content-type":"application/json","x-api-key":key,...extra},body:JSON.stringify(body)});
       expect((await call("reader")).status).toBe(403);expect((await call("buyer",{"x-wallet-address":"0x00000000000000000000000000000000000000cc"})).status).toBe(403);expect(rpc.call).not.toHaveBeenCalled();expect((await call("buyer")).status).toBe(200);expect(rpc.broadcastTransaction).not.toHaveBeenCalled();
+      const withProvider=context.providerRouter.withProvider as unknown as ReturnType<typeof vi.fn>;
+      withProvider.mockRejectedValueOnce(new Error("provider offline"));
+      const unavailable=await call("buyer");
+      expect(unavailable.status).toBe(500);
+      expect(await unavailable.json()).toEqual({error:"Funding approval preparation unavailable"});
+      const invalid=await fetch(`http://127.0.0.1:${port}/v1/funding/approval-requests`,{method:"POST",headers:{"content-type":"application/json","x-api-key":"buyer"},body:"{}"});
+      expect({status:invalid.status,body:await invalid.json()}).toMatchObject({status:400,body:{error:"Invalid funding approval request"}});
     }finally{server.closeAllConnections();await new Promise<void>(resolve=>server.close(()=>resolve()));}
   });
 });

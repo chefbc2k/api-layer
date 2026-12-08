@@ -174,7 +174,7 @@ function flattenTrace(trace: DebugCallTrace | undefined, depth = 0): AlchemyTrac
       revertReason: trace.revertReason,
       error: trace.error,
     },
-    ...children.flatMap((child) => flattenTrace(child, depth + 1) ?? []),
+    ...children.flatMap((child) => flattenTrace(child, depth + 1)),
   ];
 }
 

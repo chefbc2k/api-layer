@@ -68,6 +68,10 @@ describe("api surface helpers", () => {
       wrapperKey: "safeTransferFrom()",
       methodName: "safeTransferFrom",
     }))).toBe("safeTransferFrom");
+    expect(buildOperationId(method({
+      wrapperKey: "unexpected-overload-key",
+      methodName: "safeTransferFrom",
+    }))).toBe("safeTransferFrom");
     expect(toKebabCase("Already Clean")).toBe("already-clean");
     expect(toCamelCase("Already Clean")).toBe("alreadyClean");
     expect(toCamelCase("()")).toBe("");

@@ -345,6 +345,39 @@ describe("alchemy-debug-lib", () => {
     expect(result.rpcResolution.source).toBe("base-sepolia-fixture");
   });
 
+  it("uses the contracts RPC fallback when local and fixture RPCs are loopback-only", async () => {
+    process.env.API_LAYER_PARENT_REPO_DIR = "CONTRACTS";
+    mocked.existsSync.mockImplementation((target: string) =>
+      target.includes(".runtime/base-sepolia-operator-fixtures.json")
+      || target.endsWith("/CONTRACTS/package.json")
+      || target.endsWith("/CONTRACTS/scripts/deployment")
+      || target.endsWith("/CONTRACTS/.env"));
+    mocked.readFile.mockImplementation(async (target: string) => target.endsWith("/CONTRACTS/.env")
+      ? "RPC_URL=https://contracts.example/rpc\n"
+      : JSON.stringify({ network: { rpcUrl: "http://127.0.0.1:9555" } }));
+
+    const result = await resolveRuntimeConfig({
+      NETWORK: "ethereum",
+      CHAIN_ID: "1",
+      DIAMOND_ADDRESS: "0x0000000000000000000000000000000000000001",
+      RPC_URL: "http://127.0.0.1:8548",
+    }, async (rpcUrl) => {
+      if (rpcUrl.startsWith("http://127.0.0.1")) throw new Error("loopback RPC unavailable");
+    });
+
+    expect(result.config.cbdpRpcUrl).toBe("https://contracts.example/rpc");
+    expect(result.rpcResolution.source).toBe("base-sepolia-fixture");
+  });
+
+  it("rejects loopback fallback when empty chain and network values do not identify Base Sepolia", async () => {
+    await expect(resolveRuntimeConfig({
+      NETWORK: "",
+      CHAIN_ID: "",
+      DIAMOND_ADDRESS: "0x0000000000000000000000000000000000000001",
+      RPC_URL: "http://127.0.0.1:8548",
+    }, async () => { throw new Error("RPC unavailable"); })).rejects.toThrow("RPC unavailable");
+  });
+
   it("uses a persisted upstream RPC URL when fixture metadata omits rpcUrl", async () => {
     mocked.existsSync.mockImplementation((target: string) => target.includes(".runtime/base-sepolia-operator-fixtures.json"));
     mocked.readFile.mockResolvedValue(JSON.stringify({
@@ -683,7 +716,7 @@ describe("alchemy-debug-lib", () => {
     printRuntimeHeader({
       configSources: {
         envPath: "/tmp/.env",
-        values: { NETWORK: { value: "base-sepolia" }, PRIVATE_KEY: { value: undefined } },
+        values: { NETWORK: { value: undefined }, PRIVATE_KEY: { value: undefined } },
       },
       config: {
         chainId: 84532,
@@ -702,7 +735,7 @@ describe("alchemy-debug-lib", () => {
 
     expect(consoleLog).toHaveBeenCalledWith(JSON.stringify({
       envPath: "/tmp/.env",
-      network: "base-sepolia",
+      network: null,
       chainId: 84532,
       diamondAddress: "0x1",
       rpcUrl: "https://rpc.example.com",
