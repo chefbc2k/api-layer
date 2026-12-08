@@ -192,6 +192,22 @@ describe("reconciliation provider boundary",()=>{
 
     expect(h.queries.find(q=>q.sql.includes("SET reconcile_attempts=$2"))?.values?.[2]).toBe("invalid_amount");
   });
+  it("escalates a provider transaction with a zero purchase amount",async()=>{
+    const h=workerHarness(attempt(),{transactions:vi.fn().mockResolvedValue({transactions:[{
+      ...transaction,purchase_amount:{currency:"USDC",value:"0.000000"},
+    }]})});
+
+    await expect(h.worker.runOne()).resolves.toBe("attention");
+
+    expect(h.queries.find(q=>q.sql.includes("SET reconcile_attempts=$2"))?.values?.[2]).toBe("invalid_amount");
+  });
+  it("rejects a provider transaction that conflicts with the saved transaction identity",async()=>{
+    const h=workerHarness(attempt({provider_transaction_id:"44444444-4444-4444-8444-444444444444"}));
+
+    await expect(h.worker.runOne()).resolves.toBe("attention");
+
+    expect(h.queries.find(q=>q.sql.includes("SET reconcile_attempts=$2"))?.values?.[2]).toBe("identity_mismatch");
+  });
   it("rejects provider transactions paid in a non-USD currency",async()=>{
     const h=workerHarness(attempt(),{transactions:vi.fn().mockResolvedValue({transactions:[{
       ...transaction,payment_total:{currency:"EUR",value:"10.00"},

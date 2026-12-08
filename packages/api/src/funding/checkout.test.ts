@@ -154,6 +154,20 @@ describe("checkout HTTP and idempotency", () => {
     expect(provider.createOrder).toHaveBeenCalledWith(expect.objectContaining({ partnerOrderRef: id, partnerUserRef: ref, destinationAddress: expect.stringMatching(/^0x/i), purchaseAmount: "100.000000", domain: "app.example" }));
     expect(provider.createOrder.mock.calls[0][0]).not.toHaveProperty("email");
   });
+  it("locks a quote when the provider raises the quoted payment price", async () => {
+    const { call, provider, store } = await setup();
+    provider.createOrder.mockResolvedValueOnce({
+      order: { ...structuredClone(order), paymentSubtotal: "100.25", paymentTotal: "101.00" },
+      paymentLink: { url: "https://pay.coinbase.com/checkout" },
+      userAuthToken: "private",
+    });
+
+    expect(await call("orders", { quoteId })).toMatchObject({
+      status: 202,
+      body: { id, status: "outcome_unknown", retryCreation: false },
+    });
+    expect(store.markUncertain).toHaveBeenCalledWith(id, user);
+  });
   it("uses the unprefixed customer reference for live checkout sessions", async () => {
     const { call, provider } = await setup({ ...config, mode: "live" });
     const expectedRef = createHash("sha256").update(`uspeaks:${user}`).digest("hex").slice(0, 32);
