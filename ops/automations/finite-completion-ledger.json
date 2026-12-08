@@ -2756,6 +2756,33 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "c7f1d57e551ff5742e4583f93d9b9f3154fc97d6",
+          "url": "https://github.com/chefbc2k/api-layer/commit/c7f1d57e551ff5742e4583f93d9b9f3154fc97d6",
+          "artifact": "output/api08-raw-coverage-merge-2026-12-08-c7f1d57.json",
+          "artifactSha256": "68fc2b3e1ccca53d1fbc6e09efc2e8ef40221be31e570846287438853130a5ab",
+          "rawFinalSha256": "722e0ebb4e8465dd503c2ef4c99c46f21a5fc851ebe639b46477572bf30544ad",
+          "rawSummarySha256": "9943420aa9aa24057ab770539d0aa5c71f6ca86f07a52f09d1c792381b2b7ce0",
+          "coveragePercent": {
+            "lines": 100,
+            "statements": 100,
+            "functions": 100,
+            "branches": 99.82
+          },
+          "coverageCounts": {
+            "lines": "6832/6832",
+            "statements": "7360/7360",
+            "functions": "1648/1648",
+            "branches": "6350/6361"
+          },
+          "result": "Full canonical sharded coverage passed with 100% lines, statements, and functions, and 99.82% branches (6350/6361). The decoder\u2019s impossible empty-word branch was removed after proving the loop precondition guarantees a full word. API-08 remains open with 11 branch outcomes.",
+          "checks": [
+            "pnpm run test:coverage passed every shard; 811/811 workflow integration tests passed.",
+            "The focused stake-and-delegate suite passed 20/20, including selector-only and malformed short-payload cases.",
+            "Raw coverage-final.json SHA-256 722e0ebb4e8465dd503c2ef4c99c46f21a5fc851ebe639b46477572bf30544ad; raw summary SHA-256 9943420aa9aa24057ab770539d0aa5c71f6ca86f07a52f09d1c792381b2b7ce0."
+          ],
+          "limitation": "The frozen 100% branch requirement remains unmet; 11 outcomes remain. Hosted exact-head CI is pending."
+        },
+        {
           "sourceCommit": "2090b270709c9fdcf86cd30224dcea3f013707e5",
           "url": "https://github.com/chefbc2k/api-layer/commit/2090b270709c9fdcf86cd30224dcea3f013707e5",
           "artifact": "output/api08-raw-coverage-merge-2026-12-08-2090b27.json",

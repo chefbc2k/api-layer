@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "c7f1d57e551ff5742e4583f93d9b9f3154fc97d6",
+  "sourceUrl": "https://github.com/chefbc2k/api-layer/commit/c7f1d57e551ff5742e4583f93d9b9f3154fc97d6",
+  "command": "pnpm run test:coverage",
+  "result": "Full canonical sharded coverage sweep passed. Lines 6832/6832 (100%), statements 7360/7360 (100%), functions 1648/1648 (100%), branches 6350/6361 (99.82%). API-08 remains open with 11 branch outcomes uncovered.",
+  "coverage": {
+    "lines": {"covered": 6832, "total": 6832, "percent": 100},
+    "statements": {"covered": 7360, "total": 7360, "percent": 100},
+    "functions": {"covered": 1648, "total": 1648, "percent": 100},
+    "branches": {"covered": 6350, "total": 6361, "percent": 99.82}
+  },
+  "rawFinalSha256": "722e0ebb4e8465dd503c2ef4c99c46f21a5fc851ebe639b46477572bf30544ad",
+  "rawSummarySha256": "9943420aa9aa24057ab770539d0aa5c71f6ca86f07a52f09d1c792381b2b7ce0",
+  "checks": [
+    "pnpm run test:coverage passed every shard; 811/811 workflow integration tests passed.",
+    "Added a malformed one-byte revert-data case, then removed the unreachable words.length guard: after the decoder's 64-character payload length check, at least one full uint256 word is guaranteed.",
+    "The marketplace missing-diagnostics case and all prior funding, multisig, Alchemy, API surface, and promotion regressions pass in the full sweep.",
+    "Seven opt-in live-fork tests remain skipped by existing configuration; no testnet writes were sent."
+  ],
+  "limitation": "The frozen 100% branch threshold remains unmet; 11 outcomes remain. Hosted exact-head CI is pending."
+}
