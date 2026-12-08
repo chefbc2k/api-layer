@@ -2738,6 +2738,22 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "4b395fcc84160d7ea660afc51b48af7305361443",
+          "url": "https://github.com/chefbc2k/api-layer/commit/4b395fcc84160d7ea660afc51b48af7305361443",
+          "artifact": "output/api08-raw-coverage-merge-2026-12-08-4b395fc.json",
+          "artifactSha256": "0e14cc8e9ffa1b4a1f1bbdf7da78e4f4be59094499a59f94f7df00cb9ac5cbca",
+          "rawFinalSha256": "5a10a04428219a91d8a0ffb7dbef3b5d952061513db001b454dc62f92d4d50f2",
+          "rawSummarySha256": "9d5f4a133795697d3ea9ccd74730258dbb9d1c79ee5964ff32570641eeaf4f3f",
+          "result": "The full canonical sharded coverage sweep passed with 100% lines (6833/6833), statements (7361/7361), and functions (1648/1648), plus 99.67% branches (6344/6365). The sweep covers prior unresolved statements. API-08 remains open because 21 branch outcomes remain uncovered and the frozen branch threshold is 100%.",
+          "checks": [
+            "Full pnpm run test:coverage passed on source content committed as 4b395fcc84160d7ea660afc51b48af7305361443.",
+            "Raw coverage-final.json SHA-256 5a10a04428219a91d8a0ffb7dbef3b5d952061513db001b454dc62f92d4d50f2; raw summary SHA-256 9d5f4a133795697d3ea9ccd74730258dbb9d1c79ee5964ff32570641eeaf4f3f.",
+            "All workflow integration shards passed on the successful full rerun. Seven opt-in live-fork tests remained skipped by existing configuration.",
+            "The previous full attempt had one transient local socket failure; the affected integration file passed 51/51 in isolation and all 811 workflow integration tests passed in the successful rerun."
+          ],
+          "limitation": "21 branch outcomes remain uncovered, concentrated in alternate fallback paths across release scripts and workflow helpers. Hosted exact-head CI is pending; no live fork or testnet writes were performed."
+        },
+        {
           "sourceCommit": "ea98cc1c7c99164190803a3caece587f3283f5da",
           "url": "https://github.com/chefbc2k/api-layer/commit/ea98cc1c7c99164190803a3caece587f3283f5da",
           "artifact": "output/api08-raw-coverage-merge-2026-12-08-ea98cc1.json",
