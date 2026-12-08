@@ -787,6 +787,7 @@ describe("runStakeAndDelegateWorkflow", () => {
     expect(stakeAndDelegateTestUtils.hasTransactionHash([{ transactionHash: "0x2" }], null)).toBe(false);
     expect(stakeAndDelegateTestUtils.extractUint256Words("execution reverted")).toEqual([]);
     expect(stakeAndDelegateTestUtils.extractUint256Words("execution reverted: 0x06a35408")).toEqual([]);
+    expect(stakeAndDelegateTestUtils.extractUint256Words("execution reverted: 0x06a3540801")).toEqual([]);
     expect(
       stakeAndDelegateTestUtils.extractUint256Words(
         "execution reverted: 0x06a354080000000000000000000000000000000000000000000000000000000000000001",
