@@ -27,6 +27,31 @@ describe("runRevokeBeneficiaryVestingWorkflow", () => {
     vi.clearAllMocks();
   });
 
+  it("rejects an inconsistent schedule whose released amount exceeds its total before writing", async () => {
+    const revokeVestingSchedule = vi.fn();
+    mocks.createTokenomicsPrimitiveService.mockReturnValue({
+      hasVestingSchedule: vi.fn().mockResolvedValue({ statusCode: 200, body: true }),
+      getStandardVestingSchedule: vi.fn().mockResolvedValue({
+        statusCode: 200,
+        body: { totalAmount: "100", releasedAmount: "101", revoked: false },
+      }),
+      getVestingDetails: vi.fn().mockResolvedValue({ statusCode: 200, body: { revoked: false } }),
+      getVestingReleasableAmount: vi.fn().mockResolvedValue({ statusCode: 200, body: "0" }),
+      getVestingTotalAmount: vi.fn().mockResolvedValue({
+        statusCode: 200,
+        body: { totalVested: "100", totalReleased: "101", releasable: "0" },
+      }),
+      revokeVestingSchedule,
+    });
+
+    await expect(runRevokeBeneficiaryVestingWorkflow({} as never, auth, undefined, {
+      beneficiary: "0x00000000000000000000000000000000000000bb",
+    })).rejects.toThrow("revokeBeneficiaryVesting economic invariant failed: released amount exceeds total amount");
+
+    expect(revokeVestingSchedule).not.toHaveBeenCalled();
+    expect(mocks.waitForWorkflowWriteReceipt).not.toHaveBeenCalled();
+  });
+
   it("revokes a beneficiary vesting schedule and confirms revoked state", async () => {
     mocks.createTokenomicsPrimitiveService.mockReturnValue({
       hasVestingSchedule: vi.fn()

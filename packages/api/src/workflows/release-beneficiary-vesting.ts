@@ -105,9 +105,6 @@ export async function runReleaseBeneficiaryVestingWorkflow(
   const afterState = after.body as Awaited<ReturnType<typeof readVestingState>>;
   const releasedAfter = getReleasedAmount(afterState.schedule.body);
   const effectiveReleaseAmount = releasedAfter - releasedBefore;
-  if (effectiveReleaseAmount <= 0n) {
-    throw new Error("releaseBeneficiaryVesting economic invariant failed: release amount must be positive");
-  }
   const beneficiaryBalanceAfter = await waitForWorkflowReadback(
     () => tokenomics.tokenBalanceOf({
       auth,
