@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-08",
+  "branch": "codex/autosave-20261013-local-fork-automation-root",
+  "branchCommit": "08bbd6edd397d4894f62e72fddf426fc535a2811",
+  "reviewedCandidateCommit": "2e23c5860305ddf5fe761b0a3253d6bfbb085764",
+  "currentCandidateHead": "2e23c5860305ddf5fe761b0a3253d6bfbb085764",
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "reviewedDelta": {
+    "sourceAndTests": [
+      {
+        "path": "packages/api/src/app.contract-integration.test.ts",
+        "branchTitleCount": 29,
+        "candidateTitleCount": 36,
+        "missingTitles": []
+      },
+      {
+        "path": "packages/api/src/workflows/rights-staking-token-command-safety.integration.test.ts",
+        "branchTitleCount": 1,
+        "candidateTitleCount": 1,
+        "missingTitles": []
+      },
+      {
+        "path": "scripts/verify-local-fork-lib.test.ts",
+        "branchTitleCount": 17,
+        "candidateTitleCount": 21,
+        "missingTitles": []
+      }
+    ],
+    "frozenTargetKeyCount": 27,
+    "missingCandidateTargetKeys": [],
+    "frozenTargetKeys": [
+      "RightsFacet.addCollaborator",
+      "RightsFacet.createRightsGroup",
+      "RightsFacet.grantRight",
+      "RightsFacet.registerRightContract",
+      "RightsFacet.removeCollaborator",
+      "RightsFacet.revokeRight",
+      "RightsFacet.updateCollaboratorShare",
+      "RightsFacet.updateRightContract",
+      "StakingFacet.advanceEpoch",
+      "StakingFacet.claimRewards",
+      "StakingFacet.executeUnstake",
+      "StakingFacet.fundRewardPool",
+      "StakingFacet.initStaking",
+      "StakingFacet.initStakingWithToken",
+      "StakingFacet.queueTierConfigUpdate",
+      "StakingFacet.requestUnstake",
+      "StakingFacet.setDegradedModeConfig",
+      "StakingFacet.setEchoScoreBoost",
+      "StakingFacet.setStakingPaused",
+      "TokenSupplyFacet.burn",
+      "TokenSupplyFacet.burnFrom",
+      "TokenSupplyFacet.initializeToken",
+      "TokenSupplyFacet.supplyFinishMinting",
+      "TokenSupplyFacet.supplyMintTokens",
+      "TokenSupplyFacet.supplySetMaximum",
+      "TokenSupplyFacet.tokenTransferFrom",
+      "TokenSupplyFacet.transferFrom"
+    ],
+    "runnerBehavior": "The candidate retains local-fork manifest pinning and status-artifact validation, provisions read fixtures, and tests those paths; its runner suite has 21 test titles versus 17 on the frozen branch. Candidate integration tests retain all 29 frozen titles and add seven isolated economic/accounting proofs.",
+    "artifacts": "The branch-only local control-plane output and generated gap/API snapshots are historical. The candidate contains later snapshots, and CI exercises the current runner and regression suites. .vercel project marker files are local deployment metadata and are not accepted API passengers."
+  },
+  "disposition": "superseded_in_candidate_pending_default_delivery",
+  "verification": [
+    "Compared all branch test titles in the API contract integration, focused rights/staking/token suite, and local-fork runner suite; every frozen title remains in candidate.",
+    "Compared all 27 frozen RightsFacet/StakingFacet/TokenSupplyFacet target keys in the focused route safety suite; none are missing.",
+    "Confirmed the API contract, focused route safety, local-fork runner source/tests, and package scripts are byte-identical between successful CI head 2e23c58 and current candidate head 2e23c58.",
+    "Exact-head API quality CI 48095131960 passed on 2e23c58, including Regression, Coverage, and Actor boundaries.",
+    "Confirmed remote default remains 67feb5d; no default delivery is claimed."
+  ],
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48095131960",
+  "ciRunId": 48095131960,
+  "acceptanceEffect": "Branch disposition only. The current candidate supersedes the reviewed runner and route-safety passengers; API-04, API-05, and other release acceptance remain open."
+}

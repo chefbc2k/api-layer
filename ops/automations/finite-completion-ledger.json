@@ -5537,7 +5537,8 @@
           {
             "name": "codex/autosave-20261013-local-fork-automation-root",
             "commit": "08bbd6edd397d4894f62e72fddf426fc535a2811",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "The current candidate retains every frozen test title in the API contract suite, focused rights/staking/token route suite, and local-fork runner suite; all 27 frozen command target keys are present. The runner includes reviewed-manifest pinning, status-artifact validation, and fixture-provisioning coverage, with four additional tests. Exact-head CI 48095131960 passed on candidate 2e23c58; the compared source files are unchanged at current candidate 2e23c58. Review: output/delivery-01-local-fork-automation-root-review-2026-12-08.json. Default delivery remains pending."
           },
           {
             "name": "codex/autosave-20261014-abi-gap-report",
@@ -7748,6 +7749,30 @@
             "Confirmed default remains 67feb5d; no default delivery is claimed."
           ],
           "limitation": "DELIVERY-01 remains in_progress; 6 branch records remain blank and 28 candidate dispositions await default delivery. API acceptance gates remain open."
+        },
+        {
+          "sourceCommit": "2e23c5860305ddf5fe761b0a3253d6bfbb085764",
+          "artifact": "output/delivery-01-local-fork-automation-root-review-2026-12-08.json",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48095131960",
+          "ciRunId": 48095131960,
+          "result": "Reviewed and dispositioned the frozen October 13 local-fork automation root branch as superseded in candidate. All frozen API integration, rights/staking/token route, and runner test titles remain, all frozen target keys are present, and candidate CI passed on the same source files at 2e23c58.",
+          "checks": [
+            "Compared frozen branch test titles and route target keys with candidate; no required item is missing.",
+            "Compared relevant source/test files and package scripts between CI-tested candidate 2e23c58 and current candidate 2e23c58; they are identical.",
+            "Exact-head API quality CI 48095131960 passed.",
+            "Confirmed default remains 67feb5d with no candidate delivery."
+          ],
+          "limitation": "DELIVERY-01 remains in_progress; 5 blank branch dispositions and 29 candidate dispositions await default delivery."
+        },
+        {
+          "sourceCommit": "2e23c5860305ddf5fe761b0a3253d6bfbb085764",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48095131960",
+          "ciRunId": 48095131960,
+          "result": "Exact-head API quality CI passed on candidate 2e23c58 after recording the actor-conflict and selected-gap branch dispositions. All configured quality, fork, regression, coverage, API surface, actor, red-team, indexer, and evidence-preservation gates succeeded. The subsequent local-fork automation branch disposition is documentation/evidence-only.",
+          "checks": [
+            "TypeScript, Vercel entrypoint, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ],
+          "limitation": "This run predates the local-fork automation root review and its ledger update. API acceptance and default delivery remain open."
         }
       ],
       "deliveredCommit": null,
