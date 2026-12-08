@@ -130,8 +130,14 @@
             "All 12 stages passed, including HTTP contract proof, event-indexer proof, and fixture-backed safe reads.",
             "445/446 reviewed safe reads/events passed; ProposalFacet.queue is the only remaining gap and returned HTTP 500.",
             "No Base Sepolia promotion transaction or production deployment was performed.",
-            "Focused proof-runner regression tests passed: pnpm exec vitest run scripts/indexer-receipt-proof-lib.test.ts scripts/verify-local-fork-lib.test.ts --maxWorkers 1 (34 tests)."
-          ]
+            "Focused proof-runner regression tests passed: pnpm exec vitest run scripts/indexer-receipt-proof-lib.test.ts scripts/verify-local-fork-lib.test.ts --maxWorkers 1 (34 tests).",
+            "Exact-head API quality CI 47903862402 passed on the same source commit; its coverage-summary artifact checksum was verified."
+          ],
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47903862402",
+          "ciRunId": 47903862402,
+          "ciConclusion": "success",
+          "ciArtifactId": 16098044127,
+          "ciArtifactSha256": "fcdfdd74d6fa48b3b0e392b5519b3423bb0364df009896c7be77962558e90027"
         },
         {
           "sourceCommit": "2b19d9d730e49fc482398d7439fcfa041757bf35",
@@ -1017,8 +1023,14 @@
             "The 12-stage local-fork assurance report records event-indexer-proof as passed on exact source commit 1d1ecf074ebaff7eb8db225559e4ce9b81a73d3c.",
             "verify-local-fork-indexer-output.json reports 127/260 proven methods and 133 remaining; the proof total did not increase.",
             "The indexed replay evidence reports unchanged persisted projections on replay.",
-            "Focused proof-runner regression tests passed: pnpm exec vitest run scripts/indexer-receipt-proof-lib.test.ts scripts/verify-local-fork-lib.test.ts --maxWorkers 1 (34 tests)."
-          ]
+            "Focused proof-runner regression tests passed: pnpm exec vitest run scripts/indexer-receipt-proof-lib.test.ts scripts/verify-local-fork-lib.test.ts --maxWorkers 1 (34 tests).",
+            "Exact-head API quality CI 47903862402 passed on the same source commit; its coverage-summary artifact checksum was verified."
+          ],
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47903862402",
+          "ciRunId": 47903862402,
+          "ciConclusion": "success",
+          "ciArtifactId": 16098044127,
+          "ciArtifactSha256": "fcdfdd74d6fa48b3b0e392b5519b3423bb0364df009896c7be77962558e90027"
         },
         {
           "sourceCommit": "a908f0a766f4f87f7cf7fd724a994397d76bee75",
@@ -2710,6 +2722,25 @@
       "acceptance": "Verify frozen API-only release criteria and original coverage requirement, with actual backend privacy/release acceptance and evidence. Do not wait for excluded frontend/company work; do not manufacture production proof.",
       "baseline": null,
       "evidence": [
+        {
+          "sourceCommit": "271b6d0f9888d61be20076256f7246780b37ca47",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47981764758",
+          "ciRunId": 47981764758,
+          "ciConclusion": "success",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47981764758/artifacts/16133790416",
+          "artifactId": 16133790416,
+          "artifact": "coverage/coverage-summary.json",
+          "artifactSha256": "1ded5ea0dad290f9dba349d0345b4327270604269949cb94d2875da43e5f4279",
+          "targetedCoverageArtifact": "output/api08-targeted-vesting-coverage-2026-12-07-271b6d0.json",
+          "targetedCoverageArtifactSha256": "83681ba3d22fb37972c90c26ecef2a8ab6c1f20f4f0262f2a6bc7804d2f351cb",
+          "result": "Exact-head API quality CI passed. Hosted coverage summary reports 99.97% lines (6880/6882), 99.94% statements (7358/7362), 100% functions (1648/1648), and 99.65% branches (6345/6367). Focused Istanbul coverage is 100% for statements, branches, and functions in the release- and revoke-beneficiary-vesting workflow modules. API-08 remains open because the repository-wide frozen line, statement, and branch thresholds and raw-counter integrity are not yet satisfied.",
+          "checks": [
+            "Exact-head workflow 47981764758 succeeded on 271b6d0f9888d61be20076256f7246780b37ca47; coverage artifact 16133790416 checksum verified.",
+            "Focused custom-Istanbul run passed 11 tests across two workflow files; both modules measured 100% statements, branches, and functions. The focused report is stored at output/api08-targeted-vesting-coverage-2026-12-07-271b6d0.json.",
+            "The unreachable release-positive-delta guard was removed because the preceding readback predicate already requires a positive delta; the revoke inconsistent-state guard now has direct negative-path coverage.",
+            "This focused evidence does not establish repository-wide coverage; API-08 stays open."
+          ]
+        },
         {
           "sourceCommit": "2700100adbd24feb54656c222dc3718312ac4da1",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47897576632",
@@ -7291,6 +7322,20 @@
       "acceptance": "No unresolved meaningful behavior-test gap within the frozen release source interval; source/test delivery verified.",
       "baseline": null,
       "evidence": [
+        {
+          "sourceCommit": "271b6d0f9888d61be20076256f7246780b37ca47",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47981764758",
+          "ciRunId": 47981764758,
+          "ciConclusion": "success",
+          "artifact": "output/api08-targeted-vesting-coverage-2026-12-07-271b6d0.json",
+          "artifactSha256": "83681ba3d22fb37972c90c26ecef2a8ab6c1f20f4f0262f2a6bc7804d2f351cb",
+          "result": "Added direct tests for the revoke workflow rejecting an inconsistent released-over-total schedule before any write and for consuming the event-reported revoked amount. The release/revoke workflow tests pass 11/11; the exact-head API quality CI also passes.",
+          "checks": [
+            "Focused command: pnpm exec vitest run packages/api/src/workflows/release-beneficiary-vesting.test.ts packages/api/src/workflows/revoke-beneficiary-vesting.test.ts --maxWorkers 1; 11 tests passed.",
+            "Targeted custom-Istanbul coverage reports 100% statements, branches, and functions for both workflow files.",
+            "Exact-head API quality workflow 47981764758 passed on commit 271b6d0f9888d61be20076256f7246780b37ca47."
+          ]
+        },
         {
           "sourceCommit": "3114992c21bf553e86505c90a1c76e5bdc6816c7",
           "url": "https://github.com/chefbc2k/api-layer/blob/3114992c21bf553e86505c90a1c76e5bdc6816c7/scripts/vercel-entrypoint.test.ts",

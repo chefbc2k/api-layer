@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "sourceCommit": "271b6d0f9888d61be20076256f7246780b37ca47",
+  "run": {
+    "command": "pnpm exec vitest run packages/api/src/workflows/release-beneficiary-vesting.test.ts packages/api/src/workflows/revoke-beneficiary-vesting.test.ts --coverage.enabled true --coverage.reporter=json --coverage.reportsDirectory=/tmp/api08-vesting-coverage-36cf067 --maxWorkers 1",
+    "coverageProvider": "custom Istanbul",
+    "testFiles": 2,
+    "testsPassed": 11,
+    "testsFailed": 0,
+    "scope": "Focused workflow files only; not repository-wide acceptance."
+  },
+  "files": [
+    {
+      "file": "packages/api/src/workflows/release-beneficiary-vesting.ts",
+      "statements": {
+        "covered": 43,
+        "total": 43
+      },
+      "branches": {
+        "covered": 18,
+        "total": 18
+      },
+      "functions": {
+        "covered": 15,
+        "total": 15
+      }
+    },
+    {
+      "file": "packages/api/src/workflows/revoke-beneficiary-vesting.ts",
+      "statements": {
+        "covered": 44,
+        "total": 44
+      },
+      "branches": {
+        "covered": 14,
+        "total": 14
+      },
+      "functions": {
+        "covered": 15,
+        "total": 15
+      }
+    }
+  ],
+  "result": "The duplicate positive-release guard was removed because waitForWorkflowReadback already returns only when releasedAfter > releasedBefore. The revoke workflow now has direct corrupted-state rejection coverage and event-derived amount coverage; the no-receipt fallback remains exercised."
+}
