@@ -2548,6 +2548,21 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "9afb81f1b0a2a36e8bded251183135d26365bed5",
+          "url": "https://github.com/chefbc2k/api-layer/commit/9afb81f1b0a2a36e8bded251183135d26365bed5",
+          "artifact": "verify-base-sepolia-promotion-output.json",
+          "artifactSha256": "9cc9c851eeebc0620ea9985d4ccda5846421db896090d8efac2578bc42e66a2b",
+          "command": "pnpm exec tsx scripts/promote-base-sepolia-scenarios.ts --preflight",
+          "result": "Fresh Base Sepolia preflight blocked at setup: .env and all required live configuration are absent. All ten readiness checks failed. The command exited before checking the live target, setup, or scenarios; no transaction hashes, blocks, actors, state deltas, or events were produced. API-07 remains waiting_dependency.",
+          "checks": [
+            "Artifact generated at 2026-12-08T14:08:16.976Z with SHA-256 9cc9c851eeebc0620ea9985d4ccda5846421db896090d8efac2578bc42e66a2b.",
+            "liveTarget.checked=false; scenarios=[]; txHashes=[]; no public RPC call or chain write was made.",
+            "Missing requirements: explicit promotion opt-in, NETWORK=base-sepolia, CHAIN_ID=84532, RPC_URL/CBDP_RPC_URL, ALCHEMY_RPC_URL, DIAMOND_ADDRESS, distinct founder/seller/buyer test keys, and matching SENDER/PRIVATE_KEY.",
+            "The two fixture-backed workflows remain authorized; neither will be attempted until API-04 is accepted and the secure runtime configuration and funded test actors are available."
+          ],
+          "limitation": "API-07 remains blocked on API-04 acceptance, approved RPC configuration, explicit readiness opt-in, and funded isolated actors."
+        },
+        {
           "sourceCommit": "a908f0a766f4f87f7cf7fd724a994397d76bee75",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/47707767171",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47707767171",
