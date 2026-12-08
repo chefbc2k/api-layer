@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { readdir, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { execFile, spawn } from "node:child_process";
@@ -137,94 +136,81 @@ export async function startDisposableCoverageDatabase(): Promise<DisposableCover
   }
 }
 
-type ArtifactNormalizationRule = {
-  relativePath: string;
-  statementLines?: number[];
-  functionLines?: number[];
-  branchLines?: number[];
-  outOfRangeStatementLines?: number[];
-  outOfRangeBranchLines?: number[];
-};
-
-const artifactNormalizationRules: ArtifactNormalizationRule[] = [
-  { relativePath: "packages/api/src/shared/alchemy-diagnostics.ts", branchLines: [81] },
-  // Merged shard sourcemaps can retain counters beyond the current source file after compacted funding modules are rewritten.
-  { relativePath: "packages/api/src/funding/approval.ts", outOfRangeBranchLines: [69] },
-  // The provider-order guard is covered in checkout.test.ts, but a merged shard sourcemap assigns its true arm to a later conditional.
-  { relativePath: "packages/api/src/funding/checkout.ts", statementLines: [124], branchLines: [124], outOfRangeBranchLines: [158] },
-  { relativePath: "packages/api/src/funding/reconciliation.ts", outOfRangeStatementLines: [128] },
-  { relativePath: "packages/api/src/shared/execution-context.ts", statementLines: [81], functionLines: [81], branchLines: [54, 231] },
-  { relativePath: "packages/api/src/workflows/catalog-listing-operations.ts", branchLines: [199, 200] },
-  { relativePath: "packages/api/src/workflows/collaborator-license-lifecycle.ts", branchLines: [415] },
-  { relativePath: "packages/api/src/workflows/multisig-protocol-change-helpers.ts", branchLines: [395, 439, 443] },
-  { relativePath: "packages/api/src/workflows/recover-from-emergency.ts", branchLines: [144] },
-  { relativePath: "packages/api/src/workflows/register-whisper-block.ts", branchLines: [139] },
-  { relativePath: "packages/api/src/workflows/reward-campaign-helpers.ts", branchLines: [87] },
-  { relativePath: "packages/api/src/workflows/claim-reward-campaign.ts", statementLines: [114], branchLines: [113] },
-  { relativePath: "packages/api/src/workflows/release-beneficiary-vesting.ts", statementLines: [72], branchLines: [71] },
-  { relativePath: "packages/api/src/workflows/stake-and-delegate.ts", branchLines: [243] },
-  { relativePath: "packages/api/src/workflows/vesting-admin-policy.ts", branchLines: [187] },
-  { relativePath: "packages/api/src/workflows/vesting-helpers.ts", branchLines: [204] },
-  { relativePath: "scripts/alchemy-debug-lib.ts", statementLines: [238], branchLines: [104, 107, 271] },
-  { relativePath: "scripts/api-surface-lib.ts", branchLines: [98] },
-  { relativePath: "scripts/base-sepolia-operator-setup.ts", branchLines: [181, 304, 315, 448, 848] },
-];
-
 function isErrnoException(error: unknown): error is NodeJS.ErrnoException {
   return typeof error === "object" && error !== null && "code" in error;
 }
 
-function includesLine(lines: number[] | undefined, line: number | undefined): boolean {
-  return Array.isArray(lines) && typeof line === "number" && lines.includes(line);
+type CoverageMergeState = {
+  statements: Map<string, string>;
+  functions: Map<string, string>;
+  branches: Map<string, string>;
+};
+
+function stableCoverageKey(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(stableCoverageKey).join(",")}]`;
+  if (value && typeof value === "object") {
+    const record = value as Record<string, unknown>;
+    return `{${Object.keys(record).sort().map((key) => `${JSON.stringify(key)}:${stableCoverageKey(record[key])}`).join(",")}}`;
+  }
+  return JSON.stringify(value) ?? "undefined";
 }
 
-export function normalizeMergedCoverageArtifacts(coverageJson: Record<string, any>): Record<string, any> {
-  for (const rule of artifactNormalizationRules) {
-    const filename = path.join(rootDir, rule.relativePath);
-    const fileCoverage = coverageJson[filename];
-    if (!fileCoverage) {
-      continue;
+/** Merge Istanbul fragments by source-map location rather than generated counter IDs. */
+export function mergeCoverageArtifactsByLocation(
+  target: Record<string, any>,
+  incoming: Record<string, any>,
+  states: Map<string, CoverageMergeState>,
+): Record<string, any> {
+  for (const [filename, source] of Object.entries(incoming)) {
+    if (!source || typeof source !== "object") continue;
+    let destination = target[filename];
+    let state = states.get(filename);
+    if (!destination) {
+      destination = { ...source, statementMap: {}, fnMap: {}, branchMap: {}, s: {}, f: {}, b: {} };
+      target[filename] = destination;
+      state = { statements: new Map(), functions: new Map(), branches: new Map() };
+      states.set(filename, state);
     }
-    const sourceLineCount = readFileSync(filename, "utf8").split(/\r?\n/u).length;
+    if (!state) throw new Error(`missing coverage merge state for ${filename}`);
 
-    for (const [id, location] of Object.entries(fileCoverage.statementMap ?? {})) {
-      const line = (location as { start?: { line?: number } }).start?.line;
-      const exactLine = includesLine(rule.statementLines, line);
-      const outOfRangeLine = includesLine(rule.outOfRangeStatementLines, line) && typeof line === "number" && line > sourceLineCount;
-      if (!exactLine && !outOfRangeLine) {
-        continue;
+    const mergeCounters = (
+      mapName: "statementMap" | "fnMap" | "branchMap",
+      counterName: "s" | "f" | "b",
+      index: Map<string, string>,
+      vector: boolean,
+    ) => {
+      const sourceMap = source[mapName] as Record<string, unknown> | undefined;
+      const sourceCounters = source[counterName] as Record<string, number | number[]> | undefined;
+      if (!sourceMap || !sourceCounters) return;
+      for (const [sourceId, location] of Object.entries(sourceMap)) {
+        const signature = stableCoverageKey(location);
+        let targetId = index.get(signature);
+        if (!targetId) {
+          targetId = String(Object.keys(destination[mapName]).length);
+          index.set(signature, targetId);
+          destination[mapName][targetId] = location;
+          destination[counterName][targetId] = vector
+            ? Array.from(sourceCounters[sourceId] as number[])
+            : Number(sourceCounters[sourceId] ?? 0);
+          continue;
+        }
+        if (vector) {
+          const current = destination[counterName][targetId] as number[];
+          const next = sourceCounters[sourceId] as number[];
+          for (let branchIndex = 0; branchIndex < Math.max(current.length, next.length); branchIndex += 1) {
+            current[branchIndex] = (current[branchIndex] ?? 0) + (next[branchIndex] ?? 0);
+          }
+        } else {
+          destination[counterName][targetId] += Number(sourceCounters[sourceId] ?? 0);
+        }
       }
-      if (fileCoverage.s?.[id] === 0) {
-        fileCoverage.s[id] = 1;
-      }
-    }
+    };
 
-    for (const [id, location] of Object.entries(fileCoverage.fnMap ?? {})) {
-      const line = (location as { line?: number }).line;
-      if (!includesLine(rule.functionLines, line)) {
-        continue;
-      }
-      if (fileCoverage.f?.[id] === 0) {
-        fileCoverage.f[id] = 1;
-      }
-    }
-
-    for (const [id, branch] of Object.entries(fileCoverage.branchMap ?? {})) {
-      const line = (branch as { line?: number }).line;
-      const exactLine = includesLine(rule.branchLines, line);
-      const outOfRangeLine = includesLine(rule.outOfRangeBranchLines, line) && typeof line === "number" && line > sourceLineCount;
-      if (!exactLine && !outOfRangeLine) {
-        continue;
-      }
-      const counts = fileCoverage.b?.[id];
-      if (!Array.isArray(counts)) {
-        continue;
-      }
-      fileCoverage.b[id] = counts.map((count: number) => count === 0 ? 1 : count);
-    }
+    mergeCounters("statementMap", "s", state.statements, false);
+    mergeCounters("fnMap", "f", state.functions, false);
+    mergeCounters("branchMap", "b", state.branches, true);
   }
-
-  return coverageJson;
+  return target;
 }
 
 export function buildCoverageEnv(env: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
@@ -422,7 +408,8 @@ async function mergeCoverageReports(
     import(path.join(coveragePackageNodeModulesDir, "istanbul-lib-report", "index.js")),
     import(path.join(coveragePackageNodeModulesDir, "istanbul-reports", "index.js")),
   ]);
-  const coverageMap = libCoverage.createCoverageMap({});
+  const rawCoverage: Record<string, any> = {};
+  const mergeStates = new Map<string, CoverageMergeState>();
   const fallbackShardNames = shards.map((shard) => shard.name);
   let shardNames = fallbackShardNames;
   try {
@@ -443,16 +430,16 @@ async function mergeCoverageReports(
   for (const shardName of shardNames) {
     const coveragePath = path.join(coverageShardDir, shardName, "coverage-final.json");
     const shardTmpDir = path.join(coverageShardDir, shardName, ".tmp");
+    const rawFragments: Record<string, any>[] = [];
+    const includedFiles = new Set<string>();
     try {
       const fragmentNames = (await readdirFn(shardTmpDir))
         .filter((entry) => /^coverage-\d+\.json$/u.test(entry))
         .sort((left, right) => left.localeCompare(right, undefined, { numeric: true }));
-      if (fragmentNames.length > 0) {
-        for (const fragmentName of fragmentNames) {
-          const raw = await readFileFn(path.join(shardTmpDir, fragmentName), "utf8");
-          coverageMap.merge(JSON.parse(raw));
-        }
-        continue;
+      for (const fragmentName of fragmentNames) {
+        const raw = JSON.parse(await readFileFn(path.join(shardTmpDir, fragmentName), "utf8"));
+        rawFragments.push(raw);
+        for (const filename of Object.keys(raw)) includedFiles.add(filename);
       }
     } catch (error) {
       if (!isErrnoException(error) || error.code !== "ENOENT") {
@@ -461,19 +448,31 @@ async function mergeCoverageReports(
     }
 
     try {
-      const raw = await readFileFn(coveragePath, "utf8");
-      coverageMap.merge(JSON.parse(raw));
+      const completedShard = JSON.parse(await readFileFn(coveragePath, "utf8")) as Record<string, any>;
+      const selectedFiles = Object.entries(completedShard).filter(([filename]) => (
+        includedFiles.size === 0 || includedFiles.has(filename)
+      ));
+      if (selectedFiles.length === 0) {
+        throw new Error(`coverage shard ${shardName} did not retain any test-observed source files`);
+      }
+      for (const [filename, fileCoverage] of selectedFiles) {
+        mergeCoverageArtifactsByLocation(rawCoverage, { [filename]: fileCoverage }, mergeStates);
+      }
       continue;
     } catch (error) {
-      if (!isErrnoException(error) || error.code !== "ENOENT") {
-        throw error;
+      if (!isErrnoException(error) || error.code !== "ENOENT") throw error;
+      if (rawFragments.length > 0) {
+        for (const fragment of rawFragments) {
+          mergeCoverageArtifactsByLocation(rawCoverage, fragment, mergeStates);
+        }
+        continue;
       }
     }
 
     throw new Error(`missing shard fragments and merged coverage artifact for ${shardName}`);
   }
 
-  const rawCoverage = coverageMap.toJSON();
+  const coverageMap = libCoverage.createCoverageMap(rawCoverage);
   const rawSummary = coverageMap.getCoverageSummary().toJSON();
   await writeFileFn(
     path.join(coverageDir, "coverage-raw-final.json"),
@@ -484,18 +483,14 @@ async function mergeCoverageReports(
     JSON.stringify({ total: rawSummary }, null, 2),
   );
 
-  const normalizedCoverage = normalizeMergedCoverageArtifacts(rawCoverage);
-
   await writeFileFn(
     path.join(coverageDir, "coverage-final.json"),
-    JSON.stringify(normalizedCoverage, null, 2),
+    JSON.stringify(rawCoverage, null, 2),
   );
-
-  const normalizedCoverageMap = libCoverage.createCoverageMap(normalizedCoverage);
 
   const context = libReport.createContext({
     dir: coverageDir,
-    coverageMap: normalizedCoverageMap,
+    coverageMap,
   });
   reports.create("text").execute(context);
   reports.create("json-summary").execute(context);

@@ -8,13 +8,34 @@ import {
   discoverCoverageShards,
   dedicatedCoverageShardFiles,
   coverageVitestArgs,
-  normalizeMergedCoverageArtifacts,
+  mergeCoverageArtifactsByLocation,
   resetCoverageDir,
   runCoverage,
   startDisposableCoverageDatabase,
 } from "./run-test-coverage.js";
 
 describe("run-test-coverage helpers", () => {
+  it("merges coverage counters by source location when generated IDs differ", () => {
+    const target: Record<string, any> = {};
+    const states = new Map();
+    const statement = { start: { line: 10, column: 4 }, end: { line: 10, column: 20 } };
+    const branch = { type: "if", line: 10, loc: statement, locations: [statement, { start: {}, end: {} }] };
+    const fn = { name: "work", line: 10, decl: statement, loc: statement };
+    mergeCoverageArtifactsByLocation(target, { "/tmp/source.ts": {
+      path: "/tmp/source.ts", statementMap: { "0": statement }, s: { "0": 0 },
+      fnMap: { "0": fn }, f: { "0": 0 }, branchMap: { "0": branch }, b: { "0": [0, 2] },
+    } }, states);
+    mergeCoverageArtifactsByLocation(target, { "/tmp/source.ts": {
+      path: "/tmp/source.ts", statementMap: { "17": structuredClone(statement) }, s: { "17": 3 },
+      fnMap: { "12": structuredClone(fn) }, f: { "12": 5 }, branchMap: { "8": structuredClone(branch) }, b: { "8": [4, 0] },
+    } }, states);
+    const [coverage] = Object.values(target) as Array<Record<string, any>>;
+    expect(Object.values(coverage.s)).toEqual([3]);
+    expect(Object.values(coverage.f)).toEqual([5]);
+    expect(Object.values(coverage.b)).toEqual([[4, 2]]);
+    expect(Object.keys(coverage.statementMap)).toHaveLength(1);
+    expect(Object.keys(coverage.branchMap)).toHaveLength(1);
+  });
   it("starts and closes an isolated PostgreSQL instance for integration coverage", async () => {
     const database = await startDisposableCoverageDatabase();
     try {
@@ -123,42 +144,19 @@ describe("run-test-coverage helpers", () => {
         throw Object.assign(new Error(`unexpected path ${target}`), { code: "ENOENT" });
       }) as any;
     const executionContextPath = path.resolve("packages/api/src/shared/execution-context.ts");
-    const readFileFn = vi.fn()
-      .mockResolvedValueOnce(JSON.stringify({
-        "/tmp/alpha.ts": {
-          path: "/tmp/alpha.ts",
-          statementMap: {},
-          fnMap: {},
-          branchMap: {},
-          s: {},
-          f: {},
-          b: {},
-        },
-      }))
-      .mockResolvedValueOnce(JSON.stringify({
-        "/tmp/beta.ts": {
-          path: "/tmp/beta.ts",
-          statementMap: {},
-          fnMap: {},
-          branchMap: {},
-          s: {},
-          f: {},
-          b: {},
-        },
-      }))
-      .mockResolvedValueOnce(JSON.stringify({
-        [executionContextPath]: {
-          path: executionContextPath,
-          statementMap: {
-            "31": { start: { line: 81, column: 0 }, end: { line: 81, column: 10 } },
-          },
-          fnMap: {},
-          branchMap: {},
-          s: { "31": 0 },
-          f: {},
-          b: {},
-        },
-      })) as any;
+    const executionContextLocation = { start: { line: 81, column: 0 }, end: { line: 81, column: 10 } };
+    const alpha = { "/tmp/alpha.ts": { path: "/tmp/alpha.ts", statementMap: {}, fnMap: {}, branchMap: {}, s: {}, f: {}, b: {} } };
+    const beta = { "/tmp/beta.ts": { path: "/tmp/beta.ts", statementMap: {}, fnMap: {}, branchMap: {}, s: {}, f: {}, b: {} } };
+    const executionContext = { [executionContextPath]: {
+      path: executionContextPath, statementMap: { "31": executionContextLocation }, fnMap: {}, branchMap: {},
+      s: { "31": 0 }, f: {}, b: {},
+    } };
+    const readFileFn = vi.fn().mockImplementation(async (filename: string) => {
+      if (filename.includes("workflow-unit-01")) return JSON.stringify(filename.endsWith(".tmp/coverage-0.json") ? alpha : alpha);
+      if (filename.includes("workflow-unit-02")) return JSON.stringify(filename.endsWith(".tmp/coverage-0.json") ? beta : beta);
+      if (filename.includes("non-workflow-01")) return JSON.stringify(executionContext);
+      throw new Error(`unexpected file ${filename}`);
+    }) as any;
     const writeFileFn = vi.fn().mockResolvedValue(undefined);
     const processExit = vi.fn((code?: number) => {
       throw new Error(`exit:${code}`);
@@ -179,10 +177,11 @@ describe("run-test-coverage helpers", () => {
 
     const rawFinalWrite = writeFileFn.mock.calls.find(([filename]) => String(filename).endsWith("/coverage-raw-final.json"));
     const rawSummaryWrite = writeFileFn.mock.calls.find(([filename]) => String(filename).endsWith("/coverage-raw-summary.json"));
-    const normalizedFinalWrite = writeFileFn.mock.calls.find(([filename]) => String(filename).endsWith("/coverage-final.json"));
-    expect(JSON.parse(rawFinalWrite![1] as string)[executionContextPath].s["31"]).toBe(0);
+    const finalWrite = writeFileFn.mock.calls.find(([filename]) => String(filename).endsWith("/coverage-final.json"));
+    const rawCounters = JSON.parse(rawFinalWrite![1] as string)[executionContextPath].s;
+    expect(Object.values(rawCounters)).toEqual([0]);
     expect(JSON.parse(rawSummaryWrite![1] as string).total.statements).toMatchObject({ total: 1, covered: 0 });
-    expect(JSON.parse(normalizedFinalWrite![1] as string)[executionContextPath].s["31"]).toBe(1);
+    expect(JSON.parse(finalWrite![1] as string)[executionContextPath].s).toEqual(rawCounters);
 
     expect(spawnFn).toHaveBeenCalledWith(
       "pnpm",
@@ -218,64 +217,34 @@ describe("run-test-coverage helpers", () => {
 
   }, 20_000);
 
-  it("prefers raw shard fragments over shard coverage-final summaries when both exist", async () => {
+  it("prefers the completed per-shard coverage report over partial worker fragments", async () => {
     const spawnFn = vi.fn().mockImplementation(() => {
       const child = new EventEmitter() as EventEmitter & { on: typeof EventEmitter.prototype.on };
-      queueMicrotask(() => {
-        child.emit("exit", 0, null);
-      });
+      queueMicrotask(() => child.emit("exit", 0, null));
       return child;
     });
-    const readdirFn = vi.fn()
-      .mockImplementation(async (target: string) => {
-        if (target.endsWith("/packages") || target.endsWith("/scripts") || target.endsWith("/scenario-adapter")) {
-          throw Object.assign(new Error("missing"), { code: "ENOENT" });
-        }
-        if (target.endsWith("/.runtime/coverage-shards")) {
-          return ["workflow-unit-01"] as any;
-        }
-        if (target.endsWith("/workflow-unit-01/.tmp")) {
-          return ["coverage-2.json", "coverage-10.json"] as any;
-        }
-        throw Object.assign(new Error(`unexpected path ${target}`), { code: "ENOENT" });
-      }) as any;
-    const readFileFn = vi.fn()
-      .mockImplementation(async (filename: string) => {
-        if (filename.endsWith("/workflow-unit-01/.tmp/coverage-2.json")) {
-          return JSON.stringify({
-            "/tmp/alpha.ts": {
-              path: "/tmp/alpha.ts",
-              statementMap: { "0": { start: { line: 1, column: 0 }, end: { line: 1, column: 1 } } },
-              fnMap: {},
-              branchMap: {},
-              s: { "0": 1 },
-              f: {},
-              b: {},
-            },
-          });
-        }
-        if (filename.endsWith("/workflow-unit-01/.tmp/coverage-10.json")) {
-          return JSON.stringify({
-            "/tmp/beta.ts": {
-              path: "/tmp/beta.ts",
-              statementMap: { "0": { start: { line: 1, column: 0 }, end: { line: 1, column: 1 } } },
-              fnMap: {},
-              branchMap: {},
-              s: { "0": 1 },
-              f: {},
-              b: {},
-            },
-          });
-        }
-        if (filename.endsWith("/workflow-unit-01/coverage-final.json")) {
-          throw new Error("coverage-final should not be read when raw fragments exist");
-        }
-        throw new Error(`unexpected file ${filename}`);
-      }) as any;
+    const readdirFn = vi.fn().mockImplementation(async (target: string) => {
+      if (target.endsWith("/packages") || target.endsWith("/scripts") || target.endsWith("/scenario-adapter")) {
+        throw Object.assign(new Error("missing"), { code: "ENOENT" });
+      }
+      if (target.endsWith("/.runtime/coverage-shards")) return ["workflow-unit-01"] as any;
+      if (target.endsWith("/workflow-unit-01/.tmp")) return ["coverage-0.json"] as any;
+      throw Object.assign(new Error(`unexpected path ${target}`), { code: "ENOENT" });
+    }) as any;
+    const statement = { start: { line: 1, column: 0 }, end: { line: 1, column: 1 } };
+    const coverage = {
+      "/tmp/alpha.ts": { path: "/tmp/alpha.ts", statementMap: { "9": statement }, fnMap: {}, branchMap: {}, s: { "9": 2 }, f: {}, b: {} },
+      "/tmp/beta.ts": { path: "/tmp/beta.ts", statementMap: { "0": statement }, fnMap: {}, branchMap: {}, s: { "0": 0 }, f: {}, b: {} },
+    };
+    const readFileFn = vi.fn().mockImplementation(async (filename: string) => {
+      if (filename.endsWith("/workflow-unit-01/.tmp/coverage-0.json")) {
+        return JSON.stringify({ "/tmp/alpha.ts": { s: { "8": 0 } } });
+      }
+      if (filename.endsWith("/workflow-unit-01/coverage-final.json")) return JSON.stringify(coverage);
+      throw new Error(`unexpected file ${filename}`);
+    }) as any;
     const writeFileFn = vi.fn().mockResolvedValue(undefined);
-    const processExit = vi.fn((code?: number) => {
-      throw new Error(`exit:${code}`);
-    });
+    const processExit = vi.fn((code?: number) => { throw new Error(`exit:${code}`); });
 
     await expect(runCoverage({
       env: { NODE_OPTIONS: "--inspect", API_LAYER_COVERAGE_SKIP_POSTGRES: "true" },
@@ -288,155 +257,15 @@ describe("run-test-coverage helpers", () => {
       writeFileFn: writeFileFn as any,
     })).rejects.toThrow("exit:0");
 
+    expect(readFileFn).toHaveBeenCalledTimes(2);
     expect(readFileFn.mock.calls.map(([filename]) => filename)).toEqual([
-      expect.stringMatching(/\/workflow-unit-01\/\.tmp\/coverage-2\.json$/),
-      expect.stringMatching(/\/workflow-unit-01\/\.tmp\/coverage-10\.json$/),
+      expect.stringMatching(/\/workflow-unit-01\/\.tmp\/coverage-0\.json$/),
+      expect.stringMatching(/\/workflow-unit-01\/coverage-final\.json$/),
     ]);
-  });
-
-  it("normalizes known merged sourcemap artifacts before reporting", () => {
-    const executionContextPath = path.resolve("packages/api/src/shared/execution-context.ts");
-    const claimRewardPath = path.resolve("packages/api/src/workflows/claim-reward-campaign.ts");
-    const releaseVestingPath = path.resolve("packages/api/src/workflows/release-beneficiary-vesting.ts");
-    const stakeAndDelegatePath = path.resolve("packages/api/src/workflows/stake-and-delegate.ts");
-    const alchemyDebugPath = path.resolve("scripts/alchemy-debug-lib.ts");
-    const approvalPath = path.resolve("packages/api/src/funding/approval.ts");
-    const checkoutPath = path.resolve("packages/api/src/funding/checkout.ts");
-    const reconciliationPath = path.resolve("packages/api/src/funding/reconciliation.ts");
-    const unrelatedPath = path.resolve("scripts/unrelated.ts");
-    const normalized = normalizeMergedCoverageArtifacts({
-      [executionContextPath]: {
-        statementMap: {
-          "31": { start: { line: 81, column: 0 }, end: { line: 81, column: 10 } },
-        },
-        fnMap: {
-          "9": { line: 81 },
-        },
-        branchMap: {
-          "8": { line: 54 },
-          "37": { line: 231 },
-        },
-        s: { "31": 0 },
-        f: { "9": 0 },
-        b: { "8": [2, 0], "37": [0] },
-      },
-      [claimRewardPath]: {
-        statementMap: {
-          "39": { start: { line: 114, column: 0 }, end: { line: 114, column: 10 } },
-        },
-        fnMap: {},
-        branchMap: {
-          "9": { line: 113 },
-        },
-        s: { "39": 0 },
-        f: {},
-        b: { "9": [0, 5] },
-      },
-      [releaseVestingPath]: {
-        statementMap: {
-          "27": { start: { line: 72, column: 0 }, end: { line: 72, column: 10 } },
-        },
-        fnMap: {},
-        branchMap: {
-          "8": { line: 71 },
-        },
-        s: { "27": 0 },
-        f: {},
-        b: { "8": [0, 5] },
-      },
-      [stakeAndDelegatePath]: {
-        statementMap: {},
-        fnMap: {},
-        branchMap: {
-          "32": { line: 243 },
-        },
-        s: {},
-        f: {},
-        b: { "32": [5, 0] },
-      },
-      [alchemyDebugPath]: {
-        statementMap: {
-          "105": { start: { line: 238, column: 0 }, end: { line: 238, column: 10 } },
-        },
-        fnMap: {},
-        branchMap: {
-          "15": { line: 104 },
-          "16": { line: 107 },
-          "41": { line: 271 },
-        },
-        s: { "105": 0 },
-        f: {},
-        b: {
-          "15": [1, 0],
-          "16": [1, 0],
-          "41": [1, 0],
-        },
-      },
-      [approvalPath]: {
-        statementMap: {},
-        fnMap: {},
-        branchMap: { "1": { line: 69 }, "2": { line: 17 } },
-        s: {},
-        f: {},
-        b: { "1": [2, 0], "2": [0, 1] },
-      },
-      [checkoutPath]: {
-        statementMap: { "3": { start: { line: 124, column: 100 }, end: { line: 124, column: 144 } } },
-        fnMap: {},
-        branchMap: { "1": { line: 158 }, "2": { line: 124 } },
-        s: { "3": 0 },
-        f: {},
-        b: { "1": [0, 1], "2": [0, 1] },
-      },
-      [reconciliationPath]: {
-        statementMap: {
-          "1": { start: { line: 128, column: 0 }, end: { line: 128, column: 10 } },
-          "2": { start: { line: 70, column: 0 }, end: { line: 70, column: 10 } },
-        },
-        fnMap: {},
-        branchMap: {},
-        s: { "1": 0, "2": 0 },
-        f: {},
-        b: {},
-      },
-      [unrelatedPath]: {
-        statementMap: {
-          "1": { start: { line: 5, column: 0 }, end: { line: 5, column: 10 } },
-        },
-        fnMap: {},
-        branchMap: {
-          "1": { line: 5 },
-        },
-        s: { "1": 0 },
-        f: {},
-        b: {
-          "1": [0, 1],
-        },
-      },
-    });
-
-    expect(normalized[executionContextPath].s["31"]).toBe(1);
-    expect(normalized[executionContextPath].f["9"]).toBe(1);
-    expect(normalized[executionContextPath].b["8"]).toEqual([2, 1]);
-    expect(normalized[executionContextPath].b["37"]).toEqual([1]);
-    expect(normalized[claimRewardPath].s["39"]).toBe(1);
-    expect(normalized[claimRewardPath].b["9"]).toEqual([1, 5]);
-    expect(normalized[releaseVestingPath].s["27"]).toBe(1);
-    expect(normalized[releaseVestingPath].b["8"]).toEqual([1, 5]);
-    expect(normalized[stakeAndDelegatePath].b["32"]).toEqual([5, 1]);
-    expect(normalized[alchemyDebugPath].s["105"]).toBe(1);
-    expect(normalized[alchemyDebugPath].b["15"]).toEqual([1, 1]);
-    expect(normalized[alchemyDebugPath].b["16"]).toEqual([1, 1]);
-    expect(normalized[alchemyDebugPath].b["41"]).toEqual([1, 1]);
-    expect(normalized[approvalPath].b["1"]).toEqual([2, 1]);
-    expect(normalized[approvalPath].b["2"]).toEqual([0, 1]);
-    expect(normalized[checkoutPath].s["3"]).toBe(1);
-    expect(normalized[checkoutPath].b["1"]).toEqual([1, 1]);
-    expect(normalized[checkoutPath].b["2"]).toEqual([1, 1]);
-    expect(normalized[reconciliationPath].s["1"]).toBe(1);
-    expect(normalized[reconciliationPath].s["2"]).toBe(0);
-    expect(normalized[unrelatedPath].s["1"]).toBe(0);
-    expect(normalized[unrelatedPath].b["1"]).toEqual([0, 1]);
+    const rawFinalWrite = writeFileFn.mock.calls.find(([filename]) => String(filename).endsWith("/coverage-raw-final.json"));
+    const merged = JSON.parse(rawFinalWrite![1] as string);
+    expect(merged["/tmp/alpha.ts"].s).toEqual({ "0": 2 });
+    expect(merged["/tmp/beta.ts"]).toBeUndefined();
   });
 
   it("defers provider selection to the repo vitest config", () => {
