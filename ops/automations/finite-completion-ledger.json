@@ -2558,9 +2558,14 @@
             "Artifact generated at 2026-12-08T14:08:16.976Z with SHA-256 9cc9c851eeebc0620ea9985d4ccda5846421db896090d8efac2578bc42e66a2b.",
             "liveTarget.checked=false; scenarios=[]; txHashes=[]; no public RPC call or chain write was made.",
             "Missing requirements: explicit promotion opt-in, NETWORK=base-sepolia, CHAIN_ID=84532, RPC_URL/CBDP_RPC_URL, ALCHEMY_RPC_URL, DIAMOND_ADDRESS, distinct founder/seller/buyer test keys, and matching SENDER/PRIVATE_KEY.",
-            "The two fixture-backed workflows remain authorized; neither will be attempted until API-04 is accepted and the secure runtime configuration and funded test actors are available."
+            "The two fixture-backed workflows remain authorized; neither will be attempted until API-04 is accepted and the secure runtime configuration and funded test actors are available.",
+            "Exact-head API quality CI passed on commit 1b56ec6a3a37ea771c0799b298368cd77f5471d4 (run 48079053731); no hosted Base Sepolia scenario was executed."
           ],
-          "limitation": "API-07 remains blocked on API-04 acceptance, approved RPC configuration, explicit readiness opt-in, and funded isolated actors."
+          "limitation": "API-07 remains blocked on API-04 acceptance, approved RPC configuration, explicit readiness opt-in, and funded isolated actors.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48079053731",
+          "ciRunId": 48079053731,
+          "ciConclusion": "success",
+          "verifiedThroughCommit": "1b56ec6a3a37ea771c0799b298368cd77f5471d4"
         },
         {
           "sourceCommit": "a908f0a766f4f87f7cf7fd724a994397d76bee75",
