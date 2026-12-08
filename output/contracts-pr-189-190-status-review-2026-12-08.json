@@ -1,0 +1,33 @@
+{
+  "reviewedOn": "2026-12-08",
+  "repository": "https://github.com/chefbc2k/CONTRACTS",
+  "api04": {
+    "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+    "headCommit": "2b19d9d730e49fc482398d7439fcfa041757bf35",
+    "state": "OPEN",
+    "draft": true,
+    "reviewDecision": null,
+    "checks": [
+      {"name":"Foundry Tests","conclusion":"failure","url":"https://github.com/chefbc2k/CONTRACTS/actions/runs/47066471447"},
+      {"name":"Slither Analysis","conclusion":"failure","url":"https://github.com/chefbc2k/CONTRACTS/actions/runs/47066471471"},
+      {"name":"Aderyn Analysis","conclusion":"failure","url":"https://github.com/chefbc2k/CONTRACTS/actions/runs/47066471471"},
+      {"name":"Halmos Symbolic Testing","conclusion":"skipped","url":"https://github.com/chefbc2k/CONTRACTS/actions/runs/47066471471"}
+    ],
+    "remainingEvidence": "Corrected deployed ProposalFacet.queue ABI/revision with transaction/block proof, plus a clean 446-read API fork aggregate."
+  },
+  "api06": {
+    "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+    "headCommit": "ddfd79841ac1b605dc52a94d6141a1e2f951ce84",
+    "state": "OPEN",
+    "draft": true,
+    "reviewDecision": null,
+    "checks": [
+      {"name":"Foundry Tests","conclusion":"failure","url":"https://github.com/chefbc2k/CONTRACTS/actions/runs/47711631468"},
+      {"name":"Slither Analysis","conclusion":"success","url":"https://github.com/chefbc2k/CONTRACTS/actions/runs/47711631459"},
+      {"name":"Aderyn Analysis","conclusion":"success","url":"https://github.com/chefbc2k/CONTRACTS/actions/runs/47711631459"},
+      {"name":"Halmos Symbolic Testing","conclusion":"skipped","url":"https://github.com/chefbc2k/CONTRACTS/actions/runs/47711631459"}
+    ],
+    "remainingEvidence": "Deployed treasury role and approval observability, plus deployed vesting payout and beneficiary evidence."
+  },
+  "limitation": "Contract PRs remain in an external repository and are reviewed read-only under the API-layer release scope. No deployed contract evidence was found in this API-layer worktree."
+}
