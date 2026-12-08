@@ -5647,7 +5647,8 @@
           {
             "name": "codex/autosave-20261022-api-assurance-gap-completion",
             "commit": "23d204bc11e936d8355ee507f7ab10611e59d265",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "All 16 selected write-safety case keys from the frozen branch are retained in the candidate suite, which has 35 cases; no frozen key is missing. Generated gap/fork snapshots are superseded by later candidate artifacts, and node_modules symlink entries are not source passengers. Exact-head API CI 48089579879 passed on candidate 49a9ed9. API-05 still has 133 unproven methods and default delivery remains pending. Review: output/delivery-01-selected-gap-write-safety-review-2026-12-08.json."
           },
           {
             "name": "codex/autosave-20261022-coinbase-usdc",
@@ -7706,6 +7707,32 @@
             "Ledger validation and evidence preservation passed."
           ],
           "limitation": "PR #16 remains draft and the release candidate is not delivered to default; eight frozen branch records remain unreviewed and API acceptance gates remain open."
+        },
+        {
+          "sourceCommit": "6cc49f6f410a948831ccbf2c696949bebe250ced",
+          "artifact": "output/delivery-01-selected-gap-write-safety-review-2026-12-08.json",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48089579879",
+          "ciRunId": 48089579879,
+          "result": "Reviewed the frozen 2026-10-22 selected-gap branch. All 16 frozen write-safety test cases are present in the 35-case candidate suite; historical generated reports and fork snapshots are replaced by newer candidate artifacts. Dispositioned as superseded in candidate pending default delivery.",
+          "checks": [
+            "Compared frozen branch and candidate test case keys; zero missing keys.",
+            "Exact-head API quality CI 48089579879 passed on candidate 49a9ed9.",
+            "Confirmed default branch remains 67feb5d and has not received the release candidate."
+          ],
+          "limitation": "DELIVERY-01 remains in_progress. API-05 remains open for 133 methods; default delivery remains pending."
+        },
+        {
+          "sourceCommit": "6cc49f6f410a948831ccbf2c696949bebe250ced",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48091559992",
+          "ciRunId": 48091559992,
+          "result": "Exact-head API quality CI passed on 6cc49f6. At that head DELIVERY-01 had 7 blank branch dispositions, 26 candidate-pending branches, and all 83 worktrees disposed. The subsequent branch review records all 16 selected-gap safety case keys retained; that documentation-only update raises candidate-pending dispositions to 27 and leaves 7 branch records blank.",
+          "checks": [
+            "TypeScript, Vercel entrypoint, lint, and build passed.",
+            "Disposable PostgreSQL/native USDC fork and regression passed.",
+            "Coverage and API surface passed.",
+            "Actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ],
+          "limitation": "CI was run before the documentation-only selected-gap branch review update; the updated ledger and artifact are on the current PR head and are queued for exact-head CI."
         }
       ],
       "deliveredCommit": null,
