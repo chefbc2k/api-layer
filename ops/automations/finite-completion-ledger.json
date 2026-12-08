@@ -2778,9 +2778,15 @@
           "checks": [
             "pnpm run test:coverage passed every shard; 811/811 workflow integration tests passed.",
             "The focused stake-and-delegate suite passed 20/20, including selector-only and malformed short-payload cases.",
-            "Raw coverage-final.json SHA-256 722e0ebb4e8465dd503c2ef4c99c46f21a5fc851ebe639b46477572bf30544ad; raw summary SHA-256 9943420aa9aa24057ab770539d0aa5c71f6ca86f07a52f09d1c792381b2b7ce0."
+            "Raw coverage-final.json SHA-256 722e0ebb4e8465dd503c2ef4c99c46f21a5fc851ebe639b46477572bf30544ad; raw summary SHA-256 9943420aa9aa24057ab770539d0aa5c71f6ca86f07a52f09d1c792381b2b7ce0.",
+            "Exact-head API quality CI passed on 89d2227881855159881ed58297c16e3752f80786 (run 48070223080); the hosted raw coverage summary SHA-256 matches the recorded local raw summary exactly."
           ],
-          "limitation": "The frozen 100% branch requirement remains unmet; 11 outcomes remain. Hosted exact-head CI is pending."
+          "limitation": "The frozen 100% branch requirement remains unmet; 11 branch outcomes remain.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48070223080",
+          "ciRunId": 48070223080,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/48070223080/artifacts/16173491230",
+          "artifactId": 16173491230,
+          "hostedRawSummarySha256": "9943420aa9aa24057ab770539d0aa5c71f6ca86f07a52f09d1c792381b2b7ce0"
         },
         {
           "sourceCommit": "2090b270709c9fdcf86cd30224dcea3f013707e5",
