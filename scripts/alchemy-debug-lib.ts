@@ -345,9 +345,6 @@ export async function startLocalForkIfNeeded(
       throw new Error(`timed out waiting for anvil fork on ${configuredRpcUrl}: ${startupOutput.trim()}`);
     }
   }
-
-  /* istanbul ignore next */
-  throw new Error(`anvil exited before contract integration bootstrap: failed to bind ${configuredRpcUrl}`);
 }
 
 function gitCommit(root: string): string | null {

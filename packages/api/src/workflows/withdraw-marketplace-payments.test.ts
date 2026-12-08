@@ -214,7 +214,7 @@ describe("runWithdrawMarketplacePaymentsWorkflow", () => {
   });
 
   it("classifies treasury multisig withdrawals as blocked after proving no side effects", async () => {
-    const diagnostics = { cause: "execution reverted: MultisigRequired(uint256,uint256)" };
+    const diagnostics = { cause: "execution reverted: MultisigRequired(uint256,uint256)", ignored: null };
     const marketplace = {
       getUsdcToken: vi.fn().mockResolvedValue({ statusCode: 200, body: "0x00000000000000000000000000000000000000cc" }),
       isPaused: vi.fn().mockResolvedValue({ statusCode: 200, body: false }),
