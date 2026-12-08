@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-08",
+  "sourceCommit": "11fbc4960b79bfa2aea00080e9547e3ae1613188",
+  "command": "pnpm run test:coverage",
+  "measurement": "Raw Istanbul coverage, merged from completed per-shard coverage maps after filtering by source paths present in worker fragments; no zero-to-one counter normalization.",
+  "result": "Full coverage sweep completed successfully. All started test shards passed; opt-in local-fork cases remained skipped. The measured repository-wide frozen coverage thresholds are not met.",
+  "coverage": {
+    "lines": {
+      "total": 6834,
+      "covered": 6832,
+      "skipped": 0,
+      "pct": 99.97
+    },
+    "statements": {
+      "total": 7362,
+      "covered": 7357,
+      "skipped": 0,
+      "pct": 99.93
+    },
+    "functions": {
+      "total": 1648,
+      "covered": 1648,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 6367,
+      "covered": 6325,
+      "skipped": 0,
+      "pct": 99.34
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": "Unknown"
+    }
+  },
+  "uncoveredCounters": {
+    "statements": 5,
+    "functions": 0,
+    "branches": 42
+  },
+  "rawFinalSha256": "8b82d59d530c491f64c738644e84aaa4602819febf123f7a276783ff391a55e5",
+  "rawSummarySha256": "848f03a8b9a1a6198f96450333f09c57c7c8288d29bca9758a1c92ca7b12d8fc",
+  "testRunnerRegression": "pnpm exec vitest run scripts/run-test-coverage.test.ts --maxWorkers 1: 12 passed.",
+  "typecheck": "pnpm exec tsc -b passed with the generated ABI directory available in the isolated worktree."
+}

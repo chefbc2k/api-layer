@@ -2738,6 +2738,23 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "11fbc4960b79bfa2aea00080e9547e3ae1613188",
+          "url": "https://github.com/chefbc2k/api-layer/commit/11fbc4960b79bfa2aea00080e9547e3ae1613188",
+          "artifact": "output/api08-raw-coverage-merge-2026-12-08-11fbc49.json",
+          "artifactSha256": "741ab9fd6f0a9dd6485d12305fc2357baa977ebc9c260d4c8b6972711f2b4017",
+          "rawFinalSha256": "8b82d59d530c491f64c738644e84aaa4602819febf123f7a276783ff391a55e5",
+          "rawSummarySha256": "848f03a8b9a1a6198f96450333f09c57c7c8288d29bca9758a1c92ca7b12d8fc",
+          "result": "The sharded coverage merger now uses completed per-shard Istanbul maps and reconciles by stable source locations, using worker fragments only to constrain the tested-file scope. Counter normalization was removed. The exact-source full local coverage sweep passed, measuring 99.97% lines (6832/6834), 99.93% statements (7357/7362), 100% functions (1648/1648), and 99.34% branches (6325/6367). Five raw statements and 42 raw branch outcomes remain uncovered, so API-08 remains open.",
+          "checks": [
+            "Full `pnpm run test:coverage` sweep completed successfully; raw artifact `coverage/coverage-raw-final.json` SHA-256 8b82d59d530c491f64c738644e84aaa4602819febf123f7a276783ff391a55e5.",
+            "Raw summary `coverage/coverage-raw-summary.json` SHA-256 848f03a8b9a1a6198f96450333f09c57c7c8288d29bca9758a1c92ca7b12d8fc.",
+            "`pnpm exec vitest run scripts/run-test-coverage.test.ts --maxWorkers 1`: 12 passed, including cross-fragment generated-ID reconciliation and completed-shard scope selection.",
+            "`pnpm exec tsc -b`: passed with generated ABI manifests available in the isolated worktree.",
+            "Coverage report and `coverage-final.json` remain raw and unnormalized; line-124 provider-order branch is now correctly credited from the completed checkout shard."
+          ],
+          "limitation": "This is local evidence on the PR source commit, not yet hosted exact-head CI. The frozen 100% line, statement, function, and branch requirements remain unmet."
+        },
+        {
           "sourceCommit": "5ef127ce2c416639ac70e9362d9d9c165100d0f1",
           "artifact": "local scoped Istanbul coverage/coverage-final.json (four focused test suites)",
           "artifactSha256": "95ca709386b407f6b7a515433061493a4201dc7185100b1bb2abb050b087dc5f",
@@ -4998,7 +5015,7 @@
       "deliveredCommit": null,
       "blocker": {
         "owner": "API quality/release owner",
-        "action": "Correct the coverage-shard merge so counters from distinct instrumented maps are reconciled by stable source locations and execution evidence is preserved without zero-to-one normalization. Then run the complete repository suite and close all genuinely uncovered statements, functions, and branches to meet frozen 100% thresholds."
+        "action": "Cover the five directly measured uncovered statements and 42 uncovered branch outcomes in the raw report, then verify exact-head hosted coverage at the frozen 100% line, statement, function, and branch thresholds. Do not normalize zero counters."
       }
     },
     {
