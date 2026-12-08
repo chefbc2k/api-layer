@@ -5549,7 +5549,8 @@
           {
             "name": "codex/autosave-20261014-api-assurance-gap-completion",
             "commit": "e538ed3ed7a0acf681594e376ab40c2ee738125d",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "Two frozen command-safety suites retain their titles; two are consolidated, with all 66 frozen facet-qualified method keys present across candidate workflow tests. The API integration and local-fork runner titles are retained, including the control-plane admin proof stage. Exact-head CI 48095131960 passed on 2e23c58; compared source/tests are unchanged at 9565c06. Review: output/delivery-01-20261014-gap-completion-review-2026-12-08.json. API-04/API-05 remain open; default delivery pending."
           },
           {
             "name": "codex/autosave-20261016-api-assurance-gap-completion",
@@ -7773,6 +7774,21 @@
             "TypeScript, Vercel entrypoint, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
           ],
           "limitation": "This run predates the local-fork automation root review and its ledger update. API acceptance and default delivery remain open."
+        },
+        {
+          "sourceCommit": "9565c068092e137c736e4f660e4edb810316057a",
+          "artifact": "output/delivery-01-20261014-gap-completion-review-2026-12-08.json",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48095131960",
+          "ciRunId": 48095131960,
+          "result": "Reviewed and dispositioned the frozen October 14 API gap-completion branch as superseded in candidate. Four added command-safety suites are represented by current workflow tests, all 66 method keys are present, and candidate CI passed on the unchanged relevant source tree.",
+          "checks": [
+            "Compared frozen suite titles and 66 facet-qualified method keys with current candidate tests; no method key is missing.",
+            "Confirmed current candidate retains the control-plane admin receipt stage and expanded local-fork runner evidence.",
+            "Relevant code and test paths are unchanged between CI-tested 2e23c58 and current 9565c06.",
+            "Exact-head API quality CI 48095131960 succeeded.",
+            "Confirmed default remains 67feb5d; no delivery is claimed."
+          ],
+          "limitation": "DELIVERY-01 remains in_progress; 3 blank branch dispositions and 30 candidate dispositions await default delivery."
         }
       ],
       "deliveredCommit": null,
