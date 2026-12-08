@@ -5462,7 +5462,8 @@
           {
             "name": "codex/autosave-20260915-api-assurance-conflict-state",
             "commit": "dbab70ea6e63b91b4dd7200e470041e8a93732ba",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "All eight frozen actor-negative-path suite/test titles remain in candidate; candidate has two additional actor-boundary tests and updated authorization counts. Reports and reviewed-surface snapshots are regenerated later, and the roadmap retains the source-reviewed role findings. Exact-head candidate CI 48091559992 passed on 6cc49f6; actor test source is byte-identical at current candidate af57a4b. Review: output/delivery-01-actor-conflict-state-branch-review-2026-12-08.json. Default delivery remains pending."
           },
           {
             "name": "codex/autosave-20260915-local-fork-review",
@@ -7733,6 +7734,20 @@
             "Actor boundaries, red team, indexer assurance, and evidence preservation passed."
           ],
           "limitation": "CI was run before the documentation-only selected-gap branch review update; the updated ledger and artifact are on the current PR head and are queued for exact-head CI."
+        },
+        {
+          "sourceCommit": "af57a4b3ebaac47b7f6b4b69b3f29f0fbb377a15",
+          "artifact": "output/delivery-01-actor-conflict-state-branch-review-2026-12-08.json",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48091559992",
+          "ciRunId": 48091559992,
+          "result": "Reviewed the frozen September 15 actor-conflict branch and dispositioned it as superseded in candidate. All eight suite/test titles remain; current candidate adds two tests and its actor suite was included in successful CI 48091559992.",
+          "checks": [
+            "Compared merge-base branch delta and reviewed every changed path class.",
+            "Confirmed candidate actor test source is byte-identical between the CI-tested 6cc49f6 head and current af57a4b head.",
+            "Exact-head CI 48091559992 passed.",
+            "Confirmed default remains 67feb5d; no default delivery is claimed."
+          ],
+          "limitation": "DELIVERY-01 remains in_progress; 6 branch records remain blank and 28 candidate dispositions await default delivery. API acceptance gates remain open."
         }
       ],
       "deliveredCommit": null,
