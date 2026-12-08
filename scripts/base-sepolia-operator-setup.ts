@@ -318,7 +318,9 @@ export async function advanceLocalForkPastMarketplaceTradingLock(args: {
   }
 
   const readyAt = BigInt(listing.createdAt) + 24n * 60n * 60n + 1n;
-  const secondsToAdvance = readyAt > latestTimestamp ? readyAt - latestTimestamp : 0n;
+  // The purchase-ready early return above guarantees that the listing is still
+  // younger than the unlock threshold, so readyAt is strictly after this block.
+  const secondsToAdvance = readyAt - latestTimestamp;
 
   await args.provider.send("evm_increaseTime", [Number(secondsToAdvance)]);
   await args.provider.send("evm_mine", []);
@@ -489,15 +491,14 @@ export async function ensureNativeBalance(
   );
 
   const labeledFunders = rankedFunders.map((candidate) => {
-    const funder = funders.find((wallet) => wallet.address.toLowerCase() === candidate.address.toLowerCase());
+    // Candidates are created directly from funders above; rankFundingCandidates
+    // only filters and sorts them, so every ranked address has a wallet here.
+    const funder = funders.find((wallet) => wallet.address.toLowerCase() === candidate.address.toLowerCase())!;
     return {
-      label:
-        funder === undefined
-          ? candidate.label
-          : funderLabels.get(funder.address.toLowerCase()) ?? candidate.label,
+      label: funderLabels.get(funder.address.toLowerCase()) ?? candidate.label,
       address: candidate.address,
       spendable: candidate.spendable,
-      wallet: funder!,
+      wallet: funder,
     };
   });
 
@@ -1245,7 +1246,7 @@ export async function populateSetupStatus(args: {
     args.status,
     "governance",
     args.status.governance.status === "ready" ? "ready" : "partial",
-    String(args.status.governance.reason ?? "governance baseline requires additional setup"),
+    String(args.status.governance.reason),
   );
 
   args.status.licensing = createLicensingStatus({

@@ -987,6 +987,40 @@ describe("base sepolia operator setup helpers", () => {
     expect(funderB.sendTransaction).toHaveBeenCalledTimes(1);
   });
 
+  it("caps a native top-up at the requested balance plus its dust margin", async () => {
+    const balances = new Map<string, bigint>([
+      ["0xtarget", 5n],
+      ["0xfunder", 100_000_000_000_000n],
+    ]);
+    const provider = {
+      getBalance: vi.fn(async (address: string) => balances.get(address) ?? 0n),
+      getFeeData: vi.fn().mockResolvedValue({ gasPrice: 0n }),
+    };
+    const target = { address: "0xtarget", provider } as any;
+    const funder = {
+      address: "0xfunder",
+      provider,
+      sendTransaction: vi.fn(async ({ to, value }: { to: string; value: bigint }) => {
+        balances.set("0xfunder", balances.get("0xfunder")! - value);
+        balances.set(to, balances.get(to)! + value);
+        return { wait: vi.fn().mockResolvedValue({ status: 1, hash: "0xexact-topup" }) };
+      }),
+    };
+
+    const result = await ensureNativeBalance([funder, target], new Map(), target, 50n);
+
+    expect(funder.sendTransaction).toHaveBeenCalledWith({
+      to: "0xtarget",
+      value: 45n + ethers.parseEther("0.00001"),
+    });
+    expect(result.fundingTransactions).toEqual([{
+      label: "candidate",
+      address: "0xfunder",
+      txHash: "0xexact-topup",
+      amount: (45n + ethers.parseEther("0.00001")).toString(),
+    }]);
+  });
+
   it("seeds the target balance directly on a loopback fork", async () => {
     const provider = {
       getBalance: vi.fn()

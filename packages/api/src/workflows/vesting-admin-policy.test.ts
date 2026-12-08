@@ -322,4 +322,19 @@ describe("vesting admin policy workflows", () => {
       standardMinimumDuration: "86400",
     })).rejects.toBe(error);
   });
+
+  it("preserves structured SDK errors that have no message field", async () => {
+    const error = { diagnostics: { code: "unexpected-provider-error" } };
+    mocks.createTokenomicsPrimitiveService.mockReturnValue({
+      getMinTwaveVestingDuration: vi.fn().mockResolvedValue({ statusCode: 200, body: "2592000" }),
+      getQuarterlyUnlockRate: vi.fn().mockResolvedValue({ statusCode: 200, body: "2500" }),
+      setMinimumVestingDuration: vi.fn().mockRejectedValue(error),
+      setMinimumTwaveVestingDuration: vi.fn(),
+      setQuarterlyUnlockRate: vi.fn(),
+    });
+
+    await expect(runUpdateVestingAdminPolicyWorkflow({} as never, auth, undefined, {
+      standardMinimumDuration: "86400",
+    })).rejects.toBe(error);
+  });
 });

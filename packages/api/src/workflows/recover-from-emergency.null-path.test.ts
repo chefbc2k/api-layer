@@ -92,7 +92,9 @@ describe("recover-from-emergency null-path coverage", () => {
 
     mocks.createEmergencyPrimitiveService.mockReturnValue({
       completeRecovery: vi.fn().mockResolvedValue({ statusCode: 202, body: { txHash: "0xcomplete" } }),
+      executeRecoveryStep: vi.fn().mockResolvedValue({ statusCode: 202, body: { txHash: "0xstep" } }),
       recoveryCompletedEventQuery: vi.fn().mockResolvedValue({ statusCode: 200, body: [{ transactionHash: "0xcomplete" }] }),
+      recoveryStepExecutedEventQuery: vi.fn().mockResolvedValue({ statusCode: 200, body: [{ transactionHash: "0xstep" }] }),
       getIncident: vi.fn(),
       getRecoveryPlan: vi.fn(),
     });
@@ -131,6 +133,26 @@ describe("recover-from-emergency null-path coverage", () => {
       executedStepCount: 0,
       unfrozenAssetCount: 0,
       resumeMode: null,
+    });
+  });
+
+  it("executes a step when the initial recovery summary is null", async () => {
+    mocks.waitForWorkflowWriteReceipt.mockReset();
+    mocks.waitForWorkflowWriteReceipt.mockResolvedValueOnce("0xstep");
+    mocks.waitForWorkflowReadback.mockResolvedValueOnce({ body: [["0x1234"], false, "20", "0", "1", ["0xaa"]] });
+
+    const result = await runRecoverFromEmergencyWorkflow(
+      { apiKeys: {}, providerRouter: {} } as never,
+      { apiKey: "admin", label: "admin", roles: ["service"], allowGasless: false },
+      undefined,
+      { incidentId: "9", execute: { stepIndices: ["0"] } },
+    );
+
+    expect(result.recovery.executedSteps).toHaveLength(1);
+    expect(result.recovery.executedSteps[0]).toMatchObject({
+      stepIndex: "0",
+      txHash: "0xstep",
+      eventCount: 1,
     });
   });
 });

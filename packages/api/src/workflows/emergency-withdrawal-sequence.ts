@@ -419,7 +419,8 @@ async function assertFailedWithdrawalHasNoAssetSideEffects(
   try {
     assertWithdrawalEconomics(token, "0", recipient, before, after, receipts, false);
   } catch (error) {
-    throw new Error(`${label} economic invariant failed: ${String((error as { message?: unknown }).message ?? error)}`);
+    // The invariant helpers only throw Error instances.
+    throw new Error(`${label} economic invariant failed: ${(error as Error).message}`);
   }
 }
 

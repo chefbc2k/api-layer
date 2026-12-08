@@ -525,6 +525,34 @@ describe("runRegisterWhisperBlockWorkflow", () => {
     setTimeoutSpy.mockRestore();
   });
 
+  it("reports null authenticity readback bodies after retries are exhausted", async () => {
+    const setTimeoutSpy = mockImmediateTimeout();
+    const context = {
+      providerRouter: {
+        withProvider: vi.fn().mockImplementation(async (_mode: string, _label: string, work: (provider: { getTransactionReceipt: (txHash: string) => Promise<unknown> }) => Promise<unknown>) => work({
+          getTransactionReceipt: vi.fn(async () => ({ blockNumber: 401 })),
+        })),
+      },
+    } as never;
+    const service = {
+      registerVoiceFingerprint: vi.fn().mockResolvedValue({ statusCode: 202, body: { txHash: "0xfingerprint-write" } }),
+      verifyVoiceAuthenticity: vi.fn().mockResolvedValue({ statusCode: 200, body: null }),
+      voiceFingerprintUpdatedEventQuery: vi.fn(),
+      generateAndSetEncryptionKey: vi.fn(),
+      keyRotatedEventQuery: vi.fn(),
+    };
+    mocks.createWhisperblockPrimitiveService.mockReturnValue(service);
+    mocks.waitForWorkflowWriteReceipt.mockResolvedValue("0xfingerprint-receipt");
+
+    await expect(runRegisterWhisperBlockWorkflow(context, auth, undefined, {
+      voiceHash: "0x4444444444444444444444444444444444444444444444444444444444444444",
+      structuredFingerprintData: "0x5555",
+      generateEncryptionKey: false,
+    })).rejects.toThrow("registerWhisperBlock.verifyVoiceAuthenticity readback timeout: null");
+    expect(service.verifyVoiceAuthenticity).toHaveBeenCalledTimes(20);
+    setTimeoutSpy.mockRestore();
+  });
+
   it("surfaces transient authenticity read errors after retries are exhausted", async () => {
     const setTimeoutSpy = mockImmediateTimeout();
     const context = {
