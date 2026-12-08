@@ -108,6 +108,9 @@ describe("red-team replay, value, ordering, and signer oracles", () => {
     const ledger = new ReplayLedger();
     const fingerprint = replayFingerprint(baseReplay);
 
+    expect(replayFingerprint({ ...baseReplay, value: undefined }))
+      .toBe(replayFingerprint({ ...baseReplay, value: "0" }));
+
     expect(ledger.consume(fingerprint)).toBe(true);
     expect(ledger.consume(fingerprint)).toBe(false);
     expect(replayFingerprint({
@@ -202,6 +205,14 @@ describe("red-team replay, value, ordering, and signer oracles", () => {
     };
 
     expect(inspectSignedRequestEnvelope(validEnvelope)).toEqual([]);
+    expect(inspectSignedRequestEnvelope({
+      ...validEnvelope,
+      signerRoleIds: undefined,
+    }).map((finding) => finding.id)).toContain("signed-request-role-substitution");
+    expect(inspectSignedRequestEnvelope({
+      ...validEnvelope,
+      claimedRoleId: undefined,
+    }).map((finding) => finding.id)).not.toContain("signed-request-role-substitution");
     expect(inspectSignedRequestEnvelope({
       ...validEnvelope,
       signature: `0x${scalar(1n)}${scalar((1n << 255n) | 2n)}`,
