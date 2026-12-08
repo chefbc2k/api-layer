@@ -2756,6 +2756,33 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "2090b270709c9fdcf86cd30224dcea3f013707e5",
+          "url": "https://github.com/chefbc2k/api-layer/commit/2090b270709c9fdcf86cd30224dcea3f013707e5",
+          "artifact": "output/api08-raw-coverage-merge-2026-12-08-2090b27.json",
+          "artifactSha256": "8432f4b9d324e0c3627916ac72e3db2d7e6171dd637a39981d5122bb2bdbd1ca",
+          "rawFinalSha256": "92e629252232c689e5620374c9bd51c8a442eb7f2bec1a10917278d4d5cafaab",
+          "rawSummarySha256": "0d2756c599dcb69646a413b23d2bb5f7870eca5740b066c080bdd06b636b85c0",
+          "coveragePercent": {
+            "lines": 100,
+            "statements": 100,
+            "functions": 100,
+            "branches": 99.81
+          },
+          "coverageCounts": {
+            "lines": "6833/6833",
+            "statements": "7361/7361",
+            "functions": "1648/1648",
+            "branches": "6351/6363"
+          },
+          "result": "Full canonical sharded coverage passed with 100% lines, statements, and functions, and 99.81% branches (6351/6363). The added missing-diagnostics multisig error case closes one more branch. API-08 remains open with 12 branch outcomes.",
+          "checks": [
+            "pnpm run test:coverage passed every shard, including 811/811 workflow integration tests.",
+            "Focused marketplace withdrawal suite passed all 14 tests, including preservation of a multisig error lacking diagnostic payload.",
+            "Raw coverage-final.json SHA-256 92e629252232c689e5620374c9bd51c8a442eb7f2bec1a10917278d4d5cafaab; raw summary SHA-256 0d2756c599dcb69646a413b23d2bb5f7870eca5740b066c080bdd06b636b85c0."
+          ],
+          "limitation": "The frozen 100% branch threshold remains unmet; 12 outcomes remain. Hosted exact-head CI is pending."
+        },
+        {
           "sourceCommit": "6e82f2e1d2b29a58ea7119a459ad2ce7557a57c5",
           "url": "https://github.com/chefbc2k/api-layer/commit/6e82f2e1d2b29a58ea7119a459ad2ce7557a57c5",
           "artifact": "output/api08-raw-coverage-merge-2026-12-08-6e82f2e.json",
