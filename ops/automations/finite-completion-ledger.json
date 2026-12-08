@@ -2738,6 +2738,22 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "ea98cc1c7c99164190803a3caece587f3283f5da",
+          "url": "https://github.com/chefbc2k/api-layer/commit/ea98cc1c7c99164190803a3caece587f3283f5da",
+          "artifact": "output/api08-raw-coverage-merge-2026-12-08-ea98cc1.json",
+          "artifactSha256": "89f65728599e967c6484e6925345afe55c6a8f87fd798b53c578eb998e1e0b19",
+          "rawFinalSha256": "0a4884a4209cb4960d1ef5f1a87c62e0abc3db24ac98354222b8c332622f4307",
+          "rawSummarySha256": "d7ef98fc6a2b9afd69ff6a80a24bffd9f70e43d1fc69f8097acd4d45d9a92803",
+          "result": "The last two uncovered statements are closed: the unreachable fork-start fallback was removed, and a nested non-object error cause is now exercised. The complete raw sweep records 100% lines (6833/6833), 100% statements (7361/7361), 100% functions (1648/1648), and 99.40% branches (6329/6367). API-08 remains open on 38 uncovered branch outcomes and pending exact-head CI.",
+          "checks": [
+            "Full pnpm run test:coverage passed; raw-final SHA-256 0a4884a4209cb4960d1ef5f1a87c62e0abc3db24ac98354222b8c332622f4307.",
+            "Raw summary SHA-256 d7ef98fc6a2b9afd69ff6a80a24bffd9f70e43d1fc69f8097acd4d45d9a92803.",
+            "Focused alchemy-debug and withdrawal workflow suites passed: 68 tests.",
+            "Removed an unreachable trailing throw after the Anvil retry loop, whose paths already return or throw."
+          ],
+          "limitation": "The frozen 100% branch requirement is not met; 38 branch outcomes remain uncovered. Exact-head hosted CI for this code commit is pending."
+        },
+        {
           "sourceCommit": "6d1afd11c80ec02bc388ee96d40228f9f81afb11",
           "url": "https://github.com/chefbc2k/api-layer/commit/6d1afd11c80ec02bc388ee96d40228f9f81afb11",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48051371057",

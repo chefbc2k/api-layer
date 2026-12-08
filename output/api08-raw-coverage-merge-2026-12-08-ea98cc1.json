@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-08",
+  "sourceCommit": "ea98cc1c7c99164190803a3caece587f3283f5da",
+  "command": "pnpm run test:coverage",
+  "measurement": "Raw Istanbul report, merged from completed per-shard coverage maps by stable source locations; worker fragments constrain the tested-file scope; no counter normalization.",
+  "result": "Full local coverage sweep passed after removing an unreachable Anvil fallback throw and extending a withdrawal diagnostic case to traverse nested null values. Lines, statements and functions are 100%; 38 branch outcomes remain uncovered.",
+  "coverage": {
+    "lines": {
+      "total": 6833,
+      "covered": 6833,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 7361,
+      "covered": 7361,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1648,
+      "covered": 1648,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 6367,
+      "covered": 6329,
+      "skipped": 0,
+      "pct": 99.4
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": "Unknown"
+    }
+  },
+  "uncoveredCounters": {
+    "statements": 0,
+    "functions": 0,
+    "branches": 38
+  },
+  "rawFinalSha256": "0a4884a4209cb4960d1ef5f1a87c62e0abc3db24ac98354222b8c332622f4307",
+  "rawSummarySha256": "d7ef98fc6a2b9afd69ff6a80a24bffd9f70e43d1fc69f8097acd4d45d9a92803",
+  "focusedTests": "pnpm exec vitest run scripts/alchemy-debug-lib.test.ts packages/api/src/workflows/withdraw-marketplace-payments.test.ts --maxWorkers 1: 68 passed.",
+  "fullCoverage": "pnpm run test:coverage completed successfully; opt-in live-fork tests remained skipped.",
+  "typecheck": "Exact-head CI is running on the preceding docs-only commit; this source commit awaits its own exact-head CI."
+}
