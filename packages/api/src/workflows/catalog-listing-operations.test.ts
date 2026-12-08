@@ -672,6 +672,28 @@ describe("runCatalogListingOperationsWorkflow", () => {
     }));
   });
 
+  it("reads metadata back when a metadata write has no receipt hash", async () => {
+    const service = datasetService({
+      getDataset: vi.fn()
+        .mockResolvedValueOnce({ statusCode: 200, body: { metadataURI: "ipfs://before" } })
+        .mockResolvedValueOnce({ statusCode: 200, body: { metadataURI: "ipfs://after" } }),
+    });
+    mocks.createDatasetsPrimitiveService.mockReturnValue(service);
+    mocks.waitForWorkflowWriteReceipt.mockResolvedValueOnce(null);
+
+    const result = await runCatalogListingOperationsWorkflow(context, auth, undefined, {
+      dataset: { datasetId: "11", maintenance: { setMetadataURI: "ipfs://after" } },
+      listing: { inspect: false, cancel: false },
+    });
+
+    expect(service.metadataChangedEventQuery).not.toHaveBeenCalled();
+    expect(result.packaging.maintenance.setMetadata).toEqual(expect.objectContaining({
+      txHash: null,
+      eventCount: 0,
+      read: expect.objectContaining({ metadataURI: "ipfs://after" }),
+    }));
+  });
+
   it("reports inactive listings as not actively listed", async () => {
     const service = datasetService();
     mocks.createDatasetsPrimitiveService.mockReturnValue(service);
