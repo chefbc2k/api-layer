@@ -2738,6 +2738,23 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "1fe196168e02a3e7dc75408667021ec1779b7f5f",
+          "url": "https://github.com/chefbc2k/api-layer/commit/1fe196168e02a3e7dc75408667021ec1779b7f5f",
+          "artifact": "output/api08-raw-coverage-merge-2026-12-08-1fe1961.json",
+          "rawFinalSha256": "8238928dbe38a3dfc50b6726c1f12b690bb6516bd408253ac698b3b0992594c9",
+          "rawSummarySha256": "59c49dff8be653dbf13866c97d8ab7a4916fd5ef2a8a9b7e5e7574870d4af12f",
+          "result": "The source-location coverage merger and two funding edge-case tests passed the full local coverage sweep. Raw counters: 99.97% lines (6832/6834), 99.97% statements (7360/7362), 100% functions (1648/1648), and 99.38% branches (6328/6367). Two statements and 39 branch outcomes remain uncovered, so API-08 remains open.",
+          "checks": [
+            "Full pnpm run test:coverage completed successfully; raw-final SHA-256 8238928dbe38a3dfc50b6726c1f12b690bb6516bd408253ac698b3b0992594c9.",
+            "Raw summary SHA-256 59c49dff8be653dbf13866c97d8ab7a4916fd5ef2a8a9b7e5e7574870d4af12f.",
+            "checkout.test.ts: 56 tests passed, including the provider price-increase path.",
+            "reconciliation.test.ts: 42 tests passed, including zero purchase amount and conflicting saved transaction identity.",
+            "The full run retained opt-in live-fork tests as skipped; no production or testnet write is implied."
+          ],
+          "limitation": "Local full-coverage evidence only. The frozen 100% line, statement, function, and branch requirements are not met; hosted exact-head CI is pending.",
+          "artifactSha256": "edf349a3e84012c30e2be0bbc316a8f7e194ba8dfd78bac1d68649b3c7c33a13"
+        },
+        {
           "sourceCommit": "11fbc4960b79bfa2aea00080e9547e3ae1613188",
           "url": "https://github.com/chefbc2k/api-layer/commit/11fbc4960b79bfa2aea00080e9547e3ae1613188",
           "artifact": "output/api08-raw-coverage-merge-2026-12-08-11fbc49.json",
