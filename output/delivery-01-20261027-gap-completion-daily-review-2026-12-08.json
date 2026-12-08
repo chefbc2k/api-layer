@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-08",
+  "branch": "codex/autosave-20261027-gap-completion-daily",
+  "branchCommit": "b4cf76b7ff6bffeca21dab0459b6377af9a369d2",
+  "reviewedCandidateCommit": "2e23c5860305ddf5fe761b0a3253d6bfbb085764",
+  "currentCandidateHead": "36375b39950b04977aaa9c2d0da06d5ecf577b3c",
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "reviewedDelta": {
+    "changedPaths": [
+      "CHANGELOG.md",
+      "generated",
+      "output/api-test-gap-report.json",
+      "output/api-test-gap-report.md",
+      "output/gap-builder-plan.json",
+      "output/gap-builder-plan.md",
+      "package.json",
+      "packages/api/src/workflows/control-plane-admin-safety.integration.test.ts",
+      "packages/api/src/workflows/rights-staking-token-command-safety.integration.test.ts",
+      "scripts/seed-api-surface.ts"
+    ],
+    "routeSafetyTitleComparisons": [
+      {
+        "path": "packages/api/src/workflows/control-plane-admin-safety.integration.test.ts",
+        "frozenTitles": [
+          "control-plane admin route safety",
+          "rejects every selected unauthorized admin write before provider execution",
+          "rejects actor-scoped write roles from every selected admin route before provider execution",
+          "fails closed for every selected admin route on a live RPC without explicit opt-in"
+        ],
+        "candidateTitleCount": 4,
+        "missingTitles": []
+      },
+      {
+        "path": "packages/api/src/workflows/rights-staking-token-command-safety.integration.test.ts",
+        "frozenTitles": [
+          "rights, staking, and token command route preflight safety"
+        ],
+        "candidateTitleCount": 1,
+        "missingTitles": []
+      }
+    ],
+    "rightsStakingTokenTargetKeyCount": 27,
+    "missingCandidateTargetKeys": [],
+    "excludedRoutes": {
+      "AccessControlFacet.setPaused": "Candidate intentionally excludes the direct HTTP route; app and workflow tests verify deny-by-absence.",
+      "ProposalFacet.propose(string,string,address[],uint256[],bytes[],uint8)": "Candidate intentionally excludes the legacy overload; a dedicated workflow test verifies deny-by-absence."
+    },
+    "surfacePolicy": "Candidate seed-api-surface.ts retains EXCLUDED_METHOD_KEYS for these two methods, reversing the frozen branch change that removed those exclusions.",
+    "generated": "The gap reports/planner and generated directory marker are stale/generated artifacts; candidate reports are newer."
+  },
+  "disposition": "superseded_in_candidate_pending_default_delivery",
+  "verification": [
+    "Compared frozen control-plane and rights/staking/token test titles; all remain in candidate.",
+    "Compared all 27 frozen rights/staking/token target keys; candidate has the same 27 keys.",
+    "Verified the two removed control-plane routes have reviewed policy exclusions and dedicated deny-by-absence tests in candidate.",
+    "Confirmed relevant source/test/policy files are unchanged between successful CI head 2e23c58 and current candidate 36375b3.",
+    "Exact-head API quality CI 48095131960 passed on 2e23c58.",
+    "Confirmed remote default remains 67feb5d and lacks the release candidate."
+  ],
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48095131960",
+  "ciRunId": 48095131960,
+  "acceptanceEffect": "Disposition only. The two branch routes are intentionally excluded under current reviewed API policy. No API acceptance item closes; default delivery remains pending."
+}

@@ -5744,7 +5744,8 @@
           {
             "name": "codex/autosave-20261027-gap-completion-daily",
             "commit": "b4cf76b7ff6bffeca21dab0459b6377af9a369d2",
-            "disposition": null
+            "disposition": "superseded_in_candidate_pending_default_delivery",
+            "dispositionEvidence": "Candidate retains the frozen control-plane and rights/staking/token test titles and all 27 target keys. The branch\u2019s two extra HTTP routes (AccessControlFacet.setPaused and the legacy ProposalFacet.propose overload) are intentionally excluded by current reviewed surface policy and have dedicated deny-by-absence tests. The seed script restores both exclusions. Exact-head CI 48095131960 passed on 2e23c58; compared source is unchanged at 36375b3. Review: output/delivery-01-20261027-gap-completion-daily-review-2026-12-08.json. Default delivery remains pending."
           },
           {
             "name": "codex/autosave-20261027-local-fork-automation",
@@ -7789,6 +7790,21 @@
             "Confirmed default remains 67feb5d; no delivery is claimed."
           ],
           "limitation": "DELIVERY-01 remains in_progress; 3 blank branch dispositions and 30 candidate dispositions await default delivery."
+        },
+        {
+          "sourceCommit": "36375b39950b04977aaa9c2d0da06d5ecf577b3c",
+          "artifact": "output/delivery-01-20261027-gap-completion-daily-review-2026-12-08.json",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48095131960",
+          "ciRunId": 48095131960,
+          "result": "Reviewed and dispositioned the frozen October 27 daily gap-completion branch as superseded in candidate. Its command-safety cases remain; the two additional routes were later excluded under reviewed policy with explicit negative tests.",
+          "checks": [
+            "Compared branch route-safety test titles and 27 rights/staking/token keys to current candidate.",
+            "Verified explicit deny-by-absence tests and seed-policy exclusions for both removed routes.",
+            "Relevant source/tests are unchanged between successful CI head 2e23c58 and current candidate 36375b3.",
+            "Exact-head API quality CI 48095131960 succeeded.",
+            "Confirmed default remains 67feb5d; no delivery is claimed."
+          ],
+          "limitation": "DELIVERY-01 remains in_progress; 2 blank branch dispositions and 31 candidate dispositions await default delivery."
         }
       ],
       "deliveredCommit": null,
