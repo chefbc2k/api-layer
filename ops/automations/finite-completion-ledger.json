@@ -2756,6 +2756,35 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "eb9e72a2dafc542e45acf48a1bb118da2813b613",
+          "url": "https://github.com/chefbc2k/api-layer/commit/eb9e72a2dafc542e45acf48a1bb118da2813b613",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48063385959",
+          "ciRunId": 48063385959,
+          "ciConclusion": "success",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/48063385959/artifacts/16169413160",
+          "artifactId": 16169413160,
+          "artifactName": "api-quality-bd5fe60d8ed522989c670b008dc77aaa1e713199",
+          "rawSummarySha256": "f7cdc3f06d758e7bf7082a9cd52ef8e1e6a7b9b936d4881117826b3228341fe2",
+          "coveragePercent": {
+            "lines": 100,
+            "statements": 100,
+            "functions": 100,
+            "branches": 99.78
+          },
+          "coverageCounts": {
+            "lines": "6833/6833",
+            "statements": "7361/7361",
+            "functions": "1648/1648",
+            "branches": "6351/6365"
+          },
+          "result": "Exact-head API quality CI passed on the coverage/contract-evidence ledger commit. The downloaded hosted raw coverage summary SHA matches the recorded local full sweep. API-08 remains open because 14 branch outcomes are uncovered and the frozen branch threshold is 100%.",
+          "checks": [
+            "GitHub Actions run 48063385959 passed dependency audit, generated-source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded artifact 16169413160; hosted coverage-raw-summary.json SHA-256 f7cdc3f06d758e7bf7082a9cd52ef8e1e6a7b9b936d4881117826b3228341fe2 matches local raw summary."
+          ],
+          "limitation": "Hosted CI passing does not satisfy the 100% branch requirement or remaining deployment/external acceptance gates."
+        },
+        {
           "sourceCommit": "1e1344a1df4937764982a422229d480a4dbf566f",
           "url": "https://github.com/chefbc2k/api-layer/commit/1e1344a1df4937764982a422229d480a4dbf566f",
           "artifact": "output/api08-raw-coverage-merge-2026-12-08-1e1344a.json",
