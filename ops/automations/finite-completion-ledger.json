@@ -2756,6 +2756,33 @@
       "baseline": null,
       "evidence": [
         {
+          "sourceCommit": "6e82f2e1d2b29a58ea7119a459ad2ce7557a57c5",
+          "url": "https://github.com/chefbc2k/api-layer/commit/6e82f2e1d2b29a58ea7119a459ad2ce7557a57c5",
+          "artifact": "output/api08-raw-coverage-merge-2026-12-08-6e82f2e.json",
+          "artifactSha256": "466309927af825030432111e64955b109c1e7922f62635a06e6462f8f4aa9594",
+          "rawFinalSha256": "a8bd26f01b799a5867a41d4ee5b82e14978be12767e445f77a3889a98d2efd61",
+          "rawSummarySha256": "e1ea09eb79e506466804bf8647606e9eaaa73940ae3862b026076cd458fcfd25",
+          "coveragePercent": {
+            "lines": 100,
+            "statements": 100,
+            "functions": 100,
+            "branches": 99.79
+          },
+          "coverageCounts": {
+            "lines": "6833/6833",
+            "statements": "7361/7361",
+            "functions": "1648/1648",
+            "branches": "6350/6363"
+          },
+          "result": "Full canonical coverage passed with 100% lines, statements, and functions, and 99.79% branches (6350/6363). Removed an impossible null fallback for the required seller wallet, reducing the branch denominator by two and eliminating one uncovered outcome. API-08 remains open with 13 branch outcomes.",
+          "checks": [
+            "pnpm run test:coverage passed all shards, including all 811 workflow integration tests.",
+            "The focused base-sepolia-operator-setup suite passed 106/106 tests after the seller key was made unconditional, matching the required Wallet type.",
+            "Raw coverage-final.json SHA-256 a8bd26f01b799a5867a41d4ee5b82e14978be12767e445f77a3889a98d2efd61; raw summary SHA-256 e1ea09eb79e506466804bf8647606e9eaaa73940ae3862b026076cd458fcfd25."
+          ],
+          "limitation": "The frozen 100% branch threshold remains unmet; 13 outcomes remain. Hosted exact-head CI for this source commit is pending."
+        },
+        {
           "sourceCommit": "eb9e72a2dafc542e45acf48a1bb118da2813b613",
           "url": "https://github.com/chefbc2k/api-layer/commit/eb9e72a2dafc542e45acf48a1bb118da2813b613",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48063385959",
