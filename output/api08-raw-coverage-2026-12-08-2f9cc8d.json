@@ -30,7 +30,15 @@
   "checks": [
     "All canonical coverage shards completed successfully; no raw uncovered line, statement, function, or branch counters remain.",
     "Focused modified-path regression suites passed 167/167 tests across six files.",
-    "No Base Sepolia testnet transactions were sent; the operator script changes were verified with fixtures."
+    "No Base Sepolia testnet transactions were sent; the operator script changes were verified with fixtures.",
+    "Exact-head API quality CI passed on 42e7acd38001c05856b2c910005bb7f6cde51c4f; the hosted raw coverage summary SHA-256 exactly matches the local sweep."
   ],
-  "limitation": "API-08 remains open pending its upstream API-04/API-05/API-06/API-07 dependencies and actual privacy/deployment acceptance tracked by C19, C20, PRIV-ROLLOUT, TEST-01, and DELIVERY-01."
+  "limitation": "API-08 remains open pending its upstream API-04/API-05/API-06/API-07 dependencies and actual privacy/deployment acceptance tracked by C19, C20, PRIV-ROLLOUT, TEST-01, and DELIVERY-01.",
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48075341813",
+  "ciRunId": 48075341813,
+  "ciConclusion": "success",
+  "ciHeadCommit": "42e7acd38001c05856b2c910005bb7f6cde51c4f",
+  "hostedArtifactId": 16175745959,
+  "hostedArtifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/48075341813/artifacts/16175745959",
+  "hostedRawSummarySha256": "22ef5c30aa218f8887511da55700e88dd8adb42680975af172a4553ad9fa19ef"
 }
