@@ -5344,6 +5344,36 @@
             "Coverage and preserve-measured-evidence steps passed."
           ],
           "limitation": "API-08 remains open because it requires upstream release, privacy/deployment and default-delivery acceptance in addition to coverage."
+        },
+        {
+          "sourceCommit": "3806e822661fbedf5beb006098b2e78ea44f8e32",
+          "url": "https://github.com/chefbc2k/api-layer/commit/3806e822661fbedf5beb006098b2e78ea44f8e32",
+          "artifact": "GitHub Actions api-quality artifact 16246227054: coverage/coverage-summary.json, coverage/coverage-raw-summary.json, coverage/coverage-raw-final.json",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48220538062",
+          "ciRunId": 48220538062,
+          "ciConclusion": "success",
+          "ciHeadCommit": "3806e822661fbedf5beb006098b2e78ea44f8e32",
+          "hostedArtifactId": 16246227054,
+          "hostedArtifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/48220538062/artifacts/16246227054",
+          "hostedRawSummarySha256": "22ef5c30aa218f8887511da55700e88dd8adb42680975af172a4553ad9fa19ef",
+          "hostedRawFinalSha256": "b76d5ba70a8583e883c9a64462beb92abe0e1b212cdc1dc16116e2c542b5da63",
+          "coveragePercent": {
+            "lines": 100,
+            "statements": 100,
+            "functions": 100,
+            "branches": 100
+          },
+          "coverageCounts": {
+            "lines": "6832/6832",
+            "statements": "7360/7360",
+            "functions": "1648/1648",
+            "branches": "6353/6353"
+          },
+          "result": "Exact-head API quality CI passed every configured gate on 3806e82. The hosted summary reports 100% lines, statements, functions, and branches; the downloaded raw-summary digest matches the local raw summary byte-for-byte.",
+          "checks": [
+            "TypeScript, Vercel entrypoint types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
+          ],
+          "limitation": "Candidate CI is not default-branch delivery and does not satisfy the remaining API-04/API-05/API-06/API-07, C19/C20, PRIV-ROLLOUT, or DEL-01 acceptance requirements."
         }
       ],
       "deliveredCommit": null,
