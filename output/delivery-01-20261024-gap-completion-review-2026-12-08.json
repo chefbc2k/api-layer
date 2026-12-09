@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-08",
+  "branch": "codex/autosave-20261024-api-assurance-gap-completion",
+  "branchCommit": "1cbd89bd04c8ae7533ce7529f7a4e69b860bae13",
+  "reviewedCandidateCommit": "3062ec160ae418461a7f0038aa01ebc7c9c3771c",
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "disposition": "superseded_in_candidate_pending_default_delivery",
+  "evidence": "All 28 facet-qualified command keys from its two combined safety suites are present across current workflow suites, and its four ABI-native VoiceAsset reads (getVoiceAssetDetails, tokenURI, symbol, name) are in the current expanded voice-asset-reads fixture suite. The frozen script/readiness changes are also superseded by later candidate versions. Exact-head CI 48107432290 passed on candidate 3062ec1. Remote default remains 67feb5d; no default delivery is claimed.",
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48107432290",
+  "ciRunId": 48107432290,
+  "ciConclusion": "success",
+  "acceptanceEffect": "Disposition only. Candidate verification is not default-branch delivery and does not close API acceptance items."
+}
