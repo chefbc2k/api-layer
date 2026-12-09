@@ -5312,12 +5312,44 @@
             "All hosted dependency, type, build, regression, coverage, API-surface, actor, red-team, indexer, and evidence-preservation steps passed.",
             "Artifact 16032641027 coverage-summary.json SHA-256 independently verified."
           ]
+        },
+        {
+          "sourceCommit": "d19f1a41dab2f179b0972dc37e9b4ffa8d96b2fb",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48219194334",
+          "ciRunId": 48219194334,
+          "ciConclusion": "success",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/48219194334/artifacts/16245577144",
+          "artifactId": 16245577144,
+          "artifact": "coverage/coverage-summary.json and coverage/coverage-raw-summary.json",
+          "artifactSha256": "9da8818caa5b06f016a63a8f7c4ba5733145e3593f7daa8f7d42c5a347a0e035",
+          "rawSummarySha256": "22ef5c30aa218f8887511da55700e88dd8adb42680975af172a4553ad9fa19ef",
+          "rawFinalSha256": "b76d5ba70a8583e883c9a64462beb92abe0e1b212cdc1dc16116e2c542b5da63",
+          "coveragePercent": {
+            "lines": 100,
+            "statements": 100,
+            "functions": 100,
+            "branches": 100
+          },
+          "coverageCounts": {
+            "lines": "6832/6832",
+            "statements": "7360/7360",
+            "functions": "1648/1648",
+            "branches": "6353/6353"
+          },
+          "result": "Exact-head hosted API quality CI passed on d19f1a4. Hosted coverage is 100% for lines, statements, functions and branches; raw coverage summary hash matches the independently run local sweep.",
+          "checks": [
+            "Exact-head GitHub Actions verify job and all configured gates concluded success.",
+            "Hosted artifact 16245577144 downloaded and inspected; coverage-summary reports 100% in all four dimensions.",
+            "Hosted raw summary SHA-256 22ef5c30... matches local coverage/coverage-raw-summary.json.",
+            "Coverage and preserve-measured-evidence steps passed."
+          ],
+          "limitation": "API-08 remains open because it requires upstream release, privacy/deployment and default-delivery acceptance in addition to coverage."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
-        "owner": "API quality/release owner",
-        "action": "Cover the five directly measured uncovered statements and 42 uncovered branch outcomes in the raw report, then verify exact-head hosted coverage at the frozen 100% line, statement, function, and branch thresholds. Do not normalize zero counters."
+        "owner": "API release coordinator and deployment/security owners",
+        "action": "The 100% raw coverage threshold is verified on exact-head hosted CI. Keep API-08 open until its upstream release requirements are accepted and delivered: API-04 deployed ProposalFacet.queue correction and 446/446 read aggregate; API-05 remaining 133 exact-method receipts/post-state/PostgreSQL/replay proofs or approved policy dispositions; API-06 deployed treasury roles/approval and vesting beneficiary proof; API-07 the two authorized fixture-backed Base Sepolia workflows; C19/C20/PRIV-ROLLOUT deployment, security and owner-scoped privacy acceptance; and DELIVERY-01 default-branch delivery."
       }
     },
     {
@@ -7873,6 +7905,19 @@
             "Workflow artifact 16190396712 is the api-quality artifact for this head."
           ],
           "limitation": "Candidate CI does not count as default delivery or close release acceptance items."
+        },
+        {
+          "sourceCommit": "d19f1a41dab2f179b0972dc37e9b4ffa8d96b2fb",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48219194334",
+          "ciRunId": 48219194334,
+          "ciConclusion": "success",
+          "ciArtifactId": 16245577144,
+          "result": "Exact-head API quality CI passed on the candidate containing the three final frozen-branch dispositions and refreshed API-08 blocker.",
+          "checks": [
+            "All hosted verify stages passed, including regression, 100% coverage, API surface, actor boundaries, red team, indexer assurance and evidence preservation.",
+            "Remote master remains 67feb5d720f24c8519d326eb29bae24c257d0503; candidate delivery remains pending."
+          ],
+          "limitation": "DELIVERY-01 remains in_progress; PR #16 is still draft and candidate commits are not default delivery."
         }
       ],
       "deliveredCommit": null,
