@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "branch": "codex/api-assurance-gap-completion-20261027",
+  "branchCommit": "568fb8e8f094892ba2c4193e14bf58af6a06367d",
+  "reviewedReleaseHead": "ac5e2328bf67193003b1aa09eea9d74ccc269ea2",
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "changedPaths": [
+    "packages/api/src/workflows/control-plane-admin-safety.integration.test.ts",
+    "packages/api/src/workflows/rights-staking-token-command-safety.integration.test.ts",
+    "output/api-test-gap-report.json",
+    "output/gap-builder-plan.json",
+    "verify-control-plane-guard-output.json"
+  ],
+  "uniquePassengers": [
+    {
+      "passenger": "rights/staking/token command-route preflight safety suite",
+      "candidateEvidence": "packages/api/src/workflows/rights-staking-token-command-safety.integration.test.ts has the same blob as the branch file; current exact-head API quality gates pass."
+    },
+    {
+      "passenger": "AccessControlFacet.setPaused safety and non-mount policy",
+      "candidateEvidence": "The candidate has a separate focused exclusion test in packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts and an app-level assertion that the direct command is not mounted."
+    },
+    {
+      "passenger": "control-plane admin route safety matrix",
+      "candidateEvidence": "The candidate retains and runs the current control-plane admin suite; AccessControlFacet.setPaused is excluded from the admin write fixture in favor of the separate exclusion suite."
+    }
+  ],
+  "generatedReports": "Historical API gap plan and guard outputs are dated snapshots; current reviewed API surface, gap artifacts, workflow tests, and exact-head gates are the candidate evidence.",
+  "candidateCi": {
+    "url": "https://github.com/chefbc2k/api-layer/actions/runs/47742191449",
+    "head": "bb806b25988c7875b4a8957f79dc118db29410e5",
+    "conclusion": "success"
+  },
+  "disposition": "superseded_in_candidate_pending_default_delivery",
+  "acceptanceEffect": "Disposition only. Actual default still lacks the release candidate; no API acceptance item is closed by this review."
+}

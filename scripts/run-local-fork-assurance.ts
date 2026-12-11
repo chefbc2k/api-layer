@@ -17,6 +17,7 @@ import {
   collectStructuredGaps,
   loadReviewedSurface,
   parseLocalForkCliOptions,
+  pinLocalForkDeploymentManifest,
   persistLocalForkReport,
   runProofStages,
   summarizeReviewedSurface,
@@ -65,7 +66,7 @@ async function main(): Promise<void> {
           },
         }
       : undefined;
-    const env = {
+    const env = pinLocalForkDeploymentManifest({
       ...process.env,
       ...runtime.env,
       RPC_URL: rpcUrl,
@@ -76,7 +77,7 @@ async function main(): Promise<void> {
       API_LAYER_CONTRACT_RECEIPT_ARTIFACT: path.join(".runtime", "local-fork-proofs", "http-contract-receipts.json"),
       API_LAYER_TEST_FOUNDER_PRIVATE_KEY: runtime.env.PRIVATE_KEY,
       API_LAYER_ASSURANCE_MODE: mode,
-    };
+    });
     const stageResults = await runProofStages({
       stages,
       env,

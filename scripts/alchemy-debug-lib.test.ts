@@ -229,14 +229,14 @@ describe("alchemy-debug-lib", () => {
       },
     );
 
-    expect(result.config.cbdpRpcUrl).toBe("https://base-sepolia.g.alchemy.com/v2/YI7-0F2FoH3vK3Du6loG4");
-    expect(result.config.alchemyRpcUrl).toBe("https://base-sepolia.g.alchemy.com/v2/YI7-0F2FoH3vK3Du6loG4");
+    expect(result.config.cbdpRpcUrl).toBe("https://sepolia.base.org");
+    expect(result.config.alchemyRpcUrl).toBe("https://sepolia.base.org");
     expect(result.rpcResolution.source).toBe("base-sepolia-fixture");
     expect(result.rpcResolution.fallbackReason).toContain("ECONNREFUSED");
     expect(result.rpcResolution.fixturePath).toContain(".runtime/base-sepolia-operator-fixtures.json");
     expect(calls).toEqual([
       "http://127.0.0.1:8548:84532",
-      "https://base-sepolia.g.alchemy.com/v2/YI7-0F2FoH3vK3Du6loG4:84532",
+      "https://sepolia.base.org:84532",
     ]);
   });
 
@@ -262,7 +262,7 @@ describe("alchemy-debug-lib", () => {
       },
     );
 
-    expect(result.config.cbdpRpcUrl).toBe("https://base-sepolia.g.alchemy.com/v2/non-error-fallback");
+    expect(result.config.cbdpRpcUrl).toBe("https://sepolia.base.org");
     expect(result.rpcResolution.fallbackReason).toBe("offline");
     expect(result.rpcResolution.fixturePath).toContain(".runtime/base-sepolia-operator-fixtures.json");
   });
@@ -289,7 +289,7 @@ describe("alchemy-debug-lib", () => {
       },
     );
 
-    expect(result.config.cbdpRpcUrl).toBe("https://base-sepolia.g.alchemy.com/v2/fallback-only-primary");
+    expect(result.config.cbdpRpcUrl).toBe("https://sepolia.base.org");
     expect(result.config.alchemyRpcUrl).toBe("https://alchemy.example.com/dedicated");
   });
 
@@ -345,6 +345,39 @@ describe("alchemy-debug-lib", () => {
     expect(result.rpcResolution.source).toBe("base-sepolia-fixture");
   });
 
+  it("uses the contracts RPC fallback when local and fixture RPCs are loopback-only", async () => {
+    process.env.API_LAYER_PARENT_REPO_DIR = "CONTRACTS";
+    mocked.existsSync.mockImplementation((target: string) =>
+      target.includes(".runtime/base-sepolia-operator-fixtures.json")
+      || target.endsWith("/CONTRACTS/package.json")
+      || target.endsWith("/CONTRACTS/scripts/deployment")
+      || target.endsWith("/CONTRACTS/.env"));
+    mocked.readFile.mockImplementation(async (target: string) => target.endsWith("/CONTRACTS/.env")
+      ? "RPC_URL=https://contracts.example/rpc\n"
+      : JSON.stringify({ network: { rpcUrl: "http://127.0.0.1:9555" } }));
+
+    const result = await resolveRuntimeConfig({
+      NETWORK: "ethereum",
+      CHAIN_ID: "1",
+      DIAMOND_ADDRESS: "0x0000000000000000000000000000000000000001",
+      RPC_URL: "http://127.0.0.1:8548",
+    }, async (rpcUrl) => {
+      if (rpcUrl.startsWith("http://127.0.0.1")) throw new Error("loopback RPC unavailable");
+    });
+
+    expect(result.config.cbdpRpcUrl).toBe("https://contracts.example/rpc");
+    expect(result.rpcResolution.source).toBe("base-sepolia-fixture");
+  });
+
+  it("rejects loopback fallback when empty chain and network values do not identify Base Sepolia", async () => {
+    await expect(resolveRuntimeConfig({
+      NETWORK: "",
+      CHAIN_ID: "",
+      DIAMOND_ADDRESS: "0x0000000000000000000000000000000000000001",
+      RPC_URL: "http://127.0.0.1:8548",
+    }, async () => { throw new Error("RPC unavailable"); })).rejects.toThrow("RPC unavailable");
+  });
+
   it("uses a persisted upstream RPC URL when fixture metadata omits rpcUrl", async () => {
     mocked.existsSync.mockImplementation((target: string) => target.includes(".runtime/base-sepolia-operator-fixtures.json"));
     mocked.readFile.mockResolvedValue(JSON.stringify({
@@ -367,7 +400,7 @@ describe("alchemy-debug-lib", () => {
       },
     );
 
-    expect(result.config.cbdpRpcUrl).toBe("https://base-sepolia.g.alchemy.com/v2/upstream-only");
+    expect(result.config.cbdpRpcUrl).toBe("https://sepolia.base.org");
     expect(result.rpcResolution.source).toBe("base-sepolia-fixture");
   });
 
@@ -432,7 +465,7 @@ describe("alchemy-debug-lib", () => {
     ]);
   });
 
-  it("uses the contracts workspace RPC before the public fallback when local metadata is loopback-only", async () => {
+  it("prefers the official Base Sepolia public RPC when local metadata is loopback-only", async () => {
     const calls: string[] = [];
     mocked.existsSync.mockImplementation((target: string) =>
       target.includes(".runtime/base-sepolia-operator-fixtures.json")
@@ -467,11 +500,11 @@ describe("alchemy-debug-lib", () => {
       },
     );
 
-    expect(result.config.cbdpRpcUrl).toBe("https://base-sepolia.g.alchemy.com/v2/contracts-upstream");
-    expect(result.config.alchemyRpcUrl).toBe("https://base-sepolia.g.alchemy.com/v2/contracts-upstream");
+    expect(result.config.cbdpRpcUrl).toBe("https://sepolia.base.org");
+    expect(result.config.alchemyRpcUrl).toBe("https://sepolia.base.org");
     expect(calls).toEqual([
       "http://127.0.0.1:8548:84532",
-      "https://base-sepolia.g.alchemy.com/v2/contracts-upstream:84532",
+      "https://sepolia.base.org:84532",
     ]);
   });
 
@@ -580,7 +613,7 @@ describe("alchemy-debug-lib", () => {
     expect(mocked.readFile).not.toHaveBeenCalled();
   });
 
-  it("keeps the configured alchemy RPC when loopback fallback only replaces the primary URL", async () => {
+  it("uses the public fallback for the primary RPC while retaining configured Alchemy only for diagnostic reads", async () => {
     mocked.existsSync.mockImplementation((target: string) => target.includes(".runtime/base-sepolia-operator-fixtures.json"));
     mocked.readFile.mockResolvedValue(JSON.stringify({
       network: {
@@ -602,7 +635,7 @@ describe("alchemy-debug-lib", () => {
       },
     );
 
-    expect(result.config.cbdpRpcUrl).toBe("https://base-sepolia.g.alchemy.com/v2/fallback");
+    expect(result.config.cbdpRpcUrl).toBe("https://sepolia.base.org");
     expect(result.config.alchemyRpcUrl).toBe("https://alchemy.example.com/base-sepolia");
   });
 
@@ -683,7 +716,7 @@ describe("alchemy-debug-lib", () => {
     printRuntimeHeader({
       configSources: {
         envPath: "/tmp/.env",
-        values: { NETWORK: { value: "base-sepolia" }, PRIVATE_KEY: { value: undefined } },
+        values: { NETWORK: { value: undefined }, PRIVATE_KEY: { value: undefined } },
       },
       config: {
         chainId: 84532,
@@ -702,7 +735,7 @@ describe("alchemy-debug-lib", () => {
 
     expect(consoleLog).toHaveBeenCalledWith(JSON.stringify({
       envPath: "/tmp/.env",
-      network: "base-sepolia",
+      network: null,
       chainId: 84532,
       diamondAddress: "0x1",
       rpcUrl: "https://rpc.example.com",
@@ -912,6 +945,7 @@ describe("alchemy-debug-lib", () => {
       },
       rpcResolution: {
         configuredRpcUrl: "http://127.0.0.1:8548",
+        effectiveRpcUrl: "https://sepolia.base.org",
         source: "base-sepolia-fixture",
       },
     } as any)).resolves.toEqual({
@@ -947,6 +981,7 @@ describe("alchemy-debug-lib", () => {
       },
       rpcResolution: {
         configuredRpcUrl: "http://127.0.0.1:8548",
+        effectiveRpcUrl: "https://sepolia.base.org",
         source: "base-sepolia-fixture",
       },
     } as any)).resolves.toEqual({
@@ -984,6 +1019,7 @@ describe("alchemy-debug-lib", () => {
       },
       rpcResolution: {
         configuredRpcUrl: "http://127.0.0.1:8548",
+        effectiveRpcUrl: "https://sepolia.base.org",
         source: "base-sepolia-fixture",
       },
     } as any);
@@ -1005,7 +1041,7 @@ describe("alchemy-debug-lib", () => {
       "--prune-history",
       "512",
       "--fork-url",
-      "https://base-sepolia.g.alchemy.com/v2/live",
+      "https://sepolia.base.org",
     ], expect.objectContaining({
       stdio: ["ignore", "pipe", "pipe"],
       env: process.env,
@@ -1038,6 +1074,7 @@ describe("alchemy-debug-lib", () => {
       },
       rpcResolution: {
         configuredRpcUrl: "https://localhost",
+        effectiveRpcUrl: "https://sepolia.base.org",
         source: "base-sepolia-fixture",
       },
     } as any);
@@ -1059,7 +1096,7 @@ describe("alchemy-debug-lib", () => {
       "--prune-history",
       "512",
       "--fork-url",
-      "https://base-sepolia.g.alchemy.com/v2/live",
+      "https://sepolia.base.org",
     ], expect.objectContaining({
       stdio: ["ignore", "pipe", "pipe"],
       env: process.env,
@@ -1092,6 +1129,7 @@ describe("alchemy-debug-lib", () => {
       },
       rpcResolution: {
         configuredRpcUrl: "http://localhost",
+        effectiveRpcUrl: "https://sepolia.base.org",
         source: "base-sepolia-fixture",
       },
     } as any);
@@ -1113,7 +1151,7 @@ describe("alchemy-debug-lib", () => {
       "--prune-history",
       "512",
       "--fork-url",
-      "https://base-sepolia.g.alchemy.com/v2/live",
+      "https://sepolia.base.org",
     ], expect.objectContaining({
       stdio: ["ignore", "pipe", "pipe"],
       env: process.env,
@@ -1146,6 +1184,7 @@ describe("alchemy-debug-lib", () => {
       },
       rpcResolution: {
         configuredRpcUrl: "https://localhost:9555",
+        effectiveRpcUrl: "https://sepolia.base.org",
         source: "base-sepolia-fixture",
       },
     } as any);
@@ -1167,7 +1206,7 @@ describe("alchemy-debug-lib", () => {
       "--prune-history",
       "512",
       "--fork-url",
-      "https://base-sepolia.g.alchemy.com/v2/live",
+      "https://sepolia.base.org",
     ], expect.objectContaining({
       stdio: ["ignore", "pipe", "pipe"],
       env: process.env,
@@ -1193,6 +1232,7 @@ describe("alchemy-debug-lib", () => {
       },
       rpcResolution: {
         configuredRpcUrl: "http://127.0.0.1:8548",
+        effectiveRpcUrl: "https://sepolia.base.org",
         source: "base-sepolia-fixture",
       },
     } as any)).rejects.toThrow("anvil exited before contract integration bootstrap: fork died");
@@ -1217,6 +1257,7 @@ describe("alchemy-debug-lib", () => {
       },
       rpcResolution: {
         configuredRpcUrl: "http://127.0.0.1:8548",
+        effectiveRpcUrl: "https://sepolia.base.org",
         source: "base-sepolia-fixture",
       },
     } as any)).rejects.toThrow("anvil exited before contract integration bootstrap: 12");
@@ -1260,6 +1301,7 @@ describe("alchemy-debug-lib", () => {
       },
       rpcResolution: {
         configuredRpcUrl: "http://127.0.0.1:8548",
+        effectiveRpcUrl: "https://sepolia.base.org",
         source: "base-sepolia-fixture",
       },
     } as any);
@@ -1300,6 +1342,7 @@ describe("alchemy-debug-lib", () => {
       },
       rpcResolution: {
         configuredRpcUrl: "http://127.0.0.1:8548",
+        effectiveRpcUrl: "https://sepolia.base.org",
         source: "base-sepolia-fixture",
       },
     } as any);
@@ -1357,7 +1400,7 @@ describe("alchemy-debug-lib", () => {
     );
     mocked.readFile.mockResolvedValue(JSON.stringify({
       network: {
-        rpcUrl: "https://base-sepolia.g.alchemy.com/v2/fork-source",
+        rpcUrl: "https://sepolia.base.org",
       },
     }));
     mocked.execFileSync.mockReturnValue("deadbeef\n");
@@ -1408,13 +1451,13 @@ describe("alchemy-debug-lib", () => {
     await vi.advanceTimersByTimeAsync(500);
     const runtime = await runtimePromise;
 
-    expect(runtime.config.cbdpRpcUrl).toBe("https://base-sepolia.g.alchemy.com/v2/fork-source");
+    expect(runtime.config.cbdpRpcUrl).toBe("https://sepolia.base.org");
     expect(runtime.provider).toMatchObject({
       rpcUrl: "http://127.0.0.1:8548",
       chainId: 84532,
     });
     expect(runtime.forkProcess).toBe(child);
-    expect(runtime.forkedFrom).toBe("https://base-sepolia.g.alchemy.com/v2/fork-source");
+    expect(runtime.forkedFrom).toBe("https://sepolia.base.org");
     expect(mocked.spawn).toHaveBeenCalledWith("anvil", [
       "--host",
       "127.0.0.1",
@@ -1425,7 +1468,7 @@ describe("alchemy-debug-lib", () => {
       "--prune-history",
       "512",
       "--fork-url",
-      "https://base-sepolia.g.alchemy.com/v2/fork-source",
+      "https://sepolia.base.org",
     ], expect.objectContaining({
       stdio: ["ignore", "pipe", "pipe"],
       env: process.env,
@@ -1515,6 +1558,7 @@ describe("alchemy-debug-lib", () => {
       },
       rpcResolution: {
         configuredRpcUrl: "http://127.0.0.1:8548",
+        effectiveRpcUrl: "https://sepolia.base.org",
         source: "base-sepolia-fixture",
       },
     } as any);
@@ -1536,7 +1580,7 @@ describe("alchemy-debug-lib", () => {
       "--prune-history",
       "512",
       "--fork-url",
-      "https://base-sepolia.g.alchemy.com/v2/live",
+      "https://sepolia.base.org",
     ], expect.objectContaining({
       stdio: ["ignore", "pipe", "pipe"],
       env: process.env,

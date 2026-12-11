@@ -1,0 +1,44 @@
+{
+  "sourceCommit": "2f9cc8d64cb67a32f4421bfc3f5f46bc139d5566",
+  "sourceUrl": "https://github.com/chefbc2k/api-layer/commit/2f9cc8d64cb67a32f4421bfc3f5f46bc139d5566",
+  "command": "pnpm run test:coverage",
+  "result": "Full canonical sharded coverage sweep passed. Lines 6832/6832 (100%), statements 7360/7360 (100%), functions 1648/1648 (100%), and branches 6353/6353 (100%).",
+  "coverage": {
+    "lines": {
+      "covered": 6832,
+      "total": 6832,
+      "percent": 100
+    },
+    "statements": {
+      "covered": 7360,
+      "total": 7360,
+      "percent": 100
+    },
+    "functions": {
+      "covered": 1648,
+      "total": 1648,
+      "percent": 100
+    },
+    "branches": {
+      "covered": 6353,
+      "total": 6353,
+      "percent": 100
+    }
+  },
+  "rawFinalSha256": "cb16a535d404dba37d214f65831c324b31a47cb347e4d775c8339e3508094661",
+  "rawSummarySha256": "22ef5c30aa218f8887511da55700e88dd8adb42680975af172a4553ad9fa19ef",
+  "checks": [
+    "All canonical coverage shards completed successfully; no raw uncovered line, statement, function, or branch counters remain.",
+    "Focused modified-path regression suites passed 167/167 tests across six files.",
+    "No Base Sepolia testnet transactions were sent; the operator script changes were verified with fixtures.",
+    "Exact-head API quality CI passed on 42e7acd38001c05856b2c910005bb7f6cde51c4f; the hosted raw coverage summary SHA-256 exactly matches the local sweep."
+  ],
+  "limitation": "API-08 remains open pending its upstream API-04/API-05/API-06/API-07 dependencies and actual privacy/deployment acceptance tracked by C19, C20, PRIV-ROLLOUT, TEST-01, and DELIVERY-01.",
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48075341813",
+  "ciRunId": 48075341813,
+  "ciConclusion": "success",
+  "ciHeadCommit": "42e7acd38001c05856b2c910005bb7f6cde51c4f",
+  "hostedArtifactId": 16175745959,
+  "hostedArtifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/48075341813/artifacts/16175745959",
+  "hostedRawSummarySha256": "22ef5c30aa218f8887511da55700e88dd8adb42680975af172a4553ad9fa19ef"
+}

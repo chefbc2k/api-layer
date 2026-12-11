@@ -11,6 +11,7 @@ async function main(): Promise<void> {
   );
 
   const excludedKeys = new Set([
+    "AccessControlFacet.setPaused",
     "ProposalFacet.propose(string,string,address[],uint256[],bytes[],uint8)",
   ]);
 

@@ -22,16 +22,16 @@ describe("actor negative-path coverage", () => {
   it("covers every reviewed ABI write and every HTTP write domain", () => {
     const report = buildActorNegativePathReport(policy, surface, reviewed, "2026-08-03T00:00:00.000Z");
 
-    expect(report.schemaVersion).toBe(3);
+    expect(report.schemaVersion).toBe(4);
     expect(report.totals).toMatchObject({
       abiWriteMethodCount: 260,
-      writeMethodCount: 259,
+      writeMethodCount: 258,
       domainCount: 13,
-      actorMethodCaseCount: 1_813,
-      apiBoundaryCaseCount: 777,
-      adminApiRoleCaseCount: 200,
+      actorMethodCaseCount: 1_806,
+      apiBoundaryCaseCount: 1_032,
+      adminApiRoleCaseCount: 196,
       additionalHttpWriteCount: 6,
-      totalMountedHttpWriteCount: 265,
+      totalMountedHttpWriteCount: 264,
       additionalHttpDomainCount: 1,
       totalMountedHttpDomainCount: 14,
       additionalHttpBoundaryCaseCount: 60,
@@ -39,8 +39,11 @@ describe("actor negative-path coverage", () => {
     expect(report.methods.map((method) => method.method)).toEqual(
       Object.keys(reviewed.methods).filter((key) => surface.methods[key]).sort((left, right) => left.localeCompare(right)),
     );
-    expect(report.excludedAbiWrites).toEqual(["ProposalFacet.propose(string,string,address[],uint256[],bytes[],uint8)"]);
-    expect(Object.values(report.domains).reduce((sum, count) => sum + count, 0)).toBe(259);
+    expect(report.excludedAbiWrites).toEqual([
+      "AccessControlFacet.setPaused",
+      "ProposalFacet.propose(string,string,address[],uint256[],bytes[],uint8)",
+    ]);
+    expect(Object.values(report.domains).reduce((sum, count) => sum + count, 0)).toBe(258);
     expect(report.additionalHttpWrites).toEqual(ADDITIONAL_HTTP_WRITES);
   });
 
@@ -61,8 +64,8 @@ describe("actor negative-path coverage", () => {
     const adminMethods = report.methods.filter((method) => surface.methods[method.method]?.classification === "admin");
     const nonAdminMethods = report.methods.filter((method) => surface.methods[method.method]?.classification !== "admin");
 
-    expect(adminMethods).toHaveLength(50);
-    expect(report.totals.adminApiRoleCaseCount).toBe(200);
+    expect(adminMethods).toHaveLength(49);
+    expect(report.totals.adminApiRoleCaseCount).toBe(196);
     for (const method of adminMethods) {
       for (const actor of method.actors) {
         expect(actor.apiRoleDenials).toEqual(
@@ -83,6 +86,7 @@ describe("actor negative-path coverage", () => {
         "unknown-api-key",
         "read-only-api-key",
         "api-key-signer-mismatch",
+        "api-key-wallet-mismatch",
       ]);
       expect(method.actors.map((actor) => actor.actor)).toEqual(ACTOR_ROLES);
     }
@@ -92,8 +96,8 @@ describe("actor negative-path coverage", () => {
     const report = buildActorNegativePathReport(policy, surface, reviewed, "2026-08-03T00:00:00.000Z");
     const roleGated = report.methods.filter((method) => method.requiredActor.kind === "role");
 
-    expect(roleGated).toHaveLength(148);
-    expect(report.totals.roleLifecycleCaseCount).toBe(3_108);
+    expect(roleGated).toHaveLength(147);
+    expect(report.totals.roleLifecycleCaseCount).toBe(3_087);
     for (const method of roleGated) {
       expect(method.roleLifecycleDenials).toEqual(["stale-role", "revoked-role", "expired-validity-window"]);
       expect(method.actors.every((actor) => actor.contractDenials.includes("missing-required-role"))).toBe(true);

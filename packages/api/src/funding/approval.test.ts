@@ -32,6 +32,18 @@ describe("bounded customer approval handoff",()=>{
     await expect(fixture(0n,"0x6000").run()).rejects.toThrow("verified wallet adapter");
     await expect(fixture(0n,"0x",0n).run()).rejects.toThrow("native gas");
   });
+  it("rejects unavailable or non-positive gas pricing",async()=>{
+    const unavailable=fixture();unavailable.rpc.getFeeData.mockResolvedValue({maxFeePerGas:null,gasPrice:null} as never);
+    await expect(unavailable.run()).rejects.toThrow("gas price unavailable");
+    const nonPositive=fixture();nonPositive.rpc.getFeeData.mockResolvedValue({maxFeePerGas:0n,gasPrice:0n} as never);
+    await expect(nonPositive.run()).rejects.toThrow("gas price unavailable");
+  });
+  it("rejects a changed approval snapshot before returning a signable transaction",async()=>{
+    const h=fixture();h.rpc.getBlock.mockResolvedValueOnce({number:100,timestamp:Math.floor(Date.now()/1000),hash:"0x"+"ab".repeat(32)} as never)
+      .mockResolvedValueOnce({number:100,timestamp:Math.floor(Date.now()/1000),hash:"0x"+"ab".repeat(32)} as never)
+      .mockResolvedValueOnce({number:100,timestamp:Math.floor(Date.now()/1000),hash:"0x"+"cd".repeat(32)} as never);
+    await expect(h.run()).rejects.toThrow("Approval snapshot changed");
+  });
   it.each([{...body,authorizeApprovalPreparation:false},{...body,spender:wallet},{...body,maximumUsdcUnits:"0"},{...body,maximumUsdcUnits:"1e18"},{...body,maximumUsdcUnits:(2n**256n).toString()}])("rejects unconsented or substituted input %s",input=>expect(()=>approvalInput.parse(input)).toThrow());
   it("authenticates ownership/write permission before any chain read",async()=>{
     const {rpc}=fixture();const context={config:{chainId:84532,diamondAddress:diamond},apiKeys:loadApiKeys({API_LAYER_KEYS_JSON:JSON.stringify({buyer:{label:"buyer",roles:["buyer"],fundingUserId:"buyer-a",walletAddress:wallet},reader:{label:"reader",roles:["read-only"],fundingUserId:"buyer-a",walletAddress:wallet}})}),rateLimiter:new RateLimiter(),providerRouter:{withProvider:vi.fn(async(_kind:string,_method:string,action:(provider:unknown)=>unknown)=>action(rpc))}} as unknown as ApiExecutionContext;
@@ -39,6 +51,13 @@ describe("bounded customer approval handoff",()=>{
     try {
       const call=(key:string,extra={})=>fetch(`http://127.0.0.1:${port}/v1/funding/approval-requests`,{method:"POST",headers:{"content-type":"application/json","x-api-key":key,...extra},body:JSON.stringify(body)});
       expect((await call("reader")).status).toBe(403);expect((await call("buyer",{"x-wallet-address":"0x00000000000000000000000000000000000000cc"})).status).toBe(403);expect(rpc.call).not.toHaveBeenCalled();expect((await call("buyer")).status).toBe(200);expect(rpc.broadcastTransaction).not.toHaveBeenCalled();
+      const withProvider=context.providerRouter.withProvider as unknown as ReturnType<typeof vi.fn>;
+      withProvider.mockRejectedValueOnce(new Error("provider offline"));
+      const unavailable=await call("buyer");
+      expect(unavailable.status).toBe(500);
+      expect(await unavailable.json()).toEqual({error:"Funding approval preparation unavailable"});
+      const invalid=await fetch(`http://127.0.0.1:${port}/v1/funding/approval-requests`,{method:"POST",headers:{"content-type":"application/json","x-api-key":"buyer"},body:"{}"});
+      expect({status:invalid.status,body:await invalid.json()}).toMatchObject({status:400,body:{error:"Invalid funding approval request"}});
     }finally{server.closeAllConnections();await new Promise<void>(resolve=>server.close(()=>resolve()));}
   });
 });

@@ -27,6 +27,31 @@ describe("runRevokeBeneficiaryVestingWorkflow", () => {
     vi.clearAllMocks();
   });
 
+  it("rejects an inconsistent schedule whose released amount exceeds its total before writing", async () => {
+    const revokeVestingSchedule = vi.fn();
+    mocks.createTokenomicsPrimitiveService.mockReturnValue({
+      hasVestingSchedule: vi.fn().mockResolvedValue({ statusCode: 200, body: true }),
+      getStandardVestingSchedule: vi.fn().mockResolvedValue({
+        statusCode: 200,
+        body: { totalAmount: "100", releasedAmount: "101", revoked: false },
+      }),
+      getVestingDetails: vi.fn().mockResolvedValue({ statusCode: 200, body: { revoked: false } }),
+      getVestingReleasableAmount: vi.fn().mockResolvedValue({ statusCode: 200, body: "0" }),
+      getVestingTotalAmount: vi.fn().mockResolvedValue({
+        statusCode: 200,
+        body: { totalVested: "100", totalReleased: "101", releasable: "0" },
+      }),
+      revokeVestingSchedule,
+    });
+
+    await expect(runRevokeBeneficiaryVestingWorkflow({} as never, auth, undefined, {
+      beneficiary: "0x00000000000000000000000000000000000000bb",
+    })).rejects.toThrow("revokeBeneficiaryVesting economic invariant failed: released amount exceeds total amount");
+
+    expect(revokeVestingSchedule).not.toHaveBeenCalled();
+    expect(mocks.waitForWorkflowWriteReceipt).not.toHaveBeenCalled();
+  });
+
   it("revokes a beneficiary vesting schedule and confirms revoked state", async () => {
     mocks.createTokenomicsPrimitiveService.mockReturnValue({
       hasVestingSchedule: vi.fn()
@@ -51,7 +76,10 @@ describe("runRevokeBeneficiaryVestingWorkflow", () => {
         .mockResolvedValueOnce({ statusCode: 200, body: "10000" })
         .mockResolvedValueOnce({ statusCode: 200, body: "10000" }),
       revokeVestingSchedule: vi.fn().mockResolvedValue({ statusCode: 202, body: { txHash: "0xrevoke" } }),
-      vestingScheduleRevokedEventQuery: vi.fn().mockResolvedValue([{ transactionHash: "0xrevoke-receipt" }]),
+      vestingScheduleRevokedEventQuery: vi.fn().mockResolvedValue([{
+        transactionHash: "0xrevoke-receipt",
+        revokedAmount: "1000",
+      }]),
     });
     mocks.waitForWorkflowWriteReceipt.mockResolvedValue("0xrevoke-receipt");
 
@@ -67,8 +95,8 @@ describe("runRevokeBeneficiaryVestingWorkflow", () => {
 
     expect(result.revoke.txHash).toBe("0xrevoke-receipt");
     expect(result.revoke.revokedAmount).toBe("1000");
-    expect(result.revoke.reportedRevokedAmount).toBeNull();
-    expect(result.revoke.reportedAmountMatchesLiability).toBeNull();
+    expect(result.revoke.reportedRevokedAmount).toBe("1000");
+    expect(result.revoke.reportedAmountMatchesLiability).toBe(true);
     expect(result.economics).toEqual({
       canceledLiability: { before: "0", after: "1000", delta: "1000" },
       beneficiaryBalance: { before: "250", after: "250", delta: "0" },

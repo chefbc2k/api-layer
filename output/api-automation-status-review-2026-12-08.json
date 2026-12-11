@@ -1,0 +1,30 @@
+{
+  "reviewedOn": "2026-12-08",
+  "sourceChecklist": "origin/master ops/automations/finite-completion-ledger.json at 67feb5d720f24c8519d326eb29bae24c257d0503",
+  "result": "Four API release automations remain ACTIVE and each owns unfinished acceptance. No active automation is eligible to pause as completed. Nine API assurance automations are already PAUSED, including the test-gap owner; that paused state does not satisfy the currently open TEST-01 acceptance gate.",
+  "active": [
+    {"id":"api-assurance-daily-branch-consolidation","model":"gpt-6-luna","reasoningEffort":"low","owns":"DELIVERY-01 in_progress: branch disposition and default delivery remain outstanding"},
+    {"id":"api-assurance-production-indexer-write-coverage","model":"gpt-6-luna","reasoningEffort":"low","owns":"API-04 waiting_dependency; API-05 in_progress with write-receipt/indexer proof outstanding"},
+    {"id":"api-assurance-economic-invariants","model":"gpt-6-luna","reasoningEffort":"low","owns":"API-06 in_progress pending deployed treasury-role, approval, and vesting payout evidence"},
+    {"id":"contracts-api","model":"gpt-6-luna","reasoningEffort":"low","owns":"API-08 open; PRIV-ROLLOUT blocked_external; COORD-01 open"}
+  ],
+  "pausedApiAssurance": [
+    "api-assurance-actor-negative-paths",
+    "api-assurance-local-fork-automation",
+    "api-assurance-red-team-harness",
+    "api-assurance-base-sepolia-promotion",
+    "api-assurance-report-driven-gap-completion",
+    "api-assurance-event-indexer-proof",
+    "api-assurance-abi-gap-report",
+    "api-assurance-write-invariants",
+    "test-gap-detection"
+  ],
+  "otherOpenItems": {
+    "API-07":"waiting_dependency: explicit promotion opt-in plus approved RPC and funded distinct test actors required before the two authorized fixture workflows",
+    "TEST-01":"open on remote default; needs interval-wide meaningful behavior-gap review and verified source/test delivery",
+    "C19":"blocked_external: approved provider sandbox/account, deployed API, marketplace, and indexer acceptance inputs",
+    "C20":"blocked_external: security/release owner decision and deployed acceptance inputs",
+    "PRIV-ROLLOUT":"blocked_external: deployed API origin/revision, owner-scoped identities/request IDs, migration/grants attestation, rollback target, and advisory disposition"
+  },
+  "schedulerChanges": []
+}

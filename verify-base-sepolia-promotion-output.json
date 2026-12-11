@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-11-24T12:49:56.064Z",
+  "generatedAt": "2026-12-08T14:08:16.976Z",
   "target": {
-    "network": "base-sepolia",
-    "chainId": 84532,
-    "rpcOrigin": "http://127.0.0.1:8548",
-    "diamondAddress": "0xa14088AcbF0639EF1C3655768a3001E6B8DC9669"
+    "network": null,
+    "chainId": null,
+    "rpcOrigin": null,
+    "diamondAddress": null
   },
   "readiness": {
     "status": "blocked",
     "checks": [
       {
         "name": "env-file",
-        "ready": true,
-        "detail": ".env is present"
+        "ready": false,
+        "detail": ".env is missing"
       },
       {
         "name": "explicit-live-opt-in",
@@ -21,49 +21,56 @@
       },
       {
         "name": "network",
-        "ready": true,
-        "detail": "NETWORK=base-sepolia"
+        "ready": false,
+        "detail": "NETWORK=missing"
       },
       {
         "name": "chain-id",
-        "ready": true,
-        "detail": "CHAIN_ID=84532"
+        "ready": false,
+        "detail": "CHAIN_ID=missing"
       },
       {
         "name": "direct-live-rpc",
         "ready": false,
-        "detail": "RPC origin is http://127.0.0.1:8548 (loopback is not allowed)"
+        "detail": "RPC_URL/CBDP_RPC_URL is missing or invalid"
       },
       {
         "name": "direct-diagnostics-rpc",
         "ready": false,
-        "detail": "Alchemy RPC origin is http://127.0.0.1:8548 (loopback is not allowed)"
+        "detail": "ALCHEMY_RPC_URL is missing or invalid"
       },
       {
         "name": "diamond-address",
-        "ready": true,
-        "detail": "diamond=0xa14088AcbF0639EF1C3655768a3001E6B8DC9669"
+        "ready": false,
+        "detail": "DIAMOND_ADDRESS is missing or invalid"
       },
       {
         "name": "required-actors",
-        "ready": true,
+        "ready": false,
         "detail": "founder, seller, and buyer private keys must be valid"
       },
       {
         "name": "distinct-actors",
-        "ready": true,
+        "ready": false,
         "detail": "founder, seller, and buyer must resolve to distinct addresses"
       },
       {
         "name": "founder-sender",
-        "ready": true,
+        "ready": false,
         "detail": "SENDER must be valid and match PRIVATE_KEY"
       }
     ],
     "blockers": [
+      "env-file: .env is missing",
       "explicit-live-opt-in: set API_LAYER_BASE_SEPOLIA_PROMOTION_READY=true in .env",
-      "direct-live-rpc: RPC origin is http://127.0.0.1:8548 (loopback is not allowed)",
-      "direct-diagnostics-rpc: Alchemy RPC origin is http://127.0.0.1:8548 (loopback is not allowed)"
+      "network: NETWORK=missing",
+      "chain-id: CHAIN_ID=missing",
+      "direct-live-rpc: RPC_URL/CBDP_RPC_URL is missing or invalid",
+      "direct-diagnostics-rpc: ALCHEMY_RPC_URL is missing or invalid",
+      "diamond-address: DIAMOND_ADDRESS is missing or invalid",
+      "required-actors: founder, seller, and buyer private keys must be valid",
+      "distinct-actors: founder, seller, and buyer must resolve to distinct addresses",
+      "founder-sender: SENDER must be valid and match PRIVATE_KEY"
     ]
   },
   "liveTarget": {

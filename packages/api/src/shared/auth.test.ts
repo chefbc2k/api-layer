@@ -1,8 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   assertAdminAuthorized,
   assertAdminNetworkAuthorized,
+  assertRequestedWalletAuthorized,
   assertWriteAuthorized,
   authenticate,
   loadApiKeys,
@@ -11,6 +12,15 @@ import {
 describe("auth", () => {
   it("returns an empty api key map when the environment is unset", () => {
     expect(loadApiKeys({})).toEqual({});
+  });
+
+  it("uses process.env when no environment is supplied", () => {
+    vi.stubEnv("API_LAYER_KEYS_JSON", "");
+    try {
+      expect(loadApiKeys()).toEqual({});
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("parses api keys and applies schema defaults", () => {
@@ -67,6 +77,10 @@ describe("auth", () => {
     ).toThrow("invalid x-api-key");
   });
 
+  it("rejects a malformed api key map with no authenticated context", () => {
+    expect(() => authenticate({ "broken-key": undefined as never }, "broken-key")).toThrow("invalid x-api-key");
+  });
+
   it("returns the authenticated context for a known api key", () => {
     const context = {
       apiKey: "founder-key",
@@ -113,6 +127,34 @@ describe("auth", () => {
       allowGasless: false,
       roles: ["  "],
     })).toThrow("API key not permitted for write execution");
+  });
+
+  it("rejects a requested wallet that conflicts with the API key binding", () => {
+    expect(() => assertRequestedWalletAuthorized({
+      apiKey: "buyer-key",
+      label: "buyer",
+      walletAddress: "0x00000000000000000000000000000000000000aa",
+      allowGasless: true,
+      roles: ["buyer"],
+    }, "0x00000000000000000000000000000000000000bb")).toThrow(
+      "API key not permitted: configured walletAddress does not match x-wallet-address",
+    );
+  });
+
+  it("allows an omitted or case-insensitively matching requested wallet", () => {
+    const auth = {
+      apiKey: "buyer-key",
+      label: "buyer",
+      walletAddress: "0x00000000000000000000000000000000000000aA",
+      allowGasless: true,
+      roles: ["buyer"],
+    };
+
+    expect(() => assertRequestedWalletAuthorized(auth, undefined)).not.toThrow();
+    expect(() => assertRequestedWalletAuthorized(
+      auth,
+      "0x00000000000000000000000000000000000000Aa",
+    )).not.toThrow();
   });
 
   it.each(["service", "founder", "admin", "operator"])("allows the %s API role to reach admin contract preflight", (role) => {

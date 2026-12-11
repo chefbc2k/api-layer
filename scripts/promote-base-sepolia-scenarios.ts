@@ -68,7 +68,7 @@ type PromotionEvidence = {
   decodedEvents: Array<{ path: string; value: unknown }>;
 };
 
-type PromotionOutput = {
+export type PromotionOutput = {
   generatedAt: string;
   target: {
     network: string | null;
@@ -94,12 +94,45 @@ type PromotionOutput = {
   finalClassification: DomainClassification;
 };
 
+type PromotionRunnerProvider = Pick<JsonRpcProvider, "getNetwork" | "getCode" | "destroy">;
+
+export function createPromotionProvider(rpcUrl: string): PromotionRunnerProvider {
+  return new JsonRpcProvider(rpcUrl, BASE_SEPOLIA_CHAIN_ID, { staticNetwork: true });
+}
+
+export type PromotionRunnerDependencies = {
+  fileEnv: NodeJS.ProcessEnv;
+  runtimeEnv: NodeJS.ProcessEnv;
+  envFilePresent: boolean;
+  argv: string[];
+  providerFactory: (rpcUrl: string) => PromotionRunnerProvider;
+  exists: (filePath: string) => boolean;
+  stat: (filePath: string) => { mtimeMs: number };
+  readJson: <T>(filePath: string) => T;
+  writeOutput: (output: PromotionOutput) => void;
+  runCommand: (command: string, args: string[], env: NodeJS.ProcessEnv) => Promise<number>;
+  log: (message: string) => void;
+  logError: (message: string) => void;
+};
+
+export type PromotionRunnerResult = {
+  output: PromotionOutput;
+  exitCode: number | undefined;
+};
+
 function envEnabled(value: string | undefined): boolean {
   return value === "1" || value?.trim().toLowerCase() === "true";
 }
 
 export function resolvePromotionEnvPath(env: NodeJS.ProcessEnv = process.env): string {
   return path.resolve(env.API_LAYER_BASE_SEPOLIA_ENV_PATH?.trim() || ".env");
+}
+
+export function resolvePromotionEnv(
+  fileEnv: NodeJS.ProcessEnv,
+  runtimeEnv: NodeJS.ProcessEnv = process.env,
+): NodeJS.ProcessEnv {
+  return { ...fileEnv, ...runtimeEnv };
 }
 
 function rpcOrigin(value: string | undefined): string | null {
@@ -113,7 +146,7 @@ function rpcOrigin(value: string | undefined): string | null {
   }
 }
 
-function isLoopbackRpcUrl(rpcUrl: string): boolean {
+export function isLoopbackRpcUrl(rpcUrl: string): boolean {
   try {
     const hostname = new URL(rpcUrl).hostname.toLowerCase();
     return hostname === "127.0.0.1" || hostname === "localhost";
@@ -220,15 +253,15 @@ export function assessPromotionReadiness(env: NodeJS.ProcessEnv, envFilePresent 
   };
 }
 
-function readJson<T>(filePath: string): T {
+export function readJson<T>(filePath: string): T {
   return JSON.parse(readFileSync(filePath, "utf8")) as T;
 }
 
-function writeOutput(output: PromotionOutput): void {
-  writeFileSync(OUTPUT_PATH, `${JSON.stringify(output, null, 2)}\n`, "utf8");
+export function writeOutput(output: PromotionOutput, filePath = OUTPUT_PATH): void {
+  writeFileSync(filePath, `${JSON.stringify(output, null, 2)}\n`, "utf8");
 }
 
-async function runCommand(command: string, args: string[], env: NodeJS.ProcessEnv): Promise<number> {
+export async function runCommand(command: string, args: string[], env: NodeJS.ProcessEnv): Promise<number> {
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, {
       cwd: process.cwd(),
@@ -276,7 +309,7 @@ export function collectPromotionEvidence(values: unknown[]): PromotionEvidence {
       return;
     }
     for (const [key, entry] of Object.entries(value as Record<string, unknown>)) {
-      const entryPath = valuePath ? `${valuePath}.${key}` : key;
+      const entryPath = `${valuePath}.${key}`;
       if ((key === "txHash" || key === "transactionHash") && typeof entry === "string" && /^0x[0-9a-fA-F]{64}$/.test(entry)) {
         txHashes.push(entry);
       }
@@ -319,7 +352,7 @@ export function collectPromotionEvidence(values: unknown[]): PromotionEvidence {
   };
 }
 
-function reportClassification(report: unknown): DomainClassification {
+export function reportClassification(report: unknown): DomainClassification {
   if (!report || typeof report !== "object") {
     return "deeper issue remains";
   }
@@ -335,7 +368,7 @@ function reportClassification(report: unknown): DomainClassification {
   return "deeper issue remains";
 }
 
-function scenarioGate(fixture: SetupFixture, id: ScenarioResult["id"]): { ready: boolean; reason: string } {
+export function scenarioGate(fixture: SetupFixture, id: ScenarioResult["id"]): { ready: boolean; reason: string } {
   if (id === "governance") {
     return fixture.governance?.status === "ready"
       ? { ready: true, reason: "governance proposer role and voting power are ready" }
@@ -388,23 +421,34 @@ function baseOutput(env: NodeJS.ProcessEnv, readiness: PromotionReadiness): Prom
   };
 }
 
-async function main(): Promise<void> {
-  const envPath = resolvePromotionEnvPath();
-  const envFilePresent = existsSync(envPath);
-  const fileEnv = envFilePresent ? parse(readFileSync(envPath, "utf8")) : {};
-  const readiness = assessPromotionReadiness(fileEnv, envFilePresent);
-  const output = baseOutput(fileEnv, readiness);
+export async function executePromotion(dependencies: PromotionRunnerDependencies): Promise<PromotionRunnerResult> {
+  const {
+    fileEnv,
+    runtimeEnv,
+    envFilePresent,
+    argv,
+    providerFactory,
+    exists,
+    stat,
+    readJson: readJsonFile,
+    writeOutput: persistOutput,
+    runCommand: invokeCommand,
+    log,
+    logError,
+  } = dependencies;
+  const promotionEnv = resolvePromotionEnv(fileEnv, runtimeEnv);
+  const readiness = assessPromotionReadiness(promotionEnv, envFilePresent);
+  const output = baseOutput(promotionEnv, readiness);
 
   if (readiness.status !== "ready") {
-    writeOutput(output);
-    console.error(JSON.stringify(output, null, 2));
-    process.exitCode = 2;
-    return;
+    persistOutput(output);
+    logError(JSON.stringify(output, null, 2));
+    return { output, exitCode: 2 };
   }
 
-  const rpcUrl = fileEnv.RPC_URL ?? fileEnv.CBDP_RPC_URL!;
-  const diamondAddress = fileEnv.DIAMOND_ADDRESS ?? fileEnv.API_LAYER_DIAMOND_ADDRESS!;
-  const provider = new JsonRpcProvider(rpcUrl, BASE_SEPOLIA_CHAIN_ID, { staticNetwork: true });
+  const rpcUrl = promotionEnv.RPC_URL ?? promotionEnv.CBDP_RPC_URL!;
+  const diamondAddress = promotionEnv.DIAMOND_ADDRESS ?? promotionEnv.API_LAYER_DIAMOND_ADDRESS!;
+  const provider = providerFactory(rpcUrl);
   try {
     const [network, code] = await Promise.all([provider.getNetwork(), provider.getCode(diamondAddress)]);
     output.liveTarget = {
@@ -417,48 +461,45 @@ async function main(): Promise<void> {
       output.readiness.status = "blocked";
       output.readiness.blockers.push("live-target: RPC chain or deployed diamond code does not match Base Sepolia readiness");
       output.finalClassification = "blocked by setup/state";
-      writeOutput(output);
-      process.exitCode = 2;
-      return;
+      persistOutput(output);
+      return { output, exitCode: 2 };
     }
   } catch (error) {
     output.liveTarget = {
       checked: true,
       chainId: null,
       diamondCodePresent: null,
-      error: error instanceof Error ? error.message : String(error),
+      error: error instanceof Error ? error.name : "Unknown provider error",
     };
     output.readiness.status = "blocked";
     output.readiness.blockers.push(`live-target: ${output.liveTarget.error}`);
     output.finalClassification = "blocked by setup/state";
-    writeOutput(output);
-    process.exitCode = 2;
-    return;
+    persistOutput(output);
+    return { output, exitCode: 2 };
   } finally {
     await provider.destroy();
   }
 
-  if (process.argv.includes("--preflight")) {
+  if (argv.includes("--preflight")) {
     output.finalClassification = "semantically clarified but not fully proven";
-    writeOutput(output);
-    console.log(JSON.stringify(output, null, 2));
-    return;
+    persistOutput(output);
+    log(JSON.stringify(output, null, 2));
+    return { output, exitCode: undefined };
   }
 
-  const childEnv = { ...process.env, ...fileEnv };
-  const fixtureMtimeBefore = existsSync(FIXTURE_PATH) ? statSync(FIXTURE_PATH).mtimeMs : 0;
-  const setupExit = await runCommand("pnpm", ["run", "setup:base-sepolia"], childEnv);
-  const fixtureWasRefreshed = existsSync(FIXTURE_PATH) && statSync(FIXTURE_PATH).mtimeMs > fixtureMtimeBefore;
+  const childEnv = { ...process.env, ...fileEnv, ...runtimeEnv };
+  const fixtureMtimeBefore = exists(FIXTURE_PATH) ? stat(FIXTURE_PATH).mtimeMs : 0;
+  const setupExit = await invokeCommand("pnpm", ["run", "setup:base-sepolia"], childEnv);
+  const fixtureWasRefreshed = exists(FIXTURE_PATH) && stat(FIXTURE_PATH).mtimeMs > fixtureMtimeBefore;
   if (setupExit !== 0 || !fixtureWasRefreshed) {
     output.readiness.status = "blocked";
     output.readiness.blockers.push(`setup:base-sepolia exited ${setupExit} or did not refresh its fixture artifact`);
     output.finalClassification = "blocked by setup/state";
-    writeOutput(output);
-    process.exitCode = 2;
-    return;
+    persistOutput(output);
+    return { output, exitCode: 2 };
   }
 
-  const fixture = readJson<SetupFixture>(FIXTURE_PATH);
+  const fixture = readJsonFile<SetupFixture>(FIXTURE_PATH);
   output.setup = fixture;
   const runtimeRpcUrl = fixture.network?.runtimeRpcUrl;
   if (
@@ -473,9 +514,8 @@ async function main(): Promise<void> {
     output.readiness.blockers.push("setup artifact did not prove a direct, ready Base Sepolia runtime");
     output.finalClassification = "blocked by setup/state";
     output.evidence = collectPromotionEvidence([fixture]);
-    writeOutput(output);
-    process.exitCode = 2;
-    return;
+    persistOutput(output);
+    return { output, exitCode: 2 };
   }
 
   const scenarios: Array<{
@@ -512,10 +552,10 @@ async function main(): Promise<void> {
       continue;
     }
 
-    const reportMtimeBefore = existsSync(scenario.outputPath) ? statSync(scenario.outputPath).mtimeMs : 0;
-    const exitCode = await runCommand("pnpm", scenario.args, childEnv);
-    const reportWasRefreshed = existsSync(scenario.outputPath) && statSync(scenario.outputPath).mtimeMs > reportMtimeBefore;
-    const report = reportWasRefreshed ? readJson<unknown>(scenario.outputPath) : null;
+    const reportMtimeBefore = exists(scenario.outputPath) ? stat(scenario.outputPath).mtimeMs : 0;
+    const exitCode = await invokeCommand("pnpm", scenario.args, childEnv);
+    const reportWasRefreshed = exists(scenario.outputPath) && stat(scenario.outputPath).mtimeMs > reportMtimeBefore;
+    const report = reportWasRefreshed ? readJsonFile<unknown>(scenario.outputPath) : null;
     const classification = reportClassification(report);
     output.scenarios.push({
       id: scenario.id,
@@ -533,18 +573,66 @@ async function main(): Promise<void> {
     : output.scenarios.some((scenario) => scenario.finalClassification === "deeper issue remains")
       ? "deeper issue remains"
       : "blocked by setup/state";
-  writeOutput(output);
-  console.log(JSON.stringify(output, null, 2));
-  if (output.finalClassification !== "proven working") {
-    process.exitCode = 2;
+  persistOutput(output);
+  log(JSON.stringify(output, null, 2));
+  return { output, exitCode: output.finalClassification === "proven working" ? undefined : 2 };
+}
+
+export type PromotionMainOptions = {
+  envPath?: string;
+  argv?: string[];
+  dependencies?: Partial<Omit<PromotionRunnerDependencies, "fileEnv" | "envFilePresent" | "argv">>;
+};
+
+export async function main(options: PromotionMainOptions): Promise<void> {
+  const envPath = options.envPath ?? resolvePromotionEnvPath();
+  const envFilePresent = existsSync(envPath);
+  const fileEnv = envFilePresent ? parse(readFileSync(envPath, "utf8")) : {};
+  const result = await executePromotion({
+    fileEnv,
+    runtimeEnv: process.env,
+    envFilePresent,
+    argv: options.argv ?? process.argv,
+    providerFactory: createPromotionProvider,
+    exists: existsSync,
+    stat: statSync,
+    readJson,
+    writeOutput,
+    runCommand,
+    log: console.log,
+    logError: console.error,
+    ...options.dependencies,
+  });
+  if (result.exitCode !== undefined) {
+    process.exitCode = result.exitCode;
   }
 }
 
-const isMainModule = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-
-if (isMainModule) {
-  main().catch((error) => {
-    console.error(error);
-    process.exit(1);
-  });
+export async function runPromotionCli(
+  isEntrypoint: boolean,
+  run: () => Promise<void>,
+  logError: (error: unknown) => void,
+  exit: (code: number) => void,
+): Promise<boolean> {
+  if (!isEntrypoint) {
+    return false;
+  }
+  try {
+    await run();
+  } catch (error) {
+    logError(error);
+    exit(1);
+  }
+  return true;
 }
+
+export function runDefaultPromotionMain(): Promise<void> {
+  return main({});
+}
+
+void runPromotionCli(
+  Boolean(process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)),
+  runDefaultPromotionMain,
+  console.error,
+  process.exit,
+);

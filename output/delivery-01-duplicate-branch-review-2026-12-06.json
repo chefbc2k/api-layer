@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "sourceLedgerBranch": "master",
+  "reviews": [
+    {
+      "branch": "codex/api-assurance-event-indexer-proof-20260922",
+      "commit": "4153f961e73245321ce0fc11809fe88589ecdd4d",
+      "url": "https://github.com/chefbc2k/api-layer/commit/4153f961e73245321ce0fc11809fe88589ecdd4d",
+      "duplicateOf": "codex/api-assurance-indexer-proof-20260927",
+      "representativeDisposition": "superseded",
+      "disposition": "superseded",
+      "review": "Exact commit identity with codex/api-assurance-indexer-proof-20260927; no independent tree or commit delta exists."
+    },
+    {
+      "branch": "codex/api-assurance-event-indexer-proof-20261021",
+      "commit": "e1e32ef3f7fb9fb9dd66474189788b0e5a12c3e2",
+      "url": "https://github.com/chefbc2k/api-layer/commit/e1e32ef3f7fb9fb9dd66474189788b0e5a12c3e2",
+      "duplicateOf": "codex/api-assurance-gap-completion-20261023",
+      "representativeDisposition": "superseded",
+      "disposition": "superseded",
+      "review": "Exact commit identity with codex/api-assurance-gap-completion-20261023; no independent tree or commit delta exists."
+    },
+    {
+      "branch": "codex/api-assurance-gap-completion-20261014",
+      "commit": "d28cafd0f8d95b81a2da155eb6cf8f580e0e7c9f",
+      "url": "https://github.com/chefbc2k/api-layer/commit/d28cafd0f8d95b81a2da155eb6cf8f580e0e7c9f",
+      "duplicateOf": "codex/api-assurance-gap-completion-20261015",
+      "representativeDisposition": "superseded",
+      "disposition": "superseded",
+      "review": "Exact commit identity with codex/api-assurance-gap-completion-20261015; no independent tree or commit delta exists."
+    },
+    {
+      "branch": "codex/api-assurance-gap-completion-20261017",
+      "commit": "74ab0b542d44eb605072d4217e68429c18c67f9c",
+      "url": "https://github.com/chefbc2k/api-layer/commit/74ab0b542d44eb605072d4217e68429c18c67f9c",
+      "duplicateOf": "codex/autosave-20261017-api-assurance-gap-completion",
+      "representativeDisposition": "superseded",
+      "disposition": "superseded",
+      "review": "Exact commit identity with codex/autosave-20261017-api-assurance-gap-completion; no independent tree or commit delta exists."
+    },
+    {
+      "branch": "codex/api-assurance-gap-completion-20261019",
+      "commit": "efd1c8f6f2d4c0298c0e7d6c29a9d07a12b562c2",
+      "url": "https://github.com/chefbc2k/api-layer/commit/efd1c8f6f2d4c0298c0e7d6c29a9d07a12b562c2",
+      "duplicateOf": "codex/autosave-20261018-api-assurance-gap-completion-2",
+      "representativeDisposition": "superseded",
+      "disposition": "superseded",
+      "review": "Exact commit identity with codex/autosave-20261018-api-assurance-gap-completion-2; no independent tree or commit delta exists."
+    },
+    {
+      "branch": "codex/api-assurance-gap-completion-20261020",
+      "commit": "6ebdb8e9a32bb500aa869c8721ce667d10802981",
+      "url": "https://github.com/chefbc2k/api-layer/commit/6ebdb8e9a32bb500aa869c8721ce667d10802981",
+      "duplicateOf": "codex/autosave-20261019-api-assurance-gap-completion-2",
+      "representativeDisposition": "superseded",
+      "disposition": "superseded",
+      "review": "Exact commit identity with codex/autosave-20261019-api-assurance-gap-completion-2; no independent tree or commit delta exists."
+    },
+    {
+      "branch": "codex/api-assurance-gap-completion-20261028",
+      "commit": "134b44bb90bdff11f7466c7727af8603c730a2e7",
+      "url": "https://github.com/chefbc2k/api-layer/commit/134b44bb90bdff11f7466c7727af8603c730a2e7",
+      "duplicateOf": "codex/autosave-20261028-api-assurance-gap-completion",
+      "representativeDisposition": "superseded",
+      "disposition": "superseded",
+      "review": "Exact commit identity with codex/autosave-20261028-api-assurance-gap-completion; no independent tree or commit delta exists."
+    },
+    {
+      "branch": "codex/autosave-20261001-economic-invariants",
+      "commit": "313cb543fe6d38cdf5e1e85ec768b9b12e8d3557",
+      "url": "https://github.com/chefbc2k/api-layer/commit/313cb543fe6d38cdf5e1e85ec768b9b12e8d3557",
+      "duplicateOf": "codex/economic-invariants",
+      "representativeDisposition": "superseded",
+      "disposition": "superseded",
+      "review": "Exact commit identity with codex/economic-invariants; no independent tree or commit delta exists."
+    },
+    {
+      "branch": "codex/autosave-20261021-coinbase-usdc",
+      "commit": "c46f44a5149ee8fad30719ebfca693339322f100",
+      "url": "https://github.com/chefbc2k/api-layer/commit/c46f44a5149ee8fad30719ebfca693339322f100",
+      "duplicateOf": "codex/coinbase-usdc-20261021",
+      "representativeDisposition": "superseded",
+      "disposition": "superseded",
+      "review": "Exact commit identity with codex/coinbase-usdc-20261021; no independent tree or commit delta exists."
+    },
+    {
+      "branch": "codex/autosave-20261026-api-assurance-gap-completion",
+      "commit": "3c1f50bd8eb560b17d29c826ad635cd1ee0bd7a0",
+      "url": "https://github.com/chefbc2k/api-layer/commit/3c1f50bd8eb560b17d29c826ad635cd1ee0bd7a0",
+      "duplicateOf": "codex/production-indexer-write-coverage-20261028",
+      "representativeDisposition": "superseded",
+      "disposition": "superseded",
+      "review": "Exact commit identity with codex/production-indexer-write-coverage-20261028; no independent tree or commit delta exists."
+    },
+    {
+      "branch": "codex/autosave-20261114-root-assurance",
+      "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "url": "https://github.com/chefbc2k/api-layer/commit/e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "duplicateOf": "codex/office-gap-builder-20261114",
+      "representativeDisposition": "superseded",
+      "disposition": "superseded",
+      "review": "Exact commit identity with codex/office-gap-builder-20261114; no independent tree or commit delta exists."
+    }
+  ],
+  "count": 11,
+  "acceptanceEffect": "Duplicate branch records only; no API acceptance item is closed.",
+  "sourceCommit": "314cc72c84dcf0474e02f8ff960d451e514b7848",
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47679298855",
+  "ciRunId": 47679298855,
+  "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47679298855/artifacts/15999864359",
+  "ciConclusion": "success"
+}

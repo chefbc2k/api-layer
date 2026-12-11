@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-08",
+  "branch": "codex/autosave-20261029-api-assurance-gap-completion-late",
+  "branchCommit": "f2f397f43e9ca0109e78aa426e3dc650004fa3fa",
+  "reviewedCandidateCommit": "3062ec160ae418461a7f0038aa01ebc7c9c3771c",
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "disposition": "superseded_in_candidate_pending_default_delivery",
+  "evidence": "The unique legacy ProposalFacet.propose overload verifier and HTTP exclusion registry are not required as mounted-route acceptance: the current reviewed method policy marks the legacy overload contract-only and the dedicated legacy-proposal-exclusion-safety integration test proves deny-by-absence. Its other new command-safety cases are represented by current suites. The verifier was not credited as method receipt evidence because it was not run and its old branch\u2019s runner changes were not integrated. Exact-head CI 48107432290 passed on candidate 3062ec1. Remote default remains 67feb5d; no default delivery is claimed.",
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48107432290",
+  "ciRunId": 48107432290,
+  "ciConclusion": "success",
+  "acceptanceEffect": "Disposition only. Candidate verification is not default-branch delivery and does not close API acceptance items."
+}

@@ -195,6 +195,35 @@ describe("emergency-withdrawal-sequence", () => {
     });
   });
 
+  it("does not subtract native withdrawal gas paid by another actor", async () => {
+    mocks.waitForWorkflowWriteReceipt.mockReset();
+    mocks.waitForWorkflowWriteReceipt.mockResolvedValueOnce("0xrequest");
+    mocks.createEmergencyPrimitiveService.mockReturnValue({
+      isRecipientWhitelisted: vi.fn()
+        .mockResolvedValueOnce({ statusCode: 200, body: true })
+        .mockResolvedValueOnce({ statusCode: 200, body: true }),
+      requestEmergencyWithdrawal: vi.fn().mockResolvedValue({ statusCode: 202, body: `0x${"0".repeat(64)}` }),
+      emergencyWithdrawalRequestedEventQuery: vi.fn().mockResolvedValue({ statusCode: 200, body: [] }),
+      emergencyWithdrawalEventQuery: vi.fn().mockResolvedValue({ statusCode: 200, body: [{ transactionHash: "0xrequest" }] }),
+    });
+
+    const recipient = "0x00000000000000000000000000000000000000cc";
+    const result = await runEmergencyWithdrawalSequenceWorkflow(
+      makeContext({}, [1_000n, 0n, 900n, 100n], { from: "0x00000000000000000000000000000000000000aa", fee: 5n }),
+      { apiKey: "requester", label: "requester", roles: ["service"], allowGasless: false },
+      undefined,
+      {
+        token: "0x0000000000000000000000000000000000000000",
+        amount: "100",
+        recipient,
+        whitelistRecipient: false,
+      },
+    );
+
+    expect(result.economics.recipientGas).toBe("0");
+    expect(result.economics.recipient.delta).toBe("100");
+  });
+
   it("stops submitting approvals after an approval auto-executes the withdrawal", async () => {
     mocks.waitForWorkflowWriteReceipt.mockReset();
     mocks.waitForWorkflowWriteReceipt
@@ -258,6 +287,8 @@ describe("emergency-withdrawal-sequence", () => {
       "EmergencyWithdrawalRequested",
       [minedRequestId, token, 100n, recipient, 123n],
     );
+    const unrelatedEvent = new Interface(["event Unrelated()"])
+      .encodeEventLog("Unrelated", []);
     const approveEmergencyWithdrawal = vi.fn().mockResolvedValue({ statusCode: 202, body: { txHash: "0xapprove" } });
     mocks.createEmergencyPrimitiveService.mockReturnValue({
       isRecipientWhitelisted: vi.fn()
@@ -278,7 +309,10 @@ describe("emergency-withdrawal-sequence", () => {
       makeContext(
         { approver: { apiKey: "approver", label: "approver", roles: ["service"], allowGasless: false } },
         [1_000n, 0n, 900n, 100n],
-        { logs: [{ data: requestEvent.data, topics: [...requestEvent.topics] }] },
+        { logs: [
+          { data: unrelatedEvent.data, topics: [...unrelatedEvent.topics] },
+          { data: requestEvent.data, topics: [...requestEvent.topics] },
+        ] },
       ),
       { apiKey: "requester", label: "requester", roles: ["service"], allowGasless: false },
       undefined,

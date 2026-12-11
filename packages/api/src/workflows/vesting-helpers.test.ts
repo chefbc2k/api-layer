@@ -42,11 +42,21 @@ describe("vesting helpers", () => {
 
   it("extracts released amounts from matching logs only", () => {
     expect(extractReleasedAmountFromLogs([{ transactionHash: "0xaaa", amount: "9" }], "0xaaa")).toBe("9");
+    expect(extractReleasedAmountFromLogs([{ transactionHash: "0xaaa", amount: 8 }], "0xaaa")).toBe("8");
     expect(extractReleasedAmountFromLogs([{ transactionHash: "0xaaa", amount: 7n }], "0xaaa")).toBe("7");
     expect(extractReleasedAmountFromLogs([{ transactionHash: "0xaaa" }], "0xaaa")).toBeNull();
     expect(extractReleasedAmountFromLogs([{ transactionHash: "0xaaa", amount: "9" }], "0xbbb")).toBeNull();
     expect(extractRevokedAmountFromLogs([{ transactionHash: "0xaaa", revokedAmount: 11n }], "0xaaa")).toBe("11");
+    expect(extractRevokedAmountFromLogs([{ transactionHash: "0xaaa", revokedAmount: 10 }], "0xaaa")).toBe("10");
     expect(extractRevokedAmountFromLogs([{ transactionHash: "0xaaa" }], "0xaaa")).toBeNull();
+    expect(extractRevokedAmountFromLogs([{ transactionHash: "0xaaa", revokedAmount: 11n }], "0xbbb")).toBeNull();
+  });
+
+  it("skips a matching release log whose amount has an unsupported type", () => {
+    expect(extractReleasedAmountFromLogs([
+      { transactionHash: "0xaaa", amount: false },
+      { transactionHash: "0xaaa", amount: "12" },
+    ], "0xaaa")).toBe("12");
   });
 
   it("recognizes AlreadyRevoked errors", () => {

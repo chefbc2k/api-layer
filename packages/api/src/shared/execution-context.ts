@@ -17,7 +17,14 @@ import {
   traceCallWithAlchemy,
   traceTransactionWithAlchemy,
 } from "./alchemy-diagnostics.js";
-import { assertAdminAuthorized, assertAdminNetworkAuthorized, assertWriteAuthorized, authenticate, loadApiKeys } from "./auth.js";
+import {
+  assertAdminAuthorized,
+  assertAdminNetworkAuthorized,
+  assertRequestedWalletAuthorized,
+  assertWriteAuthorized,
+  authenticate,
+  loadApiKeys,
+} from "./auth.js";
 import { submitSmartWalletCall } from "./cdp-smart-wallet.js";
 import { RateLimiter } from "./rate-limit.js";
 import type { ApiRequestOptions, EventInvocationRequest, HttpEventDefinition, HttpMethodDefinition, PrimitiveInvocationRequest, RouteResult } from "./route-types.js";
@@ -386,8 +393,8 @@ async function staticCallPreview(
   definition: HttpMethodDefinition,
   runtimeArgs: unknown[],
   auth: AuthContext,
-  walletAddress?: string,
-  enforceSignerBinding = false,
+  walletAddress: string | undefined,
+  enforceSignerBinding: boolean,
 ): Promise<unknown> {
   return context.providerRouter.withProvider("read", `${definition.key}.preview`, async (provider: Provider, providerName) => {
     const signer = await signerRunnerFor(context, auth, provider, providerName);
@@ -561,6 +568,7 @@ export async function executeHttpMethodDefinition(context: ApiExecutionContext, 
   const isWrite = definition.mutability !== "view" && definition.mutability !== "pure" && definition.rateLimitKind !== "read";
   if (isWrite) {
     assertWriteAuthorized(request.auth);
+    assertRequestedWalletAuthorized(request.auth, request.walletAddress);
     if (definition.classification === "admin") {
       assertAdminAuthorized(request.auth);
       assertAdminNetworkAuthorized(context.config.cbdpRpcUrl, context.config.allowLiveAdminWrites);
@@ -725,9 +733,12 @@ export async function getTransactionRequest(context: ApiExecutionContext, reques
   const auth = authenticate(context.apiKeys, apiKey);
   await context.rateLimiter.enforce("read", `tx-request:${transactionRequestOwnerHash(auth)}`);
   if (!z.string().uuid().safeParse(requestId).success) throw new HttpError(400, "Invalid transaction request ID");
-  const record = await context.txStore.getOwned(requestId, transactionRequestOwnerHash(auth)).catch(() => {
+  let record: Awaited<ReturnType<TxRequestStore["getOwned"]>>;
+  try {
+    record = await context.txStore.getOwned(requestId, transactionRequestOwnerHash(auth));
+  } catch {
     throw new HttpError(503, "Transaction request lookup unavailable");
-  });
+  }
   if (!record) throw new HttpError(404, "Transaction request not found");
   const { owner_hash: _ownerHash, ...payload } = record;
   return payload;

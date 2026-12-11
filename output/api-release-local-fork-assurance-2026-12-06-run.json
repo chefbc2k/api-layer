@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-06T11:39:31.593Z",
+  "source": {
+    "commit": "5f2b6aea93b26d0626e4519b158f5cadd3936521",
+    "branch": "codex/api-release-continuation-20261205"
+  },
+  "command": "pnpm run verify:local-fork",
+  "network": {
+    "mode": "local-fork",
+    "chainId": 84532,
+    "runnerStartedFork": true
+  },
+  "status": "passed with structured gaps",
+  "stages": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "safeReads": {
+    "attempted": 446,
+    "passed": 445,
+    "gaps": [
+      {
+        "methodKey": "ProposalFacet.queue",
+        "route": "GET /v1/governance/queries/queue",
+        "detail": "safe read returned HTTP 500"
+      }
+    ]
+  },
+  "runIndexerStage": {
+    "artifactTransactionHashes": 222,
+    "includedArtifacts": 7,
+    "skippedArtifacts": 0,
+    "indexedReceipts": 222,
+    "provenWriteMethods": 125,
+    "catalogWriteMethods": 260,
+    "remainingWriteMethods": 135,
+    "rawEvents": 326,
+    "projectionRows": 217
+  },
+  "runIndexerReplay": "idempotent",
+  "cumulativeDurableIndexer": {
+    "artifactTransactionHashes": 2494,
+    "includedArtifacts": 6,
+    "skippedArtifacts": 0,
+    "indexedReceipts": 2494,
+    "provenWriteMethods": 126,
+    "catalogWriteMethods": 260,
+    "remainingWriteMethods": 134,
+    "rawEvents": 3762,
+    "projectionRows": 2494
+  },
+  "controlPlaneAdmin": {
+    "generatedAt": "2026-12-06T11:36:40.585Z",
+    "status": "proven working"
+  },
+  "transactionClass": "disposable local-fork only; no Base Sepolia transactions submitted"
+}

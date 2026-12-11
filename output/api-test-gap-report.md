@@ -1,6 +1,6 @@
 # API Test Gap Report
 
-Generated: `2026-11-15T21:52:55.843Z`
+Generated: `2026-12-06T13:13:27.345Z`
 
 This report is an evidence inventory, not a claim that generated parity alone proves protocol safety. Test attribution is static and conservative; inspect the linked evidence arrays in the JSON artifact before promoting an item.
 
@@ -24,14 +24,14 @@ This report is an evidence inventory, not a claim that generated parity alone pr
 | --- | ---: |
 | abiManifest | 710 |
 | rpcRegistry | 710 |
-| httpRegistry | 709 |
-| reviewedApiSurface | 709 |
+| httpRegistry | 708 |
+| reviewedApiSurface | 708 |
 | unit | 710 |
-| workflow | 334 |
-| localFork | 128 |
-| baseSepolia | 84 |
-| negativePath | 347 |
-| economic | 194 |
+| workflow | 341 |
+| localFork | 140 |
+| baseSepolia | 83 |
+| negativePath | 355 |
+| economic | 202 |
 | redTeam | 272 |
 | indexer | 218 |
 
@@ -43,7 +43,7 @@ This report is an evidence inventory, not a claim that generated parity alone pr
 
 ## AccessControlFacet
 
-Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an average score of `2.77/8`.
+Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an average score of `2.75/8`.
 
 ### Functions
 
@@ -71,7 +71,7 @@ Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an a
 | `scheduleFounderSunset` | write | yes | yes | — | yes | yes | — | — | adversarial 4/8 | ready |
 | `setDefaultValidityPeriod` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
 | `setMinValidations` | write | yes | yes | yes | — | yes | — | — | adversarial 4/8 | ready |
-| `setPaused` | write | yes | yes | — | yes | yes | — | — | adversarial 4/8 | ready |
+| `setPaused` | write | yes | yes | — | — | yes | — | — | adversarial 3/8 | ready |
 | `setRecoveryActive` | write | yes | yes | — | yes | yes | — | — | adversarial 4/8 | ready |
 | `setRoleAdmin` | write | yes | yes | yes | — | yes | — | — | adversarial 4/8 | ready |
 
@@ -266,7 +266,7 @@ Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an a
 
 ## EmergencyFacet
 
-Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an average score of `3.52/8`.
+Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an average score of `3.55/8`.
 
 ### Functions
 
@@ -282,7 +282,7 @@ Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an a
 | `executeScheduledResume` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
 | `extendPausedUntil` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
 | `freezeAssets` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
-| `getEmergencyState` | read | yes | — | — | yes | yes | yes | yes | adversarial 5/8 | ready |
+| `getEmergencyState` | read | yes | yes | — | yes | yes | yes | yes | adversarial 6/8 | ready |
 | `getEmergencyTimeout` | read | yes | — | — | — | yes | — | — | adversarial 2/8 | ready |
 | `getIncident` | read | yes | — | — | — | yes | — | — | adversarial 2/8 | ready |
 | `getRecoveryPlan` | read | yes | — | — | — | yes | — | — | adversarial 2/8 | ready |
@@ -343,7 +343,7 @@ Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an a
 
 ## EscrowFacet
 
-Facet classification: **ready**. Proof depth spans `workflow` to `indexer` with an average score of `3.4/8`.
+Facet classification: **ready**. Proof depth spans `adversarial` to `indexer` with an average score of `3.8/8`.
 
 ### Functions
 
@@ -351,8 +351,8 @@ Facet classification: **ready**. Proof depth spans `workflow` to `indexer` with 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `escrowAsset` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
 | `getAssetState` | read | yes | yes | — | — | yes | — | — | adversarial 3/8 | ready |
-| `getOriginalOwner` | read | yes | yes | — | — | — | — | — | workflow 2/8 | ready |
-| `isInEscrow` | read | yes | yes | — | yes | — | — | — | live 3/8 | ready |
+| `getOriginalOwner` | read | yes | yes | — | — | yes | yes | — | adversarial 4/8 | ready |
+| `isInEscrow` | read | yes | yes | — | yes | yes | yes | — | adversarial 5/8 | ready |
 | `onERC721Received` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
 | `releaseAsset` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
 | `updateAssetState` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
@@ -458,7 +458,7 @@ Facet classification: **ready**. Proof depth spans `unit` to `live` with an aver
 
 ## MarketplaceFacet
 
-Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an average score of `4.33/8`.
+Facet classification: **ready**. Proof depth spans `adversarial` to `indexer` with an average score of `4.6/8`.
 
 ### Functions
 
@@ -466,10 +466,10 @@ Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an a
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `cancelListing` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
 | `getListing` | read | yes | yes | yes | yes | yes | yes | yes | adversarial 7/8 | ready |
-| `isPaused` | read | yes | — | — | — | — | — | — | unit 1/8 | ready |
+| `isPaused` | read | yes | yes | — | — | yes | yes | — | adversarial 4/8 | ready |
 | `listAsset` | write | yes | yes | yes | yes | yes | yes | yes | adversarial 7/8 | ready |
 | `pause` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
-| `purchaseAsset` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
+| `purchaseAsset` | write | yes | yes | yes | — | yes | yes | yes | adversarial 6/8 | ready |
 | `unpause` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
 | `updateListingPrice` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
 
@@ -554,18 +554,18 @@ Facet classification: **ready**. Proof depth spans `workflow` to `indexer` with 
 
 ## PaymentFacet
 
-Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an average score of `3.28/8`.
+Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an average score of `3.66/8`.
 
 ### Functions
 
 | Function | Kind | Unit | Workflow | Fork | Sepolia | Negative | Economic | Red-team | Depth | Classification |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `approveMultisigWithdrawal` | write | yes | yes | — | — | yes | yes | yes | adversarial 5/8 | ready |
-| `commitDistribution` | write | yes | yes | — | — | yes | yes | yes | adversarial 5/8 | ready |
-| `commitWithdraw` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
-| `distributePayment` | write | yes | yes | — | — | yes | yes | yes | adversarial 5/8 | ready |
-| `distributePaymentFrom` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
-| `distributePaymentFromWithDeadline` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
+| `commitDistribution` | write | yes | yes | yes | — | yes | yes | yes | adversarial 6/8 | ready |
+| `commitWithdraw` | write | yes | yes | yes | — | yes | yes | yes | adversarial 6/8 | ready |
+| `distributePayment` | write | yes | yes | yes | — | yes | yes | yes | adversarial 6/8 | ready |
+| `distributePaymentFrom` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
+| `distributePaymentFromWithDeadline` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
 | `distributePaymentWithDeadline` | write | yes | yes | — | — | yes | yes | yes | adversarial 5/8 | ready |
 | `executeMultisigWithdrawal` | write | yes | yes | — | — | yes | yes | yes | adversarial 5/8 | ready |
 | `executeQuarterlyBuyback` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
@@ -577,28 +577,28 @@ Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an a
 | `getPendingPayments` | read | yes | yes | — | — | yes | yes | — | adversarial 4/8 | ready |
 | `getPendingTimewaveGift` | read | yes | — | — | — | — | yes | — | adversarial 2/8 | ready |
 | `getRevenueMetrics` | read | yes | — | — | — | — | yes | — | adversarial 2/8 | ready |
-| `getTreasuryAddress` | read | yes | — | — | — | — | yes | — | adversarial 2/8 | ready |
+| `getTreasuryAddress` | read | yes | yes | — | — | yes | yes | — | adversarial 4/8 | ready |
 | `getTreasuryWithdrawalLimit` | read | yes | yes | — | — | — | yes | — | adversarial 3/8 | ready |
 | `getUnionTreasuryAddress` | read | yes | — | — | — | — | yes | — | adversarial 2/8 | ready |
-| `getUsdcToken` | read | yes | — | — | — | — | yes | — | adversarial 2/8 | ready |
+| `getUsdcToken` | read | yes | yes | — | — | yes | yes | — | adversarial 4/8 | ready |
 | `pauseBuybacks` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
-| `paymentPaused` | read | yes | — | — | — | — | yes | — | adversarial 2/8 | ready |
+| `paymentPaused` | read | yes | yes | — | — | yes | yes | — | adversarial 4/8 | ready |
 | `revealDistribution` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
 | `revealDistributionStruct` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
 | `revealWithdraw` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
-| `setBuybackConfig` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
-| `setBuybackConfigStruct` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
-| `setMevProtectionConfig` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
+| `setBuybackConfig` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
+| `setBuybackConfigStruct` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
+| `setMevProtectionConfig` | write | yes | yes | yes | — | yes | yes | yes | adversarial 6/8 | ready |
 | `setPaymentPaused` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
-| `setStakingConfig` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
+| `setStakingConfig` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
 | `setTreasuryWithdrawalLimit` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
-| `setUsdcToken` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
+| `setUsdcToken` | write | yes | yes | yes | — | yes | yes | yes | adversarial 6/8 | ready |
 | `updateDevFundAddress` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
 | `updateFeeConfiguration` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
 | `updateTreasuryAddress` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
 | `updateUnionTreasuryAddress` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
 | `withdrawPayments` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
-| `withdrawPaymentsWithDeadline` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
+| `withdrawPaymentsWithDeadline` | write | yes | yes | yes | — | yes | — | yes | adversarial 5/8 | ready |
 
 ### Events
 
@@ -619,7 +619,7 @@ Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an a
 | `PaymentFacet.PaymentDistributed` | yes | yes | — | yes | indexer 6/8 | ready |
 | `PaymentFacet.TimewaveGiftCreated` | yes | — | — | yes | indexer 2/8 | ready |
 | `PaymentFacet.TreasuryAddressUpdated` | yes | — | — | yes | indexer 2/8 | ready |
-| `PaymentFacet.USDCPaymentWithdrawn` | yes | — | — | yes | indexer 3/8 | ready |
+| `PaymentFacet.USDCPaymentWithdrawn` | yes | yes | — | yes | indexer 5/8 | ready |
 | `PaymentFacet.UnionTreasuryAddressUpdated` | yes | — | — | yes | indexer 2/8 | ready |
 | `PaymentFacet.UsdcTokenUpdated` | yes | — | — | yes | indexer 2/8 | ready |
 | `PaymentFacet.WithdrawalLimitUpdated` | yes | — | — | yes | indexer 2/8 | ready |
@@ -666,7 +666,7 @@ Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an a
 
 ## RightsFacet
 
-Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an average score of `2.57/8`.
+Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an average score of `2.62/8`.
 
 ### Functions
 
@@ -678,7 +678,7 @@ Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an a
 | `getCollaborator` | read | yes | — | — | — | — | — | — | unit 1/8 | ready |
 | `getRightCategory` | read | yes | — | — | — | — | — | — | unit 1/8 | ready |
 | `getRightContract` | read | yes | — | — | — | — | — | — | unit 1/8 | ready |
-| `getRightsGroup` | read | yes | — | — | — | — | — | — | unit 1/8 | ready |
+| `getRightsGroup` | read | yes | — | — | — | yes | — | — | adversarial 2/8 | ready |
 | `getUserRights` | read | yes | — | — | — | — | — | — | unit 1/8 | ready |
 | `grantRight` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
 | `registerRightContract` | write | yes | yes | — | — | yes | — | yes | adversarial 4/8 | ready |
@@ -819,22 +819,22 @@ Facet classification: **ready**. Proof depth spans `adversarial` to `indexer` wi
 
 ## TokenSupplyFacet
 
-Facet classification: **ready**. Proof depth spans `adversarial` to `indexer` with an average score of `4/8`.
+Facet classification: **ready**. Proof depth spans `adversarial` to `indexer` with an average score of `4.08/8`.
 
 ### Functions
 
 | Function | Kind | Unit | Workflow | Fork | Sepolia | Negative | Economic | Red-team | Depth | Classification |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `allowance` | read | yes | — | — | — | yes | yes | — | adversarial 3/8 | ready |
+| `allowance` | read | yes | yes | — | — | yes | yes | — | adversarial 4/8 | ready |
 | `approve` | write | yes | yes | yes | — | yes | yes | — | adversarial 5/8 | ready |
 | `balanceOf` | read | yes | yes | — | — | yes | yes | — | adversarial 4/8 | ready |
 | `burn` | write | yes | yes | — | — | yes | yes | yes | adversarial 5/8 | ready |
 | `burnFrom` | write | yes | yes | — | — | yes | yes | yes | adversarial 5/8 | ready |
-| `decimals` | read | yes | — | — | — | — | yes | — | adversarial 2/8 | ready |
+| `decimals` | read | yes | yes | — | — | yes | yes | — | adversarial 4/8 | ready |
 | `initializeToken` | write | yes | yes | — | — | yes | yes | yes | adversarial 5/8 | ready |
 | `supplyFinishMinting` | write | yes | yes | — | — | yes | yes | yes | adversarial 5/8 | ready |
 | `supplyGetMaximum` | read | yes | — | — | — | — | yes | — | adversarial 2/8 | ready |
-| `supplyIsMintingFinished` | read | yes | — | — | — | yes | yes | — | adversarial 3/8 | ready |
+| `supplyIsMintingFinished` | read | yes | — | — | — | — | yes | — | adversarial 2/8 | ready |
 | `supplyMintTokens` | write | yes | yes | — | — | yes | yes | yes | adversarial 5/8 | ready |
 | `supplySetMaximum` | write | yes | yes | — | — | yes | yes | yes | adversarial 5/8 | ready |
 | `tokenAllowance` | read | yes | — | — | — | yes | yes | yes | adversarial 4/8 | ready |
@@ -1052,7 +1052,7 @@ Facet classification: **ready**. Proof depth spans `live` to `indexer` with an a
 
 ## VoiceLicenseFacet
 
-Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an average score of `3.75/8`.
+Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an average score of `3.79/8`.
 
 ### Functions
 
@@ -1063,7 +1063,7 @@ Facet classification: **ready**. Proof depth spans `unit` to `indexer` with an a
 | `getLicense` | read | yes | yes | yes | — | yes | yes | — | adversarial 5/8 | ready |
 | `getLicenseHistory` | read | yes | — | — | — | — | — | — | unit 1/8 | ready |
 | `getLicenseTerms` | read | yes | yes | yes | — | yes | yes | — | adversarial 5/8 | ready |
-| `getLicensees` | read | yes | — | — | — | — | — | — | unit 1/8 | ready |
+| `getLicensees` | read | yes | — | — | — | yes | — | — | adversarial 2/8 | ready |
 | `getPendingRevenue` | read | yes | — | — | — | — | yes | — | adversarial 2/8 | ready |
 | `getUsageCount` | read | yes | — | — | — | yes | — | — | adversarial 2/8 | ready |
 | `isUsageRefUsed` | read | yes | — | — | — | — | — | — | unit 1/8 | ready |

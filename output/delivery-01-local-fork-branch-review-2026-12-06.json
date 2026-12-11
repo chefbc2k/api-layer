@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "defaultBranch": "master",
+  "sourceCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "reviews": [
+    {
+      "branch": "codex/autosave-20261017-local-fork-automation",
+      "commit": "1b2039e6956425e00d82316be5e8d352eac37ab5",
+      "url": "https://github.com/chefbc2k/api-layer/commit/1b2039e6956425e00d82316be5e8d352eac37ab5",
+      "changedPaths": [
+        "reviewed/reviewed-api-surface.json",
+        "verify-local-fork-indexer-output.json"
+      ],
+      "changedPathClass": "generated_local_fork_evidence",
+      "currentLedgerMapping": "API-05 / DELIVERY-01",
+      "disposition": "superseded",
+      "review": "The historical proof artifact has 107 method records and 890 transaction hashes; every old method key remains in the current 126-method cumulative report (126 method records, 2634 transaction hashes). None of the prior local-fork transaction hashes recur because each disposable-fork run mines distinct receipts, so the current report is the replacement evidence; the old branch contributes no unique method proof or source/test change. The current API-05 deficit remains 134 of 260 methods unproven. No API acceptance item is closed."
+    }
+  ],
+  "acceptanceEffect": "Disposition only; API-05 remains in progress."
+}

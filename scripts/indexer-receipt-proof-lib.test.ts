@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 import { describe, expect, it } from "vitest";
 
 import {
@@ -5,6 +7,7 @@ import {
   collectTransactionHashes,
   defaultReceiptProofArtifactProducers,
   evaluateReceiptExpectation,
+  indexedEventKeys,
   mergePersistentProofReports,
   projectionTableNames,
   receiptProofArtifactEligibility,
@@ -17,17 +20,61 @@ describe("local-fork receipt-to-indexer proof", () => {
       .toBe("packages/api/src/app.contract-integration.test.ts");
   });
 
+  it("keeps the checked-in cumulative receipt proof totals consistent", () => {
+    const ledger = JSON.parse(readFileSync(
+      new URL("../verify-local-fork-indexer-output.json", import.meta.url),
+      "utf8",
+    )) as {
+      totals: {
+        indexedReceipts: number;
+        provenWriteMethods: number;
+        catalogWriteMethods: number;
+        remainingWriteMethods: number;
+        rawEvents: number;
+        projectionRows: number;
+      };
+      reports: Record<string, {
+        evidence: Array<{
+          txHash: string;
+          postgres: {
+            rawEvents: { rowCount: number };
+            projections: Array<{ rowCount: number }>;
+          };
+        }>;
+      }>;
+    };
+    const evidence = Object.values(ledger.reports).flatMap((report) => report.evidence);
+
+    expect(Object.keys(ledger.reports)).toHaveLength(ledger.totals.provenWriteMethods);
+    expect(new Set(evidence.map((entry) => entry.txHash)).size).toBe(ledger.totals.indexedReceipts);
+    expect(ledger.totals.catalogWriteMethods - ledger.totals.provenWriteMethods)
+      .toBe(ledger.totals.remainingWriteMethods);
+    expect(evidence.reduce((sum, entry) => sum + entry.postgres.rawEvents.rowCount, 0))
+      .toBe(ledger.totals.rawEvents);
+    expect(evidence.reduce(
+      (sum, entry) => sum + entry.postgres.projections.reduce(
+        (projectionSum, projection) => projectionSum + projection.rowCount,
+        0,
+      ),
+      0,
+    )).toBe(ledger.totals.projectionRows);
+  });
+
   it("collects and deduplicates transaction hashes from nested workflow artifacts", () => {
     const first = `0x${"11".repeat(32)}`;
     const second = `0x${"22".repeat(32)}`;
     expect([...collectTransactionHashes({
       reports: [{ txHash: first }, { receipt: { hash: second } }, { transactionHash: first }],
-      transactionHashes: [second, "not-a-hash"],
+      transactionHashes: [second, "not-a-hash", 12],
+      malformed: "not-a-hash",
+      missing: null,
     })])
       .toEqual([first, second]);
   });
 
   it("rejects failed workflow artifacts before collecting reverted fork receipts", () => {
+    expect(receiptProofArtifactEligibility(null)).toEqual({ eligible: false, reason: "artifact root is not an object" });
+    expect(receiptProofArtifactEligibility([])).toEqual({ eligible: false, reason: "artifact root is not an object" });
     expect(receiptProofArtifactEligibility({ status: "proven working", transactionHashes: [] }))
       .toEqual({ eligible: true, reason: null });
     expect(receiptProofArtifactEligibility({ summary: "proven working", reports: {} }))
@@ -44,6 +91,14 @@ describe("local-fork receipt-to-indexer proof", () => {
     expect([...selectors.values()].some(({ methodKey }) => methodKey === "MarketplaceFacet.purchaseAsset")).toBe(true);
   });
 
+  it("rejects duplicate write selectors in a supplied inventory", () => {
+    const definition = { signature: "same(uint256)" };
+    expect(() => buildWriteSelectorMap({
+      "First.write": definition,
+      "Second.write": definition,
+    } as never)).toThrow(/write selector collision/);
+  });
+
   it("normalizes projection declarations to table names", () => {
     const writes = [...buildWriteSelectorMap().values()];
     const purchase = writes
@@ -55,6 +110,8 @@ describe("local-fork receipt-to-indexer proof", () => {
     const claim = writes
       .find(({ methodKey }) => methodKey === "CommunityRewardsFacet.claim")!;
     expect(projectionTableNames(claim.definition)).toEqual(["reward_claims"]);
+    const withdraw = writes.find(({ methodKey }) => methodKey === "PaymentFacet.withdrawPayments")!;
+    expect(projectionTableNames(withdraw.definition)).toEqual(["payment_flows", "payment_withdrawals"]);
   });
 
   it("accepts all-event and one-of evidence and reports missing projections", () => {
@@ -93,6 +150,32 @@ describe("local-fork receipt-to-indexer proof", () => {
     expect(oneOfResult.failures).toEqual([]);
   });
 
+  it("reports missing all-event and one-of evidence and rejects malformed eventless metadata", () => {
+    const writes = [...buildWriteSelectorMap().values()];
+    const all = writes.find(({ methodKey }) => methodKey === "MarketplaceFacet.purchaseAsset")!;
+    const oneOf = writes.find(({ definition }) => definition.invariants.emittedEvents.mode === "one-of")!;
+    const definitions = Object.fromEntries([...all.definition.invariants.emittedEvents.events, ...oneOf.definition.invariants.emittedEvents.events].map((eventKey) => {
+      const [facetName, eventName] = eventKey.split(".", 2);
+      return [eventKey, { facetName, eventName, signature: eventKey }];
+    }));
+    const mismatchRows = [
+      { facet_name: "wrong", event_name: "wrong", event_signature: "wrong" },
+      { facet_name: "wrong", event_name: "wrong", event_signature: "wrong" },
+    ];
+    const allResult = evaluateReceiptExpectation({ txHash: "all", methodKey: all.methodKey, definition: all.definition,
+      indexedRows: mismatchRows, projectedTables: ["z_table", "a_table"], eventDefinitions: definitions as never });
+    expect(allResult.projectedTables).toEqual(["a_table", "z_table"]);
+    expect(allResult.failures).toEqual([`missing declared events: ${all.definition.invariants.emittedEvents.events.join(", ")}`,
+      `missing declared projections: ${projectionTableNames(all.definition).join(", ")}`].filter(Boolean));
+    expect(evaluateReceiptExpectation({ txHash: "one", methodKey: oneOf.methodKey, definition: oneOf.definition,
+      indexedRows: [], projectedTables: projectionTableNames(oneOf.definition), eventDefinitions: definitions as never }).failures)
+      .toEqual([`missing every declared event variant: ${oneOf.definition.invariants.emittedEvents.events.join(", ")}`]);
+    const malformed = structuredClone(all.definition);
+    malformed.invariants.emittedEvents = { mode: "none", events: ["Unexpected.event"] } as never;
+    expect(evaluateReceiptExpectation({ txHash: "none", methodKey: all.methodKey, definition: malformed,
+      indexedRows: [], projectedTables: [], eventDefinitions: definitions as never }).failures).toContain("event mode none contains declared events");
+  });
+
   it("accepts an eventless write receipt without inventing a projection", () => {
     const write = [...buildWriteSelectorMap().values()]
       .find(({ methodKey }) => methodKey === "EmergencyFacet.setEmergencyTimeout")!;
@@ -106,6 +189,21 @@ describe("local-fork receipt-to-indexer proof", () => {
       indexedRows: [],
       projectedTables: [],
     }).failures).toEqual([]);
+  });
+
+  it("handles empty event batches and event rows with partially matching metadata", () => {
+    expect(indexedEventKeys([])).toEqual([]);
+    const definitions = {
+      "Facet.Event": { facetName: "Facet", eventName: "Event", signature: "Facet.Event" },
+      "Facet.OtherEvent": { facetName: "Facet", eventName: "OtherEvent", signature: "Facet.OtherEvent" },
+    } as never;
+    expect(indexedEventKeys([
+      { facet_name: "wrong", event_name: "Event", event_signature: "Facet.Event" },
+      { facet_name: "Facet", event_name: "wrong", event_signature: "Facet.Event" },
+      { facet_name: "Facet", event_name: "Event", event_signature: "wrong" },
+      { facet_name: "Facet", event_name: "Event", event_signature: "Facet.Event" },
+      { facet_name: "Facet", event_name: "OtherEvent", event_signature: "Facet.OtherEvent" },
+    ], definitions)).toEqual(["Facet.Event", "Facet.OtherEvent"]);
   });
 
   it("merges durable method proof without losing receipts from earlier fork runs", () => {
@@ -147,6 +245,42 @@ describe("local-fork receipt-to-indexer proof", () => {
       remainingWriteMethods: 258,
       rawEvents: 1,
       projectionRows: 0,
+    });
+  });
+
+  it("preserves a prior report when it is omitted from the current batch", () => {
+    const reports = mergePersistentProofReports({ "Prior.write": { result: "proven working", evidence: [] } }, {});
+    expect(reports["Prior.write"]).toMatchObject({ result: "proven working", evidence: [] });
+  });
+
+  it("sorts distinct receipt evidence by normalized transaction hash", () => {
+    const lower = `0x${"aa".repeat(32)}`;
+    const higher = `0x${"bb".repeat(32)}`;
+    const reports = mergePersistentProofReports({}, {
+      "Sorted.write": { evidence: [{ txHash: higher }, { txHash: lower }] },
+    });
+    expect(reports["Sorted.write"].evidence?.map((entry) => entry.txHash)).toEqual([lower, higher]);
+  });
+
+  it("ignores malformed hashes and unsafe database counts when summarizing evidence", () => {
+    const txHash = `0x${"88".repeat(32)}`;
+    const invalidRowsHash = `0x${"99".repeat(32)}`;
+    const reports = mergePersistentProofReports({}, {
+      "Invalid.write": { evidence: [
+        { txHash: "invalid" },
+        { txHash: invalidRowsHash, postgres: { rawEvents: { rowCount: -1 }, projections: [{ rowCount: Number.MAX_SAFE_INTEGER + 1 }, { rowCount: 2.5 }] }, source: { workflowArtifacts: ["ok.json", 4] } },
+      ] },
+      "Valid.write": { evidence: [{ txHash, source: { workflowArtifacts: ["valid.json"] } }] },
+    });
+    expect(summarizePersistentProofReports(reports, 260, 3)).toEqual({
+      artifactTransactionHashes: 2, includedArtifacts: 2, skippedArtifacts: 3, indexedReceipts: 2,
+      provenWriteMethods: 2, catalogWriteMethods: 260, remainingWriteMethods: 258, rawEvents: 0, projectionRows: 0,
+    });
+  });
+
+  it("ignores receipt rows with non-string transaction hashes", () => {
+    expect(summarizePersistentProofReports({ "Bad.write": { evidence: [{ txHash: 42 }] }, "NoEvidence.write": {} }, 260)).toMatchObject({
+      artifactTransactionHashes: 0, indexedReceipts: 0, rawEvents: 0, projectionRows: 0,
     });
   });
 });

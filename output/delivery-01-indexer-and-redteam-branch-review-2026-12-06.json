@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "candidateCommit": "0e2d6643dcb9f90c3335515fad3ed25485da6f71",
+  "reviews": [
+    {
+      "branch": "codex/api-assurance-event-indexer-proof-20261028",
+      "commit": "7a6f4b8e2231670addfb3b9b9427b003757ef3db",
+      "changedPaths": [
+        "scripts/indexer-receipt-proof-lib.test.ts",
+        "scripts/indexer-receipt-proof-lib.ts",
+        "verify-local-fork-indexer-output.json"
+      ],
+      "reason": "Review previously recorded against output/delivery-01-current-state-2026-12-06.json. Its only old-only proof is StakingFacet.setStakingPaused; that evidence remains in output/indexer-receipt-reconciliation-2026-11-22.json as historical and is not credited. The branch proof tests/report are superseded by current source proof, cumulative indexer evidence, and the explicit historical preservation artifact. No branch-only accepted method is being dropped.",
+      "url": "https://github.com/chefbc2k/api-layer/commit/7a6f4b8e2231670addfb3b9b9427b003757ef3db",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/local-fork-automation-20261004",
+      "commit": "572b0491837bf1e11bac2ee0e8d5650fc0f5310d",
+      "changedPaths": [
+        "verify-local-fork-indexer-output.json"
+      ],
+      "reason": "The frozen cumulative artifact proves 105/260 methods; comparing its report keys to the current cumulative artifact yields zero branch-only methods. Current proof contains 126/260 methods, 21 additional keys, and 134 remain open. This artifact is a strict method-set subset; its historical receipt observations are superseded by the current cumulative output.",
+      "url": "https://github.com/chefbc2k/api-layer/commit/572b0491837bf1e11bac2ee0e8d5650fc0f5310d",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/autosave-20261008-local-fork-automation",
+      "commit": "46cc8ed3814a42be52e5834fb7cf7b837345fca6",
+      "changedPaths": [
+        "reviewed/reviewed-api-surface.json",
+        "verify-local-fork-indexer-output.json"
+      ],
+      "reason": "The frozen proof artifact proves 105/260 methods and has zero methods absent from the current 126/260 cumulative artifact. Its reviewed surface additionally contains AccessControlFacet.setPaused, which is deliberately excluded from HTTP exposure under the current fail-closed policy exception and is not credited as accepted proof. Current cumulative artifacts and API-05 exception documentation supersede this snapshot.",
+      "url": "https://github.com/chefbc2k/api-layer/commit/46cc8ed3814a42be52e5834fb7cf7b837345fca6",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/local-fork-automation-20261014",
+      "commit": "ba7af7ecebd70c3c15d582a47b10d9920bf1bf23",
+      "changedPaths": [
+        "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md",
+        "verify-local-fork-indexer-output.json"
+      ],
+      "reason": "The frozen cumulative artifact proves 107/260 methods; comparison with the current cumulative report finds zero branch-only methods and 19 current additional keys. Current 126/260 report and API-05 ledger retain the unresolved 134-method gap. The historical roadmap and subset proof are superseded for delivery, with no acceptance credit removed.",
+      "url": "https://github.com/chefbc2k/api-layer/commit/ba7af7ecebd70c3c15d582a47b10d9920bf1bf23",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/autosave-20261104-red-team-harness",
+      "commit": "36af96dcbe9b7fa365be8d873fc4fffbbc1a058c",
+      "changedPaths": [
+        "package.json",
+        "packages/api/src/transaction-request-privacy.test.ts"
+      ],
+      "reason": "The transaction-request-privacy.test.ts file is byte-identical to the current candidate. The branch package manifest is an older configuration snapshot missing current scripts, pinned tool versions and overrides; it contributes no unique privacy behavior or test. Current candidate source/test and passing actor/privacy CI supersede it; no source or test passenger is required.",
+      "url": "https://github.com/chefbc2k/api-layer/commit/36af96dcbe9b7fa365be8d873fc4fffbbc1a058c",
+      "disposition": "superseded"
+    }
+  ],
+  "acceptanceEffect": "No acceptance item closed. Historical evidence is preserved where identified; current API-05 remains 126/260 with 134 open."
+}

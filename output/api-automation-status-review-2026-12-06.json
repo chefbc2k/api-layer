@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "apiAutomations": [
+    {
+      "id": "api-assurance-daily-branch-consolidation",
+      "status": "ACTIVE",
+      "ownedAcceptance": "DELIVERY-01",
+      "ledgerStatus": "in_progress",
+      "remaining": "46 unresolved branch records and 40 unresolved frozen worktree records"
+    },
+    {
+      "id": "api-assurance-economic-invariants",
+      "status": "ACTIVE",
+      "ownedAcceptance": "API-06",
+      "ledgerStatus": "in_progress",
+      "remaining": "Unmerged local treasury event source and missing deployed treasury-role, approval, and vesting-payout evidence"
+    },
+    {
+      "id": "api-assurance-production-indexer-write-coverage",
+      "status": "ACTIVE",
+      "ownedAcceptance": [
+        "API-04",
+        "API-05"
+      ],
+      "ledgerStatus": {
+        "API-04": "waiting_dependency",
+        "API-05": "in_progress"
+      },
+      "remaining": "134 exact mounted-write proofs and API-04 deployment dependency"
+    },
+    {
+      "id": "test-gap-detection",
+      "status": "PAUSED",
+      "ownedAcceptance": "TEST-01",
+      "ledgerStatus": "in_progress",
+      "remaining": "A follow-up branch review found a missing successful StakingFacet.setStakingPaused receipt/event test; source test is added locally and awaits configured fork execution. The completed automation remains paused; verification is handled in the owning release gate.",
+      "pausedAfterAcceptance": true
+    },
+    {
+      "id": "contracts-api",
+      "status": "ACTIVE",
+      "ownedAcceptance": [
+        "API-08",
+        "PRIV-ROLLOUT",
+        "COORD-01"
+      ],
+      "ledgerStatus": {
+        "API-08": "open",
+        "PRIV-ROLLOUT": "blocked_external",
+        "COORD-01": "open"
+      },
+      "remaining": "Frozen coverage/release review, deployment privacy acceptance, and release coordination"
+    },
+    {
+      "id": "api-assurance-base-sepolia-promotion",
+      "status": "PAUSED",
+      "ownedAcceptance": "API-07",
+      "ledgerStatus": "waiting_dependency",
+      "remaining": "Resume only after corrected API-04 deployment evidence and direct approved RPC/funded actors"
+    }
+  ],
+  "pauseEligibleActiveJobs": [],
+  "reason": "Every active API automation owns unfinished acceptance work. The dependency-gated Base Sepolia promotion automation is already paused; completed TEST-01 owner remains terminally paused. No active job is currently eligible for pausing.",
+  "activeApiAutomationCount": 4,
+  "pausedCompletedApiAutomations": [
+    "test-gap-detection"
+  ],
+  "statusReviewUpdate": "The follow-up StakingFacet.setStakingPaused receipt/event test passed in a fresh local-fork suite, so TEST-01 is accepted. The test-gap-detection automation remains PAUSED as terminal. The four other active jobs still own unfinished ledger acceptance.",
+  "acceptanceEffect": "No active automation was restarted. The paused test-gap automation remains terminal; API release coordination owns the newly found case.",
+  "activeApiAutomationSettings": [
+    {
+      "id": "api-assurance-daily-branch-consolidation",
+      "status": "ACTIVE",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low"
+    },
+    {
+      "id": "api-assurance-economic-invariants",
+      "status": "ACTIVE",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low"
+    },
+    {
+      "id": "api-assurance-production-indexer-write-coverage",
+      "status": "ACTIVE",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low"
+    },
+    {
+      "id": "contracts-api",
+      "status": "ACTIVE",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low"
+    }
+  ],
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47687361796",
+  "ciRunId": 47687361796,
+  "ciConclusion": "success on 4d010241cd44591d86ca666f567391ea3e063498",
+  "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47687361796/artifacts/16004255575"
+}

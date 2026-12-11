@@ -159,7 +159,7 @@ function describeTrace(trace: DebugCallTrace | undefined) {
   };
 }
 
-function flattenTrace(trace: DebugCallTrace | undefined, depth = 0): AlchemyTraceReport["callTree"] {
+function flattenTrace(trace: DebugCallTrace | undefined, depth = 0): NonNullable<AlchemyTraceReport["callTree"]> {
   if (!trace) {
     return [];
   }
@@ -174,7 +174,7 @@ function flattenTrace(trace: DebugCallTrace | undefined, depth = 0): AlchemyTrac
       revertReason: trace.revertReason,
       error: trace.error,
     },
-    ...children.flatMap((child) => flattenTrace(child, depth + 1) ?? []),
+    ...children.flatMap((child) => flattenTrace(child, depth + 1)),
   ];
 }
 

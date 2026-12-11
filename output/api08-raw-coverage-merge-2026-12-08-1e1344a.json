@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "1e1344a1df4937764982a422229d480a4dbf566f",
+  "sourceUrl": "https://github.com/chefbc2k/api-layer/commit/1e1344a1df4937764982a422229d480a4dbf566f",
+  "command": "pnpm run test:coverage",
+  "result": "Full canonical sharded coverage sweep passed. Lines 6833/6833 (100%), statements 7361/7361 (100%), functions 1648/1648 (100%), branches 6351/6365 (99.78%). API-08 remains open because 14 branch outcomes remain uncovered.",
+  "coverage": {
+    "lines": {"covered": 6833, "total": 6833, "percent": 100},
+    "statements": {"covered": 7361, "total": 7361, "percent": 100},
+    "functions": {"covered": 1648, "total": 1648, "percent": 100},
+    "branches": {"covered": 6351, "total": 6365, "percent": 99.78}
+  },
+  "rawFinalSha256": "015eba434c2a4e5f41e9234224b64c6d9363e55b75cc8541a7ddab2465839388",
+  "rawSummarySha256": "f7cdc3f06d758e7bf7082a9cd52ef8e1e6a7b9b936d4881117826b3228341fe2",
+  "checks": [
+    "pnpm run test:coverage passed all shards, including 811/811 workflow integration tests.",
+    "Added fixture-backed tests for missing transaction value and signer-role bindings in the red-team envelope, plus receipt-less dataset metadata updates with readback confirmation.",
+    "All line, statement, and function counters are covered. Fourteen branch outcomes remain in alternate workflow/release-script paths.",
+    "Seven opt-in live-fork tests remain skipped by existing configuration. No testnet writes were sent."
+  ],
+  "limitation": "This full local sweep does not meet the frozen 100% branch requirement; 14 outcomes remain. Hosted exact-head CI is pending."
+}

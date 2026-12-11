@@ -30,7 +30,6 @@ export function createAccessControlPrimitiveRouter(context: ApiExecutionContext)
   registerRoute(router, accessControlMethodDefinitions.find((definition) => definition.operationId === "scheduleFounderSunset")!, controller["scheduleFounderSunset"]);
   registerRoute(router, accessControlMethodDefinitions.find((definition) => definition.operationId === "setDefaultValidityPeriod")!, controller["setDefaultValidityPeriod"]);
   registerRoute(router, accessControlMethodDefinitions.find((definition) => definition.operationId === "setMinValidations")!, controller["setMinValidations"]);
-  registerRoute(router, accessControlMethodDefinitions.find((definition) => definition.operationId === "setPaused")!, controller["setPaused"]);
   registerRoute(router, accessControlMethodDefinitions.find((definition) => definition.operationId === "setRecoveryActive")!, controller["setRecoveryActive"]);
   registerRoute(router, accessControlMethodDefinitions.find((definition) => definition.operationId === "setRoleAdmin")!, controller["setRoleAdmin"]);
   registerRoute(router, accessControlEventDefinitions.find((definition) => definition.operationId === "accessAttemptEventQuery")!, controller["accessAttemptEventQuery"]);

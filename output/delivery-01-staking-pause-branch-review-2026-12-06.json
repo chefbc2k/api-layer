@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "reviewedCandidateCommit": "4d010241cd44591d86ca666f567391ea3e063498",
+  "branch": "codex/autosave-20261020-daily-consolidation-primary",
+  "commit": "769c2d5dcefd24fd84efdd9ae8bdac026a7da771",
+  "url": "https://github.com/chefbc2k/api-layer/commit/769c2d5dcefd24fd84efdd9ae8bdac026a7da771",
+  "changedPaths": [
+    "output/api-test-gap-report.json",
+    "output/api-test-gap-report.md",
+    "output/gap-builder-plan.json",
+    "output/gap-builder-plan.md",
+    "packages/api/src/app.contract-integration.test.ts"
+  ],
+  "sourceTestPassenger": {
+    "behavior": "StakingFacet.setStakingPaused(true/false) receipt, StakingPaused event arguments, and mounted event-query transaction attribution.",
+    "currentStatus": "Preserved in the current app.contract-integration.test.ts and executed successfully.",
+    "executionEvidence": "output/api-release-local-fork-assurance-2026-12-06-run2.json",
+    "exactProofMethod": "StakingFacet.setStakingPaused"
+  },
+  "generatedReportDisposition": "The branch gap report and 40-item gap-builder snapshot are historical. The current reports were regenerated later; current API-05 receipt/indexer evidence separately reports 127 of 260 mounted write methods, leaving 133 open.",
+  "disposition": "superseded",
+  "acceptanceEffect": "The branch's only unique source/test passenger is now delivered and fork-verified. This dispositions the branch record without closing API-05, API-04, or API-08.",
+  "evidence": {
+    "localForkResult": "12/12 stages passed on the first attempt; HTTP contract integration passed 36/36 tests; the only structured gap was ProposalFacet.queue HTTP 500.",
+    "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47687361796",
+    "ciConclusion": "success",
+    "ciCommit": "4d010241cd44591d86ca666f567391ea3e063498",
+    "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47687361796/artifacts/16004255575"
+  }
+}

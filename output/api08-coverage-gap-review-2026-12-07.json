@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-07T03:07:09.166Z",
+  "sourceCommit": "2e199f368af6b8c2df73aa9b0cdadc20af6d323c",
+  "ledgerHead": "b66fec65ac11101f1fa483a936f87aa96ad1daa9",
+  "command": "pnpm run test:coverage",
+  "result": "passed",
+  "summary": {
+    "lines": {
+      "total": 6866,
+      "covered": 6862,
+      "skipped": 0,
+      "pct": 99.94
+    },
+    "statements": {
+      "total": 7345,
+      "covered": 7339,
+      "skipped": 0,
+      "pct": 99.91
+    },
+    "functions": {
+      "total": 1645,
+      "covered": 1645,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 6356,
+      "covered": 6332,
+      "skipped": 0,
+      "pct": 99.62
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "coverageSummarySha256": "fea99e2ef67a05870b1cce85100f2217d02f81fb789c1c424c17e6b4c324eeeb",
+  "coverageFinalSha256": "757e9efa826d880d10b0bb7aaa0bd17f7c849d0015f07de46567abc9015df151",
+  "uncoveredStatements": [
+    {
+      "file": "packages/api/src/workflows/withdraw-marketplace-payments.ts",
+      "statementId": "71",
+      "line": 244,
+      "column": 6,
+      "endLine": 244,
+      "endColumn": 13
+    },
+    {
+      "file": "packages/api/src/workflows/release-beneficiary-vesting.ts",
+      "statementId": "34",
+      "line": 93,
+      "column": 4,
+      "endLine": 93,
+      "endColumn": 108
+    },
+    {
+      "file": "packages/api/src/workflows/revoke-beneficiary-vesting.ts",
+      "statementId": "6",
+      "line": 27,
+      "column": 4,
+      "endLine": 27,
+      "endColumn": 112
+    },
+    {
+      "file": "scripts/alchemy-debug-lib.ts",
+      "statementId": "111",
+      "line": 256,
+      "column": 2,
+      "endLine": 256,
+      "endColumn": 108
+    },
+    {
+      "file": "packages/api/src/funding/reconciliation.ts",
+      "statementId": "52",
+      "line": 70,
+      "column": 120,
+      "endLine": 70,
+      "endColumn": 154
+    },
+    {
+      "file": "packages/api/src/funding/reconciliation.ts",
+      "statementId": "76",
+      "line": 98,
+      "column": 106,
+      "endLine": 98,
+      "endColumn": 143
+    }
+  ],
+  "uncoveredFunctions": [],
+  "uncoveredBranches": [
+    {
+      "file": "packages/api/src/workflows/withdraw-marketplace-payments.ts",
+      "branchId": "17",
+      "arm": 0,
+      "type": "if",
+      "line": 243,
+      "column": 4,
+      "endLine": 245,
+      "endColumn": 5,
+      "armLocation": {
+        "start": {
+          "line": 243,
+          "column": 4
+        },
+        "end": {
+          "line": 245,
+          "column": 5
+        }
+      }
+    },
+    {
+      "file": "packages/api/src/workflows/withdraw-marketplace-payments.ts",
+      "branchId": "19",
+      "arm": 1,
+      "type": "cond-expr",
+      "line": 254,
+      "column": 9,
+      "endLine": 254,
+      "endColumn": 98,
+      "armLocation": {
+        "start": {
+          "line": 254,
+          "column": 92
+        },
+        "end": {
+          "line": 254,
+          "column": 98
+        }
+      }
+    },
+    {
+      "file": "packages/api/src/workflows/emergency-withdrawal-sequence.ts",
+      "branchId": "0",
+      "arm": 1,
+      "type": "if",
+      "line": 33,
+      "column": 6,
+      "endLine": 35,
+      "endColumn": 7,
+      "armLocation": {
+        "start": {},
+        "end": {}
+      }
+    },
+    {
+      "file": "packages/api/src/workflows/emergency-withdrawal-sequence.ts",
+      "branchId": "34",
+      "arm": 1,
+      "type": "binary-expr",
+      "line": 336,
+      "column": 66,
+      "endLine": 336,
+      "endColumn": 88,
+      "armLocation": {
+        "start": {
+          "line": 336,
+          "column": 83
+        },
+        "end": {
+          "line": 336,
+          "column": 88
+        }
+      }
+    },
+    {
+      "file": "packages/api/src/workflows/emergency-withdrawal-sequence.ts",
+      "branchId": "37",
+      "arm": 1,
+      "type": "cond-expr",
+      "line": 348,
+      "column": 97,
+      "endLine": 348,
+      "endColumn": 181,
+      "armLocation": {
+        "start": {
+          "line": 348,
+          "column": 176
+        },
+        "end": {
+          "line": 348,
+          "column": 181
+        }
+      }
+    },
+    {
+      "file": "packages/api/src/workflows/stake-and-delegate.ts",
+      "branchId": "33",
+      "arm": 1,
+      "type": "if",
+      "line": 262,
+      "column": 4,
+      "endLine": 264,
+      "endColumn": 5,
+      "armLocation": {
+        "start": {},
+        "end": {}
+      }
+    },
+    {
+      "file": "packages/api/src/workflows/release-beneficiary-vesting.ts",
+      "branchId": "6",
+      "arm": 0,
+      "type": "if",
+      "line": 92,
+      "column": 2,
+      "endLine": 94,
+      "endColumn": 3,
+      "armLocation": {
+        "start": {
+          "line": 92,
+          "column": 2
+        },
+        "end": {
+          "line": 94,
+          "column": 3
+        }
+      }
+    },
+    {
+      "file": "packages/api/src/workflows/recover-from-emergency.ts",
+      "branchId": "13",
+      "arm": 1,
+      "type": "binary-expr",
+      "line": 148,
+      "column": 32,
+      "endLine": 148,
+      "endColumn": 65,
+      "armLocation": {
+        "start": {
+          "line": 148,
+          "column": 64
+        },
+        "end": {
+          "line": 148,
+          "column": 65
+        }
+      }
+    },
+    {
+      "file": "packages/api/src/workflows/revoke-beneficiary-vesting.ts",
+      "branchId": "0",
+      "arm": 0,
+      "type": "if",
+      "line": 26,
+      "column": 2,
+      "endLine": 28,
+      "endColumn": 3,
+      "armLocation": {
+        "start": {
+          "line": 26,
+          "column": 2
+        },
+        "end": {
+          "line": 28,
+          "column": 3
+        }
+      }
+    },
+    {
+      "file": "scripts/alchemy-debug-lib.ts",
+      "branchId": "16",
+      "arm": 1,
+      "type": "cond-expr",
+      "line": 122,
+      "column": 9,
+      "endLine": 122,
+      "endColumn": 44,
+      "armLocation": {
+        "start": {
+          "line": 122,
+          "column": 40
+        },
+        "end": {
+          "line": 122,
+          "column": 44
+        }
+      }
+    },
+    {
+      "file": "scripts/alchemy-debug-lib.ts",
+      "branchId": "17",
+      "arm": 1,
+      "type": "binary-expr",
+      "line": 125,
+      "column": 25,
+      "endLine": 125,
+      "endColumn": 62,
+      "armLocation": {
+        "start": {
+          "line": 125,
+          "column": 59
+        },
+        "end": {
+          "line": 125,
+          "column": 62
+        }
+      }
+    },
+    {
+      "file": "scripts/alchemy-debug-lib.ts",
+      "branchId": "30",
+      "arm": 0,
+      "type": "cond-expr",
+      "line": 153,
+      "column": 122,
+      "endLine": 153,
+      "endColumn": 200,
+      "armLocation": {
+        "start": {
+          "line": 153,
+          "column": 178
+        },
+        "end": {
+          "line": 153,
+          "column": 193
+        }
+      }
+    },
+    {
+      "file": "scripts/alchemy-debug-lib.ts",
+      "branchId": "31",
+      "arm": 1,
+      "type": "binary-expr",
+      "line": 153,
+      "column": 122,
+      "endLine": 153,
+      "endColumn": 175,
+      "armLocation": {
+        "start": {
+          "line": 153,
+          "column": 141
+        },
+        "end": {
+          "line": 153,
+          "column": 175
+        }
+      }
+    },
+    {
+      "file": "scripts/alchemy-debug-lib.ts",
+      "branchId": "45",
+      "arm": 1,
+      "type": "binary-expr",
+      "line": 289,
+      "column": 17,
+      "endLine": 289,
+      "endColumn": 67,
+      "armLocation": {
+        "start": {
+          "line": 289,
+          "column": 63
+        },
+        "end": {
+          "line": 289,
+          "column": 67
+        }
+      }
+    },
+    {
+      "file": "scripts/base-sepolia-operator-setup.ts",
+      "branchId": "150",
+      "arm": 1,
+      "type": "binary-expr",
+      "line": 853,
+      "column": 11,
+      "endLine": 853,
+      "endColumn": 91,
+      "armLocation": {
+        "start": {
+          "line": 853,
+          "column": 44
+        },
+        "end": {
+          "line": 853,
+          "column": 91
+        }
+      }
+    },
+    {
+      "file": "scripts/red-team-harness-lib.ts",
+      "branchId": "49",
+      "arm": 1,
+      "type": "binary-expr",
+      "line": 208,
+      "column": 45,
+      "endLine": 208,
+      "endColumn": 63,
+      "armLocation": {
+        "start": {
+          "line": 208,
+          "column": 60
+        },
+        "end": {
+          "line": 208,
+          "column": 63
+        }
+      }
+    },
+    {
+      "file": "scripts/red-team-harness-lib.ts",
+      "branchId": "72",
+      "arm": 1,
+      "type": "if",
+      "line": 357,
+      "column": 2,
+      "endLine": 376,
+      "endColumn": 3,
+      "armLocation": {
+        "start": {},
+        "end": {}
+      }
+    },
+    {
+      "file": "scripts/red-team-harness-lib.ts",
+      "branchId": "73",
+      "arm": 1,
+      "type": "binary-expr",
+      "line": 358,
+      "column": 54,
+      "endLine": 358,
+      "endColumn": 79,
+      "armLocation": {
+        "start": {
+          "line": 358,
+          "column": 77
+        },
+        "end": {
+          "line": 358,
+          "column": 79
+        }
+      }
+    },
+    {
+      "file": "scripts/red-team-harness-lib.ts",
+      "branchId": "75",
+      "arm": 1,
+      "type": "binary-expr",
+      "line": 367,
+      "column": 33,
+      "endLine": 367,
+      "endColumn": 58,
+      "armLocation": {
+        "start": {
+          "line": 367,
+          "column": 56
+        },
+        "end": {
+          "line": 367,
+          "column": 58
+        }
+      }
+    },
+    {
+      "file": "scripts/red-team-harness-lib.ts",
+      "branchId": "77",
+      "arm": 1,
+      "type": "binary-expr",
+      "line": 373,
+      "column": 71,
+      "endLine": 373,
+      "endColumn": 96,
+      "armLocation": {
+        "start": {
+          "line": 373,
+          "column": 94
+        },
+        "end": {
+          "line": 373,
+          "column": 96
+        }
+      }
+    },
+    {
+      "file": "scripts/promote-base-sepolia-scenarios.ts",
+      "branchId": "3",
+      "arm": 0,
+      "type": "default-arg",
+      "line": 21,
+      "column": 45,
+      "endLine": 21,
+      "endColumn": 69,
+      "armLocation": {
+        "start": {
+          "line": 21,
+          "column": 58
+        },
+        "end": {
+          "line": 21,
+          "column": 69
+        }
+      }
+    },
+    {
+      "file": "packages/api/src/funding/reconciliation.ts",
+      "branchId": "11",
+      "arm": 1,
+      "type": "cond-expr",
+      "line": 52,
+      "column": 29,
+      "endLine": 52,
+      "endColumn": 62,
+      "armLocation": {
+        "start": {
+          "line": 52,
+          "column": 60
+        },
+        "end": {
+          "line": 52,
+          "column": 62
+        }
+      }
+    },
+    {
+      "file": "packages/api/src/funding/reconciliation.ts",
+      "branchId": "21",
+      "arm": 0,
+      "type": "if",
+      "line": 70,
+      "column": 12,
+      "endLine": 70,
+      "endColumn": 154,
+      "armLocation": {
+        "start": {
+          "line": 70,
+          "column": 12
+        },
+        "end": {
+          "line": 70,
+          "column": 154
+        }
+      }
+    },
+    {
+      "file": "packages/api/src/funding/reconciliation.ts",
+      "branchId": "35",
+      "arm": 0,
+      "type": "if",
+      "line": 98,
+      "column": 10,
+      "endLine": 98,
+      "endColumn": 143,
+      "armLocation": {
+        "start": {
+          "line": 98,
+          "column": 10
+        },
+        "end": {
+          "line": 98,
+          "column": 143
+        }
+      }
+    }
+  ]
+}

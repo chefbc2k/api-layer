@@ -21,7 +21,6 @@ import {
   scheduleFounderSunsetRequestSchemas,
   setDefaultValidityPeriodRequestSchemas,
   setMinValidationsRequestSchemas,
-  setPausedRequestSchemas,
   setRecoveryActiveRequestSchemas,
   setRoleAdminRequestSchemas,
   accessAttemptEventQueryRequestSchema,
@@ -107,9 +106,6 @@ export type SetDefaultValidityPeriodBody = import("zod").infer<typeof setDefault
 export type SetMinValidationsPath = import("zod").infer<typeof setMinValidationsRequestSchemas.path>;
 export type SetMinValidationsQuery = import("zod").infer<typeof setMinValidationsRequestSchemas.query>;
 export type SetMinValidationsBody = import("zod").infer<typeof setMinValidationsRequestSchemas.body>;
-export type SetPausedPath = import("zod").infer<typeof setPausedRequestSchemas.path>;
-export type SetPausedQuery = import("zod").infer<typeof setPausedRequestSchemas.query>;
-export type SetPausedBody = import("zod").infer<typeof setPausedRequestSchemas.body>;
 export type SetRecoveryActivePath = import("zod").infer<typeof setRecoveryActiveRequestSchemas.path>;
 export type SetRecoveryActiveQuery = import("zod").infer<typeof setRecoveryActiveRequestSchemas.query>;
 export type SetRecoveryActiveBody = import("zod").infer<typeof setRecoveryActiveRequestSchemas.body>;

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "disposition": "retained_user_work",
+  "frozenRecord": {
+    "path": "/private/tmp/api-assurance-gap-20261115",
+    "branch": "refs/heads/codex/api-assurance-gap-completion-20261115",
+    "commit": "99f61893231b07fcdfa2d3582fbf43e6ca122984"
+  },
+  "observedCurrentState": {
+    "path": "/private/tmp/api-assurance-gap-20261115",
+    "branch": "codex/api-assurance-gap-completion-20261115",
+    "head": "99f61893231b07fcdfa2d3582fbf43e6ca122984",
+    "statusEntries": 790,
+    "statusCounts": {
+      "deleted": 787,
+      "untracked": 3
+    }
+  },
+  "decision": "Preserve this frozen worktree as retained local work. It is still at its recorded HEAD but has 787 tracked deletions and three untracked package node_modules directories. No restoration, cleanup, staging, or content inspection was performed; the branch record remains separately unresolved.",
+  "verification": [
+    "git -C /private/tmp/api-assurance-gap-20261115 status --porcelain --untracked-files=normal",
+    "git -C /private/tmp/api-assurance-gap-20261115 rev-parse HEAD",
+    "git -C /private/tmp/api-assurance-gap-20261115 branch --show-current"
+  ]
+}

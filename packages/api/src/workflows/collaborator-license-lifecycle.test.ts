@@ -791,7 +791,7 @@ describe("runCollaboratorLicenseLifecycleWorkflow", () => {
     const service = mocks.createLicensingPrimitiveService.mock.results[0]?.value ?? mocks.createLicensingPrimitiveService();
     service.licenseCreatedBytes32AddressBytes32Uint256Uint256EventQuery.mockResolvedValueOnce([{ transactionHash: "0xissue-direct" }]);
     service.licenseCreatedBytes32Bytes32AddressUint256Uint256EventQuery.mockResolvedValueOnce([]);
-    service.licenseCreatedEventQuery.mockResolvedValueOnce({ statusCode: 200, body: [] });
+    service.licenseCreatedEventQuery.mockResolvedValueOnce({ statusCode: 200 });
 
     mocks.waitForWorkflowWriteReceipt.mockReset();
     mocks.waitForWorkflowWriteReceipt.mockResolvedValueOnce("0xissue-direct");

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "candidateCommit": "0e2d6643dcb9f90c3335515fad3ed25485da6f71",
+  "reviews": [
+    {
+      "branch": "codex/api-assurance-gap-completion-20260922",
+      "commit": "c6c09a3053fb2ca3fde30aa1d1b9940e44b3864b",
+      "disposition": "superseded",
+      "reason": "The exported helpers, runner changes and added behavior tests are present in current candidate; 45 focused tests pass. A transient comparison probe failed because it expected nested leaf values; exploratory edits were reverted and are not claimed as passing."
+    },
+    {
+      "branch": "codex/autosave-20261013-actor-negative-paths",
+      "commit": "dae22489f81278a3f7d6cede49657a61b4d2c097",
+      "disposition": "superseded",
+      "reason": "The three changed files only update generated timestamps; current schema-v4 actor report and inventory supersede them."
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import {
   buildLocalForkProofPlan,
   collectStructuredGaps,
   parseLocalForkCliOptions,
+  pinLocalForkDeploymentManifest,
   runProofStages,
   summarizeReviewedSurface,
   type ProofStage,
@@ -25,6 +26,11 @@ afterEach(() => {
 });
 
 describe("local-fork CLI and safety guards", () => {
+  it("pins code generation to the reviewed deployment selector snapshot", () => {
+    const env = pinLocalForkDeploymentManifest({ API_LAYER_DEPLOYMENT_MANIFEST: "/tmp/unreviewed-manifest.json" });
+    expect(env.API_LAYER_DEPLOYMENT_MANIFEST).toBe(path.resolve("reviewed/ci-deployment-selectors.json"));
+  });
+
   it("defaults to a local runtime report and parses explicit live acknowledgements", () => {
     expect(parseLocalForkCliOptions([])).toEqual({
       outputPath: path.join(".runtime", "local-fork-assurance-report.json"),

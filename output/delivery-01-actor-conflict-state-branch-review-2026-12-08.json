@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-08",
+  "branch": "codex/autosave-20260915-api-assurance-conflict-state",
+  "branchCommit": "dbab70ea6e63b91b4dd7200e470041e8a93732ba",
+  "reviewedCandidateCommit": "6cc49f6f410a948831ccbf2c696949bebe250ced",
+  "currentCandidateHead": "af57a4b3ebaac47b7f6b4b69b3f29f0fbb377a15",
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "testPassenger": {
+    "frozenTitleCount": 8,
+    "candidateTitleCount": 10,
+    "frozenTitles": [
+      "actor negative-path coverage",
+      "covers every reviewed ABI write and every HTTP write domain",
+      "applies unknown-key, read-only, and confused-deputy checks to every actor/write pair",
+      "requires stale, revoked, and expired role denials for every role-gated actor case",
+      "locks source-reviewed access-control and payment role boundaries",
+      "maps ownership, self, contract-only, and permissionless writes to their correct negative condition",
+      "tracks every protected commercialization and control-plane capability",
+      "fails closed for missing HTTP coverage, missing invariants, stale invariants, and stale capability targets"
+    ],
+    "missingCandidateTitles": [],
+    "result": "All eight frozen actor-negative-path suite/test titles remain in the candidate; the candidate has two additional actor-boundary tests and updated actor counts/policy."
+  },
+  "generatedEvidence": "Actor-negative-path reports, API gap reports, indexer trace capability and reviewed API surface are generated or reviewed snapshots. Candidate outputs are regenerated later (actor report schema v4 at 2026-12-06; reviewed API surface at 2026-12-07). The candidate roadmap retains the source-reviewed role-boundary and diamond-self-call findings.",
+  "disposition": "superseded_in_candidate_pending_default_delivery",
+  "verification": [
+    "Compared merge-base branch delta and confirmed the only source/test file is scripts/actor-negative-paths-lib.test.ts; other changed files are changelog/roadmap notes and generated/reviewed reports.",
+    "Compared frozen and candidate test titles; all eight frozen titles are present, with two additional candidate tests.",
+    "Confirmed that source/test file is byte-identical between CI-tested candidate 6cc49f6 and current candidate af57a4b.",
+    "Exact-head API quality CI 48091559992 passed on 6cc49f6, including Regression, Coverage, and Actor boundaries.",
+    "Confirmed remote default is 67feb5d and still lacks the release candidate."
+  ],
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48091559992",
+  "ciRunId": 48091559992,
+  "acceptanceEffect": "Disposition only; the branch\u2019s reviewed actor coverage is represented by current candidate tests. No API acceptance item closes; default delivery remains pending."
+}

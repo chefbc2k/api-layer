@@ -48,11 +48,58 @@ describe.skipIf(!database)("durable funding reconciliation",()=>{
     await expect(store.beginAttempt({...input,key:"another_key_0001"})).rejects.toThrow("unresolved");
     expect((await pool.query("SELECT reconcile_error FROM funding_attempts WHERE id=$1",[attempt.id])).rows[0].reconcile_error).toBe("provider_visibility_overdue");
   });
+  it("persists a valid provider pagination cursor and its candidate transaction",async()=>{
+    const {attempt,transaction,provider,worker}=await fixture();
+    provider.transactions.mockResolvedValue({transactions:[transaction],next_page_key:"next-page"});
+    expect(await worker.runOne()).toBe("page");
+    const saved=(await pool.query("SELECT reconcile_page_key,reconcile_seen_keys,reconcile_candidates FROM funding_attempts WHERE id=$1",[attempt.id])).rows[0];
+    expect(saved.reconcile_page_key).toBe("next-page");
+    expect(saved.reconcile_seen_keys).toEqual(["next-page"]);
+    expect(saved.reconcile_candidates).toMatchObject([{transaction_id:transaction.transaction_id,partner_user_ref:transaction.partner_user_ref}]);
+  });
   it("refuses a provider transaction ID already assigned to another attempt",async()=>{
     const first=await fixture();expect(await first.worker.runOne()).toBe("updated");
     const second=await fixture();second.provider.transactions.mockResolvedValue({transactions:[{...second.transaction,transaction_id:first.transaction.transaction_id}]});
     expect(await second.worker.runOne()).toBe("attention");
     expect((await store.getAttempt(second.attempt.id,second.input.userId))?.state).toBe("uncertain");
+  });
+  it("refuses a reconciled amount that conflicts with a verified settlement",async()=>{
+    const {attempt,provider,worker}=await fixture();
+    await pool.query("UPDATE funding_attempts SET settlement_status='verified',expected_usdc_units=10000002 WHERE id=$1",[attempt.id]);
+    expect(await worker.runOne()).toBe("attention");
+    expect((await pool.query("SELECT reconcile_error FROM funding_attempts WHERE id=$1",[attempt.id])).rows[0].reconcile_error).toBe("invalid_amount");
+    expect(provider.transactions).toHaveBeenCalledTimes(1);
+  });
+  it("refuses a provider transaction hash that conflicts with a verified settlement",async()=>{
+    const {attempt,provider,transaction,worker}=await fixture();
+    await pool.query("UPDATE funding_attempts SET settlement_status='verified',expected_usdc_units=10000001,provider_tx_hash=$2 WHERE id=$1",[attempt.id,`0x${"a".repeat(64)}`]);
+    provider.transactions.mockResolvedValue({transactions:[{...transaction,tx_hash:`0x${"b".repeat(64)}`}]});
+    expect(await worker.runOne()).toBe("attention");
+    expect((await pool.query("SELECT reconcile_error FROM funding_attempts WHERE id=$1",[attempt.id])).rows[0].reconcile_error).toBe("identity_mismatch");
+  });
+  it("accepts a matching verified provider transaction hash case-insensitively",async()=>{
+    const {attempt,input,provider,transaction,worker}=await fixture();
+    const hash=`0x${"a".repeat(64)}`;
+    await pool.query("UPDATE funding_attempts SET settlement_status='verified',expected_usdc_units=10000001,provider_tx_hash=$2 WHERE id=$1",[attempt.id,hash]);
+    provider.transactions.mockResolvedValue({transactions:[{...transaction,tx_hash:`0x${"A".repeat(64)}`}]});
+    expect(await worker.runOne()).toBe("updated");
+    expect((await store.getAttempt(attempt.id,input.userId))?.provider_tx_hash).toBe(`0x${"A".repeat(64)}`);
+  });
+  it("skips a stale provider observation while clearing its retry state",async()=>{
+    const {attempt,input,transaction,provider,worker}=await fixture();
+    await pool.query("UPDATE funding_attempts SET provider_status='ONRAMP_ORDER_STATUS_COMPLETED',provider_updated_at=now() WHERE id=$1",[attempt.id]);
+    provider.transactions.mockResolvedValue({transactions:[{...transaction,status:"ONRAMP_TRANSACTION_STATUS_IN_PROGRESS",created_at:new Date(Date.now()-60_000).toISOString()}]});
+    expect(await worker.runOne()).toBe("updated");
+    const saved=await store.getAttempt(attempt.id,input.userId);
+    expect(saved).toMatchObject({provider_status:"ONRAMP_ORDER_STATUS_COMPLETED",state:"uncertain"});
+    expect(saved?.provider_transaction_id).toBeNull();
+  });
+  it("accepts a completed observation when status ordering says keep the current value",async()=>{
+    const {attempt,input,transaction,provider,worker}=await fixture();
+    await pool.query("UPDATE funding_attempts SET provider_status='ONRAMP_ORDER_STATUS_COMPLETED',provider_updated_at=now() WHERE id=$1",[attempt.id]);
+    provider.transactions.mockResolvedValue({transactions:[{...transaction,status:"ONRAMP_TRANSACTION_STATUS_SUCCESS",completed_at:new Date().toISOString()}]});
+    expect(await worker.runOne()).toBe("updated");
+    expect((await store.getAttempt(attempt.id,input.userId))?.provider_status).toBe("ONRAMP_ORDER_STATUS_COMPLETED");
   });
   it("persists a partial scan and waits for all pages after restart before resolving",async()=>{
     const {attempt,input,transaction,provider,worker}=await fixture("hosted");provider.transactions.mockResolvedValueOnce({transactions:[transaction],next_page_key:"page-2"});

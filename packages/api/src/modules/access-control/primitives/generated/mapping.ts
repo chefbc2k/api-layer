@@ -1327,52 +1327,6 @@ export const accessControlMethodDefinitions: HttpMethodDefinition[] = [
     "outputs": []
   },
   {
-    "key": "AccessControlFacet.setPaused",
-    "facetName": "AccessControlFacet",
-    "wrapperKey": "setPaused",
-    "domain": "access-control",
-    "resource": "access-control",
-    "classification": "admin",
-    "httpMethod": "POST",
-    "path": "/v1/access-control/admin/set-paused",
-    "inputShape": {
-      "kind": "body",
-      "bindings": [
-        {
-          "name": "paused",
-          "source": "body",
-          "field": "paused"
-        }
-      ]
-    },
-    "outputShape": {
-      "kind": "void"
-    },
-    "operationId": "setPaused",
-    "rateLimitKind": "write",
-    "supportsGasless": false,
-    "notes": "AccessControlFacet.setPaused",
-    "methodName": "setPaused",
-    "signature": "setPaused(bool)",
-    "category": "write",
-    "mutability": "nonpayable",
-    "liveRequired": false,
-    "cacheClass": "none",
-    "cacheTtlSeconds": null,
-    "executionSources": [
-      "live"
-    ],
-    "gaslessModes": [],
-    "inputs": [
-      {
-        "name": "paused",
-        "type": "bool",
-        "internalType": "bool"
-      }
-    ],
-    "outputs": []
-  },
-  {
     "key": "AccessControlFacet.setRecoveryActive",
     "facetName": "AccessControlFacet",
     "wrapperKey": "setRecoveryActive",

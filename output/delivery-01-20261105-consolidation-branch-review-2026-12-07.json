@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "branch": "codex/autosave-20261105-daily-consolidation-root",
+  "branchCommit": "6541bb4f1e592ddae4d3f06f4ff083923b0eb611",
+  "reviewedReleaseHead": "113a45661750412708e655fb32218828d97c644a",
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "changedPathClasses": [
+    "generated API test/gap reports and plans",
+    "package scripts and dependency manifest",
+    "voice asset primitive read fixture"
+  ],
+  "passengerReview": {
+    "voiceAssetReadCase": "The branch adds VoiceAssetFacet.getVoiceAssetsByOwner to voice-asset-reads.test.ts. The current candidate retains that exact ABI key with two returned hashes, wrapper execution, and response assertions in the same fixture suite.",
+    "generatedMappings": "Candidate generated mappings supersede the branch snapshots.",
+    "packageManifest": "Candidate package scripts, pinned Vitest 3.2.6, dependency overrides, and runtime dependencies are the evolved release manifest; the branch's older command list and versions are not required passengers.",
+    "reports": "Candidate reports/plans are regenerated later snapshots and are not used as runtime acceptance proof."
+  },
+  "disposition": "superseded_in_candidate_pending_default_delivery",
+  "acceptanceEffect": "Disposition only. Exact-head API quality CI run 47746591497 passed all configured gates on the current candidate. API acceptance items and actual default delivery remain open."
+}

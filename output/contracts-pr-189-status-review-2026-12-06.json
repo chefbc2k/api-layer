@@ -1,0 +1,33 @@
+{
+  "repository": "chefbc2k/CONTRACTS",
+  "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+  "state": "OPEN",
+  "isDraft": true,
+  "headCommit": "2b19d9d730e49fc482398d7439fcfa041757bf35",
+  "baseBranch": "Main",
+  "mergedAt": null,
+  "checks": [
+    {
+      "name": "Run Foundry Tests",
+      "conclusion": "FAILURE",
+      "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/47066471447/job/144114636103"
+    },
+    {
+      "name": "Slither Analysis",
+      "conclusion": "FAILURE",
+      "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/47066471471/job/144114952784"
+    },
+    {
+      "name": "Aderyn Analysis",
+      "conclusion": "FAILURE",
+      "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/47066471471/job/144114952434"
+    },
+    {
+      "name": "Halmos Symbolic Testing",
+      "conclusion": "SKIPPED",
+      "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/47066471471/job/144114955180"
+    }
+  ],
+  "apiCandidateCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/47695403025",
+  "result": "Read-only recheck confirms the corrected queue and API-06 observability contract PR remains an unmerged draft with failing contract checks. No deployment revision, transaction/block proof, treasury-role provisioning, or payout evidence was found in this PR status."
+}

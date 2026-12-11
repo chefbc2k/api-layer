@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-08",
+  "branch": "codex/autosave-20261014-api-assurance-gap-completion",
+  "branchCommit": "e538ed3ed7a0acf681594e376ab40c2ee738125d",
+  "reviewedCandidateCommit": "2e23c5860305ddf5fe761b0a3253d6bfbb085764",
+  "currentCandidateHead": "9565c068092e137c736e4f660e4edb810316057a",
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "reviewedDelta": {
+    "addedTestSuites": [
+      "packages/api/src/workflows/rights-staking-token-command-safety.integration.test.ts",
+      "packages/api/src/workflows/vesting-voice-asset-command-safety.integration.test.ts",
+      "packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts",
+      "packages/api/src/workflows/voting-power-whisperblock-command-safety.integration.test.ts"
+    ],
+    "titleComparisons": [
+      {
+        "path": "packages/api/src/workflows/rights-staking-token-command-safety.integration.test.ts",
+        "frozenTitleCount": 1,
+        "candidateTitleCount": 1,
+        "candidateSameFile": true,
+        "missingTitles": []
+      },
+      {
+        "path": "packages/api/src/workflows/vesting-voice-asset-command-safety.integration.test.ts",
+        "frozenTitleCount": 1,
+        "candidateSameFile": false,
+        "missingTitles": "suite consolidated; verified by method-key coverage across workflow tests"
+      },
+      {
+        "path": "packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts",
+        "frozenTitleCount": 1,
+        "candidateTitleCount": 1,
+        "candidateSameFile": true,
+        "missingTitles": []
+      },
+      {
+        "path": "packages/api/src/workflows/voting-power-whisperblock-command-safety.integration.test.ts",
+        "frozenTitleCount": 1,
+        "candidateSameFile": false,
+        "missingTitles": "suite consolidated; verified by method-key coverage across workflow tests"
+      },
+      {
+        "path": "packages/api/src/app.contract-integration.test.ts",
+        "frozenTitleCount": 29,
+        "candidateTitleCount": 36,
+        "candidateSameFile": true,
+        "missingTitles": []
+      },
+      {
+        "path": "scripts/verify-local-fork-lib.test.ts",
+        "frozenTitleCount": 17,
+        "candidateTitleCount": 21,
+        "candidateSameFile": true,
+        "missingTitles": []
+      }
+    ],
+    "frozenFacetQualifiedMethodKeyCount": 66,
+    "missingCandidateMethodKeys": [],
+    "controlPlaneProofStage": "Candidate local-fork plan includes control-plane-admin-proof with receipt artifact requirement; current integration suite retains the exact eight-control-plane-write test title and later admin-write tests.",
+    "generatedSnapshots": "Gap reports, planner, reviewed surface, and fork outputs are snapshots; candidate contains later generated reports and expanded route/indexer evidence.",
+    "localMetadata": "The .vercel marker files are local deployment metadata and are not accepted API passengers."
+  },
+  "disposition": "superseded_in_candidate_pending_default_delivery",
+  "verification": [
+    "Compared four added command-safety suites: two retain their titles directly; two are consolidated and all 66 frozen facet-qualified method keys occur in current workflow tests.",
+    "Compared frozen API contract integration and local-fork runner test titles; all remain in candidate.",
+    "Confirmed relevant source/test files, package scripts, and current workflow tests are unchanged between successful CI head 2e23c58 and current candidate 9565c06.",
+    "Exact-head API quality CI 48095131960 passed on 2e23c58.",
+    "Confirmed remote default remains 67feb5d and has not received release candidate."
+  ],
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48095131960",
+  "ciRunId": 48095131960,
+  "acceptanceEffect": "Branch disposition only; API-04 queue read gap and API-05 remaining method proof are open. Default delivery remains pending."
+}

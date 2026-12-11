@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "branch": "codex/autosave-20261028-coinbase-usdc",
+  "branchCommit": "b1b25f3452fe78f224050a0305e2057545048499",
+  "reviewedCandidateCommit": "7d57c519848c61bd2d3a76ff0322c0a42a68279c",
+  "changedScope": "Coinbase funding provider, checkout, webhook processing, PostgreSQL persistence, migrations, and focused tests.",
+  "candidateDisposition": "The funding implementation is retained in the current candidate and evolved with owner-scoped request storage, separated ordered migrations, reconciliation and settlement workflows, purchase persistence, SDK compatibility guards, and broader PostgreSQL and negative-path tests. Branch test titles were compared to current tests; the sole missing exact title, 'rejects unknown states', is covered semantically by current table-driven tests rejecting unsupported persisted and incoming provider states. Current tests add invalid/future timestamp and amount-conservation rejection cases.",
+  "verification": {
+    "ciUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47762020709",
+    "ciResult": "success",
+    "ciHeadCommit": "7d57c519848c61bd2d3a76ff0322c0a42a68279c",
+    "checks": ["Exact-head API quality CI passed the configured regression, coverage, API surface, actor, red-team, and indexer gates."]
+  },
+  "acceptanceEffect": "This branch passenger is superseded by current candidate funding code and tests. API-06 remains in progress pending its deployed API/contract evidence, TREASURY_ROLE provisioning, signer actors, and vesting proof; C19 remains blocked on CDP sandbox and provider acceptance. No release acceptance is inferred from this branch review."
+}

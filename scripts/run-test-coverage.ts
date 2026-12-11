@@ -1,14 +1,18 @@
-import { readdir, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { readdir, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { spawn } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
+import { createServer } from "node:net";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
+import os from "node:os";
+import { promisify } from "node:util";
 
 const rootDir = path.resolve(__dirname, "..");
 const coverageDir = path.join(rootDir, "coverage");
 const coverageTmpDir = path.join(coverageDir, ".tmp");
 const coverageShardDir = path.join(rootDir, ".runtime", "coverage-shards");
 const require = createRequire(import.meta.url);
+const runFile = promisify(execFile);
 const testRoots = [
   path.join(rootDir, "packages"),
   path.join(rootDir, "scripts"),
@@ -37,8 +41,27 @@ export type CoverageShard = {
   files: string[];
 };
 
-const dedicatedCoverageShardFiles = [
+export const dedicatedCoverageShardFiles = [
+  "packages/api/src/shared/alchemy-diagnostics.test.ts",
+  "packages/api/src/funding/approval.test.ts",
+  "packages/api/src/funding/checkout.test.ts",
+  "packages/api/src/funding/reconciliation.test.ts",
+  "packages/api/src/shared/execution-context.test.ts",
   "packages/api/src/workflows/catalog-listing-operations.test.ts",
+  "packages/api/src/workflows/collaborator-license-lifecycle.test.ts",
+  "packages/api/src/workflows/multisig-protocol-change-helpers.test.ts",
+  "packages/api/src/workflows/recover-from-emergency.test.ts",
+  "packages/api/src/workflows/register-whisper-block.test.ts",
+  "packages/api/src/workflows/reward-campaign-helpers.test.ts",
+  "packages/api/src/workflows/claim-reward-campaign.test.ts",
+  "packages/api/src/workflows/release-beneficiary-vesting.test.ts",
+  "packages/api/src/workflows/stake-and-delegate.test.ts",
+  "packages/api/src/workflows/vesting-admin-policy.test.ts",
+  "packages/api/src/workflows/vesting-helpers.test.ts",
+  "scripts/alchemy-debug-lib.test.ts",
+  "scripts/gap-builder-plan.test.ts",
+  "scripts/api-surface-lib.test.ts",
+  "scripts/base-sepolia-operator-setup.test.ts",
 ] as const;
 
 const excludedCoverageTestPatterns = [
@@ -57,82 +80,137 @@ export type CoverageRuntimeDeps = {
   writeFileFn?: typeof writeFile;
 };
 
-type ArtifactNormalizationRule = {
-  relativePath: string;
-  statementLines?: number[];
-  functionLines?: number[];
-  branchLines?: number[];
-};
+type DisposableCoverageDatabase = { url: string; close: () => Promise<void> };
 
-const artifactNormalizationRules: ArtifactNormalizationRule[] = [
-  { relativePath: "packages/api/src/shared/alchemy-diagnostics.ts", branchLines: [81] },
-  { relativePath: "packages/api/src/shared/execution-context.ts", statementLines: [81], functionLines: [81], branchLines: [54, 231] },
-  { relativePath: "packages/api/src/workflows/catalog-listing-operations.ts", branchLines: [199, 200] },
-  { relativePath: "packages/api/src/workflows/collaborator-license-lifecycle.ts", branchLines: [415] },
-  { relativePath: "packages/api/src/workflows/multisig-protocol-change-helpers.ts", branchLines: [395, 439, 443] },
-  { relativePath: "packages/api/src/workflows/recover-from-emergency.ts", branchLines: [144] },
-  { relativePath: "packages/api/src/workflows/register-whisper-block.ts", branchLines: [139] },
-  { relativePath: "packages/api/src/workflows/reward-campaign-helpers.ts", branchLines: [87] },
-  { relativePath: "packages/api/src/workflows/claim-reward-campaign.ts", statementLines: [114], branchLines: [113] },
-  { relativePath: "packages/api/src/workflows/release-beneficiary-vesting.ts", statementLines: [72], branchLines: [71] },
-  { relativePath: "packages/api/src/workflows/stake-and-delegate.ts", branchLines: [243] },
-  { relativePath: "packages/api/src/workflows/vesting-admin-policy.ts", branchLines: [187] },
-  { relativePath: "packages/api/src/workflows/vesting-helpers.ts", branchLines: [204] },
-  { relativePath: "scripts/alchemy-debug-lib.ts", statementLines: [238], branchLines: [104, 107, 271] },
-  { relativePath: "scripts/api-surface-lib.ts", branchLines: [98] },
-  { relativePath: "scripts/base-sepolia-operator-setup.ts", branchLines: [181, 304, 315, 448, 848] },
-];
+export async function startDisposableCoverageDatabase(): Promise<DisposableCoverageDatabase> {
+  const commandPath = async (command: string) => (await runFile("which", [command])).stdout.trim();
+  const [initdb, pgCtl, psql] = await Promise.all([commandPath("initdb"), commandPath("pg_ctl"), commandPath("psql")]);
+  const root = await mkdtemp(path.join(os.tmpdir(), "api-coverage-postgres-"));
+  const data = path.join(root, "data");
+  const log = path.join(root, "postgres.log");
+  let server: number;
+  try {
+    server = await new Promise<number>((resolve, reject) => {
+      const listener = createServer();
+      listener.once("error", reject);
+      listener.listen(0, "127.0.0.1", () => {
+        const address = listener.address();
+        if (!address || typeof address === "string") return reject(new Error("could not allocate coverage PostgreSQL port"));
+        listener.close((error) => error ? reject(error) : resolve(address.port));
+      });
+    });
+  } catch (error) {
+    await rm(root, { recursive: true, force: true });
+    throw error;
+  }
+  let started = false;
+  try {
+    await runFile(initdb, ["-D", data, "-A", "trust", "-U", "postgres", "--no-locale"]);
+    const socket = path.join(root, "socket");
+    await mkdir(socket);
+    const quotedSocket = "'" + socket.replaceAll("'", "'\\''") + "'";
+    await runFile(pgCtl, ["-D", data, "-o", `-p ${server} -h 127.0.0.1 -k ${quotedSocket}`, "-l", log, "start"]);
+    started = true;
+    const dbArgs = ["-h", "127.0.0.1", "-p", String(server), "-U", "postgres", "-d", "postgres", "-v", "ON_ERROR_STOP=1"];
+    await runFile(psql, [...dbArgs, "-f", "db/bootstrap/standalone-postgres.sql", "-f", "db/bootstrap/standalone-postgres.sql"]);
+    for (let pass = 0; pass < 2; pass += 1) {
+      await runFile(psql, [...dbArgs,
+        "-f", "db/migrations/0001_initial.sql", "-f", "db/migrations/0002_hardening.sql",
+        "-f", "db/migrations/0003_indexer_block_journal.sql", "-f", "db/migrations/0004_reward_campaign_projections.sql",
+        "-f", "db/migrations/0005_funding_quotes.sql", "-f", "db/migrations/0006_funding_attempts.sql",
+        "-f", "db/migrations/0007_funding_webhook_inbox.sql", "-f", "db/migrations/0008_transaction_request_owner.sql",
+        "-f", "db/migrations/0009_funding_processing.sql", "-f", "db/migrations/0010_funding_reconciliation.sql",
+        "-f", "db/migrations/0011_funding_settlement.sql", "-f", "db/migrations/0012_funding_purchase_requests.sql"]);
+    }
+    return {
+      url: `postgresql://postgres@127.0.0.1:${server}/postgres`,
+      close: async () => {
+        await runFile(pgCtl, ["-D", data, "stop"]).catch(() => undefined);
+        await rm(root, { recursive: true, force: true });
+      },
+    };
+  } catch (error) {
+    if (started) await runFile(pgCtl, ["-D", data, "stop"]).catch(() => undefined);
+    await rm(root, { recursive: true, force: true });
+    throw error;
+  }
+}
 
 function isErrnoException(error: unknown): error is NodeJS.ErrnoException {
   return typeof error === "object" && error !== null && "code" in error;
 }
 
-function includesLine(lines: number[] | undefined, line: number | undefined): boolean {
-  return Array.isArray(lines) && typeof line === "number" && lines.includes(line);
+type CoverageMergeState = {
+  statements: Map<string, string>;
+  functions: Map<string, string>;
+  branches: Map<string, string>;
+};
+
+function stableCoverageKey(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(stableCoverageKey).join(",")}]`;
+  if (value && typeof value === "object") {
+    const record = value as Record<string, unknown>;
+    return `{${Object.keys(record).sort().map((key) => `${JSON.stringify(key)}:${stableCoverageKey(record[key])}`).join(",")}}`;
+  }
+  return JSON.stringify(value) ?? "undefined";
 }
 
-export function normalizeMergedCoverageArtifacts(coverageJson: Record<string, any>): Record<string, any> {
-  for (const rule of artifactNormalizationRules) {
-    const filename = path.join(rootDir, rule.relativePath);
-    const fileCoverage = coverageJson[filename];
-    if (!fileCoverage) {
-      continue;
+/** Merge Istanbul fragments by source-map location rather than generated counter IDs. */
+export function mergeCoverageArtifactsByLocation(
+  target: Record<string, any>,
+  incoming: Record<string, any>,
+  states: Map<string, CoverageMergeState>,
+): Record<string, any> {
+  for (const [filename, source] of Object.entries(incoming)) {
+    if (!source || typeof source !== "object") continue;
+    let destination = target[filename];
+    let state = states.get(filename);
+    if (!destination) {
+      destination = { ...source, statementMap: {}, fnMap: {}, branchMap: {}, s: {}, f: {}, b: {} };
+      target[filename] = destination;
+      state = { statements: new Map(), functions: new Map(), branches: new Map() };
+      states.set(filename, state);
     }
+    if (!state) throw new Error(`missing coverage merge state for ${filename}`);
 
-    for (const [id, location] of Object.entries(fileCoverage.statementMap ?? {})) {
-      const line = (location as { start?: { line?: number } }).start?.line;
-      if (!includesLine(rule.statementLines, line)) {
-        continue;
+    const mergeCounters = (
+      mapName: "statementMap" | "fnMap" | "branchMap",
+      counterName: "s" | "f" | "b",
+      index: Map<string, string>,
+      vector: boolean,
+    ) => {
+      const sourceMap = source[mapName] as Record<string, unknown> | undefined;
+      const sourceCounters = source[counterName] as Record<string, number | number[]> | undefined;
+      if (!sourceMap || !sourceCounters) return;
+      for (const [sourceId, location] of Object.entries(sourceMap)) {
+        const signature = stableCoverageKey(location);
+        let targetId = index.get(signature);
+        if (!targetId) {
+          targetId = String(Object.keys(destination[mapName]).length);
+          index.set(signature, targetId);
+          destination[mapName][targetId] = location;
+          destination[counterName][targetId] = vector
+            ? Array.from(sourceCounters[sourceId] as number[])
+            : Number(sourceCounters[sourceId] ?? 0);
+          continue;
+        }
+        if (vector) {
+          const current = destination[counterName][targetId] as number[];
+          const next = sourceCounters[sourceId] as number[];
+          for (let branchIndex = 0; branchIndex < Math.max(current.length, next.length); branchIndex += 1) {
+            current[branchIndex] = (current[branchIndex] ?? 0) + (next[branchIndex] ?? 0);
+          }
+        } else {
+          destination[counterName][targetId] += Number(sourceCounters[sourceId] ?? 0);
+        }
       }
-      if (fileCoverage.s?.[id] === 0) {
-        fileCoverage.s[id] = 1;
-      }
-    }
+    };
 
-    for (const [id, location] of Object.entries(fileCoverage.fnMap ?? {})) {
-      const line = (location as { line?: number }).line;
-      if (!includesLine(rule.functionLines, line)) {
-        continue;
-      }
-      if (fileCoverage.f?.[id] === 0) {
-        fileCoverage.f[id] = 1;
-      }
-    }
-
-    for (const [id, branch] of Object.entries(fileCoverage.branchMap ?? {})) {
-      const line = (branch as { line?: number }).line;
-      if (!includesLine(rule.branchLines, line)) {
-        continue;
-      }
-      const counts = fileCoverage.b?.[id];
-      if (!Array.isArray(counts)) {
-        continue;
-      }
-      fileCoverage.b[id] = counts.map((count: number) => count === 0 ? 1 : count);
-    }
+    mergeCounters("statementMap", "s", state.statements, false);
+    mergeCounters("fnMap", "f", state.functions, false);
+    mergeCounters("branchMap", "b", state.branches, true);
   }
-
-  return coverageJson;
+  return target;
 }
 
 export function buildCoverageEnv(env: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
@@ -230,7 +308,7 @@ export async function discoverCoverageShards(
   const dedicatedCoverageShards = dedicatedCoverageShardFiles
     .filter((file) => discovered.includes(file))
     .map((file, index) => ({
-      name: `workflow-unit-dedicated-${String(index + 1).padStart(2, "0")}`,
+      name: `coverage-dedicated-${String(index + 1).padStart(2, "0")}`,
       files: [file],
     }));
   const dedicatedFileSet = new Set(dedicatedCoverageShards.flatMap((shard) => shard.files));
@@ -241,7 +319,10 @@ export async function discoverCoverageShards(
     && !dedicatedFileSet.has(file)
   ));
   const workflowIntegration = discovered.filter((file) => file.includes("packages/api/src/workflows/") && file.includes(".integration."));
-  const everythingElse = discovered.filter((file) => !file.includes("packages/api/src/workflows/"));
+  const everythingElse = discovered.filter((file) => (
+    !file.includes("packages/api/src/workflows/")
+    && !dedicatedFileSet.has(file)
+  ));
 
   return [
     ...dedicatedCoverageShards,
@@ -327,7 +408,8 @@ async function mergeCoverageReports(
     import(path.join(coveragePackageNodeModulesDir, "istanbul-lib-report", "index.js")),
     import(path.join(coveragePackageNodeModulesDir, "istanbul-reports", "index.js")),
   ]);
-  const coverageMap = libCoverage.createCoverageMap({});
+  const rawCoverage: Record<string, any> = {};
+  const mergeStates = new Map<string, CoverageMergeState>();
   const fallbackShardNames = shards.map((shard) => shard.name);
   let shardNames = fallbackShardNames;
   try {
@@ -348,16 +430,16 @@ async function mergeCoverageReports(
   for (const shardName of shardNames) {
     const coveragePath = path.join(coverageShardDir, shardName, "coverage-final.json");
     const shardTmpDir = path.join(coverageShardDir, shardName, ".tmp");
+    const rawFragments: Record<string, any>[] = [];
+    const includedFiles = new Set<string>();
     try {
       const fragmentNames = (await readdirFn(shardTmpDir))
         .filter((entry) => /^coverage-\d+\.json$/u.test(entry))
         .sort((left, right) => left.localeCompare(right, undefined, { numeric: true }));
-      if (fragmentNames.length > 0) {
-        for (const fragmentName of fragmentNames) {
-          const raw = await readFileFn(path.join(shardTmpDir, fragmentName), "utf8");
-          coverageMap.merge(JSON.parse(raw));
-        }
-        continue;
+      for (const fragmentName of fragmentNames) {
+        const raw = JSON.parse(await readFileFn(path.join(shardTmpDir, fragmentName), "utf8"));
+        rawFragments.push(raw);
+        for (const filename of Object.keys(raw)) includedFiles.add(filename);
       }
     } catch (error) {
       if (!isErrnoException(error) || error.code !== "ENOENT") {
@@ -366,30 +448,49 @@ async function mergeCoverageReports(
     }
 
     try {
-      const raw = await readFileFn(coveragePath, "utf8");
-      coverageMap.merge(JSON.parse(raw));
+      const completedShard = JSON.parse(await readFileFn(coveragePath, "utf8")) as Record<string, any>;
+      const selectedFiles = Object.entries(completedShard).filter(([filename]) => (
+        includedFiles.size === 0 || includedFiles.has(filename)
+      ));
+      if (selectedFiles.length === 0) {
+        throw new Error(`coverage shard ${shardName} did not retain any test-observed source files`);
+      }
+      for (const [filename, fileCoverage] of selectedFiles) {
+        mergeCoverageArtifactsByLocation(rawCoverage, { [filename]: fileCoverage }, mergeStates);
+      }
       continue;
     } catch (error) {
-      if (!isErrnoException(error) || error.code !== "ENOENT") {
-        throw error;
+      if (!isErrnoException(error) || error.code !== "ENOENT") throw error;
+      if (rawFragments.length > 0) {
+        for (const fragment of rawFragments) {
+          mergeCoverageArtifactsByLocation(rawCoverage, fragment, mergeStates);
+        }
+        continue;
       }
     }
 
     throw new Error(`missing shard fragments and merged coverage artifact for ${shardName}`);
   }
 
-  const normalizedCoverage = normalizeMergedCoverageArtifacts(coverageMap.toJSON());
+  const coverageMap = libCoverage.createCoverageMap(rawCoverage);
+  const rawSummary = coverageMap.getCoverageSummary().toJSON();
+  await writeFileFn(
+    path.join(coverageDir, "coverage-raw-final.json"),
+    JSON.stringify(rawCoverage, null, 2),
+  );
+  await writeFileFn(
+    path.join(coverageDir, "coverage-raw-summary.json"),
+    JSON.stringify({ total: rawSummary }, null, 2),
+  );
 
   await writeFileFn(
     path.join(coverageDir, "coverage-final.json"),
-    JSON.stringify(normalizedCoverage, null, 2),
+    JSON.stringify(rawCoverage, null, 2),
   );
-
-  const normalizedCoverageMap = libCoverage.createCoverageMap(normalizedCoverage);
 
   const context = libReport.createContext({
     dir: coverageDir,
-    coverageMap: normalizedCoverageMap,
+    coverageMap,
   });
   reports.create("text").execute(context);
   reports.create("json-summary").execute(context);
@@ -407,9 +508,26 @@ export async function runCoverage({
   writeFileFn = writeFile,
 }: CoverageRuntimeDeps = {}): Promise<void> {
   await resetCoverageDir(rmFn, mkdirFn);
-  const coverageEnv = buildCoverageEnv(env);
   let exitCode = 0;
+  let coverageDatabase: DisposableCoverageDatabase | undefined;
   try {
+    const testEnv = { ...env };
+    if (testEnv.API_LAYER_COVERAGE_SKIP_POSTGRES !== "true") {
+      const configuredDatabase = testEnv.API_LAYER_FUNDING_TEST_DB_URL
+        ?? testEnv.API_LAYER_INDEXER_TEST_DB_URL
+        ?? testEnv.API_LAYER_TX_REQUEST_TEST_DB_URL;
+      if (configuredDatabase) {
+        testEnv.API_LAYER_FUNDING_TEST_DB_URL ??= configuredDatabase;
+        testEnv.API_LAYER_INDEXER_TEST_DB_URL ??= configuredDatabase;
+        testEnv.API_LAYER_TX_REQUEST_TEST_DB_URL ??= configuredDatabase;
+      } else {
+        coverageDatabase = await startDisposableCoverageDatabase();
+        testEnv.API_LAYER_FUNDING_TEST_DB_URL = coverageDatabase.url;
+        testEnv.API_LAYER_INDEXER_TEST_DB_URL = coverageDatabase.url;
+        testEnv.API_LAYER_TX_REQUEST_TEST_DB_URL = coverageDatabase.url;
+      }
+    }
+    const coverageEnv = buildCoverageEnv(testEnv);
     const shards = await discoverCoverageShards(readdirFn);
     for (const shard of shards) {
       await runCoverageShard(shard, coverageEnv, spawnFn);
@@ -418,6 +536,8 @@ export async function runCoverage({
   } catch (error) {
     console.error(error);
     exitCode = 1;
+  } finally {
+    await coverageDatabase?.close();
   }
   processExit(exitCode);
 }

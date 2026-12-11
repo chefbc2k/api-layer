@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "branch": "codex/autosave-20261025-api-assurance-gap-completion-conflicted",
+  "branchCommit": "5c5611592df918b44e68f7bec15751564db9f567",
+  "reviewedCandidateCommit": "fec3f459b97646e6b043db0771f6414d385fa653",
+  "review": {
+    "retained": [
+      "The branch's contract workflow, payment, authorization, execution-context, vesting, actor-safety, local-fork, API-surface, and generated-roadmap tests have evolved counterparts in the current candidate.",
+      "The candidate retains the stored transaction request lookup with owner-scoped access, handles already-known transaction errors without resubmission, verifies vesting release receipts and balance/state readbacks, and derives distinct event routes for overloaded same-facet events.",
+      "The gap-builder improvements from this conflicted snapshot were restored in candidate commit fec3f459b97646e6b043db0771f6414d385fa653: validate report classification totals, reject contradictory fixed batch limits, select at least the remaining inventory up to the minimum percentage batch, and give contract-change gaps direct RPC registry/wrapper restoration work."
+    ],
+    "excludedFromCandidate": [
+      "The branch exposes the legacy ProposalFacet.propose(string,string,address[],uint256[],bytes[],uint8) overload through a separate admin-only compatibility route. The current reviewed policy intentionally excludes that legacy overload from HTTP and has a dedicated deny-by-absence safety regression. This conflicted branch route is not an approved passenger."
+    ],
+    "evidenceLimits": "The branch is a conflicted autosave with generated API route snapshots; none of those generated files is treated as current deployment or production proof."
+  },
+  "verification": {
+    "focusedCommand": "pnpm run test:gap-builder",
+    "focusedResult": "passed: 24 tests",
+    "sourceCommit": "fec3f459b97646e6b043db0771f6414d385fa653",
+    "hostedCi": "https://github.com/chefbc2k/api-layer/actions/runs/47768429893",
+    "hostedCiResult": "success on exact candidate head fec3f459b97646e6b043db0771f6414d385fa653"
+  },
+  "acceptanceEffect": "The implementation passenger is in the release candidate; the legacy HTTP compatibility route is excluded by reviewed policy. DELIVERY-01 remains open pending other frozen dispositions and default delivery. API-04/API-05/API-06 and API-08 acceptance remain open under their current ledger criteria."
+}

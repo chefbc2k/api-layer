@@ -222,9 +222,9 @@ export async function resolveRuntimeConfig(
       ? inferBaseSepoliaPublicRpcUrl(env)
       : null;
     const fallbackRpcUrl =
-      (fixtureRpcUrl && !isLoopbackRpcUrl(fixtureRpcUrl) ? fixtureRpcUrl : null)
+      publicRpcUrl
+      ?? (fixtureRpcUrl && !isLoopbackRpcUrl(fixtureRpcUrl) ? fixtureRpcUrl : null)
       ?? (contractsRpcUrl && !isLoopbackRpcUrl(contractsRpcUrl) ? contractsRpcUrl : null)
-      ?? publicRpcUrl
       ?? fixtureRpcUrl;
 
     if (!fallbackRpcUrl || fallbackRpcUrl === config.cbdpRpcUrl) {
@@ -304,7 +304,7 @@ export async function startLocalForkIfNeeded(
         "--prune-history",
         "512",
         "--fork-url",
-        runtimeConfig.config.cbdpRpcUrl,
+        runtimeConfig.rpcResolution.effectiveRpcUrl,
       ],
       {
         stdio: ["ignore", "pipe", "pipe"],
@@ -345,9 +345,6 @@ export async function startLocalForkIfNeeded(
       throw new Error(`timed out waiting for anvil fork on ${configuredRpcUrl}: ${startupOutput.trim()}`);
     }
   }
-
-  /* istanbul ignore next */
-  throw new Error(`anvil exited before contract integration bootstrap: failed to bind ${configuredRpcUrl}`);
 }
 
 function gitCommit(root: string): string | null {

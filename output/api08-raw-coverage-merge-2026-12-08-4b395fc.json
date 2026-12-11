@@ -1,0 +1,22 @@
+{
+  "sourceCommit": "4b395fcc84160d7ea660afc51b48af7305361443",
+  "sourceUrl": "https://github.com/chefbc2k/api-layer/commit/4b395fcc84160d7ea660afc51b48af7305361443",
+  "command": "pnpm run test:coverage",
+  "result": "Full canonical sharded coverage sweep passed. Lines 6833/6833 (100%), statements 7361/7361 (100%), functions 1648/1648 (100%), branches 6344/6365 (99.67%). API-08 remains open: 21 branch outcomes are uncovered, so the frozen 100% branch threshold is unmet.",
+  "coverage": {
+    "lines": {"covered": 6833, "total": 6833, "percent": 100},
+    "statements": {"covered": 7361, "total": 7361, "percent": 100},
+    "functions": {"covered": 1648, "total": 1648, "percent": 100},
+    "branches": {"covered": 6344, "total": 6365, "percent": 99.67}
+  },
+  "rawFinalSha256": "5a10a04428219a91d8a0ffb7dbef3b5d952061513db001b454dc62f92d4d50f2",
+  "rawSummarySha256": "9d5f4a133795697d3ea9ccd74730258dbb9d1c79ee5964ff32570641eeaf4f3f",
+  "checks": [
+    "Full pnpm run test:coverage passed on the source content committed as 4b395fcc84160d7ea660afc51b48af7305361443.",
+    "All workflow integration shards passed. Seven opt-in live-fork tests were skipped by existing configuration.",
+    "The previous coverage attempt had one transient local socket failure; the affected integration file passed all 51 tests in isolation and all 811 passed in the successful full rerun.",
+    "Added fixture-backed cases for funding, malformed approval inputs, reward readback fallback, multisig protocol parsing, Alchemy RPC behavior, API overload parsing, and promotion environment defaults.",
+    "Removed a redundant nullish fallback from recursive Alchemy trace flattening after confirming the function always returns an array."
+  ],
+  "limitation": "No live fork or testnet writes were performed. Twenty-one branch outcomes remain uncovered, concentrated in alternate fallback paths across release scripts and workflow helpers. Hosted exact-head CI is pending."
+}

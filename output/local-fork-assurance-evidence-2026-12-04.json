@@ -1,0 +1,386 @@
+{
+  "source": {
+    "commit": "0b2e5bbbd1994b8fe3e1c987c62fa2a5d605530e",
+    "branch": "codex/api05-release-current-20261130"
+  },
+  "network": {
+    "mode": "local-fork",
+    "rpcUrl": "http://127.0.0.1:18545",
+    "chainId": 84532,
+    "diamondAddress": "0xa14088AcbF0639EF1C3655768a3001E6B8DC9669",
+    "forkedFrom": "https://sepolia.base.org",
+    "runnerStartedFork": true
+  },
+  "status": "failed",
+  "totals": {
+    "reviewedReadCount": 232,
+    "reviewedEventCount": 214,
+    "attempted": 446,
+    "passed": 414,
+    "gaps": 32,
+    "aggregateGaps": 41
+  },
+  "stages": [
+    {
+      "id": "generate-inventory",
+      "status": "failed",
+      "exitCode": 1,
+      "attemptCount": 1
+    },
+    {
+      "id": "provision-fixtures",
+      "status": "passed",
+      "exitCode": 0,
+      "attemptCount": 1
+    },
+    {
+      "id": "http-contract-proof",
+      "status": "failed",
+      "exitCode": 1,
+      "attemptCount": 2
+    },
+    {
+      "id": "control-plane-admin-proof",
+      "status": "failed",
+      "exitCode": 1,
+      "attemptCount": 2
+    },
+    {
+      "id": "layer1-core-proof",
+      "status": "failed",
+      "exitCode": 1,
+      "attemptCount": 2
+    },
+    {
+      "id": "layer1-completion-proof",
+      "status": "passed",
+      "exitCode": 0,
+      "attemptCount": 1
+    },
+    {
+      "id": "layer1-remaining-proof",
+      "status": "failed",
+      "exitCode": 1,
+      "attemptCount": 2
+    },
+    {
+      "id": "marketplace-purchase-proof",
+      "status": "failed",
+      "exitCode": 1,
+      "attemptCount": 2
+    },
+    {
+      "id": "governance-proof",
+      "status": "failed",
+      "exitCode": 1,
+      "attemptCount": 2
+    },
+    {
+      "id": "event-indexer-proof",
+      "status": "failed",
+      "exitCode": 1,
+      "attemptCount": 1
+    },
+    {
+      "id": "provision-read-fixtures",
+      "status": "failed",
+      "exitCode": 1,
+      "attemptCount": 1
+    },
+    {
+      "id": "probe-safe-reads",
+      "status": "passed",
+      "exitCode": 0,
+      "attemptCount": 1
+    }
+  ],
+  "gaps": [
+    {
+      "id": "stage:generate-inventory",
+      "stageId": "generate-inventory",
+      "methodKey": null,
+      "classification": "runner failure",
+      "detail": "command exited with 1: (node:74071) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n(node:74094) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n(node:74117) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.regis"
+    },
+    {
+      "id": "stage:http-contract-proof",
+      "stageId": "http-contract-proof",
+      "methodKey": null,
+      "classification": "runner failure",
+      "detail": "command exited with 1: -incident\",\"operationId\":\"reportIncident\",\"contractFunction\":\"EmergencyFacet.reportIncident(uint8,string)\"},\"alchemy\":{\"enabled\":false,\"simulationEnabled\":false,\"simulationEnforced\":false,\"endpointDetected\":false,\"rpcUrl\":\"http://127.0.0.1:18545\",\"available\":false},\"signer\":\"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\",\"provider\":\"cbdp\",\"actors\":[{\"address\":\"0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266\",\"nonce\":\"27786\",\"balance\":\"9999985663345410827226\"}],\"trace\":{\"status\":\"d"
+    },
+    {
+      "id": "stage:control-plane-admin-proof",
+      "stageId": "control-plane-admin-proof",
+      "methodKey": null,
+      "classification": "runner failure",
+      "detail": "command exited with 1: \n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  packages/api/src/app.contract-integration.test.ts > HTTP API contract integration > proves eight control-plane admin writes through mounted HTTP routes on a local fork\nAssertionError: /v1/diamond-admin/admin/set-trusted-init-contract: {\"error\":\"execution reverted: NotDiamondOwner(address)\",\"diagnostics\":{\"route\":{\"httpMethod\":\"POST\",\"path\":\"/v1/diamond-admin/admin/set-trusted-init-contract\",\"operationId\":\"setTrustedInitContract\",\"con"
+    },
+    {
+      "id": "stage:layer1-core-proof",
+      "stageId": "layer1-core-proof",
+      "methodKey": null,
+      "classification": "runner failure",
+      "detail": "command exited with 1: (node:74427) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n\nproof artifact status/summary was {\"summary\":\"deeper issues remain\"}; expected {\"summary\":\"proven working\"}"
+    },
+    {
+      "id": "stage:layer1-remaining-proof",
+      "stageId": "layer1-remaining-proof",
+      "methodKey": null,
+      "classification": "runner failure",
+      "detail": "command exited with 1: (node:74484) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nError: set audit failed: {\"error\":\"execution reverted: NotAuthorized(address,string)\",\"diagnostics\":{\"route\":{\"httpMethod\":\"PATCH\",\"path\":\"/v1/whisperblock/commands/set-audit-enabled\",\"operationId\":\"setAuditEnabled\",\"contractFunction\":\"WhisperBlockFacet.setAuditEnabled(bool)\"},\"alchemy"
+    },
+    {
+      "id": "stage:marketplace-purchase-proof",
+      "stageId": "marketplace-purchase-proof",
+      "methodKey": null,
+      "classification": "runner failure",
+      "detail": "command exited with 1: (node:74515) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nError: PRIVATE_KEY, ORACLE_SIGNER_PRIVATE_KEY_1, and ORACLE_SIGNER_PRIVATE_KEY_2 are required\n    at main (/private/tmp/api05-release-current-20261130/scripts/verify-marketplace-purchase-live.ts:800:11)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n"
+    },
+    {
+      "id": "stage:governance-proof",
+      "stageId": "governance-proof",
+      "methodKey": null,
+      "classification": "runner failure",
+      "detail": "command exited with 1: (node:74540) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nError: PRIVATE_KEY and SENDER must be configured in .env\n    at runGovernanceProofOnce (/private/tmp/api05-release-current-20261130/scripts/verify-governance-workflows.ts:264:11)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runWithTran"
+    },
+    {
+      "id": "stage:event-indexer-proof",
+      "stageId": "event-indexer-proof",
+      "methodKey": null,
+      "classification": "runner failure",
+      "detail": "command exited with 1: (node:74566) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nError: no workflow transaction hashes found under /private/tmp/api05-release-current-20261130/.runtime/local-fork-proofs\n    at loadArtifactHashes (/private/tmp/api05-release-current-20261130/scripts/run-local-fork-indexer-proof.ts:122:11)\n    at async main (/private/tmp/api05-release-"
+    },
+    {
+      "id": "stage:provision-read-fixtures",
+      "stageId": "provision-read-fixtures",
+      "methodKey": null,
+      "classification": "runner failure",
+      "detail": "command exited with 1: (node:74589) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n{\"status\":\"failed\",\"code\":\"fixture_failed\",\"message\":\"missing_ready_local_marketplace_asset_fixture\"}\n"
+    },
+    {
+      "id": "safe-read:ProposalFacet.getActiveProposals",
+      "stageId": "probe-safe-reads",
+      "methodKey": "ProposalFacet.getActiveProposals",
+      "classification": "proof gap",
+      "detail": "safe read request failed: The operation was aborted due to timeout"
+    },
+    {
+      "id": "safe-read:ProposalFacet.proposalDeadline",
+      "stageId": "probe-safe-reads",
+      "methodKey": "ProposalFacet.proposalDeadline",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:ProposalFacet.proposalSnapshot",
+      "stageId": "probe-safe-reads",
+      "methodKey": "ProposalFacet.proposalSnapshot",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:ProposalFacet.prState",
+      "stageId": "probe-safe-reads",
+      "methodKey": "ProposalFacet.prState",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:ProposalFacet.queue",
+      "stageId": "probe-safe-reads",
+      "methodKey": "ProposalFacet.queue",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:ProposalFacet.state",
+      "stageId": "probe-safe-reads",
+      "methodKey": "ProposalFacet.state",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:RightsFacet.getRightsGroup",
+      "stageId": "probe-safe-reads",
+      "methodKey": "RightsFacet.getRightsGroup",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:UpgradeControllerFacet.getUpgrade",
+      "stageId": "probe-safe-reads",
+      "methodKey": "UpgradeControllerFacet.getUpgrade",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:UpgradeControllerFacet.isUpgradeApproved",
+      "stageId": "probe-safe-reads",
+      "methodKey": "UpgradeControllerFacet.isUpgradeApproved",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:VestingFacet.getSellableAmount",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VestingFacet.getSellableAmount",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:VestingFacet.getStandardVestedAmount",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VestingFacet.getStandardVestedAmount",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:VestingFacet.getStandardVestingReleasable",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VestingFacet.getStandardVestingReleasable",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:VestingFacet.getStandardVestingSchedule",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VestingFacet.getStandardVestingSchedule",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:VestingFacet.getVestingDetails",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VestingFacet.getVestingDetails",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:VestingFacet.getVestingReleasableAmount",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VestingFacet.getVestingReleasableAmount",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:VestingFacet.getVestingTotalAmount",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VestingFacet.getVestingTotalAmount",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:VestingFacet.getVestingType",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VestingFacet.getVestingType",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:VestingFacet.veGetVestingSchedule",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VestingFacet.veGetVestingSchedule",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:VoiceAssetFacet.getApproved",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VoiceAssetFacet.getApproved",
+      "classification": "proof gap",
+      "detail": "safe read returned HTTP 400"
+    },
+    {
+      "id": "safe-read:VoiceAssetFacet.getVoiceAsset",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VoiceAssetFacet.getVoiceAsset",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:VoiceAssetFacet.getVoiceHashFromTokenId",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VoiceAssetFacet.getVoiceHashFromTokenId",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:VoiceAssetFacet.ownerOf",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VoiceAssetFacet.ownerOf",
+      "classification": "proof gap",
+      "detail": "safe read returned HTTP 400"
+    },
+    {
+      "id": "safe-read:VoiceAssetFacet.tokenURI",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VoiceAssetFacet.tokenURI",
+      "classification": "proof gap",
+      "detail": "safe read returned HTTP 400"
+    },
+    {
+      "id": "safe-read:VoiceDatasetFacet.containsAsset",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VoiceDatasetFacet.containsAsset",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:VoiceDatasetFacet.getDataset",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VoiceDatasetFacet.getDataset",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:VoiceDatasetFacet.royaltyInfo",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VoiceDatasetFacet.royaltyInfo",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:VoiceLicenseFacet.getLicense",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VoiceLicenseFacet.getLicense",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:VoiceLicenseFacet.getLicenseTerms",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VoiceLicenseFacet.getLicenseTerms",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:VoiceLicenseFacet.getUsageCount",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VoiceLicenseFacet.getUsageCount",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:VoiceLicenseTemplateFacet.getTemplate",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VoiceLicenseTemplateFacet.getTemplate",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:WhisperBlockFacet.getAuditTrail",
+      "stageId": "probe-safe-reads",
+      "methodKey": "WhisperBlockFacet.getAuditTrail",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:WhisperBlockFacet.verifyVoiceAuthenticity",
+      "stageId": "probe-safe-reads",
+      "methodKey": "WhisperBlockFacet.verifyVoiceAuthenticity",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    }
+  ]
+}

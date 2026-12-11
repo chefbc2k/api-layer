@@ -75,6 +75,25 @@ const classificationPriority: Record<GapClassification, number> = {
   "needs contract change": 4,
   ready: 5,
 };
+const gapClassifications = Object.keys(classificationPriority) as GapClassification[];
+
+function validateClassificationCounts(report: GapReport, items: GapItem[]): void {
+  const actualCounts = Object.fromEntries(
+    gapClassifications.map((classification) => [classification, 0]),
+  ) as Record<GapClassification, number>;
+  for (const item of items) actualCounts[item.classification] += 1;
+
+  const mismatches = gapClassifications.flatMap((classification) => {
+    const reported = report.totals.classificationCounts[classification];
+    const actual = actualCounts[classification];
+    return reported === actual
+      ? []
+      : [`${classification}: reported ${String(reported)}, actual ${actual}`];
+  });
+  if (mismatches.length > 0) {
+    throw new Error(`gap-builder report classification totals do not match facet items (${mismatches.join("; ")})`);
+  }
+}
 
 function compareGapItems(left: GapItem, right: GapItem): number {
   return (
@@ -85,7 +104,7 @@ function compareGapItems(left: GapItem, right: GapItem): number {
   );
 }
 
-function selectGroupedItems(items: GapItem[], maxItems: number, allowSmallOverage = false): GapItem[] {
+function selectGroupedItems(items: GapItem[], maxItems: number, allowSmallOverage: boolean): GapItem[] {
   const byFacet = new Map<string, GapItem[]>();
   for (const item of items) {
     byFacet.set(item.facetName, [...(byFacet.get(item.facetName) ?? []), item]);
@@ -114,6 +133,9 @@ function selectGroupedItems(items: GapItem[], maxItems: number, allowSmallOverag
 
 function requiredWorkFor(item: GapItem): string[] {
   const work = new Set<string>();
+  if (item.classification === "needs contract change") {
+    work.add("Add or restore the ABI-backed RPC registry/wrapper entry before exposing or proving this surface.");
+  }
   if (item.classification === "needs API guard") {
     work.add("Add or restore the reviewed HTTP/API guard for this ABI surface.");
   }
@@ -143,6 +165,7 @@ function requiredWorkFor(item: GapItem): string[] {
 function verificationFor(items: GapItem[]): string[] {
   const commands = new Set<string>([
     "pnpm run test:gap-report",
+    "pnpm run test:gap-builder",
     "pnpm run coverage:check",
   ]);
   if (items.some((item) => item.classification === "needs indexer proof" || item.kind === "event")) {
@@ -156,14 +179,22 @@ function verificationFor(items: GapItem[]): string[] {
 
 export function buildGapBuilderPlan(report: GapReport, options: GapBuilderPlanOptions): GapBuilderPlan {
   const focus = options.focus?.trim().toLowerCase() || null;
-  const allItems = report.facets
-    .flatMap((facet) => [...facet.functions, ...facet.events])
+  const reportItems = report.facets.flatMap((facet) => [...facet.functions, ...facet.events]);
+  validateClassificationCounts(report, reportItems);
+  const allItems = reportItems
     .filter((item) => item.classification !== "ready")
     .filter((item) => !focus || item.id.toLowerCase().includes(focus) || item.facetName.toLowerCase().includes(focus))
     .sort(compareGapItems);
-  const targetCount = options.targetPercent
+  if (!options.targetPercent && options.maxItems < options.minBatchItems && allItems.length >= options.minBatchItems) {
+    throw new Error(`gap-builder max items ${options.maxItems} is below minimum batch size ${options.minBatchItems}`);
+  }
+  const minimumTarget = Math.min(allItems.length, options.minBatchItems);
+  const requestedTargetCount = options.targetPercent
     ? Math.ceil(allItems.length * (options.targetPercent / 100))
     : options.maxItems;
+  const targetCount = options.targetPercent
+    ? Math.max(requestedTargetCount, minimumTarget)
+    : requestedTargetCount;
   const selected = selectGroupedItems(allItems, targetCount, Boolean(options.targetPercent));
   if (
     selected.length > 0
@@ -282,10 +313,21 @@ export async function main(args = process.argv.slice(2)): Promise<void> {
   }
 }
 
-const invokedPath = process.argv[1] ? path.resolve(process.argv[1]) : "";
-if (invokedPath === fileURLToPath(import.meta.url)) {
-  main().catch((error) => {
+export async function invokeCliIfEntrypoint(
+  invokedPath: string | undefined,
+  moduleUrl: string,
+  run: () => Promise<void> = main,
+): Promise<boolean> {
+  if (!invokedPath || path.resolve(invokedPath) !== fileURLToPath(moduleUrl)) {
+    return false;
+  }
+  try {
+    await run();
+  } catch (error) {
     console.error(error);
     process.exitCode = 1;
-  });
+  }
+  return true;
 }
+
+void invokeCliIfEntrypoint(process.argv[1], import.meta.url);

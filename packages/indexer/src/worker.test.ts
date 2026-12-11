@@ -5,6 +5,7 @@ const mocks = vi.hoisted(() => {
   const db = {
     query: vi.fn(),
     withTransaction: vi.fn(),
+    close: vi.fn(),
   };
   const transactionClient = {
     query: vi.fn(),
@@ -123,15 +124,15 @@ describe("EventIndexer", () => {
     const indexer = new EventIndexer();
     const result = await (indexer as any).detectReorg({
       cursorBlock: 9n,
-      finalizedBlock: 8n,
+      finalizedBlock: 6n,
       cursorBlockHash: "0xold-9",
     });
 
-    expect(result).toEqual({ cursorBlock: 7n, finalizedBlock: 7n, cursorBlockHash: "0xshared-7" });
+    expect(result).toEqual({ cursorBlock: 7n, finalizedBlock: 6n, cursorBlockHash: "0xshared-7" });
     expect(mocks.transactionClient.query).toHaveBeenCalledWith(expect.stringContaining("UPDATE raw_events"), [84532, "8"]);
     expect(mocks.rebuildCurrentRows).toHaveBeenCalledTimes(2);
     expect(mocks.transactionClient.query).toHaveBeenCalledWith(expect.stringContaining("UPDATE indexer_blocks"), [84532, "8"]);
-    expect(mocks.transactionClient.query).toHaveBeenLastCalledWith(expect.stringContaining("INSERT INTO indexer_checkpoints"), [84532, "7", "7", "0xshared-7"]);
+    expect(mocks.transactionClient.query).toHaveBeenLastCalledWith(expect.stringContaining("INSERT INTO indexer_checkpoints"), [84532, "7", "6", "0xshared-7"]);
   });
 
   it("rewinds to the configured start block when no canonical journal exists", async () => {
@@ -505,7 +506,12 @@ describe("EventIndexer", () => {
         return work({
           send: vi.fn().mockResolvedValue({
             input: `${id(executorSignature).slice(0, 10)}00`,
-            calls: [{ input: `${id(nestedSignature).slice(0, 10)}00` }],
+            calls: [
+              { input: `${id(nestedSignature).slice(0, 10)}00` },
+              { input: "0x12345678" },
+              { input: "0xabc" },
+              { input: 123 },
+            ],
           }),
         });
       }
@@ -686,6 +692,57 @@ describe("EventIndexer", () => {
 
     expect(mocks.providerRouter.withProvider).not.toHaveBeenCalled();
     expect(mocks.db.query).not.toHaveBeenCalled();
+  });
+
+  it("rejects a block range when a canonical block hash is missing before opening a transaction", async () => {
+    mocks.providerRouter.withProvider.mockImplementation(async (_mode: string, label: string, work: (provider: unknown) => Promise<unknown>) => {
+      if (label === "indexer.getLogs") {
+        return work({ getLogs: vi.fn().mockResolvedValue([]) });
+      }
+      if (label === "indexer.blockJournal") {
+        return work({ getBlock: vi.fn().mockResolvedValue({ hash: null }) });
+      }
+      throw new Error(`unexpected label ${label}`);
+    });
+
+    const indexer = new EventIndexer();
+    await expect(indexer.ingestRange(4n, 4n, 24n)).rejects.toThrow("missing canonical block 4");
+    expect(mocks.db.withTransaction).not.toHaveBeenCalled();
+  });
+
+  it("closes the indexer database pool", async () => {
+    const indexer = new EventIndexer();
+
+    await indexer.close();
+
+    expect(mocks.db.close).toHaveBeenCalledOnce();
+  });
+
+  it("falls back to the configured start block when no common ancestor remains", async () => {
+    process.env.API_LAYER_INDEXER_START_BLOCK = "10";
+    mocks.db.query.mockResolvedValue({ rows: [], rowCount: 0 });
+    mocks.providerRouter.withProvider.mockImplementation(async (_mode: string, label: string, work: (provider: unknown) => Promise<unknown>) => {
+      if (label === "indexer.detectReorg") {
+        return work({ getBlock: vi.fn().mockResolvedValue({ hash: "0xreplacement" }) });
+      }
+      if (label === "indexer.commonAncestor") {
+        return work({ getBlock: vi.fn() });
+      }
+      throw new Error(`unexpected label ${label}`);
+    });
+
+    const indexer = new EventIndexer();
+    const result = await (indexer as any).detectReorg({
+      cursorBlock: 8n,
+      finalizedBlock: 7n,
+      cursorBlockHash: "0xold",
+    });
+
+    expect(result).toEqual({ cursorBlock: 0n, finalizedBlock: 0n, cursorBlockHash: null });
+    expect(mocks.transactionClient.query).toHaveBeenLastCalledWith(
+      expect.stringContaining("INSERT INTO indexer_checkpoints"),
+      [84532, "0", "0", null],
+    );
   });
 
   it("backfills from the next missing block through the current head in 500-block steps", async () => {

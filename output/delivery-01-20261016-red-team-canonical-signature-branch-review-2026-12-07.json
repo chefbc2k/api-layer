@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "branch": "codex/autosave-20261016-api-assurance-gap-completion",
+  "branchCommit": "5b9170ee8b9c0eae07f68f2b4f74484b9d47db9c",
+  "reviewedCandidateCommit": "fec3f459b97646e6b043db0771f6414d385fa653",
+  "review": {
+    "retained": [
+      "The reviewed ECDSA signature hardening is present in the candidate red-team harness: scalar range checks, high-s malleability rejection, supported recovery-id validation, negative signed-domain checks, and bytes32 role-ID validation.",
+      "The candidate test suite exercises malformed/malleable signatures and signed-domain/role cases."
+    ],
+    "scopeLimit": "This disposition covers the identified signature-hardening passenger; it does not assert that every unrelated file change on the frozen branch is required or retained.",
+    "sourceComparison": "Compared the branch delta against its first parent and confirmed the candidate implementation/test behavior by source inspection and focused test execution."
+  },
+  "verification": {
+    "focusedCommand": "pnpm run test:redteam",
+    "focusedResult": "passed: 332 tests across 17 files",
+    "sourceCommit": "fec3f459b97646e6b043db0771f6414d385fa653",
+    "hostedCi": "https://github.com/chefbc2k/api-layer/actions/runs/47768429893",
+    "hostedCiResult": "success"
+  },
+  "acceptanceEffect": "The ECDSA canonicality passenger is verified in candidate. DELIVERY-01 remains open for remaining frozen branch dispositions and default delivery; API-08 and external release acceptance remain open."
+}

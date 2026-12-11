@@ -1,14 +1,15 @@
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { buildGapBuilderPlan, main, renderGapBuilderPlanMarkdown } from "./gap-builder-plan.js";
+import { buildGapBuilderPlan, invokeCliIfEntrypoint, main, renderGapBuilderPlanMarkdown } from "./gap-builder-plan.js";
 
 const temporaryDirectories: string[] = [];
 
-function item(id: string, classification: "needs fixture" | "needs indexer proof" | "unsafe on live network", facetName = "PaymentFacet") {
+function item(id: string, classification: "ready" | "needs fixture" | "needs indexer proof" | "unsafe on live network" | "needs contract change" | "needs API guard", facetName = "PaymentFacet") {
   return {
     id,
     kind: id.includes(".Event") ? "event" as const : "function" as const,
@@ -42,6 +43,7 @@ function report() {
     facets: [{
       facetName: "PaymentFacet",
       functions: [
+        item("PaymentFacet.ready", "ready"),
         item("PaymentFacet.distributePayment", "needs fixture"),
         item("PaymentFacet.setPaymentPaused", "needs fixture"),
         item("PaymentFacet.emergencyWithdraw", "unsafe on live network"),
@@ -56,6 +58,17 @@ function report() {
       events: [],
     }],
   };
+}
+
+function refreshClassificationCounts(data: ReturnType<typeof report>) {
+  const counts = Object.fromEntries(
+    ["ready", "needs fixture", "unsafe on live network", "needs contract change", "needs API guard", "needs indexer proof"]
+      .map((classification) => [classification, 0]),
+  ) as Record<string, number>;
+  for (const entry of data.facets.flatMap((facet) => [...facet.functions, ...facet.events])) {
+    counts[entry.classification] += 1;
+  }
+  data.totals.classificationCounts = counts as typeof data.totals.classificationCounts;
 }
 
 afterEach(async () => {
@@ -84,6 +97,22 @@ describe("gap-builder plan", () => {
       .toThrow("below minimum batch size");
   });
 
+  it("fails when facet grouping leaves the selected batch below the minimum", () => {
+    expect(() => buildGapBuilderPlan(report(), { maxItems: 3, minBatchItems: 3 }))
+      .toThrow("gap-builder selected 2 items, below minimum batch size 3");
+  });
+
+  it("rejects contradictory fixed batch limits before producing an empty selection", () => {
+    const data = report();
+    data.facets[0].functions.push(
+      ...Array.from({ length: 4 }, (_, index) => item(`PaymentFacet.extraOperation${index}`, "needs fixture")),
+    );
+    refreshClassificationCounts(data);
+
+    expect(() => buildGapBuilderPlan(data, { maxItems: 0, minBatchItems: 10 }))
+      .toThrow("max items 0 is below minimum batch size 10");
+  });
+
   it("selects every remaining item when fewer than the minimum batch size remain", () => {
     const plan = buildGapBuilderPlan(report(), { maxItems: 40, minBatchItems: 10 });
 
@@ -101,6 +130,53 @@ describe("gap-builder plan", () => {
       "PaymentFacet.emergencyWithdraw",
       "PaymentFacet.distributePayment",
     ]);
+  });
+
+  it("raises percentage targets to the required minimum batch size", () => {
+    const plan = buildGapBuilderPlan(report(), { maxItems: 40, minBatchItems: 4, targetPercent: 1 });
+
+    expect(plan.totals).toMatchObject({ nonReady: 6, selected: 4 });
+  });
+
+  it("selects all remaining items when a percentage target leaves fewer than the minimum batch size", () => {
+    const plan = buildGapBuilderPlan(report(), { maxItems: 40, minBatchItems: 10, targetPercent: 1 });
+
+    expect(plan.totals).toMatchObject({ nonReady: 6, selected: 6 });
+  });
+
+  it("builds required work and verification for every blocker class and gap signal",()=>{
+    const data=report();
+    data.facets[0].functions.push(
+      {...item("PaymentFacet.guarded","needs API guard"),gaps:["verify-artifact missing","workflow gap","negative-path gap"]},
+      {...item("PaymentFacet.contract","needs contract change"),gaps:[]},
+      {...item("PaymentFacet.read","needs fixture"),category:"read",gaps:[]},
+    );
+    refreshClassificationCounts(data);
+    const plan=buildGapBuilderPlan(data,{maxItems:20,minBatchItems:1,focus:"paymentfacet"});
+    const byId=new Map(plan.batches.flatMap(batch=>batch.items).map(entry=>[entry.id,entry]));
+    expect(byId.get("PaymentFacet.guarded")?.requiredWork).toEqual([
+      "Add or restore the reviewed HTTP/API guard for this ABI surface.",
+      "Add or refresh local-fork/Base Sepolia verification artifact evidence for the mounted route.",
+      "Route the proof through an executable workflow or route-level integration test.",
+      "Add explicit unauthorized, stale-state, or replay rejection coverage.",
+    ]);
+    expect(byId.get("PaymentFacet.read")?.requiredWork).toContain("Add a direct unit or workflow fixture that exercises the read with realistic state.");
+    expect(byId.get("PaymentFacet.contract")?.requiredWork).toEqual([
+      "Add or restore the ABI-backed RPC registry/wrapper entry before exposing or proving this surface.",
+    ]);
+    expect(plan.batches.flatMap(batch=>batch.verification)).toContain("pnpm run test:indexer:assurance");
+    expect(plan.batches.flatMap(batch=>batch.verification)).toContain("pnpm run test:actor-negative-paths");
+  });
+
+  it("uses read fixtures without requesting write actor checks and renders ABI-only singleton batches",()=>{
+    const data=report();
+    data.facets=[{facetName:"ReadFacet",functions:[{...item("ReadFacet.lookup","needs fixture"),category:"read",endpoint:null}],events:[]}];
+    refreshClassificationCounts(data);
+    const plan=buildGapBuilderPlan(data,{maxItems:1,minBatchItems:1});
+    expect(plan.batches[0].objective).toContain("1 gap item.");
+    expect(plan.batches[0].verification).not.toContain("pnpm run test:actor-negative-paths");
+    const markdown=renderGapBuilderPlanMarkdown(plan);
+    expect(markdown).toContain("`ABI-only`");
   });
 
   it("uses the percentage target instead of the fixed item limit", () => {
@@ -150,6 +226,41 @@ describe("gap-builder plan", () => {
       totals: { selected: 4 },
     });
     expect(markdown).toContain("Selected this run: `4`");
+  });
+
+  it("uses CLI defaults when main receives the process arguments",async()=>{
+    const tempDir=await mkdtemp(path.join(os.tmpdir(),"gap-builder-plan-defaults-"));
+    temporaryDirectories.push(tempDir);
+    const originalArgv=process.argv;
+    process.argv=["node","scripts/gap-builder-plan.ts","--output-dir",tempDir,"--report"];
+    try {
+      await main();
+      const plan=JSON.parse(await readFile(path.join(tempDir,"gap-builder-plan.json"),"utf8"));
+      expect(plan.totals).toMatchObject({nonReady:0,selected:0});
+    } finally {
+      process.argv=originalArgv;
+    }
+  });
+
+  it("dispatches only the matching CLI entrypoint and reports rejected runs",async()=>{
+    const entry="/tmp/gap-builder-plan-cli.ts";
+    const moduleUrl=pathToFileURL(entry).href;
+    const run=vi.fn().mockResolvedValue(undefined);
+    expect(await invokeCliIfEntrypoint(undefined,moduleUrl,run)).toBe(false);
+    expect(await invokeCliIfEntrypoint("/tmp/another-script.ts",moduleUrl,run)).toBe(false);
+    expect(await invokeCliIfEntrypoint(entry,moduleUrl,run)).toBe(true);
+    expect(run).toHaveBeenCalledOnce();
+
+    const previousExitCode=process.exitCode;
+    const error=vi.spyOn(console,"error").mockImplementation(()=>undefined);
+    try {
+      expect(await invokeCliIfEntrypoint(entry,moduleUrl,vi.fn().mockRejectedValue(new Error("invalid CLI input")))).toBe(true);
+      expect(error).toHaveBeenCalledWith(expect.objectContaining({message:"invalid CLI input"}));
+      expect(process.exitCode).toBe(1);
+    } finally {
+      process.exitCode=previousExitCode;
+      error.mockRestore();
+    }
   });
 
   it("writes a percent-targeted plan from the CLI", async () => {
@@ -211,6 +322,7 @@ describe("gap-builder plan", () => {
     const reportPath = path.join(tempDir, "report.json");
     const cleanReport = report();
     cleanReport.facets = [];
+    refreshClassificationCounts(cleanReport);
     await writeFile(reportPath, JSON.stringify(cleanReport), "utf8");
 
     await expect(main([
@@ -221,5 +333,13 @@ describe("gap-builder plan", () => {
 
     const plan = JSON.parse(await readFile(path.join(tempDir, "gap-builder-plan.json"), "utf8"));
     expect(plan.totals).toMatchObject({ nonReady: 0, selected: 0 });
+  });
+
+  it("rejects stale classification totals that disagree with facet items", () => {
+    const staleReport = report();
+    staleReport.totals.classificationCounts["needs fixture"] = 0;
+
+    expect(() => buildGapBuilderPlan(staleReport, { maxItems: 40, minBatchItems: 10 }))
+      .toThrow("needs fixture: reported 0, actual 3");
   });
 });

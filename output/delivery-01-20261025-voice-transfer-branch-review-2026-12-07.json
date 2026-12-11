@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "branch": "codex/abi-gap-report-20261025",
+  "branchCommit": "3012c100463875a728f3fa4793388e39e0bcdd14",
+  "reviewedReleaseHead": "113a45661750412708e655fb32218828d97c644a",
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "reviewFinding": "Despite the branch label, its source delta is a voice-asset authorization/transfer safety integration suite (327 lines), plus an execution-context test adjustment and package script change. The current candidate has the four exact facet-qualified cases in voice-asset-command-safety.integration.test.ts and voice-asset-transfer-command-safety.integration.test.ts; both files are included by test:actor-negative-paths. The old combined test file was split into these current suites, so all four method-key cases are represented without carrying the obsolete file.",
+  "historicalMethodKeys": [
+    "VoiceAssetFacet.authorizeUser",
+    "VoiceAssetFacet.safeTransferFrom(address,address,uint256,bytes)",
+    "VoiceAssetFacet.safeTransferFrom(address,address,uint256)",
+    "VoiceAssetFacet.transferFromVoiceAsset"
+  ],
+  "currentMethodKeys": [
+    "VoiceAssetFacet.authorizeUser",
+    "VoiceAssetFacet.safeTransferFrom(address,address,uint256,bytes)",
+    "VoiceAssetFacet.safeTransferFrom(address,address,uint256)",
+    "VoiceAssetFacet.transferFromVoiceAsset"
+  ],
+  "disposition": "superseded_in_candidate_pending_default_delivery",
+  "acceptanceEffect": "Disposition only. Candidate actor-boundary and regression checks are pending exact-head CI. API release acceptance and default delivery remain open."
+}

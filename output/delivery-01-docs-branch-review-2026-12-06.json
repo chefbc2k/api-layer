@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "defaultBranch": "master",
+  "sourceCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "releaseCandidate": "5314971c0dc67ed1f222151317de6d77ea463bb6",
+  "reviews": [
+    {
+      "branch": "codex/local-fork-automation-20261020",
+      "commit": "b3e3da4336721e9e21c40736d327889eb306e71c",
+      "url": "https://github.com/chefbc2k/api-layer/commit/b3e3da4336721e9e21c40736d327889eb306e71c",
+      "changedPaths": [
+        "CHANGELOG.md",
+        "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md"
+      ],
+      "changedPathClass": "docs_or_evidence_only",
+      "currentLedgerMapping": "API-04/API-05",
+      "disposition": "superseded",
+      "review": "The frozen merge-base diff contains only CHANGELOG.md and docs/API_TESTING_AND_RED_TEAM_ROADMAP.md. It documents a 2026-10-20 local-fork attempt that failed closed after 5/35 selected HTTP cases and fork ECONNREFUSED; no source or test passenger is present. The current 2026-12-06 disposable public-RPC fork run supersedes that failed-run narrative: all 12 stages passed, with the known ProposalFacet.queue safe-read gap. The run remains partial acceptance evidence and does not close API-04/API-05."
+    },
+    {
+      "branch": "codex/economic-invariants-20261012",
+      "commit": "754ade06a27fb58c4211f181fb8e9b5e8003eff2",
+      "url": "https://github.com/chefbc2k/api-layer/commit/754ade06a27fb58c4211f181fb8e9b5e8003eff2",
+      "changedPaths": [
+        "CHANGELOG.md",
+        "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md"
+      ],
+      "changedPathClass": "docs_or_evidence_only",
+      "currentLedgerMapping": "API-06",
+      "disposition": "superseded",
+      "review": "The frozen merge-base diff contains only CHANGELOG.md and docs/API_TESTING_AND_RED_TEAM_ROADMAP.md. It records historical 301/301 deterministic tests, a vesting release diagnostic with no beneficiary liquid-token credit, missing treasury signer support, and absent approval event/count observability. The present API-06 ledger blocker preserves those unresolved deployment requirements. The old test and diagnostic counts are historical context only; they do not satisfy deployed API-06 acceptance."
+    }
+  ],
+  "acceptanceEffect": "No API acceptance item was closed by this historical-document reconciliation."
+}

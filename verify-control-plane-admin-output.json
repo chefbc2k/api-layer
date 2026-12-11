@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T03:58:49.346Z",
+  "generatedAt": "2026-12-07T22:28:43.710Z",
   "summary": "proven working",
   "reports": {
     "control-plane-admin-writes": {
@@ -24,14 +24,14 @@
           "route": "POST /v1/diamond-admin/admin/set-trusted-init-contract",
           "actor": "control-plane-proof-a-key",
           "status": 202,
-          "txHash": "0x06c118f261514c98ab6fc23ab1fbe558b7428ec96da38b3ee252208206589fd8",
+          "txHash": "0x84ddb6f872982025c078316a1869cdd7f8e7dd092bd3e65f9d0a152b19d0a275",
           "receiptStatus": 1
         },
         {
           "route": "POST /v1/diamond-admin/admin/set-trusted-init-selector",
           "actor": "control-plane-proof-a-key",
           "status": 202,
-          "txHash": "0x01d4ddb930c4ac44765e2bda4681d4341cca9367aef801b5e81fc774b84ad801",
+          "txHash": "0xc93d33553119d806d72de87c175dbe749ec8b84a3705f2dde0e6ccb9b0df4396",
           "receiptStatus": 1,
           "readback": {
             "getter": "isTrustedInitSelector",
@@ -44,12 +44,12 @@
           "route": "POST /v1/diamond-admin/admin/set-trusted-init-codehash",
           "actor": "control-plane-proof-a-key",
           "status": 202,
-          "txHash": "0x958527d6e4229de5aa7b2445ecc5cddf9f40adff7be72fcb960c148bf60c0f9d",
+          "txHash": "0x86a400baf111a81d76e7345b3943c7dc21286b824e6e7598bfe312e85bcb9dd0",
           "receiptStatus": 1,
           "readback": {
             "getter": "getTrustedInitCodehash",
             "before": "0x0000000000000000000000000000000000000000000000000000000000000000",
-            "after": "0x1c586ff96efe17ae4cd4a530a06872e3005f2b419334231798427d1445df26a2",
+            "after": "0xf29c988f13ae5b262c6982d1854826299c6b02885bbd6673d3f1c474980266d0",
             "changed": true
           }
         },
@@ -57,14 +57,14 @@
           "route": "POST /v1/emergency/admin/set-resume-delay",
           "actor": "control-plane-proof-a-key",
           "status": 202,
-          "txHash": "0x5d35d72c3951b61e0f31cb328179b90c56e3bcb42b6c26e33ea464b84c21abd5",
+          "txHash": "0x562cb4bcb5896889c1478ab360195d045078fbc133bdd494a9f11bbf69070e2e",
           "receiptStatus": 1
         },
         {
           "route": "POST /v1/emergency/admin/set-emergency-timeout",
           "actor": "control-plane-proof-b-key",
           "status": 202,
-          "txHash": "0xd9dbefcce7983a3c82cb9f45edce6314ee0a669cf36cd0c00435be3344ce91bc",
+          "txHash": "0x4aca1a91ddb9fc22f75e74df62ceca1c5501b8c429d2f71fd935247f3df29fb9",
           "receiptStatus": 1,
           "readback": {
             "getter": "getEmergencyTimeout",
@@ -77,7 +77,7 @@
           "route": "POST /v1/emergency/admin/set-recipient-whitelist",
           "actor": "control-plane-proof-b-key",
           "status": 202,
-          "txHash": "0x89fd90c16d3c39520f6830a961745b7a817839b613abd153fac8b186f4be676e",
+          "txHash": "0xd52ea28f0e1505bbca9834447a7fba6dac1d51a86d5441c24a4bb6d319a43b95",
           "receiptStatus": 1,
           "readback": {
             "getter": "isRecipientWhitelisted",
@@ -90,14 +90,14 @@
           "route": "POST /v1/emergency/admin/update-withdrawal-config",
           "actor": "control-plane-proof-b-key",
           "status": 202,
-          "txHash": "0x899be43345ff9c39ad42e0aff4ee7ae74d7f90f2d0dbd262f95e7280d16ac636",
+          "txHash": "0xd29cda3f838d568d7361d50c2e7896b6ee28b701683023fb8efad444cc298a00",
           "receiptStatus": 1
         },
         {
           "route": "POST /v1/diamond-admin/admin/set-upgrade-control-enforced",
           "actor": "control-plane-proof-b-key",
           "status": 202,
-          "txHash": "0xd70304b08012a381186ef1abc95e4fa43b0c94ae23a2b0850c3d600c82ab7c76",
+          "txHash": "0x005f0be53ed8d357e40fe7a24e11860f386368b6d4b15dc6d09980b569c7a06d",
           "receiptStatus": 1,
           "readback": {
             "getter": "getUpgradeControlStatus",

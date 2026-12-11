@@ -1,0 +1,597 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "sourceCommit": "d0a3f50e2811fcb1a49dcab32d47cb1b03d466c5",
+  "run": {
+    "command": "pnpm run test:coverage",
+    "generatedShards": [
+      "non-workflow-01",
+      "non-workflow-02",
+      "non-workflow-03",
+      "workflow-integration-01",
+      "workflow-unit-01",
+      "workflow-unit-02",
+      "workflow-unit-dedicated-01"
+    ],
+    "rawFragmentCount": 189,
+    "rawFragmentManifestSha256": "08306ba305700bb65d3c15dce1bf0d416008809b05d00c4a1f05caef3c736893"
+  },
+  "rawSummary": {
+    "lines": {
+      "total": 6884,
+      "covered": 6879,
+      "skipped": 0,
+      "pct": 99.92
+    },
+    "statements": {
+      "total": 7364,
+      "covered": 7356,
+      "skipped": 0,
+      "pct": 99.89
+    },
+    "functions": {
+      "total": 1648,
+      "covered": 1648,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 6369,
+      "covered": 6324,
+      "skipped": 0,
+      "pct": 99.29
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": "Unknown"
+    }
+  },
+  "reportedNormalizedSummary": {
+    "lines": {
+      "total": 6884,
+      "covered": 6879,
+      "skipped": 0,
+      "pct": 99.92
+    },
+    "statements": {
+      "total": 7364,
+      "covered": 7357,
+      "skipped": 0,
+      "pct": 99.9
+    },
+    "functions": {
+      "total": 1648,
+      "covered": 1648,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 6369,
+      "covered": 6344,
+      "skipped": 0,
+      "pct": 99.6
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "uncoveredStatements": [
+    {
+      "file": "packages/api/src/funding/checkout.ts",
+      "id": "68",
+      "line": 124
+    },
+    {
+      "file": "packages/api/src/workflows/withdraw-marketplace-payments.ts",
+      "id": "71",
+      "line": 244
+    },
+    {
+      "file": "packages/api/src/workflows/release-beneficiary-vesting.ts",
+      "id": "34",
+      "line": 93
+    },
+    {
+      "file": "packages/api/src/workflows/revoke-beneficiary-vesting.ts",
+      "id": "6",
+      "line": 27
+    },
+    {
+      "file": "scripts/alchemy-debug-lib.ts",
+      "id": "111",
+      "line": 256
+    },
+    {
+      "file": "packages/api/src/funding/reconciliation.ts",
+      "id": "52",
+      "line": 70
+    },
+    {
+      "file": "packages/api/src/funding/reconciliation.ts",
+      "id": "76",
+      "line": 98
+    },
+    {
+      "file": "scripts/gap-builder-plan.ts",
+      "id": "72",
+      "line": 109
+    }
+  ],
+  "uncoveredBranches": [
+    {
+      "file": "packages/api/src/shared/alchemy-diagnostics.ts",
+      "id": "19",
+      "arm": 1,
+      "line": 81,
+      "type": "binary-expr"
+    },
+    {
+      "file": "packages/api/src/funding/approval.ts",
+      "id": "10",
+      "arm": 1,
+      "line": 69,
+      "type": "cond-expr"
+    },
+    {
+      "file": "packages/api/src/funding/approval.ts",
+      "id": "11",
+      "arm": 0,
+      "line": 69,
+      "type": "cond-expr"
+    },
+    {
+      "file": "packages/api/src/funding/approval.ts",
+      "id": "11",
+      "arm": 1,
+      "line": 69,
+      "type": "cond-expr"
+    },
+    {
+      "file": "packages/api/src/funding/checkout.ts",
+      "id": "34",
+      "arm": 0,
+      "line": 124,
+      "type": "if"
+    },
+    {
+      "file": "packages/api/src/funding/checkout.ts",
+      "id": "40",
+      "arm": 1,
+      "line": 158,
+      "type": "cond-expr"
+    },
+    {
+      "file": "packages/api/src/workflows/reward-campaign-helpers.ts",
+      "id": "23",
+      "arm": 1,
+      "line": 87,
+      "type": "binary-expr"
+    },
+    {
+      "file": "packages/api/src/workflows/collaborator-license-lifecycle.ts",
+      "id": "39",
+      "arm": 1,
+      "line": 415,
+      "type": "cond-expr"
+    },
+    {
+      "file": "packages/api/src/workflows/catalog-listing-operations.ts",
+      "id": "14",
+      "arm": 1,
+      "line": 199,
+      "type": "cond-expr"
+    },
+    {
+      "file": "packages/api/src/workflows/catalog-listing-operations.ts",
+      "id": "15",
+      "arm": 1,
+      "line": 200,
+      "type": "cond-expr"
+    },
+    {
+      "file": "packages/api/src/workflows/withdraw-marketplace-payments.ts",
+      "id": "17",
+      "arm": 0,
+      "line": 243,
+      "type": "if"
+    },
+    {
+      "file": "packages/api/src/workflows/withdraw-marketplace-payments.ts",
+      "id": "19",
+      "arm": 1,
+      "line": 254,
+      "type": "cond-expr"
+    },
+    {
+      "file": "packages/api/src/workflows/emergency-withdrawal-sequence.ts",
+      "id": "0",
+      "arm": 1,
+      "line": 33,
+      "type": "if"
+    },
+    {
+      "file": "packages/api/src/workflows/emergency-withdrawal-sequence.ts",
+      "id": "34",
+      "arm": 1,
+      "line": 336,
+      "type": "binary-expr"
+    },
+    {
+      "file": "packages/api/src/workflows/emergency-withdrawal-sequence.ts",
+      "id": "37",
+      "arm": 1,
+      "line": 348,
+      "type": "cond-expr"
+    },
+    {
+      "file": "packages/api/src/workflows/stake-and-delegate.ts",
+      "id": "33",
+      "arm": 1,
+      "line": 262,
+      "type": "if"
+    },
+    {
+      "file": "packages/api/src/workflows/vesting-admin-policy.ts",
+      "id": "27",
+      "arm": 1,
+      "line": 187,
+      "type": "binary-expr"
+    },
+    {
+      "file": "packages/api/src/workflows/register-whisper-block.ts",
+      "id": "22",
+      "arm": 1,
+      "line": 139,
+      "type": "binary-expr"
+    },
+    {
+      "file": "packages/api/src/workflows/multisig-protocol-change-helpers.ts",
+      "id": "40",
+      "arm": 1,
+      "line": 395,
+      "type": "binary-expr"
+    },
+    {
+      "file": "packages/api/src/workflows/multisig-protocol-change-helpers.ts",
+      "id": "54",
+      "arm": 1,
+      "line": 439,
+      "type": "binary-expr"
+    },
+    {
+      "file": "packages/api/src/workflows/multisig-protocol-change-helpers.ts",
+      "id": "57",
+      "arm": 1,
+      "line": 443,
+      "type": "cond-expr"
+    },
+    {
+      "file": "packages/api/src/workflows/release-beneficiary-vesting.ts",
+      "id": "6",
+      "arm": 0,
+      "line": 92,
+      "type": "if"
+    },
+    {
+      "file": "packages/api/src/workflows/recover-from-emergency.ts",
+      "id": "13",
+      "arm": 1,
+      "line": 148,
+      "type": "binary-expr"
+    },
+    {
+      "file": "packages/api/src/workflows/revoke-beneficiary-vesting.ts",
+      "id": "0",
+      "arm": 0,
+      "line": 26,
+      "type": "if"
+    },
+    {
+      "file": "scripts/alchemy-debug-lib.ts",
+      "id": "16",
+      "arm": 1,
+      "line": 122,
+      "type": "cond-expr"
+    },
+    {
+      "file": "scripts/alchemy-debug-lib.ts",
+      "id": "17",
+      "arm": 1,
+      "line": 125,
+      "type": "binary-expr"
+    },
+    {
+      "file": "scripts/alchemy-debug-lib.ts",
+      "id": "30",
+      "arm": 0,
+      "line": 153,
+      "type": "cond-expr"
+    },
+    {
+      "file": "scripts/alchemy-debug-lib.ts",
+      "id": "31",
+      "arm": 1,
+      "line": 153,
+      "type": "binary-expr"
+    },
+    {
+      "file": "scripts/alchemy-debug-lib.ts",
+      "id": "45",
+      "arm": 1,
+      "line": 289,
+      "type": "binary-expr"
+    },
+    {
+      "file": "scripts/base-sepolia-operator-setup.ts",
+      "id": "49",
+      "arm": 1,
+      "line": 181,
+      "type": "cond-expr"
+    },
+    {
+      "file": "scripts/base-sepolia-operator-setup.ts",
+      "id": "71",
+      "arm": 0,
+      "line": 304,
+      "type": "cond-expr"
+    },
+    {
+      "file": "scripts/base-sepolia-operator-setup.ts",
+      "id": "74",
+      "arm": 0,
+      "line": 315,
+      "type": "cond-expr"
+    },
+    {
+      "file": "scripts/base-sepolia-operator-setup.ts",
+      "id": "95",
+      "arm": 1,
+      "line": 448,
+      "type": "cond-expr"
+    },
+    {
+      "file": "scripts/base-sepolia-operator-setup.ts",
+      "id": "150",
+      "arm": 1,
+      "line": 853,
+      "type": "binary-expr"
+    },
+    {
+      "file": "scripts/api-surface-lib.ts",
+      "id": "2",
+      "arm": 1,
+      "line": 98,
+      "type": "binary-expr"
+    },
+    {
+      "file": "scripts/promote-base-sepolia-scenarios.ts",
+      "id": "3",
+      "arm": 0,
+      "line": 21,
+      "type": "default-arg"
+    },
+    {
+      "file": "scripts/red-team-harness-lib.ts",
+      "id": "49",
+      "arm": 1,
+      "line": 208,
+      "type": "binary-expr"
+    },
+    {
+      "file": "scripts/red-team-harness-lib.ts",
+      "id": "72",
+      "arm": 1,
+      "line": 357,
+      "type": "if"
+    },
+    {
+      "file": "scripts/red-team-harness-lib.ts",
+      "id": "73",
+      "arm": 1,
+      "line": 358,
+      "type": "binary-expr"
+    },
+    {
+      "file": "scripts/red-team-harness-lib.ts",
+      "id": "75",
+      "arm": 1,
+      "line": 367,
+      "type": "binary-expr"
+    },
+    {
+      "file": "scripts/red-team-harness-lib.ts",
+      "id": "77",
+      "arm": 1,
+      "line": 373,
+      "type": "binary-expr"
+    },
+    {
+      "file": "packages/api/src/funding/reconciliation.ts",
+      "id": "11",
+      "arm": 1,
+      "line": 52,
+      "type": "cond-expr"
+    },
+    {
+      "file": "packages/api/src/funding/reconciliation.ts",
+      "id": "21",
+      "arm": 0,
+      "line": 70,
+      "type": "if"
+    },
+    {
+      "file": "packages/api/src/funding/reconciliation.ts",
+      "id": "35",
+      "arm": 0,
+      "line": 98,
+      "type": "if"
+    },
+    {
+      "file": "scripts/gap-builder-plan.ts",
+      "id": "29",
+      "arm": 0,
+      "line": 108,
+      "type": "if"
+    }
+  ],
+  "normalizationDeltas": [
+    {
+      "file": "packages/api/src/shared/alchemy-diagnostics.ts",
+      "type": "branch",
+      "id": "19",
+      "arm": 1,
+      "line": 81
+    },
+    {
+      "file": "packages/api/src/funding/approval.ts",
+      "type": "branch",
+      "id": "10",
+      "arm": 1,
+      "line": 69
+    },
+    {
+      "file": "packages/api/src/funding/approval.ts",
+      "type": "branch",
+      "id": "11",
+      "arm": 0,
+      "line": 69
+    },
+    {
+      "file": "packages/api/src/funding/approval.ts",
+      "type": "branch",
+      "id": "11",
+      "arm": 1,
+      "line": 69
+    },
+    {
+      "file": "packages/api/src/funding/checkout.ts",
+      "type": "statement",
+      "id": "68",
+      "line": 124
+    },
+    {
+      "file": "packages/api/src/funding/checkout.ts",
+      "type": "branch",
+      "id": "34",
+      "arm": 0,
+      "line": 124
+    },
+    {
+      "file": "packages/api/src/funding/checkout.ts",
+      "type": "branch",
+      "id": "40",
+      "arm": 1,
+      "line": 158
+    },
+    {
+      "file": "packages/api/src/workflows/reward-campaign-helpers.ts",
+      "type": "branch",
+      "id": "23",
+      "arm": 1,
+      "line": 87
+    },
+    {
+      "file": "packages/api/src/workflows/collaborator-license-lifecycle.ts",
+      "type": "branch",
+      "id": "39",
+      "arm": 1,
+      "line": 415
+    },
+    {
+      "file": "packages/api/src/workflows/catalog-listing-operations.ts",
+      "type": "branch",
+      "id": "14",
+      "arm": 1,
+      "line": 199
+    },
+    {
+      "file": "packages/api/src/workflows/catalog-listing-operations.ts",
+      "type": "branch",
+      "id": "15",
+      "arm": 1,
+      "line": 200
+    },
+    {
+      "file": "packages/api/src/workflows/vesting-admin-policy.ts",
+      "type": "branch",
+      "id": "27",
+      "arm": 1,
+      "line": 187
+    },
+    {
+      "file": "packages/api/src/workflows/register-whisper-block.ts",
+      "type": "branch",
+      "id": "22",
+      "arm": 1,
+      "line": 139
+    },
+    {
+      "file": "packages/api/src/workflows/multisig-protocol-change-helpers.ts",
+      "type": "branch",
+      "id": "40",
+      "arm": 1,
+      "line": 395
+    },
+    {
+      "file": "packages/api/src/workflows/multisig-protocol-change-helpers.ts",
+      "type": "branch",
+      "id": "54",
+      "arm": 1,
+      "line": 439
+    },
+    {
+      "file": "packages/api/src/workflows/multisig-protocol-change-helpers.ts",
+      "type": "branch",
+      "id": "57",
+      "arm": 1,
+      "line": 443
+    },
+    {
+      "file": "scripts/base-sepolia-operator-setup.ts",
+      "type": "branch",
+      "id": "49",
+      "arm": 1,
+      "line": 181
+    },
+    {
+      "file": "scripts/base-sepolia-operator-setup.ts",
+      "type": "branch",
+      "id": "71",
+      "arm": 0,
+      "line": 304
+    },
+    {
+      "file": "scripts/base-sepolia-operator-setup.ts",
+      "type": "branch",
+      "id": "74",
+      "arm": 0,
+      "line": 315
+    },
+    {
+      "file": "scripts/base-sepolia-operator-setup.ts",
+      "type": "branch",
+      "id": "95",
+      "arm": 1,
+      "line": 448
+    },
+    {
+      "file": "scripts/api-surface-lib.ts",
+      "type": "branch",
+      "id": "2",
+      "arm": 1,
+      "line": 98
+    }
+  ],
+  "integrityFinding": "The coverage runner changes selected zero statement/branch counters to one before producing the published summary. Raw counters are therefore the acceptance measure. The local raw aggregate is below frozen 100% thresholds, so API-08 remains open.",
+  "result": "Full local coverage execution produced raw shard fragments and summary. Raw merged counters: 99.92% lines, 99.89% statements, 100% functions, 99.29% branches; normalized summary must not be substituted for raw coverage.",
+  "targetedFollowup": {
+    "sourceCommit": "c13efa490e46e0d0f2960cb1f7e0b2c56d8a7dc9",
+    "command": "pnpm exec vitest run scripts/gap-builder-plan.test.ts --coverage.enabled true --coverage.reporter json --coverage.reportsDirectory /tmp/gap-builder-coverage-after --maxWorkers 1",
+    "result": "25 tests passed; direct Istanbul coverage of scripts/gap-builder-plan.ts has 0 uncovered statements and 0 uncovered branches after the grouped minimum-batch rejection regression."
+  }
+}

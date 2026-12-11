@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-08",
+  "branch": "codex/autosave-20261022-api-assurance-gap-completion",
+  "branchCommit": "23d204bc11e936d8355ee507f7ab10611e59d265",
+  "reviewedCandidateCommit": "49a9ed90f1b05817035ea4d91893f8ab50d8eb01",
+  "currentCandidateHead": "6cc49f6f410a948831ccbf2c696949bebe250ced",
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "reviewedPaths": [
+    "output/api-test-gap-report.json",
+    "output/api-test-gap-report.md",
+    "output/gap-builder-plan.json",
+    "output/gap-builder-plan.md",
+    "packages/api/node_modules",
+    "packages/api/src/workflows/selected-gap-write-safety.integration.test.ts",
+    "packages/client/node_modules",
+    "packages/indexer/node_modules",
+    "reviewed/reviewed-api-surface.json",
+    "verify-local-fork-indexer-output.json"
+  ],
+  "testPassenger": {
+    "frozenCaseCount": 16,
+    "candidateCaseCount": 35,
+    "frozenCaseKeys": [
+      "BurnThresholdFacet.thresholdBurnExcess",
+      "BurnThresholdFacet.thresholdBurnTokens",
+      "BurnThresholdFacet.thresholdBurnTokensFrom",
+      "BurnThresholdFacet.thresholdSetBurnLimit",
+      "TimewaveGiftFacet.batchReleaseTwaveVesting",
+      "TimewaveGiftFacet.createUsdcVestingSchedule",
+      "TimewaveGiftFacet.releaseTwaveVesting",
+      "TimewaveGiftFacet.releaseTwaveVestingFor",
+      "TimewaveGiftFacet.revokeTwaveVesting",
+      "TimewaveGiftFacet.transferTwaveVesting",
+      "RightsFacet.addCollaborator",
+      "RightsFacet.createRightsGroup",
+      "RightsFacet.grantRight",
+      "RightsFacet.registerRightContract",
+      "RightsFacet.removeCollaborator",
+      "RightsFacet.revokeRight"
+    ],
+    "missingCandidateCaseKeys": [],
+    "result": "All frozen selected write-safety case keys are retained in the expanded candidate suite; candidate has 19 additional cases."
+  },
+  "generatedArtifacts": "Gap reports, planner output, reviewed-surface snapshot, and local-fork output are dated/generated evidence. The current candidate carries later snapshots. Historical fork hashes do not count as current API-05 receipt proof.",
+  "disposition": "superseded_in_candidate_pending_default_delivery",
+  "verification": [
+    "Compared exact frozen commit test case keys to candidate commit 49a9ed9; no frozen key is missing.",
+    "Exact-head API quality CI 48089579879 succeeded on candidate commit 49a9ed9 and includes Regression and Coverage.",
+    "Confirmed remote default is still 67feb5d and does not contain the release candidate."
+  ],
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48089579879",
+  "acceptanceEffect": "Branch disposition only. API-05 remains open with 133 mounted write methods unproven; default delivery remains pending.",
+  "ciRunId": 48091559992
+}

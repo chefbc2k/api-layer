@@ -76,6 +76,23 @@ describe("createApiServer", () => {
     }
   });
 
+  it("does not mount the direct AccessControlFacet.setPaused command", async () => {
+    process.env.API_LAYER_KEYS_JSON = JSON.stringify({
+      "test-key": { label: "test", roles: ["service"], allowGasless: false },
+    });
+
+    const { server, port } = await startServer({ port: 0 });
+    try {
+      const { status } = await apiCall(port, "/v1/access-control/admin/set-paused", {
+        method: "POST",
+        body: JSON.stringify({ paused: true }),
+      });
+      expect(status).toBe(404);
+    } finally {
+      await closeServer(server);
+    }
+  });
+
   it("rejects invalid path params before touching a provider", async () => {
     process.env.API_LAYER_KEYS_JSON = JSON.stringify({
       "test-key": { label: "test", roles: ["service"], allowGasless: true },
@@ -132,7 +149,7 @@ describe("createApiServer", () => {
     const { server, port } = await startServer({ port: 0, quiet: true });
 
     try {
-      expect(writeEndpoints).toHaveLength(259);
+      expect(writeEndpoints).toHaveLength(258);
       for (const endpoint of writeEndpoints) {
         const path = endpoint.path.replace(/:[^/]+/gu, "invalid-before-auth");
         const { status, payload } = await apiCall(port, path, {

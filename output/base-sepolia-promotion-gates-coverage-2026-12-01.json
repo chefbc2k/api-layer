@@ -1,0 +1,27 @@
+{
+  "sourceCommit": "9ecc66bec02570391528ed08f63ddcac827140d9",
+  "command": "NODE_OPTIONS=\"--require ./scripts/coverage-fs-patch.cjs\" API_LAYER_RUN_CONTRACT_INTEGRATION=0 pnpm exec vitest run --coverage.enabled true --coverage.reporter json --coverage.reportsDirectory .runtime/promotion-orchestrator-coverage --coverage.clean false scripts/promote-base-sepolia-scenarios.test.ts --maxWorkers 1",
+  "testResult": {
+    "file": "scripts/promote-base-sepolia-scenarios.test.ts",
+    "passed": 35
+  },
+  "fileCoverage": {
+    "statements": {
+      "covered": 191,
+      "total": 195,
+      "percent": 97.95
+    },
+    "branches": {
+      "covered": 212,
+      "total": 226,
+      "percent": 93.81
+    },
+    "functions": {
+      "covered": 32,
+      "total": 34,
+      "percent": 94.12
+    }
+  },
+  "sourceCoverageArtifactSha256": "32b30dfd9612d6c34aac2fe4da2f97aac4a5a817d9867362a7a29024ab007071",
+  "limitations": "Focused promotion orchestrator coverage only. Hosted API quality CI passed for the exact source and reports whole-repository coverage below the frozen 100% criterion. No public RPC calls or testnet transactions were made; API-07 live workflow acceptance remains open."
+}

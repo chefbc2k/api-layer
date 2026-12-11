@@ -153,6 +153,11 @@ describe.skipIf(!database)("funding event processing", () => {
       createdAt:"2026-10-27T00:00:00Z",status:"ONRAMP_TRANSACTION_STATUS_IN_PROGRESS"};
     return {attempt,event};
   }
+  async function headlessAttempt(userId:string,key:string) {
+    const quote=await store.insertQuote({userId,wallet,chainId:8453,token:BASE_USDC,paymentMethod:"GUEST_CHECKOUT_APPLE_PAY",requestAmount:"10",amountKind:"purchase",sandbox:true,
+      quote:{paymentTotal:"10",paymentSubtotal:"10",paymentCurrency:"USD",purchaseAmount:"10",purchaseCurrency:"USDC",destinationAddress:wallet,destinationNetwork:"base",fees:[]}});
+    return (await store.beginAttempt({userId,kind:"headless",key,fingerprint:"d".repeat(64),quoteId:quote.id,wallet,chainId:8453,sandbox:true})).attempt;
+  }
   async function enqueue(id:string,event:unknown) {
     const raw=Buffer.from(JSON.stringify(event));
     await new PostgresWebhookInbox(pool).enqueue(id,"onramp.transaction.updated",createHash("sha256").update(raw).digest("hex"),raw);
@@ -179,8 +184,22 @@ describe.skipIf(!database)("funding event processing", () => {
     for(const [id,status] of [["life1","ONRAMP_TRANSACTION_STATUS_FAILED"],["life2","ONRAMP_TRANSACTION_STATUS_SUCCESS"],["life3","ONRAMP_TRANSACTION_STATUS_IN_PROGRESS"]]) {
       await enqueue(id,{...event,status}); await drain();
     }
+    const txHash="0x"+"cc".repeat(32);await enqueue("life4",{...event,status:"ONRAMP_TRANSACTION_STATUS_SUCCESS",completedAt:"2026-10-27T00:00:01Z",txHash});await drain();
     expect((await store.getAttempt(attempt.id,"lifecycle_owner"))?.provider_status).toBe("ONRAMP_ORDER_STATUS_COMPLETED");
-    expect((await pool.query("SELECT provider_transaction_id FROM funding_attempts WHERE id=$1",[attempt.id])).rows[0].provider_transaction_id).toBe(event.transactionId);
+    expect((await pool.query("SELECT provider_transaction_id,provider_tx_hash FROM funding_attempts WHERE id=$1",[attempt.id])).rows[0]).toEqual({provider_transaction_id:event.transactionId,provider_tx_hash:txHash});
+  });
+  it("classifies unsupported event types, payload/type mismatches, and malformed provider bytes",async()=>{
+    await pool.query("UPDATE funding_webhook_inbox SET quarantined_at=now() WHERE processed_at IS NULL");
+    const inbox=new PostgresWebhookInbox(pool);
+    const enqueueRaw=async(id:string,eventType:string,raw:Buffer)=>inbox.enqueue(id,eventType,createHash("sha256").update(raw).digest("hex"),raw);
+    await enqueueRaw("unsupported_type","onramp.transaction.unknown",Buffer.from(JSON.stringify({eventType:"onramp.transaction.unknown"})));
+    await enqueueRaw("mismatched_type","onramp.transaction.updated",Buffer.from(JSON.stringify({eventType:"onramp.transaction.failed"})));
+    await enqueueRaw("malformed_provider_body","onramp.transaction.updated",Buffer.from("{"));
+    const worker=new FundingProcessor(pool,{getOrder:async()=>{throw new Error("untrusted provider detail");}});
+    for(let i=0;i<3;i++)expect(await worker.runOne()).toBe("retry");
+    const rows=(await pool.query("SELECT event_id,last_error,attempts,processed_at FROM funding_webhook_inbox WHERE event_id=ANY($1::text[])",[ ["unsupported_type","mismatched_type","malformed_provider_body"] ])).rows;
+    expect(Object.fromEntries(rows.map(row=>[row.event_id,row.last_error]))).toEqual({unsupported_type:"unsupported_event",mismatched_type:"unsupported_event",malformed_provider_body:"processing_failed"});
+    expect(rows.every(row=>row.attempts===1 && row.processed_at===null)).toBe(true);
   });
   it("keeps poisoned/unknown events durable, retries then quarantines without leaking payloads",async()=>{
     await enqueue("unknown_event",{eventType:"onramp.transaction.updated",partnerUserRef:"unknown",secret:"never log this"});
@@ -196,6 +215,57 @@ describe.skipIf(!database)("funding event processing", () => {
     const {attempt,event}=await fixture("mismatch_owner"); await enqueue("mismatch_event",{...event,walletAddress:"0x00000000000000000000000000000000000000bb"});
     await drain(); expect((await store.getAttempt(attempt.id,"mismatch_owner"))?.state).toBe("creating");
     expect((await pool.query("SELECT processed_at,last_error FROM funding_webhook_inbox WHERE event_id='mismatch_event'")).rows[0]).toEqual({processed_at:null,last_error:"identity_mismatch"});
+  });
+  it.each([
+    {name:"zero transaction amount",expectedUnits:null,storedHash:null,actualUnits:"0",actualHash:null,error:"invalid_amount"},
+    {name:"settled amount mismatch",expectedUnits:"10000002",storedHash:null,actualUnits:"10.000001",actualHash:null,error:"invalid_amount"},
+    {name:"settled transaction hash mismatch",expectedUnits:"10000001",storedHash:"0x"+"aa".repeat(32),actualUnits:"10.000001",actualHash:"0x"+"bb".repeat(32),error:"identity_mismatch"},
+  ])("rejects $name before recording provider progress",async({name,expectedUnits,storedHash,actualUnits,actualHash,error})=>{
+    await pool.query("UPDATE funding_webhook_inbox SET quarantined_at=now() WHERE processed_at IS NULL");
+    const userId=`processor_guard_${name.replaceAll(" ","_")}`,{attempt,event}=await fixture(userId);
+    if(expectedUnits || storedHash)await pool.query("UPDATE funding_attempts SET settlement_status='test_verified',expected_usdc_units=$2,provider_tx_hash=$3 WHERE id=$1",[attempt.id,expectedUnits,storedHash]);
+    const eventId=`processor_guard_${name.replaceAll(" ","_")}`;
+    await enqueue(eventId,{...event,purchaseAmount:{currency:"USDC",value:actualUnits},...(actualHash?{txHash:actualHash}:{})});
+    const worker=new FundingProcessor(pool,{getOrder:async()=>{throw new Error("not headless");}});
+    expect(await worker.runOne()).toBe("retry");
+    expect((await pool.query("SELECT last_error,processed_at FROM funding_webhook_inbox WHERE event_id=$1",[eventId])).rows[0]).toEqual({last_error:error,processed_at:null});
+    expect((await store.getAttempt(attempt.id,userId))?.provider_status).toBeNull();
+  });
+  it("rejects a mismatched stable reference even when the canonical order ID locates its attempt",async()=>{
+    await pool.query("UPDATE funding_webhook_inbox SET quarantined_at=now() WHERE processed_at IS NULL");
+    const attempt=await headlessAttempt("headless_wrong_ref","headless_wrong_ref_key"),orderId=crypto.randomUUID();
+    await pool.query("UPDATE funding_attempts SET provider_order_id=$2 WHERE id=$1",[attempt.id,orderId]);
+    await enqueue("headless_wrong_ref_event",{eventType:"onramp.transaction.updated",orderId,partnerUserRef:"wrong-reference"});
+    expect(await new FundingProcessor(pool,{getOrder:async()=>{throw new Error("must not fetch wrong identity");}}).runOne()).toBe("retry");
+    expect((await pool.query("SELECT last_error FROM funding_webhook_inbox WHERE event_id='headless_wrong_ref_event'")).rows[0].last_error).toBe("identity_mismatch");
+  });
+  it("rejects hosted/order mismatches and headless events without an order ID",async()=>{
+    await pool.query("UPDATE funding_webhook_inbox SET quarantined_at=now() WHERE processed_at IS NULL");
+    const hosted=await fixture("hosted_order_mismatch"),hostedOrderId=crypto.randomUUID();
+    await enqueue("hosted_order_mismatch_event",{...hosted.event,orderId:hostedOrderId});
+    const hostedWorker=new FundingProcessor(pool,{getOrder:async()=>{throw new Error("must not fetch hosted order");}});
+    expect(await hostedWorker.runOne()).toBe("retry");
+    const headless=await headlessAttempt("headless_missing_order","headless_missing_order_key");
+    await enqueue("headless_missing_order_event",{eventType:"onramp.transaction.updated",partnerUserRef:headless.provider_user_ref});
+    expect(await hostedWorker.runOne()).toBe("retry");
+    const errors=(await pool.query("SELECT event_id,last_error FROM funding_webhook_inbox WHERE event_id=ANY($1::text[])",[["hosted_order_mismatch_event","headless_missing_order_event"]])).rows;
+    expect(Object.fromEntries(errors.map(row=>[row.event_id,row.last_error]))).toEqual({hosted_order_mismatch_event:"identity_mismatch",headless_missing_order_event:"identity_mismatch"});
+  });
+  it.each(["orderId","partnerUserRef","destinationAddress","updatedAt"])("rejects noncanonical provider order %s",async(field)=>{
+    await pool.query("UPDATE funding_webhook_inbox SET quarantined_at=now() WHERE processed_at IS NULL");
+    const userId=`headless_order_${field}`,attempt=await headlessAttempt(userId,`headless_order_${field}_key`),orderId=crypto.randomUUID();
+    await pool.query("UPDATE funding_attempts SET provider_order_id=$2 WHERE id=$1",[attempt.id,orderId]);
+    await enqueue(`headless_order_${field}_event`,{eventType:"onramp.transaction.updated",orderId,partnerUserRef:attempt.provider_user_ref});
+    const canonical={orderId,partnerUserRef:attempt.provider_user_ref!,status:"ONRAMP_ORDER_STATUS_COMPLETED",updatedAt:new Date().toISOString(),destinationAddress:wallet,destinationNetwork:"base",
+      purchaseCurrency:"USDC",purchaseAmount:"10",paymentCurrency:"USD",paymentTotal:"10",paymentSubtotal:"10",fees:[]};
+    const altered={...canonical};
+    if(field==="orderId")altered.orderId=crypto.randomUUID();
+    if(field==="partnerUserRef")altered.partnerUserRef="other-reference";
+    if(field==="destinationAddress")altered.destinationAddress="0x00000000000000000000000000000000000000bb";
+    if(field==="updatedAt")delete (altered as {updatedAt?:string}).updatedAt;
+    const worker=new FundingProcessor(pool,{getOrder:async()=>altered});
+    expect(await worker.runOne()).toBe("retry");
+    expect((await pool.query("SELECT last_error FROM funding_webhook_inbox WHERE event_id=$1",[`headless_order_${field}_event`])).rows[0].last_error).toBe("identity_mismatch");
   });
   it("fetches canonical headless status and commits it atomically with inbox completion",async()=>{
     await pool.query("UPDATE funding_webhook_inbox SET quarantined_at=now() WHERE processed_at IS NULL");
@@ -216,6 +286,21 @@ describe.skipIf(!database)("funding event processing", () => {
     expect(await worker.runOne()).toBe("processed");expect(calls).toBe(2);
     const saved=await store.getAttempt(attempt.id,"headless_worker");expect(saved?.provider_status).toBe("ONRAMP_ORDER_STATUS_COMPLETED");expect(saved?.provider_order_id).toBe(orderId);
     expect(await worker.runOne()).toBe("idle");
+  });
+  it.each([true,false])( "resolves legacy stable identity without a per-attempt provider reference in sandbox=%s",async(sandbox)=>{
+    await pool.query("UPDATE funding_webhook_inbox SET quarantined_at=now() WHERE processed_at IS NULL");
+    const userId=`legacy_headless_${sandbox?"sandbox":"live"}`;
+    const quote=await store.insertQuote({userId,wallet,chainId:8453,token:BASE_USDC,paymentMethod:"GUEST_CHECKOUT_APPLE_PAY",requestAmount:"10",amountKind:"purchase",sandbox,
+      quote:{paymentTotal:"10",paymentSubtotal:"10",paymentCurrency:"USD",purchaseAmount:"10",purchaseCurrency:"USDC",destinationAddress:wallet,destinationNetwork:"base",fees:[]}});
+    const {attempt}=await store.beginAttempt({userId,kind:"headless",key:`legacy_key_${sandbox?"sandbox":"live"}`,fingerprint:"c".repeat(64),quoteId:quote.id,wallet,chainId:8453,sandbox});
+    const orderId=crypto.randomUUID(),partnerUserRef=`${sandbox?"sandbox-":""}${createHash("sha256").update(`uspeaks:${userId}`).digest("hex").slice(0,32)}`;
+    await pool.query("UPDATE funding_attempts SET provider_user_ref=NULL,provider_order_id=$2 WHERE id=$1",[attempt.id,orderId]);
+    await enqueue(`legacy_headless_${sandbox?"sandbox":"live"}`,{eventType:"onramp.transaction.updated",orderId,partnerUserRef});
+    const worker=new FundingProcessor(pool,{getOrder:async(id)=>{expect(id).toBe(orderId);return {
+      orderId,partnerUserRef,status:"ONRAMP_ORDER_STATUS_COMPLETED",updatedAt:new Date().toISOString(),destinationAddress:wallet,destinationNetwork:"base",
+      purchaseCurrency:"USDC",purchaseAmount:"10",paymentCurrency:"USD",paymentTotal:"10",paymentSubtotal:"10",fees:[]};}});
+    expect(await worker.runOne()).toBe("processed");
+    const saved=await store.getAttempt(attempt.id,userId);expect(saved?.provider_order_id).toBe(orderId);expect(saved?.provider_status).toBe("ONRAMP_ORDER_STATUS_COMPLETED");
   });
 
 });

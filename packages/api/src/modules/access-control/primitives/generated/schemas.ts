@@ -23,7 +23,6 @@ export const revokeRoleRequestSchemas = buildMethodRequestSchemas(accessControlM
 export const scheduleFounderSunsetRequestSchemas = buildMethodRequestSchemas(accessControlMethodDefinitions.find((definition) => definition.operationId === "scheduleFounderSunset")!);
 export const setDefaultValidityPeriodRequestSchemas = buildMethodRequestSchemas(accessControlMethodDefinitions.find((definition) => definition.operationId === "setDefaultValidityPeriod")!);
 export const setMinValidationsRequestSchemas = buildMethodRequestSchemas(accessControlMethodDefinitions.find((definition) => definition.operationId === "setMinValidations")!);
-export const setPausedRequestSchemas = buildMethodRequestSchemas(accessControlMethodDefinitions.find((definition) => definition.operationId === "setPaused")!);
 export const setRecoveryActiveRequestSchemas = buildMethodRequestSchemas(accessControlMethodDefinitions.find((definition) => definition.operationId === "setRecoveryActive")!);
 export const setRoleAdminRequestSchemas = buildMethodRequestSchemas(accessControlMethodDefinitions.find((definition) => definition.operationId === "setRoleAdmin")!);
 export const accessAttemptEventQueryRequestSchema = buildEventRequestSchema(accessControlEventDefinitions.find((definition) => definition.operationId === "accessAttemptEventQuery")!);

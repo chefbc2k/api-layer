@@ -68,6 +68,10 @@ describe("api surface helpers", () => {
       wrapperKey: "safeTransferFrom()",
       methodName: "safeTransferFrom",
     }))).toBe("safeTransferFrom");
+    expect(buildOperationId(method({
+      wrapperKey: "unexpected-overload-key",
+      methodName: "safeTransferFrom",
+    }))).toBe("safeTransferFrom");
     expect(toKebabCase("Already Clean")).toBe("already-clean");
     expect(toCamelCase("Already Clean")).toBe("alreadyClean");
     expect(toCamelCase("()")).toBe("");
@@ -931,6 +935,31 @@ describe("api surface helpers", () => {
       .toBe("/v1/licensing/events/license-created/query/voice-license-template");
     expect(new Set(Object.values(events).map((entry) => `${entry.httpMethod} ${entry.path}`)).size)
       .toBe(Object.keys(events).length);
+  });
+
+  it("uses fallback overload names and rejects unresolved event route collisions", () => {
+    const collisionEvent = (wrapperKey: string, operationId: string) => ({
+      ...buildEventSurface(event({
+        facetName: "TimelockFacet",
+        wrapperKey,
+        eventName: "OperationExecuted",
+      })),
+      operationId,
+    });
+    const events = ensureUniqueEventPaths({
+      "operation-unrelated": collisionEvent("OperationExecuted(bytes32)", "UnrelatedEventQuery"),
+      "operation-empty-overload": collisionEvent("OperationExecuted(uint256)", "EventQuery"),
+      "operation-prefixed-overload": collisionEvent("OperationExecuted(bytes4)", "OperationExecutedBytes32EventQuery"),
+    });
+
+    expect(events["operation-unrelated"].path).toMatch(/\/unrelated$/u);
+    expect(events["operation-empty-overload"].path).toMatch(/\/event-query$/u);
+    expect(events["operation-prefixed-overload"].path).toMatch(/\/operation-executed-bytes32$/u);
+
+    expect(() => ensureUniqueEventPaths({
+      "operation-collision-a": collisionEvent("OperationExecuted(bytes32)", "EventQuery"),
+      "operation-collision-b": collisionEvent("OperationExecuted(uint256)", "EventQuery"),
+    })).toThrow("could not derive unique event paths");
   });
 
   it("throws for unmapped method or event facets", () => {

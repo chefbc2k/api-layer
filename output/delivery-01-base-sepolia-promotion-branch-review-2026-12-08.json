@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-08",
+  "branch": "codex/base-sepolia-promotion-20261025",
+  "branchCommit": "f42a28a9498873bbca4576f0905ee0f4e250b425",
+  "reviewedCandidateCommit": "3062ec160ae418461a7f0038aa01ebc7c9c3771c",
+  "actualRemoteDefaultCommit": "67feb5d720f24c8519d326eb29bae24c257d0503",
+  "disposition": "superseded_in_candidate_pending_default_delivery",
+  "evidence": "Every newly added implementation/test path in the frozen branch is present in the current candidate, including economic-invariants, treasury-multisig-withdrawal, and red-team-auth-boundaries. The branch\u2019s Base Sepolia preflight output reports explicit opt-in and loopback RPC blockers, liveTarget.checked=false, and no transaction evidence; the current operator preflight records the same no-live-write state and current exact-head CI 48107432290 passed. This branch does not prove testnet promotion. Remote default remains 67feb5d; no default delivery is claimed.",
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48107432290",
+  "ciRunId": 48107432290,
+  "ciConclusion": "success",
+  "acceptanceEffect": "Disposition only. Candidate verification is not default-branch delivery and does not close API acceptance items."
+}

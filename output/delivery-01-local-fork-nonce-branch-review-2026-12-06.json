@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "reviewedCandidateCommit": "cd1120cbfa070f28be0d146adea4e383ae45859c",
+  "reviews": [
+    {
+      "branch": "codex/local-fork-automation-20261024",
+      "commit": "ebb3b9aa9e4e3af32c1b24c3bfad74acf1f8a15e",
+      "url": "https://github.com/chefbc2k/api-layer/commit/ebb3b9aa9e4e3af32c1b24c3bfad74acf1f8a15e",
+      "changedPaths": [
+        "CHANGELOG.md",
+        "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md",
+        "packages/api/src/shared/execution-context.ts",
+        "packages/api/src/shared/execution-context.test.ts"
+      ],
+      "changedPathClass": "source_tests_and_docs",
+      "disposition": "superseded",
+      "review": "The source/test delta is the same loopback-fork nonce rewind feature reviewed on codex/autosave-20261024-local-fork-automation: a loopback-only chain nonce path and tests. The current candidate retains the feature and nonce reconciliation tests; only the historical docs differ."
+    },
+    {
+      "branch": "codex/local-fork-automation-20261026",
+      "commit": "63f051a5f743d584bde906b954318af101cc5e66",
+      "url": "https://github.com/chefbc2k/api-layer/commit/63f051a5f743d584bde906b954318af101cc5e66",
+      "changedPaths": [
+        "CHANGELOG.md",
+        "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md",
+        "packages/api/src/shared/execution-context.ts",
+        "packages/api/src/shared/execution-context.test.ts"
+      ],
+      "changedPathClass": "source_tests_and_docs",
+      "disposition": "superseded",
+      "review": "The source/test delta contains loopback fork nonce recovery plus exhaustive stale/revoked/expired role-denial tests. The current candidate preserves equivalent nonce recovery and lifecycle-denial cases; expected totals differ because the current generated write surface has fewer routes. Exact-head regression and actor-boundary CI passed on the current source lineage."
+    },
+    {
+      "branch": "codex/autosave-20261027-local-fork-automation",
+      "commit": "385a8e1d28c508542ddebacdd2d7bbeb95dd5437",
+      "url": "https://github.com/chefbc2k/api-layer/commit/385a8e1d28c508542ddebacdd2d7bbeb95dd5437",
+      "changedPaths": [
+        "CHANGELOG.md",
+        "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md",
+        "packages/api/src/shared/execution-context.test.ts",
+        "packages/api/src/shared/execution-context.ts",
+        "reviewed/reviewed-api-surface.json"
+      ],
+      "disposition": "superseded",
+      "review": "Adds the loopback nonce recovery and its four focused tests already present in the current source. The remaining generated-surface change is only a timestamp; no source/test passenger remains."
+    },
+    {
+      "branch": "codex/autosave-20261026-local-fork-automation",
+      "commit": "fbfc686d4aa7847780b8e84e38858e0ed46abf13",
+      "url": "https://github.com/chefbc2k/api-layer/commit/fbfc686d4aa7847780b8e84e38858e0ed46abf13",
+      "changedPaths": [
+        "CHANGELOG.md",
+        "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md",
+        "packages/api/src/shared/execution-context.test.ts",
+        "packages/api/src/shared/execution-context.ts",
+        "reviewed/reviewed-api-surface.json",
+        "verify-local-fork-indexer-output.json"
+      ],
+      "disposition": "superseded",
+      "review": "Adds the same loopback nonce recovery tests present in the current candidate. Its generated proof artifact covers 107 write methods; every method key is in the current 126-method cumulative proof. Historical transaction hashes are from a separate disposable fork and are replaced by current receipts; no unique method proof remains."
+    }
+  ],
+  "acceptanceEffect": "Historical source/test branches are superseded by current source and expanded tests; this does not close API-04/API-05.",
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47682150551",
+  "ciRunId": 47682150551,
+  "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47682150551/artifacts/16001438117",
+  "ciConclusion": "success",
+  "additionalProofComparison": {
+    "currentMethods": 126,
+    "currentReceipts": 2634,
+    "branchMethodCounts": {
+      "385a8e1d28c508542ddebacdd2d7bbeb95dd5437": 107,
+      "fbfc686d4aa7847780b8e84e38858e0ed46abf13": 107
+    },
+    "branchOnlyMethodKeys": 0
+  }
+}

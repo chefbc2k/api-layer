@@ -214,7 +214,7 @@ describe("runWithdrawMarketplacePaymentsWorkflow", () => {
   });
 
   it("classifies treasury multisig withdrawals as blocked after proving no side effects", async () => {
-    const diagnostics = { cause: "execution reverted: MultisigRequired(uint256,uint256)" };
+    const diagnostics = { cause: "execution reverted: MultisigRequired(uint256,uint256)", ignored: null };
     const marketplace = {
       getUsdcToken: vi.fn().mockResolvedValue({ statusCode: 200, body: "0x00000000000000000000000000000000000000cc" }),
       isPaused: vi.fn().mockResolvedValue({ statusCode: 200, body: false }),
@@ -244,6 +244,61 @@ describe("runWithdrawMarketplacePaymentsWorkflow", () => {
       diagnostics,
     });
     expect(marketplace.getPendingPayments).toHaveBeenCalledTimes(2);
+  });
+
+  it("preserves primitive withdrawal failures without misclassifying them as multisig errors", async () => {
+    const failure = "provider transport failed";
+    const marketplace = {
+      getUsdcToken: vi.fn().mockResolvedValue({ statusCode: 200, body: "0x00000000000000000000000000000000000000cc" }),
+      isPaused: vi.fn().mockResolvedValue({ statusCode: 200, body: false }),
+      paymentPaused: vi.fn().mockResolvedValue({ statusCode: 200, body: false }),
+      getTreasuryAddress: vi.fn().mockResolvedValue({ statusCode: 200, body: "0x00000000000000000000000000000000000000dd" }),
+      getDevFundAddress: vi.fn().mockResolvedValue({ statusCode: 200, body: "0x00000000000000000000000000000000000000ee" }),
+      getUnionTreasuryAddress: vi.fn().mockResolvedValue({ statusCode: 200, body: "0x00000000000000000000000000000000000000ff" }),
+      getPendingPayments: vi.fn()
+        .mockResolvedValueOnce({ statusCode: 200, body: "25" })
+        .mockResolvedValueOnce({ statusCode: 200, body: "25" }),
+      withdrawPaymentsWithDeadline: vi.fn(),
+      withdrawPayments: vi.fn().mockRejectedValue(failure),
+      usdcpaymentWithdrawnEventQuery: vi.fn(),
+    };
+    mocks.createMarketplacePrimitiveService.mockReturnValue(marketplace);
+
+    await expect(runWithdrawMarketplacePaymentsWorkflow(
+      economicContext([100n, 5n, 100n, 5n]) as never,
+      auth as never,
+      "0x00000000000000000000000000000000000000aa",
+      {},
+    )).rejects.toBe(failure);
+    expect(marketplace.getPendingPayments).toHaveBeenCalledTimes(2);
+
+    marketplace.getPendingPayments
+      .mockReset()
+      .mockResolvedValueOnce({ statusCode: 200, body: "25" })
+      .mockResolvedValueOnce({ statusCode: 200, body: "25" });
+    marketplace.withdrawPayments.mockRejectedValueOnce(null);
+    await expect(runWithdrawMarketplacePaymentsWorkflow(
+      economicContext([100n, 5n, 100n, 5n]) as never,
+      auth as never,
+      "0x00000000000000000000000000000000000000aa",
+      {},
+    )).rejects.toBe(null);
+
+    marketplace.getPendingPayments
+      .mockReset()
+      .mockResolvedValueOnce({ statusCode: 200, body: "25" })
+      .mockResolvedValueOnce({ statusCode: 200, body: "25" });
+    const errorWithoutDiagnostics = { message: "execution reverted: MultisigRequired(25,10)" };
+    marketplace.withdrawPayments.mockRejectedValueOnce(errorWithoutDiagnostics);
+    await expect(runWithdrawMarketplacePaymentsWorkflow(
+      economicContext([100n, 5n, 100n, 5n]) as never,
+      auth as never,
+      "0x00000000000000000000000000000000000000aa",
+      {},
+    )).rejects.toMatchObject({
+      statusCode: 409,
+      diagnostics: undefined,
+    });
   });
 
   it("rejects a failed withdrawal response that hides partial token movement", async () => {
@@ -292,6 +347,30 @@ describe("runWithdrawMarketplacePaymentsWorkflow", () => {
     );
 
     expect(mocks.waitForWorkflowWriteReceipt).not.toHaveBeenCalled();
+  });
+
+  it("fails closed when a rejected withdrawal cannot prove pending liability is unchanged", async () => {
+    mocks.createMarketplacePrimitiveService.mockReturnValue({
+      getUsdcToken: vi.fn().mockResolvedValue({ statusCode: 200, body: "0x00000000000000000000000000000000000000cc" }),
+      isPaused: vi.fn().mockResolvedValue({ statusCode: 200, body: false }),
+      paymentPaused: vi.fn().mockResolvedValue({ statusCode: 200, body: false }),
+      getTreasuryAddress: vi.fn().mockResolvedValue({ statusCode: 200, body: "0x00000000000000000000000000000000000000dd" }),
+      getDevFundAddress: vi.fn().mockResolvedValue({ statusCode: 200, body: "0x00000000000000000000000000000000000000ee" }),
+      getUnionTreasuryAddress: vi.fn().mockResolvedValue({ statusCode: 200, body: "0x00000000000000000000000000000000000000ff" }),
+      getPendingPayments: vi.fn()
+        .mockResolvedValueOnce({ statusCode: 200, body: "25" })
+        .mockResolvedValueOnce({ statusCode: 200, body: {} }),
+      withdrawPaymentsWithDeadline: vi.fn(),
+      withdrawPayments: vi.fn().mockRejectedValue(new Error("withdraw rejected")),
+      usdcpaymentWithdrawnEventQuery: vi.fn(),
+    });
+
+    await expect(runWithdrawMarketplacePaymentsWorkflow(
+      economicContext([100n, 5n, 100n, 5n]) as never,
+      auth as never,
+      "0x00000000000000000000000000000000000000aa",
+      {},
+    )).rejects.toThrow("withdrawMarketplacePayments.failed.pendingAfter.payee is missing");
   });
 
   it("fails early when marketplace payments are paused", async () => {

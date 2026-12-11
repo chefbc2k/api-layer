@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "reviewedCandidateCommit": "9e62270dd8cf1107467d18c68385745a855f5c29",
+  "reviews": [
+    {
+      "branch": "codex/autosave-20261021-event-indexer-proof",
+      "commit": "34a75fa1b9ce5b72501102e26fb41b82d5a358e9",
+      "url": "https://github.com/chefbc2k/api-layer/commit/34a75fa1b9ce5b72501102e26fb41b82d5a358e9",
+      "changedPaths": [
+        "packages/api/node_modules",
+        "packages/client/node_modules",
+        "packages/indexer/node_modules",
+        "reviewed/reviewed-api-surface.json"
+      ],
+      "disposition": "superseded",
+      "review": "The three node_modules entries are symbolic links to absolute paths under /Users/chef/Public/api-layer and are machine-specific dependency links, not source or test passengers. The only other change is reviewed-api-surface generatedAt timestamp churn. The branch has no unique implementation or test evidence to preserve."
+    }
+  ],
+  "acceptanceEffect": "Nonportable generated dependency links and timestamp churn only; no API acceptance item is closed."
+}

@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-04",
+  "sourceCommit": "6ca787bd74fe996d9c7dd7121b3a3dace6a51876",
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47257826827",
+  "upstream": {
+    "package": "@coinbase/cdp-sdk",
+    "previousVersion": "1.44.1",
+    "verifiedVersion": "1.64.0",
+    "metadataUrl": "https://registry.npmjs.org/@coinbase%2Fcdp-sdk",
+    "zodDependency": "^4.6.7",
+    "changes": [
+      "Use the upstream SDK release with patched Zod 4 instead of carrying a local Zod 3 patch.",
+      "Raise ws overrides to 7.5.14 and 8.23.1, above the current patched releases.",
+      "Update the real SDK security regression to assert the patched Zod minimum and oversized policy schema rejection."
+    ]
+  },
+  "productionAudit": {
+    "command": "pnpm --registry=https://registry.npmjs.org audit --prod --json",
+    "result": "0 high, 0 critical, 9 moderate, 1 low",
+    "rawReportSha256": "1768f937c8625902ecc87da7733f895c7c3da2428020218f75e615033d6389a2",
+    "note": "pnpm audit exits nonzero because moderate and low findings remain; no findings were suppressed."
+  },
+  "localVerification": {
+    "focusedSdkFundingAndWalletTests": "125 passed",
+    "redTeamFundingSecuritySuite": "328 passed",
+    "typescriptBuild": "passed",
+    "vercelEntrypointTypes": "passed",
+    "focusedLint": "passed",
+    "diffCheck": "passed"
+  },
+  "coverage": {
+    "artifact": "GitHub Actions artifact 15805975040, coverage/coverage-summary.json",
+    "sha256": "3afe544ada0d17002cf4e3a0803484378f5c3651eefeede26115d4bbabf36750",
+    "statements": "7327/7340 (99.82%)",
+    "branches": "6313/6353 (99.37%)",
+    "functions": "1642/1644 (99.87%)",
+    "lines": "6853/6861 (99.88%)"
+  },
+  "limitation": "Exact-source hosted API quality workflow passed all configured gates. This upstream dependency remediation resolves the high Zod advisory path, but does not complete integrated production migration/runtime/release acceptance; C20 remains blocked_external. TEST-01 retains its frozen 100% coverage requirement."
+}

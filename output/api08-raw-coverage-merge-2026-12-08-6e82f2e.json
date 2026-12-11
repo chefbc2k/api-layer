@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "6e82f2e1d2b29a58ea7119a459ad2ce7557a57c5",
+  "sourceUrl": "https://github.com/chefbc2k/api-layer/commit/6e82f2e1d2b29a58ea7119a459ad2ce7557a57c5",
+  "command": "pnpm run test:coverage",
+  "result": "Full canonical sharded coverage sweep passed. Lines 6833/6833 (100%), statements 7361/7361 (100%), functions 1648/1648 (100%), branches 6350/6363 (99.79%). API-08 remains open because 13 branch outcomes remain uncovered.",
+  "coverage": {
+    "lines": {"covered": 6833, "total": 6833, "percent": 100},
+    "statements": {"covered": 7361, "total": 7361, "percent": 100},
+    "functions": {"covered": 1648, "total": 1648, "percent": 100},
+    "branches": {"covered": 6350, "total": 6363, "percent": 99.79}
+  },
+  "rawFinalSha256": "a8bd26f01b799a5867a41d4ee5b82e14978be12767e445f77a3889a98d2efd61",
+  "rawSummarySha256": "e1ea09eb79e506466804bf8647606e9eaaa73940ae3862b026076cd458fcfd25",
+  "checks": [
+    "pnpm run test:coverage passed every shard, including 811/811 workflow integration tests.",
+    "All line, statement, and function counters remain covered.",
+    "Removed an impossible false branch from seller API-key configuration: the seller parameter is required by the function type and signer-map construction already dereferences its private key.",
+    "Seven opt-in live-fork tests remain skipped by existing configuration; no testnet writes were sent."
+  ],
+  "limitation": "The frozen branch threshold remains 100%; 13 branch outcomes remain uncovered. Hosted exact-head CI is pending."
+}

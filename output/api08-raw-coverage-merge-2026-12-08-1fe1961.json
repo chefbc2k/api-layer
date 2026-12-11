@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-08",
+  "sourceCommit": "1fe196168e02a3e7dc75408667021ec1779b7f5f",
+  "command": "pnpm run test:coverage",
+  "measurement": "Raw Istanbul coverage merged from completed per-shard coverage maps by stable source locations; worker fragments constrain tested-file scope; no counter normalization.",
+  "result": "Full local coverage sweep passed after adding funding checkout and reconciliation edge-case tests. Frozen 100% coverage thresholds remain unmet.",
+  "coverage": {
+    "lines": {
+      "total": 6834,
+      "covered": 6832,
+      "skipped": 0,
+      "pct": 99.97
+    },
+    "statements": {
+      "total": 7362,
+      "covered": 7360,
+      "skipped": 0,
+      "pct": 99.97
+    },
+    "functions": {
+      "total": 1648,
+      "covered": 1648,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 6367,
+      "covered": 6328,
+      "skipped": 0,
+      "pct": 99.38
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": "Unknown"
+    }
+  },
+  "uncoveredCounters": {
+    "statements": 2,
+    "functions": 0,
+    "branches": 39
+  },
+  "rawFinalSha256": "8238928dbe38a3dfc50b6726c1f12b690bb6516bd408253ac698b3b0992594c9",
+  "rawSummarySha256": "59c49dff8be653dbf13866c97d8ab7a4916fd5ef2a8a9b7e5e7574870d4af12f",
+  "addedTests": "checkout.test.ts: 56 passed (provider price increase path); reconciliation.test.ts: 42 passed (zero purchase amount and conflicting saved transaction identity).",
+  "testRunnerRegression": "Existing coverage merger regression suite: 12 passed in prior exact-source run; new edge-case suites passed in this sweep.",
+  "typecheck": "pnpm exec tsc -b passed before these test-only additions; exact-head CI typecheck remains pending."
+}

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-06",
+  "source": "frozen branch inventory in finite-completion-ledger.json",
+  "duplicateAliasCount": 19,
+  "uniqueCommitRepresentativesRemainOpen": 83,
+  "aliases": [
+    {
+      "branch": "codex/api-assurance-indexer-proof-20260927",
+      "commit": "4153f961e73245321ce0fc11809fe88589ecdd4d",
+      "representative": "codex/api-assurance-event-indexer-proof-20260922",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/api-assurance-gap-completion-20261023",
+      "commit": "e1e32ef3f7fb9fb9dd66474189788b0e5a12c3e2",
+      "representative": "codex/api-assurance-event-indexer-proof-20261021",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/autosave-20261020-api-assurance-gap-completion",
+      "commit": "e1e32ef3f7fb9fb9dd66474189788b0e5a12c3e2",
+      "representative": "codex/api-assurance-event-indexer-proof-20261021",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/api-assurance-gap-completion-20261015",
+      "commit": "d28cafd0f8d95b81a2da155eb6cf8f580e0e7c9f",
+      "representative": "codex/api-assurance-gap-completion-20261014",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/autosave-20261017-api-assurance-gap-completion",
+      "commit": "74ab0b542d44eb605072d4217e68429c18c67f9c",
+      "representative": "codex/api-assurance-gap-completion-20261017",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/autosave-20261018-api-assurance-gap-completion-2",
+      "commit": "efd1c8f6f2d4c0298c0e7d6c29a9d07a12b562c2",
+      "representative": "codex/api-assurance-gap-completion-20261019",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/autosave-20261019-preflight-recovered",
+      "commit": "efd1c8f6f2d4c0298c0e7d6c29a9d07a12b562c2",
+      "representative": "codex/api-assurance-gap-completion-20261019",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/autosave-20261019-api-assurance-gap-completion-2",
+      "commit": "6ebdb8e9a32bb500aa869c8721ce667d10802981",
+      "representative": "codex/api-assurance-gap-completion-20261020",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/autosave-20261028-api-assurance-gap-completion",
+      "commit": "134b44bb90bdff11f7466c7727af8603c730a2e7",
+      "representative": "codex/api-assurance-gap-completion-20261028",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/economic-invariants",
+      "commit": "313cb543fe6d38cdf5e1e85ec768b9b12e8d3557",
+      "representative": "codex/autosave-20261001-economic-invariants",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/coinbase-usdc-20261021",
+      "commit": "c46f44a5149ee8fad30719ebfca693339322f100",
+      "representative": "codex/autosave-20261021-coinbase-usdc",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/production-indexer-write-coverage-20261028",
+      "commit": "3c1f50bd8eb560b17d29c826ad635cd1ee0bd7a0",
+      "representative": "codex/autosave-20261026-api-assurance-gap-completion",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/office-gap-builder-20261114",
+      "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "representative": "codex/autosave-20261114-root-assurance",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/office-gap-builder-20261114-fresh",
+      "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "representative": "codex/autosave-20261114-root-assurance",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/office-gap-builder-20261115",
+      "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "representative": "codex/autosave-20261114-root-assurance",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/office-gap-builder-20261115-run",
+      "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "representative": "codex/autosave-20261114-root-assurance",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/office-gap-check-20261114",
+      "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "representative": "codex/autosave-20261114-root-assurance",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/office-gap-check-20261114-run2",
+      "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "representative": "codex/autosave-20261114-root-assurance",
+      "disposition": "superseded"
+    },
+    {
+      "branch": "codex/test-gap-20261115",
+      "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "representative": "codex/autosave-20261114-root-assurance",
+      "disposition": "superseded"
+    }
+  ],
+  "scopeNote": "Only exact duplicate frozen commit references are disposed here. No branches were deleted or merged; each representative commit and all unique-content branches remain subject to review."
+}

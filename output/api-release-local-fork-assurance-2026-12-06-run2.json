@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-06",
+  "sourceCommit": "815761c47c6c726b0c98a97ead6e1627aa351812",
+  "command": "pnpm run verify:local-fork -- --continue-on-gap --output /tmp/api-release-local-fork-20261206.json",
+  "network": {
+    "mode": "local-fork",
+    "chainId": 84532,
+    "runnerStartedFork": true,
+    "productionTransactions": 0
+  },
+  "result": "passed with structured gaps",
+  "stages": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "allSingleAttempt": true
+  },
+  "contractIntegration": {
+    "stageStatus": "passed",
+    "summary": "proven working",
+    "receiptTransactions": 166,
+    "newStakingPauseMethodProof": "StakingFacet.setStakingPaused",
+    "evidence": "This method key was newly added to the cumulative indexed receipt report after the HTTP contract suite passed."
+  },
+  "indexer": {
+    "run": {
+      "artifactTransactionHashes": 224,
+      "includedArtifacts": 7,
+      "skippedArtifacts": 0,
+      "indexedReceipts": 224,
+      "provenWriteMethods": 126,
+      "catalogWriteMethods": 260,
+      "remainingWriteMethods": 134,
+      "rawEvents": 328,
+      "projectionRows": 219
+    },
+    "cumulative": {
+      "artifactTransactionHashes": 2803,
+      "includedArtifacts": 6,
+      "skippedArtifacts": 0,
+      "indexedReceipts": 2803,
+      "provenWriteMethods": 127,
+      "catalogWriteMethods": 260,
+      "remainingWriteMethods": 133,
+      "rawEvents": 4237,
+      "projectionRows": 2812
+    },
+    "newlyProvenMethodKeys": [
+      "StakingFacet.setStakingPaused"
+    ]
+  },
+  "safeReads": {
+    "attempted": 446,
+    "passed": 445,
+    "gaps": [
+      {
+        "id": "safe-read:ProposalFacet.queue",
+        "classification": "needs fixture",
+        "stageId": "probe-safe-reads",
+        "methodKey": "ProposalFacet.queue",
+        "route": "GET /v1/governance/queries/queue",
+        "detail": "safe read returned HTTP 500"
+      }
+    ]
+  },
+  "ci": {
+    "runId": 47685426769,
+    "url": "https://github.com/chefbc2k/api-layer/actions/runs/47685426769",
+    "conclusion": "success",
+    "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/47685426769/artifacts/16003650417"
+  },
+  "limitations": [
+    "The local fork safe-read probe still reports ProposalFacet.queue HTTP 500; API-04 remains dependent on the contract correction and deployed proof.",
+    "API-05 remains incomplete with 133 of 260 mounted write methods unproven.",
+    "API-08 coverage remains below 100%; production privacy/runtime acceptance remains open.",
+    "No public Base Sepolia transaction was submitted."
+  ]
+}

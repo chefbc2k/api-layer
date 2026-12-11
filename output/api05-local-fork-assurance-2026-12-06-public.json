@@ -1,0 +1,99 @@
+{
+  "generatedAt": "2026-12-06T15:42:59.529Z",
+  "source": {
+    "commit": "c3c0786585f6c2b8bfe99647084e490b114eef01",
+    "branch": "codex/api-release-continuation-20261205"
+  },
+  "network": {
+    "mode": "local-fork",
+    "chainId": 84532,
+    "diamondAddress": "0xa14088AcbF0639EF1C3655768a3001E6B8DC9669",
+    "forkedFrom": "https://sepolia.base.org",
+    "runnerStartedFork": true
+  },
+  "status": "passed with structured gaps",
+  "stages": [
+    {
+      "id": "generate-inventory",
+      "status": "passed",
+      "exitCode": 0,
+      "attemptCount": 1
+    },
+    {
+      "id": "provision-fixtures",
+      "status": "passed",
+      "exitCode": 0,
+      "attemptCount": 1
+    },
+    {
+      "id": "http-contract-proof",
+      "status": "passed",
+      "exitCode": 0,
+      "attemptCount": 1
+    },
+    {
+      "id": "control-plane-admin-proof",
+      "status": "passed",
+      "exitCode": 0,
+      "attemptCount": 1
+    },
+    {
+      "id": "layer1-core-proof",
+      "status": "passed",
+      "exitCode": 0,
+      "attemptCount": 1
+    },
+    {
+      "id": "layer1-completion-proof",
+      "status": "passed",
+      "exitCode": 0,
+      "attemptCount": 1
+    },
+    {
+      "id": "layer1-remaining-proof",
+      "status": "passed",
+      "exitCode": 0,
+      "attemptCount": 1
+    },
+    {
+      "id": "marketplace-purchase-proof",
+      "status": "passed",
+      "exitCode": 0,
+      "attemptCount": 1
+    },
+    {
+      "id": "governance-proof",
+      "status": "passed",
+      "exitCode": 0,
+      "attemptCount": 1
+    },
+    {
+      "id": "event-indexer-proof",
+      "status": "passed",
+      "exitCode": 0,
+      "attemptCount": 1
+    },
+    {
+      "id": "provision-read-fixtures",
+      "status": "passed",
+      "exitCode": 0,
+      "attemptCount": 1
+    },
+    {
+      "id": "probe-safe-reads",
+      "status": "passed",
+      "exitCode": 0,
+      "attemptCount": 1
+    }
+  ],
+  "gaps": [
+    {
+      "id": "safe-read:ProposalFacet.queue",
+      "classification": "needs fixture",
+      "stageId": "probe-safe-reads",
+      "methodKey": "ProposalFacet.queue",
+      "route": "GET /v1/governance/queries/queue",
+      "detail": "safe read returned HTTP 500"
+    }
+  ]
+}

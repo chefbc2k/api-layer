@@ -1,19 +1,19 @@
 {
-  "schemaVersion": 3,
-  "generatedAt": "2026-11-05T14:00:42.562Z",
+  "schemaVersion": 4,
+  "generatedAt": "2026-12-06T14:13:26.542Z",
   "totals": {
     "abiWriteMethodCount": 260,
-    "writeMethodCount": 259,
+    "writeMethodCount": 258,
     "domainCount": 13,
-    "actorMethodCaseCount": 1813,
-    "apiBoundaryCaseCount": 777,
-    "adminApiRoleCaseCount": 200,
-    "roleLifecycleCaseCount": 3150,
-    "additionalHttpWriteCount": 3,
-    "totalMountedHttpWriteCount": 262,
+    "actorMethodCaseCount": 1806,
+    "apiBoundaryCaseCount": 1032,
+    "adminApiRoleCaseCount": 196,
+    "roleLifecycleCaseCount": 3087,
+    "additionalHttpWriteCount": 6,
+    "totalMountedHttpWriteCount": 264,
     "additionalHttpDomainCount": 1,
     "totalMountedHttpDomainCount": 14,
-    "additionalHttpBoundaryCaseCount": 30
+    "additionalHttpBoundaryCaseCount": 60
   },
   "actors": [
     "founder",
@@ -25,6 +25,7 @@
     "collaborator"
   ],
   "excludedAbiWrites": [
+    "AccessControlFacet.setPaused",
     "ProposalFacet.propose(string,string,address[],uint256[],bytes[],uint8)"
   ],
   "additionalHttpWrites": [
@@ -96,10 +97,79 @@
         "read-only-api-key",
         "wallet-binding-mismatch"
       ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/funding/approval-requests",
+      "domain": "funding",
+      "requiredIdentity": "funding-customer",
+      "deniedActors": [
+        "founder",
+        "admin",
+        "operator",
+        "buyer",
+        "seller",
+        "licensee",
+        "collaborator",
+        "read-only",
+        "unknown-key"
+      ],
+      "boundaryDenials": [
+        "missing-funding-user-id",
+        "unknown-api-key",
+        "read-only-api-key",
+        "wallet-binding-mismatch"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/funding/purchase-requests",
+      "domain": "funding",
+      "requiredIdentity": "funding-customer",
+      "deniedActors": [
+        "founder",
+        "admin",
+        "operator",
+        "buyer",
+        "seller",
+        "licensee",
+        "collaborator",
+        "read-only",
+        "unknown-key"
+      ],
+      "boundaryDenials": [
+        "missing-funding-user-id",
+        "unknown-api-key",
+        "read-only-api-key",
+        "wallet-binding-mismatch"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/v1/funding/purchase-requests/:id/receipt",
+      "domain": "funding",
+      "requiredIdentity": "funding-customer",
+      "deniedActors": [
+        "founder",
+        "admin",
+        "operator",
+        "buyer",
+        "seller",
+        "licensee",
+        "collaborator",
+        "read-only",
+        "unknown-key"
+      ],
+      "boundaryDenials": [
+        "missing-funding-user-id",
+        "unknown-api-key",
+        "read-only-api-key",
+        "wallet-binding-mismatch"
+      ]
     }
   ],
   "domains": {
-    "access-control": 12,
+    "access-control": 11,
     "datasets": 9,
     "diamond-admin": 10,
     "emergency": 22,
@@ -253,7 +323,6 @@
     },
     "pause": {
       "methods": [
-        "AccessControlFacet.setPaused",
         "MarketplaceFacet.pause",
         "StakingFacet.setStakingPaused"
       ],
@@ -377,7 +446,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -460,7 +530,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -543,7 +614,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -626,7 +698,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -705,7 +778,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -776,7 +850,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -851,7 +926,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -934,7 +1010,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -1016,90 +1093,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
-      ],
-      "roleLifecycleDenials": [
-        "stale-role",
-        "revoked-role",
-        "expired-validity-window"
-      ],
-      "actors": [
-        {
-          "actor": "founder",
-          "apiRoleDenials": [],
-          "contractDenials": [
-            "missing-required-role"
-          ]
-        },
-        {
-          "actor": "admin",
-          "apiRoleDenials": [],
-          "contractDenials": [
-            "missing-required-role"
-          ]
-        },
-        {
-          "actor": "operator",
-          "apiRoleDenials": [],
-          "contractDenials": [
-            "missing-required-role"
-          ]
-        },
-        {
-          "actor": "buyer",
-          "apiRoleDenials": [
-            "non-admin-api-role"
-          ],
-          "contractDenials": [
-            "missing-required-role"
-          ]
-        },
-        {
-          "actor": "seller",
-          "apiRoleDenials": [
-            "non-admin-api-role"
-          ],
-          "contractDenials": [
-            "missing-required-role"
-          ]
-        },
-        {
-          "actor": "licensee",
-          "apiRoleDenials": [
-            "non-admin-api-role"
-          ],
-          "contractDenials": [
-            "missing-required-role"
-          ]
-        },
-        {
-          "actor": "collaborator",
-          "apiRoleDenials": [
-            "non-admin-api-role"
-          ],
-          "contractDenials": [
-            "missing-required-role"
-          ]
-        }
-      ]
-    },
-    {
-      "method": "AccessControlFacet.setPaused",
-      "domain": "access-control",
-      "path": "/v1/access-control/admin/set-paused",
-      "requiredActor": {
-        "kind": "role",
-        "roles": [
-          "ADMIN_ROLE_FOR_TARGET_ROLE",
-          "TIMELOCK_ROLE",
-          "FOUNDER_ROLE"
-        ],
-        "description": "The signer must hold the applicable ADMIN_ROLE_FOR_TARGET_ROLE or TIMELOCK_ROLE or FOUNDER_ROLE privilege for AccessControlFacet."
-      },
-      "apiBoundaryDenials": [
-        "unknown-api-key",
-        "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -1182,7 +1177,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -1265,7 +1261,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -1344,7 +1341,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -1400,7 +1398,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -1474,7 +1473,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -1548,7 +1548,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -1619,7 +1620,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -1689,7 +1691,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -1763,7 +1766,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -1837,7 +1841,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -1911,7 +1916,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -1982,7 +1988,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -2049,7 +2056,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -2116,7 +2124,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -2169,7 +2178,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -2225,7 +2235,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -2307,7 +2318,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -2389,7 +2401,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -2471,7 +2484,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -2553,7 +2567,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -2627,7 +2642,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -2701,7 +2717,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -2775,7 +2792,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -2849,7 +2867,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -2923,7 +2942,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -2997,7 +3017,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -3071,7 +3092,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -3142,7 +3164,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -3221,7 +3244,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -3304,7 +3328,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -3387,7 +3412,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -3470,7 +3496,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -3553,7 +3580,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -3636,7 +3664,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -3719,7 +3748,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -3802,7 +3832,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -3885,7 +3916,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -3968,7 +4000,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -4051,7 +4084,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -4134,7 +4168,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -4217,7 +4252,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -4300,7 +4336,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -4383,7 +4420,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -4466,7 +4504,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -4545,7 +4584,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -4623,7 +4663,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -4705,7 +4746,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -4787,7 +4829,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -4869,7 +4912,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -4950,7 +4994,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -5017,7 +5062,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -5086,7 +5132,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -5155,7 +5202,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -5225,7 +5273,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -5299,7 +5348,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -5373,7 +5423,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -5447,7 +5498,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -5521,7 +5573,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -5595,7 +5648,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -5666,7 +5720,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -5733,7 +5788,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -5802,7 +5858,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -5876,7 +5933,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -5946,7 +6004,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -6016,7 +6075,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -6086,7 +6146,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -6156,7 +6217,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -6226,7 +6288,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -6296,7 +6359,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -6366,7 +6430,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -6435,7 +6500,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -6508,7 +6574,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -6582,7 +6649,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -6652,7 +6720,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -6722,7 +6791,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -6792,7 +6862,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -6863,7 +6934,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -6933,7 +7005,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -7007,7 +7080,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -7076,7 +7150,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -7157,7 +7232,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -7236,7 +7312,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -7313,7 +7390,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -7386,7 +7464,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -7467,7 +7546,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -7548,7 +7628,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -7629,7 +7710,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -7710,7 +7792,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -7783,7 +7866,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -7864,7 +7948,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -7943,7 +8028,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -8012,7 +8098,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -8085,7 +8172,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -8158,7 +8246,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -8231,7 +8320,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -8304,7 +8394,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -8375,7 +8466,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -8435,73 +8527,52 @@
       "domain": "marketplace",
       "path": "/v1/marketplace/commands/commit-distribution",
       "requiredActor": {
-        "kind": "role",
-        "roles": [
-          "FEE_MANAGER_ROLE",
-          "TREASURY_ROLE",
-          "MARKETPLACE_OPERATOR_ROLE"
-        ],
-        "description": "The signer must hold the applicable FEE_MANAGER_ROLE or TREASURY_ROLE or MARKETPLACE_OPERATOR_ROLE privilege for PaymentFacet."
+        "kind": "permissionless",
+        "roles": [],
+        "description": "PaymentFacet.commitDistribution has no role check; any signer may create a commitment while payments are not paused and the signer has no unrevealed commitment of that kind."
       },
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
-      "roleLifecycleDenials": [
-        "stale-role",
-        "revoked-role",
-        "expired-validity-window"
-      ],
+      "roleLifecycleDenials": [],
       "actors": [
         {
           "actor": "founder",
           "apiRoleDenials": [],
-          "contractDenials": [
-            "missing-required-role"
-          ]
+          "contractDenials": []
         },
         {
           "actor": "admin",
           "apiRoleDenials": [],
-          "contractDenials": [
-            "missing-required-role"
-          ]
+          "contractDenials": []
         },
         {
           "actor": "operator",
           "apiRoleDenials": [],
-          "contractDenials": [
-            "missing-required-role"
-          ]
+          "contractDenials": []
         },
         {
           "actor": "buyer",
           "apiRoleDenials": [],
-          "contractDenials": [
-            "missing-required-role"
-          ]
+          "contractDenials": []
         },
         {
           "actor": "seller",
           "apiRoleDenials": [],
-          "contractDenials": [
-            "missing-required-role"
-          ]
+          "contractDenials": []
         },
         {
           "actor": "licensee",
           "apiRoleDenials": [],
-          "contractDenials": [
-            "missing-required-role"
-          ]
+          "contractDenials": []
         },
         {
           "actor": "collaborator",
           "apiRoleDenials": [],
-          "contractDenials": [
-            "missing-required-role"
-          ]
+          "contractDenials": []
         }
       ]
     },
@@ -8510,73 +8581,52 @@
       "domain": "marketplace",
       "path": "/v1/marketplace/commands/commit-withdraw",
       "requiredActor": {
-        "kind": "role",
-        "roles": [
-          "FEE_MANAGER_ROLE",
-          "TREASURY_ROLE",
-          "MARKETPLACE_OPERATOR_ROLE"
-        ],
-        "description": "The signer must hold the applicable FEE_MANAGER_ROLE or TREASURY_ROLE or MARKETPLACE_OPERATOR_ROLE privilege for PaymentFacet."
+        "kind": "permissionless",
+        "roles": [],
+        "description": "PaymentFacet.commitWithdraw has no role check; any signer may create a commitment while payments are not paused and the signer has no unrevealed commitment of that kind."
       },
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
-      "roleLifecycleDenials": [
-        "stale-role",
-        "revoked-role",
-        "expired-validity-window"
-      ],
+      "roleLifecycleDenials": [],
       "actors": [
         {
           "actor": "founder",
           "apiRoleDenials": [],
-          "contractDenials": [
-            "missing-required-role"
-          ]
+          "contractDenials": []
         },
         {
           "actor": "admin",
           "apiRoleDenials": [],
-          "contractDenials": [
-            "missing-required-role"
-          ]
+          "contractDenials": []
         },
         {
           "actor": "operator",
           "apiRoleDenials": [],
-          "contractDenials": [
-            "missing-required-role"
-          ]
+          "contractDenials": []
         },
         {
           "actor": "buyer",
           "apiRoleDenials": [],
-          "contractDenials": [
-            "missing-required-role"
-          ]
+          "contractDenials": []
         },
         {
           "actor": "seller",
           "apiRoleDenials": [],
-          "contractDenials": [
-            "missing-required-role"
-          ]
+          "contractDenials": []
         },
         {
           "actor": "licensee",
           "apiRoleDenials": [],
-          "contractDenials": [
-            "missing-required-role"
-          ]
+          "contractDenials": []
         },
         {
           "actor": "collaborator",
           "apiRoleDenials": [],
-          "contractDenials": [
-            "missing-required-role"
-          ]
+          "contractDenials": []
         }
       ]
     },
@@ -8594,7 +8644,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -8663,7 +8714,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -8732,7 +8784,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -8801,7 +8854,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -8872,7 +8926,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -8947,7 +9002,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -9020,7 +9076,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -9095,7 +9152,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -9170,7 +9228,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -9245,7 +9304,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -9311,16 +9371,15 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "FEE_MANAGER_ROLE",
-          "TREASURY_ROLE",
-          "MARKETPLACE_OPERATOR_ROLE"
+          "GOVERNANCE_ROLE"
         ],
-        "description": "The signer must hold the applicable FEE_MANAGER_ROLE or TREASURY_ROLE or MARKETPLACE_OPERATOR_ROLE privilege for PaymentFacet."
+        "description": "The signer must hold GOVERNANCE_ROLE for PaymentFacet.setBuybackConfig."
       },
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -9386,16 +9445,15 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "FEE_MANAGER_ROLE",
-          "TREASURY_ROLE",
-          "MARKETPLACE_OPERATOR_ROLE"
+          "GOVERNANCE_ROLE"
         ],
-        "description": "The signer must hold the applicable FEE_MANAGER_ROLE or TREASURY_ROLE or MARKETPLACE_OPERATOR_ROLE privilege for PaymentFacet."
+        "description": "The signer must hold GOVERNANCE_ROLE for PaymentFacet.setBuybackConfigStruct."
       },
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -9470,7 +9528,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -9543,7 +9602,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -9609,16 +9669,15 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "FEE_MANAGER_ROLE",
-          "TREASURY_ROLE",
-          "MARKETPLACE_OPERATOR_ROLE"
+          "FEE_MANAGER_ROLE"
         ],
-        "description": "The signer must hold the applicable FEE_MANAGER_ROLE or TREASURY_ROLE or MARKETPLACE_OPERATOR_ROLE privilege for PaymentFacet."
+        "description": "The signer must hold FEE_MANAGER_ROLE for PaymentFacet.setStakingConfig."
       },
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -9691,7 +9750,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -9766,7 +9826,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -9839,7 +9900,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -9912,7 +9974,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -9985,7 +10048,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -10058,7 +10122,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -10129,7 +10194,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -10196,7 +10262,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -10265,7 +10332,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -10338,7 +10406,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -10411,7 +10480,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -10484,7 +10554,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -10557,7 +10628,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -10630,7 +10702,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -10704,7 +10777,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -10774,7 +10848,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -10844,7 +10919,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -10914,7 +10990,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -10988,7 +11065,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -11058,7 +11136,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -11128,7 +11207,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -11198,7 +11278,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -11269,7 +11350,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -11322,7 +11404,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -11389,7 +11472,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -11459,7 +11543,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -11533,7 +11618,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -11607,7 +11693,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -11681,7 +11768,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -11752,7 +11840,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -11822,7 +11911,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -11896,7 +11986,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -11970,7 +12061,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -12041,7 +12133,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -12112,7 +12205,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -12187,7 +12281,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -12262,7 +12357,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -12337,7 +12433,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -12410,7 +12507,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -12483,7 +12581,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -12554,7 +12653,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -12621,7 +12721,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -12676,7 +12777,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -12749,7 +12851,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -12822,7 +12925,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -12893,7 +12997,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -12960,7 +13065,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -13027,7 +13133,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -13094,7 +13201,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -13165,7 +13273,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -13240,7 +13349,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -13315,7 +13425,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -13390,7 +13501,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -13461,7 +13573,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -13528,7 +13641,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -13595,7 +13709,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -13662,7 +13777,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -13729,7 +13845,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -13808,7 +13925,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -13891,7 +14009,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -13974,7 +14093,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -14049,7 +14169,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -14132,7 +14253,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -14213,7 +14335,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -14286,7 +14409,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -14359,7 +14483,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -14432,7 +14557,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -14505,7 +14631,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -14576,7 +14703,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -14643,7 +14771,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -14696,7 +14825,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -14763,7 +14893,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -14832,7 +14963,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -14905,7 +15037,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -14976,7 +15109,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -15046,7 +15180,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -15116,7 +15251,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -15186,7 +15322,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -15256,7 +15393,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -15326,7 +15464,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -15395,7 +15534,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -15465,7 +15605,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -15534,7 +15675,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -15601,7 +15743,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -15670,7 +15813,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -15740,7 +15884,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -15810,7 +15955,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -15880,7 +16026,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -15950,7 +16097,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -16024,7 +16172,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -16098,7 +16247,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -16172,7 +16322,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -16246,7 +16397,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -16316,7 +16468,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -16386,7 +16539,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -16456,7 +16610,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -16526,7 +16681,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -16596,7 +16752,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -16666,7 +16823,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -16736,7 +16894,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -16806,7 +16965,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -16880,7 +17040,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -16950,7 +17111,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -17020,7 +17182,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -17090,7 +17253,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -17160,7 +17324,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -17227,7 +17392,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -17297,7 +17463,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -17364,7 +17531,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -17434,7 +17602,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -17501,7 +17670,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -17571,7 +17741,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -17641,7 +17812,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -17711,7 +17883,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -17781,7 +17954,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -17851,7 +18025,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -17925,7 +18100,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -17995,7 +18171,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -18065,7 +18242,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -18135,7 +18313,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -18205,7 +18384,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -18279,7 +18459,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -18353,7 +18534,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -18427,7 +18609,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -18501,7 +18684,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -18572,7 +18756,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -18625,7 +18810,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -18681,7 +18867,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -18751,7 +18938,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -18821,7 +19009,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -18891,7 +19080,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [],
       "actors": [
@@ -18962,7 +19152,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -19037,7 +19228,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -19112,7 +19304,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",
@@ -19187,7 +19380,8 @@
       "apiBoundaryDenials": [
         "unknown-api-key",
         "read-only-api-key",
-        "api-key-signer-mismatch"
+        "api-key-signer-mismatch",
+        "api-key-wallet-mismatch"
       ],
       "roleLifecycleDenials": [
         "stale-role",

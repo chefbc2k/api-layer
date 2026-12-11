@@ -7290,6 +7290,35 @@ describeLive("HTTP API contract integration", () => {
       expect((response.payload as Array<Record<string, unknown>>).some((log) => log.transactionHash === txHash)).toBe(true);
     };
 
+    const setStakingPaused = async (paused: boolean) => {
+      const response = await apiCall(port, "PATCH", "/v1/staking/commands/set-staking-paused", {
+        apiKey: stakingApiKey,
+        body: { paused },
+      });
+      expect(response.status, JSON.stringify(response.payload)).toBe(202);
+      const txHash = extractTxHash(response.payload);
+      await expectReceipt(txHash);
+      const receipt = await provider.getTransactionReceipt(txHash);
+      expect(receipt).not.toBeNull();
+      const stakingPausedEvent = receipt!.logs
+        .map((log) => {
+          try {
+            return stakingFacet.interface.parseLog(log);
+          } catch {
+            return null;
+          }
+        })
+        .find((log) => log?.name === "StakingPaused");
+      expect(stakingPausedEvent?.args.paused).toBe(paused);
+      expect(stakingPausedEvent?.args.account).toBe(founderAddress);
+      await expectDecodedEvent(
+        "/v1/staking/events/staking-paused/query",
+        txHash,
+        receipt!.blockNumber,
+      );
+      return { txHash, receipt: receipt! };
+    };
+
     const approve = async (amount: bigint) => {
       const response = await apiCall(port, "POST", "/v1/tokenomics/commands/token-approve", {
         apiKey: stakingApiKey,
@@ -7298,6 +7327,9 @@ describeLive("HTTP API contract integration", () => {
       expect(response.status, JSON.stringify(response.payload)).toBe(202);
       await expectReceipt(extractTxHash(response.payload));
     };
+
+    await setStakingPaused(true);
+    await setStakingPaused(false);
 
     await approve(rewardFundingAmount);
     const funding = await submit("/v1/staking/commands/fund-reward-pool", {

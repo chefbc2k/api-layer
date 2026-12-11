@@ -32,6 +32,7 @@ const mocked = vi.hoisted(() => {
   const traceTransactionWithAlchemy = vi.fn().mockResolvedValue({ status: "ok" });
   const loadApiKeys = vi.fn().mockReturnValue({ founderKey: { apiKey: "founder-key" } });
   const assertWriteAuthorized = vi.fn();
+  const assertRequestedWalletAuthorized = vi.fn();
   const assertAdminAuthorized = vi.fn();
   const assertAdminNetworkAuthorized = vi.fn();
   return {
@@ -54,6 +55,7 @@ const mocked = vi.hoisted(() => {
     traceTransactionWithAlchemy,
     loadApiKeys,
     assertWriteAuthorized,
+    assertRequestedWalletAuthorized,
     assertAdminAuthorized,
     assertAdminNetworkAuthorized,
   };
@@ -88,6 +90,7 @@ vi.mock("./auth.js", async () => ({
   ...await vi.importActual<typeof import("./auth.js")>("./auth.js"),
   loadApiKeys: mocked.loadApiKeys,
   assertWriteAuthorized: mocked.assertWriteAuthorized,
+  assertRequestedWalletAuthorized: mocked.assertRequestedWalletAuthorized,
   assertAdminAuthorized: mocked.assertAdminAuthorized,
   assertAdminNetworkAuthorized: mocked.assertAdminNetworkAuthorized,
 }));
@@ -190,6 +193,11 @@ beforeEach(() => {
     const writeRoles = new Set(["service", "founder", "admin", "operator", "buyer", "seller", "licensee", "collaborator"]);
     if (!auth.roles?.some((role) => writeRoles.has(role.toLowerCase()))) {
       throw new Error("API key not permitted for write execution");
+    }
+  });
+  mocked.assertRequestedWalletAuthorized.mockImplementation((auth: { walletAddress?: string }, walletAddress?: string) => {
+    if (auth.walletAddress && walletAddress && auth.walletAddress.toLowerCase() !== walletAddress.toLowerCase()) {
+      throw new Error("API key not permitted: configured walletAddress does not match x-wallet-address");
     }
   });
   mocked.assertAdminAuthorized.mockImplementation((auth: { roles?: string[] }) => {
@@ -597,6 +605,19 @@ describe("__testOnly helpers", () => {
     )).toThrow("API key not permitted: signerId founder does not match x-wallet-address");
   });
 
+  it("reports wallet mismatches when a signer identity is absent", () => {
+    expect(() => __testOnly.assertRequestedWalletMatchesSigner(
+      {
+        apiKey: "unbound-key",
+        label: "unbound",
+        allowGasless: false,
+        roles: ["service"],
+      },
+      "0x00000000000000000000000000000000000000aa",
+      "0x00000000000000000000000000000000000000bb",
+    )).toThrow("API key not permitted: signerId <none> does not match x-wallet-address");
+  });
+
   it("accepts an omitted or matching direct-write wallet identity", () => {
     const auth = {
       apiKey: "seller-key",
@@ -615,6 +636,22 @@ describe("__testOnly helpers", () => {
       "0x00000000000000000000000000000000000000aA",
       "0x00000000000000000000000000000000000000Aa",
     )).not.toThrow();
+  });
+
+  it("accepts numeric and rejects negative pending nonces from raw loopback RPC", async () => {
+    const numericProvider = { send: vi.fn().mockResolvedValue(4) };
+    await expect(__testOnly.readPendingNonce(
+      numericProvider as never,
+      "0x0000000000000000000000000000000000000001",
+      true,
+    )).resolves.toBe(4);
+
+    const negativeProvider = { send: vi.fn().mockResolvedValue(-1) };
+    await expect(__testOnly.readPendingNonce(
+      negativeProvider as never,
+      "0x0000000000000000000000000000000000000001",
+      true,
+    )).rejects.toThrow("invalid pending nonce returned by loopback RPC: -1");
   });
 
   it("surfaces unmapped signer ids directly from signerRunnerFor", async () => {
@@ -799,7 +836,7 @@ describe("executeHttpMethodDefinition", () => {
       .filter(([key, method]) => method.category === "write" && Boolean(surfaceMethods[key]))
       .map(([key, method]) => ({ key, ...method, ...surfaceMethods[key] }));
 
-    expect(writeDefinitions).toHaveLength(259);
+    expect(writeDefinitions).toHaveLength(258);
     for (const definition of writeDefinitions) {
       await expect(executeHttpMethodDefinition(
         context as never,
@@ -822,6 +859,48 @@ describe("executeHttpMethodDefinition", () => {
     expect(mocked.walletSendTransaction).not.toHaveBeenCalled();
   });
 
+  it("rejects configured API-key/wallet confusion for every mounted write before decoding or provider access", async () => {
+    const context = buildContext();
+    const abiMethods = (abiRegistryJson as { methods: Record<string, Record<string, unknown> & { category: string; gaslessModes?: string[] }> }).methods;
+    const surfaceMethods = (apiSurfaceJson as { methods: Record<string, Record<string, unknown>> }).methods;
+    const writeDefinitions = Object.entries(abiMethods)
+      .filter(([key, method]) => method.category === "write" && Boolean(surfaceMethods[key]))
+      .map(([key, method]) => ({ key, ...method, ...surfaceMethods[key] }));
+
+    expect(writeDefinitions).toHaveLength(258);
+    for (const definition of writeDefinitions) {
+      await expect(executeHttpMethodDefinition(
+        context as never,
+        definition as never,
+        buildRequest({
+          auth: {
+            apiKey: "buyer-key",
+            label: "buyer",
+            signerId: "buyer",
+            walletAddress: "0x00000000000000000000000000000000000000aa",
+            allowGasless: true,
+            roles: ["buyer"],
+          },
+          api: {
+            gaslessMode: definition.gaslessModes?.includes("cdpSmartWallet") ? "cdpSmartWallet" : "none",
+            executionSource: "auto",
+          },
+          walletAddress: "0x00000000000000000000000000000000000000bb",
+          wireParams: [],
+        }) as never,
+      ), definition.key).rejects.toThrow(
+        "API key not permitted: configured walletAddress does not match x-wallet-address",
+      );
+    }
+
+    expect(mocked.assertRequestedWalletAuthorized).toHaveBeenCalledTimes(writeDefinitions.length);
+    expect(mocked.decodeParamsFromWire).not.toHaveBeenCalled();
+    expect(context.providerRouter.withProvider).not.toHaveBeenCalled();
+    expect(context.txStore.insert).not.toHaveBeenCalled();
+    expect(mocked.submitSmartWalletCall).not.toHaveBeenCalled();
+    expect(mocked.walletSendTransaction).not.toHaveBeenCalled();
+  });
+
   it("rejects actor-scoped write roles across every admin route before decoding or provider access", async () => {
     const context = buildContext();
     const abiMethods = (abiRegistryJson as { methods: Record<string, Record<string, unknown> & { category: string }> }).methods;
@@ -831,7 +910,7 @@ describe("executeHttpMethodDefinition", () => {
       .map(([key, method]) => ({ key, ...method, ...surfaceMethods[key] }));
     const actorRoles = ["buyer", "seller", "licensee", "collaborator"];
 
-    expect(adminDefinitions).toHaveLength(50);
+    expect(adminDefinitions).toHaveLength(49);
     for (const role of actorRoles) {
       for (const definition of adminDefinitions) {
         await expect(executeHttpMethodDefinition(
@@ -872,7 +951,7 @@ describe("executeHttpMethodDefinition", () => {
       throw new Error("API key not permitted for live admin execution");
     });
 
-    expect(adminDefinitions).toHaveLength(50);
+    expect(adminDefinitions).toHaveLength(49);
     for (const definition of adminDefinitions) {
       await expect(executeHttpMethodDefinition(
         context as never,
@@ -955,7 +1034,7 @@ describe("executeHttpMethodDefinition", () => {
       .filter(([key, method]) => method.category === "write" && Boolean(surfaceMethods[key]))
       .map(([key, method]) => ({ key, ...method, ...surfaceMethods[key] }));
 
-    expect(writeDefinitions).toHaveLength(259);
+    expect(writeDefinitions).toHaveLength(258);
     for (const definition of writeDefinitions) {
       await expect(executeHttpMethodDefinition(
         context as never,
@@ -1030,8 +1109,8 @@ describe("executeHttpMethodDefinition", () => {
     ));
     mocked.decodeParamsFromWire.mockReturnValue([]);
 
-    expect(roleGatedDefinitions).toHaveLength(148);
-    expect(roleGatedDefinitions.filter(({ classification }) => classification === "admin")).toHaveLength(46);
+    expect(roleGatedDefinitions).toHaveLength(147);
+    expect(roleGatedDefinitions.filter(({ classification }) => classification === "admin")).toHaveLength(45);
 
     let rejectionCount = 0;
     let apiRoleRejectionCount = 0;
@@ -1069,14 +1148,14 @@ describe("executeHttpMethodDefinition", () => {
           }
         }
       }
-      expect(mocked.contractStaticCall).toHaveBeenCalledTimes(852);
+      expect(mocked.contractStaticCall).toHaveBeenCalledTimes(849);
     }
 
-    expect(rejectionCount).toBe(3_108);
-    expect(apiRoleRejectionCount).toBe(552);
-    expect(contractLifecycleRejectionCount).toBe(2_556);
+    expect(rejectionCount).toBe(3_087);
+    expect(apiRoleRejectionCount).toBe(540);
+    expect(contractLifecycleRejectionCount).toBe(2_547);
     expect(context.txStore.insert).not.toHaveBeenCalled();
-    expect(mocked.contractPopulateTransaction).toHaveBeenCalledTimes(2_556);
+    expect(mocked.contractPopulateTransaction).toHaveBeenCalledTimes(2_547);
     expect(mocked.walletSendTransaction).not.toHaveBeenCalled();
   });
 
@@ -1095,7 +1174,7 @@ describe("executeHttpMethodDefinition", () => {
     mocked.contractStaticCall.mockReset();
     mocked.contractStaticCall.mockRejectedValue(new Error("contract authorization preflight rejected actor"));
 
-    expect(writeDefinitions).toHaveLength(259);
+    expect(writeDefinitions).toHaveLength(258);
     let rejectionCount = 0;
     let adminRoleRejectionCount = 0;
     for (const role of actorRoles) {
@@ -1129,9 +1208,9 @@ describe("executeHttpMethodDefinition", () => {
       }
     }
 
-    expect(rejectionCount).toBe(1_813);
-    expect(adminRoleRejectionCount).toBe(200);
-    expect(mocked.contractStaticCall).toHaveBeenCalledTimes(1_613);
+    expect(rejectionCount).toBe(1_806);
+    expect(adminRoleRejectionCount).toBe(196);
+    expect(mocked.contractStaticCall).toHaveBeenCalledTimes(1_610);
     expect(context.txStore.insert).not.toHaveBeenCalled();
     expect(mocked.walletSendTransaction).not.toHaveBeenCalled();
   });
@@ -1269,7 +1348,9 @@ describe("executeHttpMethodDefinition", () => {
     process.env.API_LAYER_SIGNER_MAP_JSON = JSON.stringify({ founder: privateKey });
     const context = buildContext();
     const queueKey = __testOnly.signerQueueKey("primary", `wallet:${privateKey}`);
-    context.signerQueues.set(queueKey, Promise.reject(new Error("prior failure")).catch(() => undefined));
+    const priorFailure = Promise.reject(new Error("prior failure"));
+    void priorFailure.catch(() => undefined);
+    context.signerQueues.set(queueKey, priorFailure);
     mocked.decodeParamsFromWire.mockReturnValueOnce(["0x0000000000000000000000000000000000000001", true]);
     mocked.serializeResultToWire.mockReturnValueOnce(true);
 
@@ -2727,9 +2808,61 @@ describe("executeHttpEventDefinition", () => {
 });
 
 describe("getTransactionRequest", () => {
+  const apiKeys = {
+    "founder-key": {
+      apiKey: "founder-key", label: "founder", signerId: "founder", allowGasless: true, roles: ["service"],
+    },
+  };
+
   it("authenticates before private storage access", async () => {
     const context = buildContext({ apiKeys: {} });
     await expect(getTransactionRequest(context as never, "invalid", "revoked")).rejects.toThrow("invalid x-api-key");
+    expect(context.txStore.getOwned).not.toHaveBeenCalled();
+  });
+
+  it("returns only the authenticated owner’s transaction request payload", async () => {
+    const context = buildContext({ apiKeys });
+    context.txStore.getOwned = vi.fn().mockResolvedValue({ id: "req-1", owner_hash: "private", status: "confirmed" });
+
+    await expect(getTransactionRequest(context as never, "11111111-1111-4111-8111-111111111111", "founder-key"))
+      .resolves.toEqual({ id: "req-1", status: "confirmed" });
+    expect(context.txStore.getOwned).toHaveBeenCalledWith(
+      "11111111-1111-4111-8111-111111111111",
+      expect.any(String),
+    );
+  });
+
+  it("returns not found when no request belongs to the authenticated owner", async () => {
+    const context = buildContext({ apiKeys });
+    context.txStore.getOwned = vi.fn().mockResolvedValue(null);
+
+    await expect(getTransactionRequest(context as never, "11111111-1111-4111-8111-111111111111", "founder-key"))
+      .rejects.toMatchObject({ statusCode: 404, message: "Transaction request not found" });
+  });
+
+  it("maps transaction request storage failures to service unavailable", async () => {
+    const context = buildContext({ apiKeys });
+    context.txStore.getOwned = vi.fn().mockRejectedValue(new Error("database credentials are private"));
+
+    await expect(getTransactionRequest(context as never, "11111111-1111-4111-8111-111111111111", "founder-key"))
+      .rejects.toMatchObject({ statusCode: 503, message: "Transaction request lookup unavailable" });
+  });
+
+  it("rejects a malformed request ID before private storage access", async () => {
+    const context = buildContext({
+      apiKeys: {
+        "reader-key": {
+          apiKey: "reader-key",
+          label: "reader",
+          roles: ["read-only"],
+          allowGasless: false,
+        },
+      },
+    });
+
+    await expect(getTransactionRequest(context as never, "not-a-uuid", "reader-key"))
+      .rejects.toMatchObject({ statusCode: 400, message: "Invalid transaction request ID" });
+    expect(context.rateLimiter.enforce).toHaveBeenCalledWith("read", expect.stringMatching(/^tx-request:/u));
     expect(context.txStore.getOwned).not.toHaveBeenCalled();
   });
 });
