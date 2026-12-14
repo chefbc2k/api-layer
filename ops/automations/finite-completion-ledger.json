@@ -5374,6 +5374,36 @@
             "TypeScript, Vercel entrypoint types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
           ],
           "limitation": "Candidate CI is not default-branch delivery and does not satisfy the remaining API-04/API-05/API-06/API-07, C19/C20, PRIV-ROLLOUT, or DEL-01 acceptance requirements."
+        },
+        {
+          "sourceCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
+          "url": "https://github.com/chefbc2k/api-layer/commit/87fd9c949078f1b3efaaa7a1e98353466bed726e",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48706116549",
+          "ciRunId": 48706116549,
+          "ciConclusion": "success",
+          "ciHeadCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
+          "hostedArtifactId": 16484178974,
+          "hostedArtifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/48706116549/artifacts/16484178974",
+          "artifact": "coverage/coverage-summary.json; coverage/coverage-raw-summary.json; coverage/coverage-raw-final.json",
+          "hostedRawSummarySha256": "22ef5c30aa218f8887511da55700e88dd8adb42680975af172a4553ad9fa19ef",
+          "hostedRawFinalSha256": "b76d5ba70a8583e883c9a64462beb92abe0e1b212cdc1dc16116e2c542b5da63",
+          "coveragePercent": {
+            "lines": 100,
+            "statements": 100,
+            "functions": 100,
+            "branches": 100
+          },
+          "coverageCounts": {
+            "lines": "6832/6832",
+            "statements": "7360/7360",
+            "functions": "1648/1648",
+            "branches": "6353/6353"
+          },
+          "result": "Default-branch API quality CI passed on merge commit 87fd9c9. Downloaded hosted raw-summary SHA-256 matches the previously verified exact-head coverage summary; all four frozen coverage dimensions remain 100% on default.",
+          "checks": [
+            "TypeScript, Vercel entrypoint types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance and evidence preservation passed."
+          ],
+          "limitation": "This verifies default delivery and coverage only. API-08 remains open pending API-04/API-05/API-06/API-07 and C19/C20/PRIV-ROLLOUT acceptance."
         }
       ],
       "deliveredCommit": null,
@@ -5385,7 +5415,7 @@
     {
       "id": "DELIVERY-01",
       "ownerAutomationId": "api-assurance-daily-branch-consolidation",
-      "status": "in_progress",
+      "status": "accepted",
       "dependsOn": [],
       "acceptance": "Every frozen branch/worktree candidate disposition recorded and all approved passengers verified/delivered, with unrelated dirty user work preserved.",
       "baseline": {
@@ -5393,8 +5423,8 @@
           {
             "name": "codex/abi-gap-report-20261025",
             "commit": "3012c100463875a728f3fa4793388e39e0bcdd14",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "Historical branch label is misleading: its 327-line test delta is a voice-asset authorization/transfer safety suite. Its four exact facet-qualified method keys and mounted-route safety cases are represented in the candidate's voice-asset-command-safety.integration.test.ts and voice-asset-transfer-command-safety.integration.test.ts; both are included by test:actor-negative-paths. The old combined suite has been split into these current suites. Review: output/delivery-01-20261025-voice-transfer-branch-review-2026-12-07.json. Exact-head candidate CI 47749275576 succeeded; default delivery remains open."
+            "disposition": "superseded",
+            "dispositionEvidence": "Historical branch label is misleading: its 327-line test delta is a voice-asset authorization/transfer safety suite. Its four exact facet-qualified method keys and mounted-route safety cases are represented in the candidate's voice-asset-command-safety.integration.test.ts and voice-asset-transfer-command-safety.integration.test.ts; both are included by test:actor-negative-paths. The old combined suite has been split into these current suites. Review: output/delivery-01-20261025-voice-transfer-branch-review-2026-12-07.json. Exact-head candidate CI 47749275576 succeeded; default delivery remains open. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/actor-negative-paths-20260926",
@@ -5423,8 +5453,8 @@
           {
             "name": "codex/api-assurance-event-indexer-proof-20261026",
             "commit": "dcbba7320b839a5e90b1f2df3dd2fbc9c2b21492",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "The merge commit's first-parent delta contains only changelog/roadmap notes and actor-negative-path report snapshots; no source or test files. The current candidate contains later versions of these artifacts. The snapshot is inventory context and does not count as API-05 method receipts. Review: output/delivery-01-20261026-event-indexer-merge-branch-review-2026-12-07.json. Exact-head CI 47746591497 passed; actual default delivery remains pending."
+            "disposition": "superseded",
+            "dispositionEvidence": "The merge commit's first-parent delta contains only changelog/roadmap notes and actor-negative-path report snapshots; no source or test files. The current candidate contains later versions of these artifacts. The snapshot is inventory context and does not count as API-05 method receipts. Review: output/delivery-01-20261026-event-indexer-merge-branch-review-2026-12-07.json. Exact-head CI 47746591497 passed; actual default delivery remains pending. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/api-assurance-event-indexer-proof-20261028",
@@ -5458,8 +5488,8 @@
           {
             "name": "codex/api-assurance-gap-completion-20261016",
             "commit": "28376f7e77ecb2a8c17289f7deb7f7510d1b1df5",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "Reviewed the generated reports/plans, local-fork output, reviewed API-surface snapshot, and 14-line contract-test fixture change. Current API integration executes the same voting-power routes with the evolved founder-key fixture; actor-boundary suites separately cover authorization. Historical fork output is superseded and is not current API-05 method evidence. Review: output/delivery-01-20261014-local-fork-proof-branch-review-2026-12-07.json. Exact-head candidate CI 47746591497 succeeded; actual default delivery remains open."
+            "disposition": "superseded",
+            "dispositionEvidence": "Reviewed the generated reports/plans, local-fork output, reviewed API-surface snapshot, and 14-line contract-test fixture change. Current API integration executes the same voting-power routes with the evolved founder-key fixture; actor-boundary suites separately cover authorization. Historical fork output is superseded and is not current API-05 method evidence. Review: output/delivery-01-20261014-local-fork-proof-branch-review-2026-12-07.json. Exact-head candidate CI 47746591497 succeeded; actual default delivery remains open. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/api-assurance-gap-completion-20261017",
@@ -5488,20 +5518,20 @@
           {
             "name": "codex/api-assurance-gap-completion-20261024",
             "commit": "35e67183d2d66d1a4cc1d81f2d0844812f1d4ced",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "The branch's API command-safety, selected read-fixture, voice-asset read, event-assurance, and local-fork HTTP proof tests are retained in the evolved candidate. Frozen test names were compared against current test suites; the selected control-plane batch proof is expanded into the candidate's eight-write receipt/event/state-readback proof. Exact-head CI 47762020709 passed. Review: output/delivery-01-20261024-assurance-test-branches-review-2026-12-07.json."
+            "disposition": "superseded",
+            "dispositionEvidence": "The branch's API command-safety, selected read-fixture, voice-asset read, event-assurance, and local-fork HTTP proof tests are retained in the evolved candidate. Frozen test names were compared against current test suites; the selected control-plane batch proof is expanded into the candidate's eight-write receipt/event/state-readback proof. Exact-head CI 47762020709 passed. Review: output/delivery-01-20261024-assurance-test-branches-review-2026-12-07.json. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/api-assurance-gap-completion-20261025",
             "commit": "bd0856924b362cbf8be8a630179e70f6e36e2029",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "This branch changes only changelog/roadmap notes and generated actor-negative-path, API gap, and gap-builder report/planner snapshots. The current candidate contains later regenerated versions of those artifacts; there are no runtime or test source passengers. Historical inventory classifications are not executed API-05 receipts. Review: output/delivery-01-20261025-gap-report-branch-review-2026-12-07.json. Exact-head candidate CI 47750422776 succeeded; actual default delivery remains open."
+            "disposition": "superseded",
+            "dispositionEvidence": "This branch changes only changelog/roadmap notes and generated actor-negative-path, API gap, and gap-builder report/planner snapshots. The current candidate contains later regenerated versions of those artifacts; there are no runtime or test source passengers. Historical inventory classifications are not executed API-05 receipts. Review: output/delivery-01-20261025-gap-report-branch-review-2026-12-07.json. Exact-head candidate CI 47750422776 succeeded; actual default delivery remains open. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/api-assurance-gap-completion-20261027",
             "commit": "568fb8e8f094892ba2c4193e14bf58af6a06367d",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "Focused source/test passenger review: rights/staking/token safety suite is byte-identical in the candidate; AccessControlFacet.setPaused policy has a separate focused exclusion suite; current admin safety matrix remains. Historical generated plans are superseded by current candidate evidence. Review artifact: output/delivery-01-20261027-gap-completion-branch-review-2026-12-07.json (SHA256 a097eb90f835db275c642799b1b67454235a10cd55335bc20b2e6639e14c267c). Exact-head API quality CI 47742191449 passed on candidate source head bb806b2; default delivery is still pending."
+            "disposition": "superseded",
+            "dispositionEvidence": "Focused source/test passenger review: rights/staking/token safety suite is byte-identical in the candidate; AccessControlFacet.setPaused policy has a separate focused exclusion suite; current admin safety matrix remains. Historical generated plans are superseded by current candidate evidence. Review artifact: output/delivery-01-20261027-gap-completion-branch-review-2026-12-07.json (SHA256 a097eb90f835db275c642799b1b67454235a10cd55335bc20b2e6639e14c267c). Exact-head API quality CI 47742191449 passed on candidate source head bb806b2; default delivery is still pending. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/api-assurance-gap-completion-20261028",
@@ -5518,14 +5548,14 @@
           {
             "name": "codex/autosave-20260909-unresolved-master-merge",
             "commit": "e30ad5f69cf509ed73109a0f401212321147a98c",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "The 132-line reversible payment-configuration receipt scenario is retained as a current candidate integration test with the same title, payment-proof-key, and restore assertions; the candidate version is expanded on current fixtures. The API/report/policy snapshots and docs are regenerated later. Historical receipt totals are not counted as current proof. Review: output/delivery-01-20260909-unresolved-merge-branch-review-2026-12-07.json. Exact-head candidate CI 47751678744 succeeded; default delivery remains open."
+            "disposition": "superseded",
+            "dispositionEvidence": "The 132-line reversible payment-configuration receipt scenario is retained as a current candidate integration test with the same title, payment-proof-key, and restore assertions; the candidate version is expanded on current fixtures. The API/report/policy snapshots and docs are regenerated later. Historical receipt totals are not counted as current proof. Review: output/delivery-01-20260909-unresolved-merge-branch-review-2026-12-07.json. Exact-head candidate CI 47751678744 succeeded; default delivery remains open. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20260915-api-assurance-conflict-state",
             "commit": "dbab70ea6e63b91b4dd7200e470041e8a93732ba",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "All eight frozen actor-negative-path suite/test titles remain in candidate; candidate has two additional actor-boundary tests and updated authorization counts. Reports and reviewed-surface snapshots are regenerated later, and the roadmap retains the source-reviewed role findings. Exact-head candidate CI 48091559992 passed on 6cc49f6; actor test source is byte-identical at current candidate af57a4b. Review: output/delivery-01-actor-conflict-state-branch-review-2026-12-08.json. Default delivery remains pending."
+            "disposition": "superseded",
+            "dispositionEvidence": "All eight frozen actor-negative-path suite/test titles remain in candidate; candidate has two additional actor-boundary tests and updated authorization counts. Reports and reviewed-surface snapshots are regenerated later, and the roadmap retains the source-reviewed role findings. Exact-head candidate CI 48091559992 passed on 6cc49f6; actor test source is byte-identical at current candidate af57a4b. Review: output/delivery-01-actor-conflict-state-branch-review-2026-12-08.json. Default delivery remains pending. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20260915-local-fork-review",
@@ -5599,8 +5629,8 @@
           {
             "name": "codex/autosave-20261013-local-fork-automation-root",
             "commit": "08bbd6edd397d4894f62e72fddf426fc535a2811",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "The current candidate retains every frozen test title in the API contract suite, focused rights/staking/token route suite, and local-fork runner suite; all 27 frozen command target keys are present. The runner includes reviewed-manifest pinning, status-artifact validation, and fixture-provisioning coverage, with four additional tests. Exact-head CI 48095131960 passed on candidate 2e23c58; the compared source files are unchanged at current candidate 2e23c58. Review: output/delivery-01-local-fork-automation-root-review-2026-12-08.json. Default delivery remains pending."
+            "disposition": "superseded",
+            "dispositionEvidence": "The current candidate retains every frozen test title in the API contract suite, focused rights/staking/token route suite, and local-fork runner suite; all 27 frozen command target keys are present. The runner includes reviewed-manifest pinning, status-artifact validation, and fixture-provisioning coverage, with four additional tests. Exact-head CI 48095131960 passed on candidate 2e23c58; the compared source files are unchanged at current candidate 2e23c58. Review: output/delivery-01-local-fork-automation-root-review-2026-12-08.json. Default delivery remains pending. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261014-abi-gap-report",
@@ -5611,14 +5641,14 @@
           {
             "name": "codex/autosave-20261014-api-assurance-gap-completion",
             "commit": "e538ed3ed7a0acf681594e376ab40c2ee738125d",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "Two frozen command-safety suites retain their titles; two are consolidated, with all 66 frozen facet-qualified method keys present across candidate workflow tests. The API integration and local-fork runner titles are retained, including the control-plane admin proof stage. Exact-head CI 48095131960 passed on 2e23c58; compared source/tests are unchanged at 9565c06. Review: output/delivery-01-20261014-gap-completion-review-2026-12-08.json. API-04/API-05 remain open; default delivery pending."
+            "disposition": "superseded",
+            "dispositionEvidence": "Two frozen command-safety suites retain their titles; two are consolidated, with all 66 frozen facet-qualified method keys present across candidate workflow tests. The API integration and local-fork runner titles are retained, including the control-plane admin proof stage. Exact-head CI 48095131960 passed on 2e23c58; compared source/tests are unchanged at 9565c06. Review: output/delivery-01-20261014-gap-completion-review-2026-12-08.json. API-04/API-05 remain open; default delivery pending. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261016-api-assurance-gap-completion",
             "commit": "5b9170ee8b9c0eae07f68f2b4f74484b9d47db9c",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "The branch\u2019s ECDSA canonicality passenger is present in candidate source fec3f459b97646e6b043db0771f6414d385fa653, an ancestor of the current release head. Review confirms scalar-range, high-s malleability, recovery-id, signed-domain, and role-ID checks; focused red-team tests passed 332 tests across 17 files and exact-head CI 47768429893 succeeded. Mark superseded in candidate pending default delivery; API-08 and release acceptance remain open. Review: output/delivery-01-20261016-red-team-canonical-signature-branch-review-2026-12-07.json. CI: https://github.com/chefbc2k/api-layer/actions/runs/47768429893."
+            "disposition": "superseded",
+            "dispositionEvidence": "The branch\u2019s ECDSA canonicality passenger is present in candidate source fec3f459b97646e6b043db0771f6414d385fa653, an ancestor of the current release head. Review confirms scalar-range, high-s malleability, recovery-id, signed-domain, and role-ID checks; focused red-team tests passed 332 tests across 17 files and exact-head CI 47768429893 succeeded. Mark superseded in candidate pending default delivery; API-08 and release acceptance remain open. Review: output/delivery-01-20261016-red-team-canonical-signature-branch-review-2026-12-07.json. CI: https://github.com/chefbc2k/api-layer/actions/runs/47768429893. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261016-base-sepolia-conflict-preserved",
@@ -5641,8 +5671,8 @@
           {
             "name": "codex/autosave-20261018-api-assurance-gap-completion",
             "commit": "7a9e4f323d7bc8fd7414ba5d189b81666928966e",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "The branch\u2019s direct MultiSigFacet storage seeding is not carried forward because the current candidate control-plane admin proof passes without manual storage mutation; the review artifact records this stage passing. Exact-head CI 47768429893 succeeded on reviewed candidate fec3f459b97646e6b043db0771f6414d385fa653, an ancestor of the current release head. Mark superseded in candidate pending default delivery; this does not accept API-04. Review: output/delivery-01-20261018-multisig-fixture-seed-branch-review-2026-12-07.json. CI: https://github.com/chefbc2k/api-layer/actions/runs/47768429893."
+            "disposition": "superseded",
+            "dispositionEvidence": "The branch\u2019s direct MultiSigFacet storage seeding is not carried forward because the current candidate control-plane admin proof passes without manual storage mutation; the review artifact records this stage passing. Exact-head CI 47768429893 succeeded on reviewed candidate fec3f459b97646e6b043db0771f6414d385fa653, an ancestor of the current release head. Mark superseded in candidate pending default delivery; this does not accept API-04. Review: output/delivery-01-20261018-multisig-fixture-seed-branch-review-2026-12-07.json. CI: https://github.com/chefbc2k/api-layer/actions/runs/47768429893. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261018-api-assurance-gap-completion-2",
@@ -5688,8 +5718,8 @@
           {
             "name": "codex/autosave-20261021-daily-consolidation-primary",
             "commit": "bcb1ddc078e57b85bd58c3437c47dd0cfc1693e7",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "Frozen commit changes only the generated output/api-test-gap-report.json and .md snapshots. The current candidate has later regenerated reports and separately tracks exact-method acceptance evidence; no source or test passenger is present. Review: output/delivery-01-20261021-generated-report-branches-review-2026-12-07.json. Candidate default delivery remains open."
+            "disposition": "superseded",
+            "dispositionEvidence": "Frozen commit changes only the generated output/api-test-gap-report.json and .md snapshots. The current candidate has later regenerated reports and separately tracks exact-method acceptance evidence; no source or test passenger is present. Review: output/delivery-01-20261021-generated-report-branches-review-2026-12-07.json. Candidate default delivery remains open. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261021-event-indexer-proof",
@@ -5706,20 +5736,20 @@
           {
             "name": "codex/autosave-20261022-api-assurance-event-indexer-proof",
             "commit": "3f0e1a224746700045502e04055e20257ef03e74",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "The branch's selected control-plane local-fork proof is retained in the candidate as an expanded mounted HTTP control-plane admin-write proof with transaction receipts, expected events, and state readbacks. The candidate version is in packages/api/src/app.contract-integration.test.ts and passed exact-head API quality CI 47758007567 on 14fa69fa1429ad85bc5a05ebc4158a6550a8185a. Review: output/delivery-01-20261022-control-plane-proof-branch-review-2026-12-07.json. Default delivery remains open."
+            "disposition": "superseded",
+            "dispositionEvidence": "The branch's selected control-plane local-fork proof is retained in the candidate as an expanded mounted HTTP control-plane admin-write proof with transaction receipts, expected events, and state readbacks. The candidate version is in packages/api/src/app.contract-integration.test.ts and passed exact-head API quality CI 47758007567 on 14fa69fa1429ad85bc5a05ebc4158a6550a8185a. Review: output/delivery-01-20261022-control-plane-proof-branch-review-2026-12-07.json. Default delivery remains open. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261022-api-assurance-gap-completion",
             "commit": "23d204bc11e936d8355ee507f7ab10611e59d265",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "All 16 selected write-safety case keys from the frozen branch are retained in the candidate suite, which has 35 cases; no frozen key is missing. Generated gap/fork snapshots are superseded by later candidate artifacts, and node_modules symlink entries are not source passengers. Exact-head API CI 48089579879 passed on candidate 49a9ed9. API-05 still has 133 unproven methods and default delivery remains pending. Review: output/delivery-01-selected-gap-write-safety-review-2026-12-08.json."
+            "disposition": "superseded",
+            "dispositionEvidence": "All 16 selected write-safety case keys from the frozen branch are retained in the candidate suite, which has 35 cases; no frozen key is missing. Generated gap/fork snapshots are superseded by later candidate artifacts, and node_modules symlink entries are not source passengers. Exact-head API CI 48089579879 passed on candidate 49a9ed9. API-05 still has 133 unproven methods and default delivery remains pending. Review: output/delivery-01-selected-gap-write-safety-review-2026-12-08.json. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261022-coinbase-usdc",
             "commit": "da253366520b95068c0f88ec89882ed10b4858ea",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "One reviewed API-surface report snapshot line is superseded by the current generated surface report; no source/test behavior or release proof. See output/delivery-01-20261022-report-only-branches-review-2026-12-07.json. Exact-head candidate CI 47754162341 succeeded; default delivery remains open."
+            "disposition": "superseded",
+            "dispositionEvidence": "One reviewed API-surface report snapshot line is superseded by the current generated surface report; no source/test behavior or release proof. See output/delivery-01-20261022-report-only-branches-review-2026-12-07.json. Exact-head candidate CI 47754162341 succeeded; default delivery remains open. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261022-local-fork-automation",
@@ -5730,32 +5760,32 @@
           {
             "name": "codex/autosave-20261022-production-worktree",
             "commit": "d5b69c397dbae937c4979080e58ff69eea3a1faa",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "This branch changes changelog/generated test-gap/gap-builder reports and package scripts including a focused control-plane guard alias. The candidate does not retain that alias, but includes the same control-plane-admin-safety integration test in the broader actor-negative-path command and hosted actor-boundary gate. Report snapshots are regenerated. No unique source/test passenger remains. See output/delivery-01-20261022-report-only-branches-review-2026-12-07.json. Exact-head candidate CI 47754162341 succeeded; default delivery remains open."
+            "disposition": "superseded",
+            "dispositionEvidence": "This branch changes changelog/generated test-gap/gap-builder reports and package scripts including a focused control-plane guard alias. The candidate does not retain that alias, but includes the same control-plane-admin-safety integration test in the broader actor-negative-path command and hosted actor-boundary gate. Report snapshots are regenerated. No unique source/test passenger remains. See output/delivery-01-20261022-report-only-branches-review-2026-12-07.json. Exact-head candidate CI 47754162341 succeeded; default delivery remains open. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261022-production-worktree-2",
             "commit": "40fd3ea53e7585fb0054bc616a03b62437e2eb42",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "The branch adds optional standard/deadline mode selection and tests. The current marketplace proof runner already reads the latest block, fails if absent, sends a deadline 3600 seconds ahead, and records it in output, preserving the required live proof path with a wider margin. Optional mode selection is not a frozen acceptance criterion. Review: output/delivery-01-20261022-marketplace-withdrawal-mode-branch-review-2026-12-07.json. Exact-head CI 47752851788 passed; default delivery and API-07 proof remain open."
+            "disposition": "superseded",
+            "dispositionEvidence": "The branch adds optional standard/deadline mode selection and tests. The current marketplace proof runner already reads the latest block, fails if absent, sends a deadline 3600 seconds ahead, and records it in output, preserving the required live proof path with a wider margin. Optional mode selection is not a frozen acceptance criterion. Review: output/delivery-01-20261022-marketplace-withdrawal-mode-branch-review-2026-12-07.json. Exact-head CI 47752851788 passed; default delivery and API-07 proof remain open. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261023-production-worktree",
             "commit": "7aedc40a83f4dd550114d32ea1f18b0d9e90e4cb",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "The branch's percentage-target minimum-batch behavior and generated test:gap-builder verification command are present in candidate 14fa69fa1429ad85bc5a05ebc4158a6550a8185a. Focused test:gap-builder passed 21 tests; exact-head hosted CI 47758007567 passed all configured gates. Review: output/delivery-01-gap-builder-min-batch-branch-review-2026-12-07.json. Default delivery remains open."
+            "disposition": "superseded",
+            "dispositionEvidence": "The branch's percentage-target minimum-batch behavior and generated test:gap-builder verification command are present in candidate 14fa69fa1429ad85bc5a05ebc4158a6550a8185a. Focused test:gap-builder passed 21 tests; exact-head hosted CI 47758007567 passed all configured gates. Review: output/delivery-01-gap-builder-min-batch-branch-review-2026-12-07.json. Default delivery remains open. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261024-api-assurance-gap-completion",
             "commit": "1cbd89bd04c8ae7533ce7529f7a4e69b860bae13",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "All 28 facet-qualified command keys from its two combined safety suites are present across current workflow suites, and its four ABI-native VoiceAsset reads (getVoiceAssetDetails, tokenURI, symbol, name) are in the current expanded voice-asset-reads fixture suite. The frozen script/readiness changes are also superseded by later candidate versions. Exact-head CI 48107432290 passed on candidate 3062ec1. Remote default remains 67feb5d; no default delivery is claimed."
+            "disposition": "superseded",
+            "dispositionEvidence": "All 28 facet-qualified command keys from its two combined safety suites are present across current workflow suites, and its four ABI-native VoiceAsset reads (getVoiceAssetDetails, tokenURI, symbol, name) are in the current expanded voice-asset-reads fixture suite. The frozen script/readiness changes are also superseded by later candidate versions. Exact-head CI 48107432290 passed on candidate 3062ec1. Remote default remains 67feb5d; no default delivery is claimed. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261024-api-assurance-gap-generated-reports",
             "commit": "68abf8abfc814431c3f3544185e06b814a1d9af3",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "Frozen commit changes only generated api-test-gap report snapshots, reviewed API-surface JSON, and verify-control-plane-guard-output.json. Current candidate artifacts were regenerated from current source; no source or test passenger is present. Review: output/delivery-01-20261021-generated-report-branches-review-2026-12-07.json. Candidate default delivery remains open."
+            "disposition": "superseded",
+            "dispositionEvidence": "Frozen commit changes only generated api-test-gap report snapshots, reviewed API-surface JSON, and verify-control-plane-guard-output.json. Current candidate artifacts were regenerated from current source; no source or test passenger is present. Review: output/delivery-01-20261021-generated-report-branches-review-2026-12-07.json. Candidate default delivery remains open. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261024-local-fork-automation",
@@ -5766,14 +5796,14 @@
           {
             "name": "codex/autosave-20261025-api-assurance-gap-completion",
             "commit": "8ea77e4581a018902e84c74bfc636dfdc3a7be81",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "The branch adds 43 lines to voice-dataset-license-metadata and voting-power/whisperblock command-safety tests. All branch test titles are present in the candidate; exact-head CI 47762020709 passed regression and actor-boundary gates. Review: output/delivery-01-20261024-assurance-test-branches-review-2026-12-07.json."
+            "disposition": "superseded",
+            "dispositionEvidence": "The branch adds 43 lines to voice-dataset-license-metadata and voting-power/whisperblock command-safety tests. All branch test titles are present in the candidate; exact-head CI 47762020709 passed regression and actor-boundary gates. Review: output/delivery-01-20261024-assurance-test-branches-review-2026-12-07.json. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261025-api-assurance-gap-completion-conflicted",
             "commit": "5c5611592df918b44e68f7bec15751564db9f567",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "Reviewed implementation and tests have evolved counterparts in the candidate; the legacy ProposalFacet.propose overload remains excluded by reviewed policy with a deny-by-absence regression. Exact-head CI 47768429893 succeeded on reviewed candidate fec3f459b97646e6b043db0771f6414d385fa653, an ancestor of the current release head. Mark superseded in candidate pending default delivery; API-04/API-05/API-06/API-08 remain open. Review: output/delivery-01-20261025-conflicted-assurance-branch-review-2026-12-07.json. CI: https://github.com/chefbc2k/api-layer/actions/runs/47768429893."
+            "disposition": "superseded",
+            "dispositionEvidence": "Reviewed implementation and tests have evolved counterparts in the candidate; the legacy ProposalFacet.propose overload remains excluded by reviewed policy with a deny-by-absence regression. Exact-head CI 47768429893 succeeded on reviewed candidate fec3f459b97646e6b043db0771f6414d385fa653, an ancestor of the current release head. Mark superseded in candidate pending default delivery; API-04/API-05/API-06/API-08 remain open. Review: output/delivery-01-20261025-conflicted-assurance-branch-review-2026-12-07.json. CI: https://github.com/chefbc2k/api-layer/actions/runs/47768429893. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261025-coinbase-usdc",
@@ -5807,8 +5837,8 @@
           {
             "name": "codex/autosave-20261027-gap-completion-daily",
             "commit": "b4cf76b7ff6bffeca21dab0459b6377af9a369d2",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "Candidate retains the frozen control-plane and rights/staking/token test titles and all 27 target keys. The branch\u2019s two extra HTTP routes (AccessControlFacet.setPaused and the legacy ProposalFacet.propose overload) are intentionally excluded by current reviewed surface policy and have dedicated deny-by-absence tests. The seed script restores both exclusions. Exact-head CI 48095131960 passed on 2e23c58; compared source is unchanged at 36375b3. Review: output/delivery-01-20261027-gap-completion-daily-review-2026-12-08.json. Default delivery remains pending."
+            "disposition": "superseded",
+            "dispositionEvidence": "Candidate retains the frozen control-plane and rights/staking/token test titles and all 27 target keys. The branch\u2019s two extra HTTP routes (AccessControlFacet.setPaused and the legacy ProposalFacet.propose overload) are intentionally excluded by current reviewed surface policy and have dedicated deny-by-absence tests. The seed script restores both exclusions. Exact-head CI 48095131960 passed on 2e23c58; compared source is unchanged at 36375b3. Review: output/delivery-01-20261027-gap-completion-daily-review-2026-12-08.json. Default delivery remains pending. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261027-local-fork-automation",
@@ -5831,14 +5861,14 @@
           {
             "name": "codex/autosave-20261028-api-assurance-gap-completion-late",
             "commit": "bfdc89e80bf13f0e0235ceb9c98741c1a1c71e58",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "The frozen branch deletes a three-case checkout regression test for provider order ID, destination wallet, and customer-reference mismatch. The current candidate retains and executes the stricter mismatch cases in packages/api/src/funding/checkout.test.ts, asserting a 502 response for inconsistent refreshed orders. Exact-head API quality CI 47762020709 passed. Review: output/delivery-01-20261028-checkout-validation-deletion-branch-review-2026-12-07.json. Default delivery remains open."
+            "disposition": "superseded",
+            "dispositionEvidence": "The frozen branch deletes a three-case checkout regression test for provider order ID, destination wallet, and customer-reference mismatch. The current candidate retains and executes the stricter mismatch cases in packages/api/src/funding/checkout.test.ts, asserting a 502 response for inconsistent refreshed orders. Exact-head API quality CI 47762020709 passed. Review: output/delivery-01-20261028-checkout-validation-deletion-branch-review-2026-12-07.json. Default delivery remains open. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261028-coinbase-usdc",
             "commit": "b1b25f3452fe78f224050a0305e2057545048499",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "Funding API implementation and migration passenger are superseded by the evolved candidate funding module and ordered migrations. Branch test behavior is present in current funding suites; the old unknown-state test is covered by current persisted/incoming unsupported-state cases, with additional timestamp, transaction, and amount-conservation coverage. Exact-head CI 47762020709 passed the candidate gates. Review: output/delivery-01-20261028-coinbase-funding-branch-review-2026-12-07.json. API-06 and C19 remain open on external deployed/provider acceptance."
+            "disposition": "superseded",
+            "dispositionEvidence": "Funding API implementation and migration passenger are superseded by the evolved candidate funding module and ordered migrations. Branch test behavior is present in current funding suites; the old unknown-state test is covered by current persisted/incoming unsupported-state cases, with additional timestamp, transaction, and amount-conservation coverage. Exact-head CI 47762020709 passed the candidate gates. Review: output/delivery-01-20261028-coinbase-funding-branch-review-2026-12-07.json. API-06 and C19 remain open on external deployed/provider acceptance. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261028-production-indexer-write-coverage",
@@ -5861,20 +5891,20 @@
           {
             "name": "codex/autosave-20261029-api-assurance-gap-completion-late",
             "commit": "f2f397f43e9ca0109e78aa426e3dc650004fa3fa",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "The unique legacy ProposalFacet.propose overload verifier and HTTP exclusion registry are not required as mounted-route acceptance: the current reviewed method policy marks the legacy overload contract-only and the dedicated legacy-proposal-exclusion-safety integration test proves deny-by-absence. Its other new command-safety cases are represented by current suites. The verifier was not credited as method receipt evidence because it was not run and its old branch\u2019s runner changes were not integrated. Exact-head CI 48107432290 passed on candidate 3062ec1. Remote default remains 67feb5d; no default delivery is claimed."
+            "disposition": "superseded",
+            "dispositionEvidence": "The unique legacy ProposalFacet.propose overload verifier and HTTP exclusion registry are not required as mounted-route acceptance: the current reviewed method policy marks the legacy overload contract-only and the dedicated legacy-proposal-exclusion-safety integration test proves deny-by-absence. Its other new command-safety cases are represented by current suites. The verifier was not credited as method receipt evidence because it was not run and its old branch\u2019s runner changes were not integrated. Exact-head CI 48107432290 passed on candidate 3062ec1. Remote default remains 67feb5d; no default delivery is claimed. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261029-event-indexer-proof",
             "commit": "be95e0f2db9c257303662ece3f7dbdfd37598b60",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "Current candidate 70ad593 includes the generic http-contract-receipts.json producer that captures confirmed hashes, including staking, and the current durable report retains the branch's monotonic merge, prior-report, normalized hash, malformed evidence, and safe-total checks. All 109 historical method keys remain in the 127-method report; old receipts are not added to current acceptance. Review: output/delivery-01-event-indexer-branch-review-2026-12-07.json (SHA256 d9e4ceb769a20fd927a7ee046530a3e86848b352dc236d40d9e4f863eab20c8e). Actual remote default 67feb5d does not yet include this release candidate; API-05 remains open for 133 methods."
+            "disposition": "superseded",
+            "dispositionEvidence": "Current candidate 70ad593 includes the generic http-contract-receipts.json producer that captures confirmed hashes, including staking, and the current durable report retains the branch's monotonic merge, prior-report, normalized hash, malformed evidence, and safe-total checks. All 109 historical method keys remain in the 127-method report; old receipts are not added to current acceptance. Review: output/delivery-01-event-indexer-branch-review-2026-12-07.json (SHA256 d9e4ceb769a20fd927a7ee046530a3e86848b352dc236d40d9e4f863eab20c8e). Actual remote default 67feb5d does not yet include this release candidate; API-05 remains open for 133 methods. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261104-event-indexer-proof",
             "commit": "867131ed53871658890a686c5fb78c145fdbcd64",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "The candidate integration suite contains the StakingFacet.setStakingPaused(true/false) receipt/event/indexed-query lifecycle; current durable report includes two proofs, and local fork assurance passed 12/12 stages first attempt. Historical branch receipts are not counted anew. Review: output/delivery-01-event-indexer-branch-review-2026-12-07.json (SHA256 d9e4ceb769a20fd927a7ee046530a3e86848b352dc236d40d9e4f863eab20c8e). Actual remote default 67feb5d does not yet include this release candidate; API-05 remains open for 133 methods."
+            "disposition": "superseded",
+            "dispositionEvidence": "The candidate integration suite contains the StakingFacet.setStakingPaused(true/false) receipt/event/indexed-query lifecycle; current durable report includes two proofs, and local fork assurance passed 12/12 stages first attempt. Historical branch receipts are not counted anew. Review: output/delivery-01-event-indexer-branch-review-2026-12-07.json (SHA256 d9e4ceb769a20fd927a7ee046530a3e86848b352dc236d40d9e4f863eab20c8e). Actual remote default 67feb5d does not yet include this release candidate; API-05 remains open for 133 methods. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261104-red-team-harness",
@@ -5885,14 +5915,14 @@
           {
             "name": "codex/autosave-20261105-daily-consolidation-root",
             "commit": "6541bb4f1e592ddae4d3f06f4ff083923b0eb611",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "Reviewed the generated report/plan snapshots, package/dependency manifest, generated mappings, and voice-asset read fixture. Its additional VoiceAssetFacet.getVoiceAssetsByOwner ABI-native fixture is retained in the candidate's current voice-asset-reads.test.ts; candidate generated reports, mappings and package manifest supersede the older snapshots. Review: output/delivery-01-20261105-consolidation-branch-review-2026-12-07.json. Exact-head CI 47746591497 succeeded; actual default delivery remains pending."
+            "disposition": "superseded",
+            "dispositionEvidence": "Reviewed the generated report/plan snapshots, package/dependency manifest, generated mappings, and voice-asset read fixture. Its additional VoiceAssetFacet.getVoiceAssetsByOwner ABI-native fixture is retained in the candidate's current voice-asset-reads.test.ts; candidate generated reports, mappings and package manifest supersede the older snapshots. Review: output/delivery-01-20261105-consolidation-branch-review-2026-12-07.json. Exact-head CI 47746591497 succeeded; actual default delivery remains pending. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261105-production-indexer-write-coverage",
             "commit": "17d2cb851433b43f8f3d7cf387dbfd4f63d02a72",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "Historical branch report proves 107 methods/528 receipts; all 107 method keys remain in the current 127-method candidate report with current evidence. Reviewed source delta: generated primitive snapshots and inventories only, no unique test behavior. Review: output/delivery-01-20261105-production-indexer-branch-review-2026-12-07.json (SHA256 b349955f80c839bbb9f86834eb74f6eba39007006e600fd9c73105d3d4958dfa). Exact-head candidate CI 47743156127 succeeded; actual default delivery remains pending and API-05 remains open for 133 methods."
+            "disposition": "superseded",
+            "dispositionEvidence": "Historical branch report proves 107 methods/528 receipts; all 107 method keys remain in the current 127-method candidate report with current evidence. Reviewed source delta: generated primitive snapshots and inventories only, no unique test behavior. Review: output/delivery-01-20261105-production-indexer-branch-review-2026-12-07.json (SHA256 b349955f80c839bbb9f86834eb74f6eba39007006e600fd9c73105d3d4958dfa). Exact-head candidate CI 47743156127 succeeded; actual default delivery remains pending and API-05 remains open for 133 methods. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261109-root-assurance",
@@ -5945,8 +5975,8 @@
           {
             "name": "codex/base-sepolia-promotion-20261025",
             "commit": "f42a28a9498873bbca4576f0905ee0f4e250b425",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "Every newly added implementation/test path in the frozen branch is present in the current candidate, including economic-invariants, treasury-multisig-withdrawal, and red-team-auth-boundaries. The branch\u2019s Base Sepolia preflight output reports explicit opt-in and loopback RPC blockers, liveTarget.checked=false, and no transaction evidence; the current operator preflight records the same no-live-write state and current exact-head CI 48107432290 passed. This branch does not prove testnet promotion. Remote default remains 67feb5d; no default delivery is claimed."
+            "disposition": "superseded",
+            "dispositionEvidence": "Every newly added implementation/test path in the frozen branch is present in the current candidate, including economic-invariants, treasury-multisig-withdrawal, and red-team-auth-boundaries. The branch\u2019s Base Sepolia preflight output reports explicit opt-in and loopback RPC blockers, liveTarget.checked=false, and no transaction evidence; the current operator preflight records the same no-live-write state and current exact-head CI 48107432290 passed. This branch does not prove testnet promotion. Remote default remains 67feb5d; no default delivery is claimed. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/coinbase-usdc-20261021",
@@ -5968,8 +5998,8 @@
           {
             "name": "codex/contracts-api-20261115",
             "commit": "c6a5334b88ad5dcd07508d15769879f5adef14b0",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "The branch changes only CHANGELOG.md with a historical baseline audit. Its codegen/coverage status is superseded by the current candidate's pinned codegen and exact-head API quality gates; the outstanding coverage, deployment, privacy, and API method evidence are tracked explicitly in the acceptance ledger. Review: output/delivery-01-20261115-contracts-api-baseline-docs-branch-review-2026-12-07.json. Default delivery remains open."
+            "disposition": "superseded",
+            "dispositionEvidence": "The branch changes only CHANGELOG.md with a historical baseline audit. Its codegen/coverage status is superseded by the current candidate's pinned codegen and exact-head API quality gates; the outstanding coverage, deployment, privacy, and API method evidence are tracked explicitly in the acceptance ledger. Review: output/delivery-01-20261115-contracts-api-baseline-docs-branch-review-2026-12-07.json. Default delivery remains open. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/economic-invariants",
@@ -5986,8 +6016,8 @@
           {
             "name": "codex/indexer-withdraw-deadline-20261011",
             "commit": "3c96389f962f9923c5c497f467dff1b9ae98d03c",
-            "disposition": "superseded_in_candidate_pending_default_delivery",
-            "dispositionEvidence": "The local-fork verifier's deployment pinning, explicit fixture-provisioning stage, status-artifact validation, fixture-selected vesting beneficiary, and receipt/block-bound licensing reads are present in current scripts and tests. The feature is retained in the candidate; its earlier local aggregate recorded the fixture-provisioning and safe-read stages as passed but the aggregate itself failed unrelated HTTP/governance/queue checks. Exact-head CI 47762020709 passed. Review: output/delivery-01-20261024-assurance-test-branches-review-2026-12-07.json."
+            "disposition": "superseded",
+            "dispositionEvidence": "The local-fork verifier's deployment pinning, explicit fixture-provisioning stage, status-artifact validation, fixture-selected vesting beneficiary, and receipt/block-bound licensing reads are present in current scripts and tests. The feature is retained in the candidate; its earlier local aggregate recorded the fixture-provisioning and safe-read stages as passed but the aggregate itself failed unrelated HTTP/governance/queue checks. Exact-head CI 47762020709 passed. Review: output/delivery-01-20261024-assurance-test-branches-review-2026-12-07.json. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/local-fork-automation-20261004",
@@ -7948,10 +7978,26 @@
             "Remote master remains 67feb5d720f24c8519d326eb29bae24c257d0503; candidate delivery remains pending."
           ],
           "limitation": "DELIVERY-01 remains in_progress; PR #16 is still draft and candidate commits are not default delivery."
+        },
+        {
+          "sourceCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
+          "url": "https://github.com/chefbc2k/api-layer/pull/16",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48706116549",
+          "ciRunId": 48706116549,
+          "ciConclusion": "success",
+          "result": "PR #16 merged the reviewed candidate to default. Reconciled all 34 superseded-in-candidate-pending-default-delivery branch rows to their default-delivered disposition. Frozen inventory contains 134 branch rows and 83 worktree rows; all have explicit dispositions. Eleven retained user-work rows remain preserved; current Git worktree inventory is 66.",
+          "checks": [
+            "PR #16 merge commit is 87fd9c949078f1b3efaaa7a1e98353466bed726e.",
+            "Post-merge default-branch API quality CI 48706116549 completed successfully.",
+            "Primary checkout user edit was left untouched.",
+            "No branch or worktree record was deleted by this reconciliation."
+          ],
+          "limitation": "This closes only DELIVERY-01. The retained worktrees are intentionally preserved; unrelated release acceptance items remain open."
         }
       ],
-      "deliveredCommit": null,
-      "blocker": null
+      "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
+      "blocker": null,
+      "completionNote": "All 134 frozen branch records and 83 frozen worktree records have explicit dispositions. The 34 candidate-pending branch dispositions were reconciled as superseded by the default-delivered API candidate in PR #16; all 11 retained user-work records remain preserved and untouched. Default merge 87fd9c949078f1b3efaaa7a1e98353466bed726e passed API quality CI 48706116549. Current worktree inventory has 66 existing worktrees; frozen worktree records are historical inventory entries and are not equivalent to 83 currently present worktrees."
     },
     {
       "id": "TEST-01",
