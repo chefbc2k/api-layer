@@ -848,6 +848,19 @@
           ],
           "result": "Rechecked the current PR head 2b19d9d. PR #189 is still open and draft; latest observed Foundry and Security checks fail, so the expiry fix is not accepted or deployed.",
           "limitation": "No successful contract review gates or deployed ABI/revision/transaction evidence; API-04 remains waiting_dependency."
+        },
+        {
+          "sourceCommit": "2b19d9d730e49fc482398d7439fcfa041757bf35",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "ciRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/47066471447",
+          "ciConclusion": "failure",
+          "artifact": "CONTRACTS test/foundry/governance/ProposalFacet.t.sol",
+          "result": "CONTRACTS PR #189 contains the block-based ProposalFacet expiry correction. Its focused local Foundry suite passed 56/56 tests, including the queue-view expiry regression.",
+          "checks": [
+            "Command: forge test --match-path test/foundry/governance/ProposalFacet.t.sol -vv",
+            "56 tests passed locally on contract PR head 2b19d9d."
+          ],
+          "limitation": "PR #189 remains draft and hosted CI is failing in the contracts lint/preflight path. The correction has not been merged or deployed to the configured diamond; no deployment transaction or 446/446 API-04 aggregate evidence exists."
         }
       ],
       "deliveredCommit": null,
@@ -2528,6 +2541,20 @@
           ],
           "result": "Rechecked the current PR head ddfd798. PR #190 is still open and draft; security analyzers pass but the Foundry Tests workflow fails before tests run.",
           "limitation": "No merged/deployed approval observability, mounted ABI, provisioned treasury signers, payout proof, or API/PostgreSQL/replay acceptance. API-06 remains in_progress."
+        },
+        {
+          "sourceCommit": "6cf6334f67f90746ee4928e21aa3bc78a3acf6ac",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "ciRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49406553416",
+          "ciConclusion": "not_started_billing",
+          "artifact": "CONTRACTS test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol",
+          "result": "Treasury approval observability source adds a multisig approval event and a signer/count readback. The focused local Foundry suite passed 36/36 tests, including approval events, per-signer status/count readback, and clearing state after execution.",
+          "checks": [
+            "Command: forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol -vv",
+            "36 tests passed locally after PR head 6cf6334.",
+            "GitHub did not start Foundry or Security jobs: check-run annotation reports recent account payments failed or the spending limit must be increased."
+          ],
+          "limitation": "PR #190 remains draft. The change is not merged or deployed; no on-chain treasury-role/approval observability or vesting beneficiary payout proof exists."
         }
       ],
       "deliveredCommit": null,
