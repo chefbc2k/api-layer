@@ -2195,7 +2195,7 @@
       "ownerAutomationId": "api-assurance-economic-invariants",
       "status": "in_progress",
       "dependsOn": [],
-      "acceptance": "Freeze concrete economic blocker/method subcriteria, then prove actual beneficiary credit, supported treasury roles, approval observability and named economic consequences with real fork/PostgreSQL/replay evidence; funding/provider portions reference their owners.",
+      "acceptance": "Freeze concrete economic blocker/method subcriteria, then prove actual beneficiary credit, supported treasury roles, enforced configured signer quorum and approval observability and named economic consequences with real fork/PostgreSQL/replay evidence; funding/provider portions reference their owners.",
       "baseline": {
         "sourceCommit": "52aa54d3bcf8ee0eae5d6f2f0651c9ee678d9560",
         "checklist": [
@@ -2704,6 +2704,13 @@
             "node --check scripts/deployment/scenarios/trace_marketplace_multisig_negative.js"
           ],
           "result": "Fixed a treasury-policy inconsistency: executeMultisigWithdrawal previously trusted its caller-supplied requiredApprovals and could accept 2 approvals even when AccessControl configured a 3-of-N signer quorum. It now rejects thresholds below LibAccessControl.getRequiredSigners(TREASURY_SIGNER_ROLE). Updated Foundry regressions and both local scenario scripts to use the configured quorum and a third distinct signer. PaymentFacetBranchCoverage passed 36/36; PaymentFacetCoverage passed 34/34; formatting, JS syntax, and diff checks passed. Mutation check: removing the configured-quorum guard makes test_TreasuryWithdrawal_RejectsWeakRequiredApprovals fail because the two-approval withdrawal succeeds unexpectedly. PR #190 head is 240a77f0. Hosted Foundry/Slither/Aderyn checks are blocked before job start by GitHub's failed-payment/spending-limit annotation; Halmos is skipped. The change is proposed, not deployed."
+        },
+        {
+          "sourceCommit": "240a77f0521d0ee0fbb19770273c443a2ae04525",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "apiCandidateCommit": "6bbe9cab48675b1c93e2f5d851d73ca3ffe63baa",
+          "apiCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/49670596961",
+          "result": "Treasury contract now enforces the configured AccessControl TREASURY_SIGNER_ROLE quorum instead of trusting a weaker caller-supplied threshold. Test/scenario proof uses getRequiredSigners and three distinct funded actors for the current 3-of-N setup. Solidity code and Foundry regressions are in CONTRACTS PR #190; API local scenario adapters were updated on candidate 6bbe9ca. API exact-head CI is running. CONTRACTS hosted Foundry/security jobs failed to start due account billing/spending-limit annotations. No deployed role or withdrawal evidence exists."
         }
       ],
       "deliveredCommit": null,
