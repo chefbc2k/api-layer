@@ -7107,7 +7107,9 @@ describeLive("HTTP API contract integration", () => {
     const latestBlock = await provider.getBlock("latest");
     expect(latestBlock).not.toBeNull();
     const emergencyTimeout = await emergencyFacet.getEmergencyTimeout();
-    const resumeAfter = BigInt(latestBlock!.timestamp) + 120n;
+    // The workflow sends several transactions before it schedules the resume.
+    // Keep the deadline safely ahead of the local fork's advancing block time.
+    const resumeAfter = BigInt(latestBlock!.timestamp) + 3_600n;
     const pausedUntil = BigInt(latestBlock!.timestamp) + emergencyTimeout + 3_600n;
     const assetId = BigInt(Date.now() % 1_000_000_000) + 1_000_000_000n;
 

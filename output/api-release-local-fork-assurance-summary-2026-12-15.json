@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-15T16:38:43.267Z",
+  "source": {
+    "commit": "d9c31e28b6f757e9494e59d32e501aebdfbd5d20",
+    "branch": "codex/api07-record-ledger-ci",
+    "tree": "ec0deee841af2c96ec32c9e834b74deec557c270",
+    "remoteDefaultCommit": "e4ee669d0eb41c110b5c5f2f18959f331b1dba6b",
+    "remoteDefaultTree": "ec0deee841af2c96ec32c9e834b74deec557c270",
+    "treeMatchesRemoteDefault": true
+  },
+  "command": "DOTENV_CONFIG_PATH=/Users/chef/Public/api-layer/.env API_LAYER_PARENT_REPO_DIR=/Users/chef/Public/CONTRACTS API_LAYER_DEPLOYMENT_MANIFEST=reviewed/ci-deployment-selectors.json node --import dotenv/config ./node_modules/tsx/dist/cli.mjs scripts/run-local-fork-assurance.ts --continue-on-gap",
+  "network": {
+    "mode": "local-fork",
+    "chainId": 84532,
+    "forkedFrom": "https://sepolia.base.org",
+    "diamondAddress": "0xa14088AcbF0639EF1C3655768a3001E6B8DC9669",
+    "loopbackOnly": true
+  },
+  "liveWritesAllowed": false,
+  "status": "failed",
+  "overallGapCount": 11,
+  "inventory": {
+    "methodCount": 490,
+    "safeReadCount": 232,
+    "fixtureCandidateWriteCount": 209,
+    "adminWriteCount": 49,
+    "eventCount": 214
+  },
+  "stageOutcomes": [
+    {
+      "id": "generate-inventory",
+      "status": "passed",
+      "attemptCount": 1,
+      "exitCode": 0,
+      "artifactPath": null,
+      "artifactRetained": false
+    },
+    {
+      "id": "provision-fixtures",
+      "status": "passed",
+      "attemptCount": 1,
+      "exitCode": 0,
+      "artifactPath": ".runtime/base-sepolia-operator-fixtures.json",
+      "artifactRetained": true
+    },
+    {
+      "id": "http-contract-proof",
+      "status": "failed",
+      "attemptCount": 2,
+      "exitCode": 1,
+      "artifactPath": ".runtime/local-fork-proofs/http-contract-receipts.json",
+      "artifactRetained": false
+    },
+    {
+      "id": "control-plane-admin-proof",
+      "status": "passed",
+      "attemptCount": 1,
+      "exitCode": 0,
+      "artifactPath": ".runtime/local-fork-proofs/control-plane-admin-receipts.json",
+      "artifactRetained": true
+    },
+    {
+      "id": "layer1-core-proof",
+      "status": "passed",
+      "attemptCount": 1,
+      "exitCode": 0,
+      "artifactPath": ".runtime/local-fork-proofs/layer1-core.json",
+      "artifactRetained": true
+    },
+    {
+      "id": "layer1-completion-proof",
+      "status": "failed",
+      "attemptCount": 1,
+      "exitCode": 1,
+      "artifactPath": ".runtime/local-fork-proofs/layer1-completion.json",
+      "artifactRetained": false
+    },
+    {
+      "id": "layer1-remaining-proof",
+      "status": "passed",
+      "attemptCount": 2,
+      "exitCode": 0,
+      "artifactPath": ".runtime/local-fork-proofs/layer1-remaining.json",
+      "artifactRetained": true
+    },
+    {
+      "id": "marketplace-purchase-proof",
+      "status": "passed",
+      "attemptCount": 1,
+      "exitCode": 0,
+      "artifactPath": ".runtime/local-fork-proofs/marketplace-purchase.json",
+      "artifactRetained": true
+    },
+    {
+      "id": "governance-proof",
+      "status": "failed",
+      "attemptCount": 2,
+      "exitCode": 1,
+      "artifactPath": ".runtime/local-fork-proofs/governance.json",
+      "artifactRetained": false
+    },
+    {
+      "id": "event-indexer-proof",
+      "status": "failed",
+      "attemptCount": 1,
+      "exitCode": 1,
+      "artifactPath": ".runtime/local-fork-proofs/event-indexer.json",
+      "artifactRetained": false
+    },
+    {
+      "id": "provision-read-fixtures",
+      "status": "passed",
+      "attemptCount": 1,
+      "exitCode": 0,
+      "artifactPath": ".runtime/local-fork-proofs/read-fixtures.json",
+      "artifactRetained": true
+    },
+    {
+      "id": "probe-safe-reads",
+      "status": "passed",
+      "attemptCount": 1,
+      "exitCode": 0,
+      "artifactPath": ".runtime/local-fork-proofs/safe-reads.json",
+      "artifactRetained": true
+    }
+  ],
+  "httpContract": {
+    "result": "failed",
+    "testSummary": "Tests  10 failed | 24 passed | 2 skipped (36)",
+    "attemptCount": 2,
+    "reason": "Exact HTTP contract suite did not produce its configured receipt artifact; no new method-level durable indexer credits were accepted."
+  },
+  "safeReadEventTotals": {
+    "reviewedReadCount": 232,
+    "reviewedEventCount": 214,
+    "attempted": 446,
+    "passed": 439,
+    "gaps": 7
+  },
+  "safeReadEventGaps": [
+    {
+      "methodKey": "DiamondLoupeFacet.facets",
+      "route": "POST /v1/diamond-admin/queries/facets",
+      "classification": "proof gap",
+      "detail": "safe read request failed: The operation was aborted due to timeout"
+    },
+    {
+      "methodKey": "EchoScoreFacetV3.getEchoScoreOracleV3",
+      "route": "POST /v1/staking/queries/get-echo-score-oracle-v3",
+      "classification": "proof gap",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "methodKey": "ProposalFacet.getActiveProposals",
+      "route": "POST /v1/governance/queries/get-active-proposals",
+      "classification": "proof gap",
+      "detail": "safe read request failed: The operation was aborted due to timeout"
+    },
+    {
+      "methodKey": "ProposalFacet.getProposalTypeConfig",
+      "route": "GET /v1/governance/queries/get-proposal-type-config",
+      "classification": "proof gap",
+      "detail": "safe read request failed: The operation was aborted due to timeout"
+    },
+    {
+      "methodKey": "ProposalFacet.queue",
+      "route": "GET /v1/governance/queries/queue",
+      "classification": "needs fixture",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "methodKey": "RightsFacet.getRightCategory",
+      "route": "GET /v1/licensing/queries/get-right-category",
+      "classification": "proof gap",
+      "detail": "safe read request failed: The operation was aborted due to timeout"
+    },
+    {
+      "methodKey": "RightsFacet.getRightContract",
+      "route": "GET /v1/licensing/queries/get-right-contract",
+      "classification": "proof gap",
+      "detail": "safe read returned HTTP 500"
+    }
+  ],
+  "structuredGaps": [
+    {
+      "id": "stage:http-contract-proof",
+      "classification": "runner failure",
+      "stageId": "http-contract-proof",
+      "methodKey": null,
+      "route": null,
+      "detail": "command exited with 1: 000000000000000000000000000000000000000000000000000000000000000000000000\\\", \\\"from\\\": \\\"0x3605020bb497c0ad07635E9ca0021Ba60f1244a2\\\", \\\"to\\\": \\\"0xa14088AcbF0639EF1C3655768a3001E6B8DC9669\\\" }, invocation=null, revert=null, code=CALL_EXCEPTION, version=6.16.0)\",\"diagnostics\":{\"route\":{\"httpMethod\":\"POST\",\"path\":\"/v1/access-control/admin/configure-role\",\"operationId\":\"configureRole\",\"contractFunction\":\"AccessControlFacet.configureRole(bytes32,(uint256,uint256,uint256,uint256,"
+    },
+    {
+      "id": "stage:layer1-completion-proof",
+      "classification": "runner failure",
+      "stageId": "layer1-completion-proof",
+      "methodKey": null,
+      "route": null,
+      "detail": "command exited with 1: (node:52243) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n\nproof artifact status/summary was {\"summary\":\"deeper issues remain\"}; expected {\"summary\":\"proven working\"}"
+    },
+    {
+      "id": "stage:governance-proof",
+      "classification": "runner failure",
+      "stageId": "governance-proof",
+      "methodKey": null,
+      "route": null,
+      "detail": "command exited with 1: (node:52878) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n\nproof artifact status/summary was {\"summary\":\"blocked by setup/state\"}; expected {\"summary\":\"proven working\"}"
+    },
+    {
+      "id": "stage:event-indexer-proof",
+      "classification": "runner failure",
+      "stageId": "event-indexer-proof",
+      "methodKey": null,
+      "route": null,
+      "detail": "command exited with 1: (node:52993) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\nError: Command failed: /opt/homebrew/bin/initdb -D /var/folders/b6/334zvwf52dqdsmyd61hptd5w0000gn/T/api-indexer-receipts-XNXxZE/data -A trust -U postgres --no-locale\n2026-12-15 10:04:10.830 CST [53034] FATAL:  could not create file \"base/1/3456_fsm\": No space left on device\n2026-12-15 "
+    },
+    {
+      "id": "safe-read:DiamondLoupeFacet.facets",
+      "classification": "proof gap",
+      "stageId": "probe-safe-reads",
+      "methodKey": "DiamondLoupeFacet.facets",
+      "route": "POST /v1/diamond-admin/queries/facets",
+      "detail": "safe read request failed: The operation was aborted due to timeout"
+    },
+    {
+      "id": "safe-read:EchoScoreFacetV3.getEchoScoreOracleV3",
+      "classification": "proof gap",
+      "stageId": "probe-safe-reads",
+      "methodKey": "EchoScoreFacetV3.getEchoScoreOracleV3",
+      "route": "POST /v1/staking/queries/get-echo-score-oracle-v3",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:ProposalFacet.getActiveProposals",
+      "classification": "proof gap",
+      "stageId": "probe-safe-reads",
+      "methodKey": "ProposalFacet.getActiveProposals",
+      "route": "POST /v1/governance/queries/get-active-proposals",
+      "detail": "safe read request failed: The operation was aborted due to timeout"
+    },
+    {
+      "id": "safe-read:ProposalFacet.getProposalTypeConfig",
+      "classification": "proof gap",
+      "stageId": "probe-safe-reads",
+      "methodKey": "ProposalFacet.getProposalTypeConfig",
+      "route": "GET /v1/governance/queries/get-proposal-type-config",
+      "detail": "safe read request failed: The operation was aborted due to timeout"
+    },
+    {
+      "id": "safe-read:ProposalFacet.queue",
+      "classification": "needs fixture",
+      "stageId": "probe-safe-reads",
+      "methodKey": "ProposalFacet.queue",
+      "route": "GET /v1/governance/queries/queue",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:RightsFacet.getRightCategory",
+      "classification": "proof gap",
+      "stageId": "probe-safe-reads",
+      "methodKey": "RightsFacet.getRightCategory",
+      "route": "GET /v1/licensing/queries/get-right-category",
+      "detail": "safe read request failed: The operation was aborted due to timeout"
+    },
+    {
+      "id": "safe-read:RightsFacet.getRightContract",
+      "classification": "proof gap",
+      "stageId": "probe-safe-reads",
+      "methodKey": "RightsFacet.getRightContract",
+      "route": "GET /v1/licensing/queries/get-right-contract",
+      "detail": "safe read returned HTTP 500"
+    }
+  ],
+  "partialEvidence": {
+    "controlPlaneAdmin": {
+      "status": "proven working",
+      "transactionCount": 8,
+      "artifactPath": "output/api-release-local-fork-control-plane-receipts-2026-12-15.json",
+      "artifactSha256": "575a1607bdfe5db8034e1901927143bb095911d7d2d3d51be6da26a9f0512447"
+    },
+    "methodEvidence": {
+      "acceptedCountUnchanged": 127,
+      "mountedCount": 260,
+      "stillOpen": 133
+    }
+  },
+  "hashes": {
+    "fullReportSha256": "6f9c8db31ebf08c2764ee04adc48f0d61a87b20a8f89e88c339bf6ba5df4038a",
+    "safeReadEventSha256": "c1e26435e1ceb4a1bb3f1e429a1c081c0a6284ee50a0b8d348eb41e989ed9519"
+  }
+}
