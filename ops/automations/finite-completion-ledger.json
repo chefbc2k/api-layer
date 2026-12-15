@@ -58,6 +58,12 @@
         "Contract PR #189 and #190 hosted CI jobs cannot start because the CONTRACTS GitHub account reports failed recent payments or a spending-limit issue; focused local Foundry suites passed, but hosted/security acceptance and deployment proof remain outstanding.",
         "Production API deployment still needs the exact deployed revision, authorized owner-scoped test identities, current migration/grants attestation, rollback target, and security-advisory disposition."
       ],
+      "candidateEvidence": {
+        "sourceCommit": "989ad119c719166ed4b71042274e62a7622fedf9",
+        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49655813670",
+        "ciConclusion": "success",
+        "result": "Exact-head API Quality workflow passed after the scope amendment: dependency audit, codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor, red-team, indexer, and evidence-preservation gates all passed. This is candidate evidence only; the branch remains an open draft PR and is not default delivery."
+      },
       "safety": "No contract/API production deployment, migration, or Base Sepolia transaction has been performed under this amendment. Preserve unrelated dirty files in the CONTRACTS checkout."
     }
   ],
