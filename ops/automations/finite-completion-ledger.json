@@ -874,6 +874,30 @@
             "The prior focused Foundry suite at parent contract commit 2b19d9d passed 56/56; this follow-up commit changes documentation only."
           ],
           "limitation": "The PR #189 hosted Foundry/Security jobs were not started because GitHub Actions billing/spending limit is blocked. The block-based queue correction remains unmerged and undeployed; API-04 still requires deployed facet and 446/446 read aggregate evidence."
+        },
+        {
+          "sourceCommit": "d9c31e28b6f757e9494e59d32e501aebdfbd5d20",
+          "url": "https://github.com/chefbc2k/api-layer/commit/d9c31e28b6f757e9494e59d32e501aebdfbd5d20",
+          "sourceTree": "ec0deee841af2c96ec32c9e834b74deec557c270",
+          "remoteDefaultCommit": "e4ee669d0eb41c110b5c5f2f18959f331b1dba6b",
+          "runArtifact": "output/api-release-local-fork-assurance-summary-2026-12-15.json",
+          "artifactSha256": "4611efcd816e6201a479d9ec0e2f231ea2308b64d1bdac71448d470056cc27fe",
+          "fullReport": "output/api-release-local-fork-assurance-2026-12-15-d9c31e2.json",
+          "safeReadArtifact": "output/api-release-local-fork-safe-reads-2026-12-15-d9c31e2.json",
+          "runMode": "local-fork",
+          "runGeneratedAt": "2026-12-15T16:38:43.267Z",
+          "runnerCommand": "DOTENV_CONFIG_PATH=/Users/chef/Public/api-layer/.env API_LAYER_PARENT_REPO_DIR=/Users/chef/Public/CONTRACTS API_LAYER_DEPLOYMENT_MANIFEST=reviewed/ci-deployment-selectors.json node --import dotenv/config ./node_modules/tsx/dist/cli.mjs scripts/run-local-fork-assurance.ts --continue-on-gap",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49499770344",
+          "ciRunHeadCommit": "0e0a08017af9fa2774c1aa15ae24c2c75177b4a1",
+          "ciConclusion": "success",
+          "result": "The full exact-default-tree local-fork assurance run failed with 11 structured gaps. Safe-read/event evidence passed 439/446 (7 gaps); the ProposalFacet.queue route returned HTTP 500, with six additional read/event gaps. HTTP contract proof failed after two attempts (24 passed, 10 failed, 2 skipped); layer1 completion, governance and event-indexer stages also failed. The prior post-merge CI run is linked as adjacent default-branch CI context, not as proof that this local aggregate passed.",
+          "checks": [
+            "The proof report source tree hash matches origin/master at e4ee669 (ec0deee841af2c96ec32c9e834b74deec557c270).",
+            "Local-only Base Sepolia fork: chain 84532, loopback RPC, live destructive writes disabled.",
+            "Control-plane-admin, layer1-core, layer1-remaining and marketplace-purchase stages passed; their artifact does not make the aggregate green.",
+            "Event-indexer PostgreSQL setup failed with initdb reporting No space left on device."
+          ],
+          "limitation": "API-04 remains waiting_dependency. The aggregate is failed, not accepted; the queue contract fix remains unmerged/undeployed, and the clean 446/446 gate is unmet."
         }
       ],
       "deliveredCommit": null,
@@ -2075,6 +2099,48 @@
             "Exact-head API quality workflow passed: dependency audit, generated source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, measured evidence preservation."
           ],
           "artifactId": "16026424481"
+        },
+        {
+          "sourceCommit": "d9c31e28b6f757e9494e59d32e501aebdfbd5d20",
+          "url": "https://github.com/chefbc2k/api-layer/commit/d9c31e28b6f757e9494e59d32e501aebdfbd5d20",
+          "sourceTree": "ec0deee841af2c96ec32c9e834b74deec557c270",
+          "remoteDefaultCommit": "e4ee669d0eb41c110b5c5f2f18959f331b1dba6b",
+          "runArtifact": "output/api-release-local-fork-assurance-summary-2026-12-15.json",
+          "artifactSha256": "4611efcd816e6201a479d9ec0e2f231ea2308b64d1bdac71448d470056cc27fe",
+          "fullReport": "output/api-release-local-fork-assurance-2026-12-15-d9c31e2.json",
+          "safeReadArtifact": "output/api-release-local-fork-safe-reads-2026-12-15-d9c31e2.json",
+          "runMode": "local-fork",
+          "runGeneratedAt": "2026-12-15T16:38:43.267Z",
+          "runnerCommand": "DOTENV_CONFIG_PATH=/Users/chef/Public/api-layer/.env API_LAYER_PARENT_REPO_DIR=/Users/chef/Public/CONTRACTS API_LAYER_DEPLOYMENT_MANIFEST=reviewed/ci-deployment-selectors.json node --import dotenv/config ./node_modules/tsx/dist/cli.mjs scripts/run-local-fork-assurance.ts --continue-on-gap",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49499770344",
+          "ciRunHeadCommit": "0e0a08017af9fa2774c1aa15ae24c2c75177b4a1",
+          "ciConclusion": "success",
+          "controlPlaneArtifact": "output/api-control-plane-admin-proof-2026-12-15.json",
+          "controlPlaneReceiptArtifact": "output/api-release-local-fork-control-plane-receipts-2026-12-15.json",
+          "result": "This exact-default-tree proof attempt produced partial local receipts but no durable exact-method/indexer batch. API-05 remains at 127/260 accepted; 133 remain open. The HTTP contract stage failed (24 passed, 10 failed, 2 skipped), and its configured transaction-receipt artifact was not retained. The separate control-plane admin proof stage passed and its local receipt artifact is preserved, but it does not show PostgreSQL ingestion and idempotent replay for those methods.",
+          "checks": [
+            "Static write-invariant coverage remains 260/260; this is not method-level runtime acceptance.",
+            "The full report records no new durable method credits.",
+            "The targeted emergency workflow fix is being verified separately; it does not increase the durable method count absent indexer persistence/replay evidence."
+          ],
+          "limitation": "API-05 remains in_progress. The 25% per-run completion target was not met; no methods were credited from this failed aggregate."
+        },
+        {
+          "sourceCommit": "b9e8c9378e03048d7eef53092f123341022af170",
+          "url": "https://github.com/chefbc2k/api-layer/commit/b9e8c9378e03048d7eef53092f123341022af170",
+          "runMode": "local-fork",
+          "artifact": "output/api-release-emergency-resume-proof-2026-12-15-b9e8c93.json",
+          "artifactSha256": "f1c41740465554c76a12fa23d4ddd27b284faf2c3df838c1769865f8cea59bf6",
+          "testFile": "packages/api/src/app.contract-integration.test.ts",
+          "testName": "proves the emergency incident, containment, scheduled-resume, and immediate-resume receipts",
+          "testCommand": "NODE_OPTIONS='--import=dotenv/config' DOTENV_CONFIG_PATH=<primary .env> API_LAYER_PARENT_REPO_DIR=/Users/chef/Public/CONTRACTS API_LAYER_DEPLOYMENT_MANIFEST=reviewed/ci-deployment-selectors.json API_LAYER_RUN_CONTRACT_INTEGRATION=1 pnpm exec vitest run packages/api/src/app.contract-integration.test.ts -t 'proves the emergency incident, containment, scheduled-resume, and immediate-resume receipts' --maxWorkers 1",
+          "result": "Focused committed-source local-fork scenario passed: 1 selected test passed and 35 were skipped. The resume deadline now allows the multi-transaction workflow to finish before scheduling. The test checks the HTTP receipts and expected facet events/state transitions.",
+          "checks": [
+            "Source commit b9e8c93 contains the deadline adjustment from 120 to 3600 seconds.",
+            "The scenario ran against a disposable loopback fork on chain 84532; no live chain write was enabled.",
+            "The existing accepted durable method count remains 127/260; no PostgreSQL ingestion/idempotent replay proof was produced by this selected test."
+          ],
+          "limitation": "Supporting API-05 receipt evidence only. This selected test does not satisfy the exact-method durable indexer requirement or the per-run batch target."
         }
       ],
       "deliveredCommit": null,
@@ -9877,6 +9943,16 @@
             "Status audit uses local automation TOMLs and the current finite-completion ledger; all listed models remain gpt-6-luna at low reasoning effort.",
             "No automation status was changed."
           ]
+        },
+        {
+          "sourceCommit": "d9c31e28b6f757e9494e59d32e501aebdfbd5d20",
+          "artifact": "local scheduler files under /Users/chef/.codex/automations",
+          "result": "Current API automation inventory: production indexer/write coverage, economic invariants, and contracts-api coordinator are ACTIVE. Daily branch consolidation and the other dedicated API assurance jobs, including base-sepolia-promotion and event-indexer-proof, are PAUSED. Each active API job still owns unfinished ledger criteria, so none is eligible to pause as completed.",
+          "checks": [
+            "API-05 remains in_progress; API-06 remains in_progress; API-08/PRIV-ROLLOUT/COORD-01 remain open or blocked_external.",
+            "Delivery-01 is accepted: the default-branch ledger records explicit dispositions for 134 branch rows and 83 worktree rows, with 34 candidate rows delivered/reconciled."
+          ],
+          "limitation": "No automation status was changed in this audit."
         }
       ],
       "deliveredCommit": null,

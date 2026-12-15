@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-15T17:13:03.492Z",
+  "sourceCommit": "b9e8c9378e03048d7eef53092f123341022af170",
+  "sourceUrl": "https://github.com/chefbc2k/api-layer/commit/b9e8c9378e03048d7eef53092f123341022af170",
+  "testFile": "packages/api/src/app.contract-integration.test.ts",
+  "testName": "proves the emergency incident, containment, scheduled-resume, and immediate-resume receipts",
+  "testCommand": "NODE_OPTIONS='--import=dotenv/config' DOTENV_CONFIG_PATH=<primary .env> API_LAYER_PARENT_REPO_DIR=/Users/chef/Public/CONTRACTS API_LAYER_DEPLOYMENT_MANIFEST=reviewed/ci-deployment-selectors.json API_LAYER_RUN_CONTRACT_INTEGRATION=1 pnpm exec vitest run packages/api/src/app.contract-integration.test.ts -t 'proves the emergency incident, containment, scheduled-resume, and immediate-resume receipts' --maxWorkers 1",
+  "result": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 35
+  },
+  "network": {
+    "mode": "disposable local fork",
+    "chainId": 84532,
+    "loopbackOnly": true,
+    "liveDestructiveRunExplicitlyAllowed": false
+  },
+  "receiptEvidence": {
+    "summary": "proven working",
+    "status": "proven working",
+    "rolledBackReceiptObservations": 0,
+    "transactionHashes": [
+      "0x0549d7518077907d43459f5c7c0b47f64c717d9bc7b87ee554fd27d6a7d20504",
+      "0x57c9f521b68875d9c170e3bf5f6d77823e474547488512ed7c27f651e05ab87c",
+      "0x5d7086651d72c80f96f8365a41a6922d500eb2e385e8f6f0881061ca1ae2133a",
+      "0x824bfd98360cbbfcbee5fc60dde5e8c3ce5e6153de37406e7d90c8a76710ee19",
+      "0x8c1a2cfb6c5c3ec930eeda672fdaed5076d4292088107be1620e0869b4b8d95c",
+      "0xc1064e813dfdadcab6176aeac0347fa26070d378c059660f1bbf1c418daab519",
+      "0xc5036b1b719a4d42ea1fa641ffbed768afd55bd9d442025685e5752f7987de8d",
+      "0xc989c02a836accd26334db0fabd8c8e1f1214357fca4a1be0f2da99ab2dc4aa8",
+      "0xe09eaf610b6014a1266bf460065a772001d472fe701f2b6a13a0ff66bfa8f53d",
+      "0xf08ea4bacd03ac726650946d429f98aaf935193d3e793d2dce2ab4dda480bfbd"
+    ]
+  },
+  "assertions": "The scenario test validates HTTP workflow receipts, decoded incident/emergency/response/freeze/pause events, and the scheduled/immediate resume state transitions.",
+  "limitation": "This is one selected integration test; 35 other tests were skipped. The artifact lists transaction hashes but does not include PostgreSQL ingestion or idempotent indexer replay. It does not increase API-05 method acceptance."
+}
