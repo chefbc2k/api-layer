@@ -2812,6 +2812,20 @@
             "Previously recorded Base Sepolia faucet receipts confirm approximately 0.0001 ETH native gas per founder/seller/buyer actor; this does not establish USDC/allowance, aged listing, or governance readiness."
           ],
           "limitation": "API-07 remains waiting_dependency on API-04, approved direct RPC configuration, explicit secure-profile opt-in, business-fixture readiness, and both authorized workflow proofs."
+        },
+        {
+          "sourceCommit": "0e0a08017af9fa2774c1aa15ae24c2c75177b4a1",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/49499770344",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49499770344",
+          "ciRunId": 49499770344,
+          "ciConclusion": "success",
+          "result": "Post-merge default-branch API quality CI passed after the API-07 funding/preflight evidence update. API-07 remains waiting_dependency; CI does not prove live-target readiness or either scenario workflow.",
+          "checks": [
+            "Default-branch merge commit 0e0a08017af9fa2774c1aa15ae24c2c75177b4a1; API quality run 49499770344 succeeded.",
+            "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed.",
+            "No Base Sepolia live-target query or marketplace/governance scenario transaction was run."
+          ],
+          "limitation": "This verifies delivery of the ledger update only; API-07 scenario acceptance remains blocked by API-04 and the current direct-RPC/opt-in/fixture prerequisites."
         }
       ],
       "deliveredCommit": null,
