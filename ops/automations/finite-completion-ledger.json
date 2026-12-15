@@ -55,7 +55,8 @@
       "currentBlockers": [
         "API-05 RPC settings resolve to loopback port 8548, where no listener is available; no eligible transaction artifacts are configured in the evidence checkout.",
         "Base Sepolia RPC7 approval, explicit live opt-in, distinct funded actors, and actor role setup are not evidenced.",
-        "Contract PR #189 and #190 hosted CI jobs cannot start because the CONTRACTS GitHub account reports failed recent payments or a spending-limit issue; focused local Foundry suites passed, but hosted/security acceptance and deployment proof remain outstanding.",
+        "Contract PR #189, #190, and #191 hosted CI jobs cannot start because the CONTRACTS GitHub account reports failed recent payments or a spending-limit issue; focused local Foundry suites passed, but hosted/security acceptance and deployment proof remain outstanding.",
+        "Vesting revocation policy still needs the contract owner's disposition: the current contract marks a schedule revoked and leaves its remaining locked amount in place; no refund recipient is stored.",
         "Production API deployment still needs the exact deployed revision, authorized owner-scoped test identities, current migration/grants attestation, rollback target, and security-advisory disposition."
       ],
       "candidateEvidence": {
@@ -2646,12 +2647,26 @@
             "GitHub did not start Foundry or Security jobs: check-run annotation reports recent account payments failed or the spending limit must be increased."
           ],
           "limitation": "PR #190 remains draft. The change is not merged or deployed; no on-chain treasury-role/approval observability or vesting beneficiary payout proof exists."
+        },
+        {
+          "sourceCommit": "d82e5c85beef1a33f029a5c1543043acb9168e09",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "ciRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49659859914",
+          "ciConclusion": "not_started_billing",
+          "artifact": "CONTRACTS test/foundry/token/vesting/VestingEdgeCaseTest.t.sol",
+          "result": "Corrected releaseStandardVestingFor to move released value from beneficiary locked balance to liquid balance. The targeted Foundry regression passes on this head and fails against the pre-fix implementation because the beneficiary balance delta is zero.",
+          "checks": [
+            "forge test --match-path test/foundry/token/vesting/VestingEdgeCaseTest.t.sol --match-test test_StandardRelease_CreditsBeneficiaryAndConservesSupply -vv: 1 passed.",
+            "forge fmt --check test/foundry/token/vesting/VestingEdgeCaseTest.t.sol: passed.",
+            "The PR #191 Foundry/Security hosted jobs did not start; GitHub annotations identify failed recent payments or a spending-limit issue. Halmos was skipped."
+          ],
+          "limitation": "PR #191 is draft and unmerged. No deployed facet revision, beneficiary payout receipt, treasury-role provisioning, or vesting revocation policy disposition is established."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "Contract release owner and deployed treasury role admin",
-        "action": "Review/publish and run hosted tests for local API-06 event candidate c87228dc (or equivalent); merge and deploy it, regenerate/mount its ABI and provide deployed revision/transaction evidence. Identify the authorized TREASURY_ROLE admin, provision two distinct TREASURY_SIGNER_ROLE test signers through supported administration, and provide deployed vesting beneficiary-credit proof."
+        "action": "Resolve CONTRACTS GitHub Actions billing/spending so PR #190/#191 Foundry and security checks can run; review/merge the approval-observability and beneficiary-payout fixes; deploy the approved facet revision, regenerate/mount its ABI and provide deployment transaction evidence. Identify the authorized TREASURY_ROLE admin, provision two distinct TREASURY_SIGNER_ROLE test signers through supported administration, provide deployed vesting beneficiary-credit proof, and record the contract owner's revocation accounting policy."
       }
     },
     {
