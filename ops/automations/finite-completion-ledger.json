@@ -2081,14 +2081,27 @@
           "url": "https://github.com/chefbc2k/api-layer/commit/e4c5cf7798ff00c1d245da8e8247ebe820f6d5ed",
           "artifact": "output/api05-rpc-readiness-2026-12-15.json",
           "artifactSha256": "6731ee176ff64c6795cd4c1b40299b2b995b52fe2041484bcf6175da0a2a590b",
-          "result": "Read-only sanitized configuration check: DIAMOND_ADDRESS is configured; RPC_URL and ALCHEMY_RPC_URL resolve to loopback endpoints, but the configured RPC listener is unavailable. The receipt-proof runner requires RPC_URL/CBDP_RPC_URL, DIAMOND_ADDRESS and eligible transaction artifacts. No RPC credentials or address values were copied, no proof attempt was made, and no transactions were sent. The cumulative accepted count remains 127/260 with 133 outstanding."
+          "result": "Read-only sanitized configuration check: DIAMOND_ADDRESS is configured; RPC_URL and ALCHEMY_RPC_URL resolve to loopback endpoints, but the configured RPC listener is unavailable. The receipt-proof runner requires RPC_URL/CBDP_RPC_URL, DIAMOND_ADDRESS and eligible transaction artifacts. No RPC credentials or address values were copied, no proof attempt was made, and no transactions were sent. The cumulative accepted count remains 127/260 with 133 outstanding.",
+          "artifactCommit": "0fb397bb7daeca93851173a0fc34f2807e9606c7",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49613976303",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24"
         },
         {
           "sourceCommit": "e4c5cf7798ff00c1d245da8e8247ebe820f6d5ed",
           "url": "https://github.com/chefbc2k/api-layer/commit/e4c5cf7798ff00c1d245da8e8247ebe820f6d5ed",
           "artifact": "output/api05-method-proof-gap-map-2026-12-15.json",
           "artifactSha256": "18af1606f70f9b88d2dfd61a42d36b232cd1f320b700dd7118b7d993f9bc4e2d",
-          "result": "Generated an exact 133-key API-05 execution queue from the canonical 260-key write-invariant registry and cumulative durable receipt report. It distinguishes mounted unproven writes from the two no-route entries (legacy ProposalFacet overload reviewed by policy; AccessControlFacet.setPaused still provisional fail-closed). It records each method signature, route, actor/precondition, post-state, event/economic expectations and replay constraints. This is planning evidence only; durable acceptance remains 127/260 and 133 keys remain unproven."
+          "result": "Generated an exact 133-key API-05 execution queue from the canonical 260-key write-invariant registry and cumulative durable receipt report. It distinguishes mounted unproven writes from the two no-route entries (legacy ProposalFacet overload reviewed by policy; AccessControlFacet.setPaused still provisional fail-closed). It records each method signature, route, actor/precondition, post-state, event/economic expectations and replay constraints. This is planning evidence only; durable acceptance remains 127/260 and 133 keys remain unproven.",
+          "artifactCommit": "0fb397bb7daeca93851173a0fc34f2807e9606c7",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49613976303",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24"
+        },
+        {
+          "sourceCommit": "e4c5cf7798ff00c1d245da8e8247ebe820f6d5ed",
+          "artifactCommit": "0fb397bb7daeca93851173a0fc34f2807e9606c7",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49613976303",
+          "result": "The latest candidate commit, including sanitized RPC readiness evidence and the exact 133-method proof queue, passed the complete hosted API quality workflow. This validates the release evidence update and does not raise the accepted durable method count above 127/260."
         }
       ],
       "deliveredCommit": null,
@@ -9694,6 +9707,13 @@
           "artifact": "output/api-security-patch-verification-2026-12-15.json",
           "artifactSha256": "2e6902a72c4b0f124ceb924a759a95def34db6138061c1771a2de74f91f7adee",
           "limitation": "C20 remains blocked_external pending security-owner acceptance, advisory disposition, and integrated migration/runtime release evidence; no production deployment or live testnet transaction occurred."
+        },
+        {
+          "sourceCommit": "e4c5cf7798ff00c1d245da8e8247ebe820f6d5ed",
+          "artifactCommit": "0fb397bb7daeca93851173a0fc34f2807e9606c7",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49613976303",
+          "result": "Latest candidate head passed every configured API quality gate after the C20 audit artifacts and API-05 release evidence were added. Production audit remains 0 critical/high/moderate and 1 low; security-owner acceptance and integrated runtime/migration evidence remain outstanding."
         }
       ],
       "deliveredCommit": "9daadafc021b8f9c102308cd044e1b5dfdefa671",
