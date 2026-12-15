@@ -861,6 +861,19 @@
             "56 tests passed locally on contract PR head 2b19d9d."
           ],
           "limitation": "PR #189 remains draft and hosted CI is failing in the contracts lint/preflight path. The correction has not been merged or deployed to the configured diamond; no deployment transaction or 446/446 API-04 aggregate evidence exists."
+        },
+        {
+          "sourceCommit": "5a1706a5d816379ae263e257fa98a61ba1bf880b",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "ciRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49412464770",
+          "ciConclusion": "not_started_billing",
+          "result": "ProposalFacet was updated with substantive NatSpec for its governance thresholds, helper behavior, proposal input structs, and remaining documentation placeholders. The focused NatSpec check for contracts/governance/dao/ProposalFacet.sol now reports no issues.",
+          "checks": [
+            "Targeted command: npx @defi-wonderland/natspec-smells --include contracts/governance/dao/ProposalFacet.sol --exclude contracts/mocks/** --enforceInheritdoc false",
+            "Result: No issues found.",
+            "The prior focused Foundry suite at parent contract commit 2b19d9d passed 56/56; this follow-up commit changes documentation only."
+          ],
+          "limitation": "The PR #189 hosted Foundry/Security jobs were not started because GitHub Actions billing/spending limit is blocked. The block-based queue correction remains unmerged and undeployed; API-04 still requires deployed facet and 446/446 read aggregate evidence."
         }
       ],
       "deliveredCommit": null,
