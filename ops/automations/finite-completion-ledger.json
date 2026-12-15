@@ -2785,12 +2785,39 @@
             "Exact-head API quality workflow succeeded on d78f4b75159d52c8d4d4eb5c0a2ece2959d31764.",
             "Dependency audit, pinned generated sources, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
           ]
+        },
+        {
+          "sourceCommit": "b40635da22bb0b4842227ce1d03db9e2cdcb2bb2",
+          "url": "https://github.com/chefbc2k/api-layer/commit/b40635da22bb0b4842227ce1d03db9e2cdcb2bb2",
+          "result": "Requested Base Sepolia faucet ETH for the configured founder, seller, and buyer test identities. All three receipts confirmed on chain 84532 with status 1; each actor balance increased to approximately 0.0001 ETH. This is native gas funding evidence only, not evidence that either marketplace or governance workflow ran.",
+          "checks": [
+            "Founder 0x3605020bb497c0ad07635E9ca0021Ba60f1244a2: tx 0x8fb8cbf264a197ebbe55aba7eee4573561dd47cc8c127f13ff427b1268661fa5, block 71943379, balance 0.000001104999999919 -> 0.000101104999999919 ETH.",
+            "Seller 0x276D8504239A02907BA5e7dD42eEb5A651274bCd: tx 0x06887e28426b954dbc166d870795b80a801d3f3acffe11be0d3bcd3b0a6ce73d, block 71943381, balance 0.000000264176943067 -> 0.000100264176943067 ETH.",
+            "Buyer 0x0C14d2fbd9Cf0A537A8e8fC38E8da005D00A1709: tx 0xdd2fcf783564208c4046815701d4e218758203d0fbc5fa1798bdfdc8a01577e7, block 71943381, balance 0.000000873999999919 -> 0.000100873999999919 ETH.",
+            "Read-only verification used Base Sepolia chain ID 84532 and confirmed each transaction receipt status 1.",
+            "API_LAYER_BASE_SEPOLIA_PROMOTION_READY remains disabled; neither authorized scenario workflow was invoked."
+          ],
+          "limitation": "API-07 remains waiting_dependency on API-04, an approved non-loopback RPC, explicit live opt-in, and scenario-specific token/state fixture readiness. This funding does not prove business workflow acceptance."
+        },
+        {
+          "sourceCommit": "b40635da22bb0b4842227ce1d03db9e2cdcb2bb2",
+          "url": "https://github.com/chefbc2k/api-layer/blob/b40635da22bb0b4842227ce1d03db9e2cdcb2bb2/scripts/promote-base-sepolia-scenarios.ts",
+          "artifact": "verify-base-sepolia-promotion-output.json (read-only preflight generated 2026-12-15T06:19:26Z; ephemeral local evidence summarized here)",
+          "result": "Fresh read-only preflight found Base Sepolia network/chain, diamond address, valid distinct actors, and founder/sender match. It is blocked by disabled explicit live opt-in and both RPC settings resolving to loopback. It exited before any live-target RPC query, fixture setup, or scenario transaction.",
+          "checks": [
+            "Preflight command: pnpm run verify:promotion:base-sepolia:preflight; exit code 2 by readiness gate.",
+            "Ready: env-file, network, chain ID 84532, diamond address, required actors, distinct actors, founder/sender match.",
+            "Not ready: explicit-live-opt-in, direct-live-rpc, direct-diagnostics-rpc; both RPC origins are http://127.0.0.1:8548.",
+            "liveTarget.checked=false; no live target request, scenario setup, or scenario transaction occurred.",
+            "Previously recorded Base Sepolia faucet receipts confirm approximately 0.0001 ETH native gas per founder/seller/buyer actor; this does not establish USDC/allowance, aged listing, or governance readiness."
+          ],
+          "limitation": "API-07 remains waiting_dependency on API-04, approved direct RPC configuration, explicit secure-profile opt-in, business-fixture readiness, and both authorized workflow proofs."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "API release operator",
-        "action": "Resolve API-04 first. Then explicitly enable API_LAYER_BASE_SEPOLIA_PROMOTION_READY in the approved secure profile and establish fixture funding before executing the two previously authorized workflows. The latest read-only preflight confirms direct non-loopback RPC configuration and distinct valid test identities, but its only failed readiness check is explicit opt-in; it did not query the live target or prove actor funding. No scenario transaction has been sent."
+        "action": "Resolve API-04 first. Then provide an approved direct non-loopback Base Sepolia RPC configuration and explicitly enable API_LAYER_BASE_SEPOLIA_PROMOTION_READY in the approved secure profile. The founder/seller/buyer identities are distinct and each has approximately 0.0001 ETH native gas funding, but fresh preflight on 2026-12-15 still fails the explicit opt-in and both direct RPC checks; it exits before querying the live target. Scenario readiness still requires buyer USDC balance/allowance, an aged listing, governance proposer role/voting power, and execution/evidence for both authorized workflows. No workflow transaction was sent."
       },
       "handoffNote": "Do not change local .env or send testnet transactions until API-04 is accepted, the approved secure profile explicitly opts in, and fixture funding is verified. The two fixture-backed workflows have already been authorized by the user."
     },
