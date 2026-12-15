@@ -2082,6 +2082,13 @@
           "artifact": "output/api05-rpc-readiness-2026-12-15.json",
           "artifactSha256": "6731ee176ff64c6795cd4c1b40299b2b995b52fe2041484bcf6175da0a2a590b",
           "result": "Read-only sanitized configuration check: DIAMOND_ADDRESS is configured; RPC_URL and ALCHEMY_RPC_URL resolve to loopback endpoints, but the configured RPC listener is unavailable. The receipt-proof runner requires RPC_URL/CBDP_RPC_URL, DIAMOND_ADDRESS and eligible transaction artifacts. No RPC credentials or address values were copied, no proof attempt was made, and no transactions were sent. The cumulative accepted count remains 127/260 with 133 outstanding."
+        },
+        {
+          "sourceCommit": "e4c5cf7798ff00c1d245da8e8247ebe820f6d5ed",
+          "url": "https://github.com/chefbc2k/api-layer/commit/e4c5cf7798ff00c1d245da8e8247ebe820f6d5ed",
+          "artifact": "output/api05-method-proof-gap-map-2026-12-15.json",
+          "artifactSha256": "18af1606f70f9b88d2dfd61a42d36b232cd1f320b700dd7118b7d993f9bc4e2d",
+          "result": "Generated an exact 133-key API-05 execution queue from the canonical 260-key write-invariant registry and cumulative durable receipt report. It distinguishes mounted unproven writes from the two no-route entries (legacy ProposalFacet overload reviewed by policy; AccessControlFacet.setPaused still provisional fail-closed). It records each method signature, route, actor/precondition, post-state, event/economic expectations and replay constraints. This is planning evidence only; durable acceptance remains 127/260 and 133 keys remain unproven."
         }
       ],
       "deliveredCommit": null,
