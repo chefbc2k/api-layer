@@ -62,10 +62,10 @@
         "Contract alert triage identified 4 distinct runtime critical package advisories across 8 lockfile alerts (tar, form-data, proxy-addr, elliptic), each with an upstream patched version listed. Security owner must verify resolution in deployed dependency paths and disposition the advisories; lockfile classification alone does not establish exploitability."
       ],
       "candidateEvidence": {
-        "sourceCommit": "3dff829f8565397a17618c0707f71812888dc38e",
-        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49663717974",
+        "sourceCommit": "ec271d77714897bb8ebd5e33f9bc5d98c38acf02",
+        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49666335187",
         "ciConclusion": "success",
-        "result": "Exact-head API Quality workflow passed all configured gates on current candidate 3dff829. Source/evidence gates are verified; deployment, RPC-backed method receipts, direct Base Sepolia workflow receipts, contract owner security disposition, and backend privacy rollout remain open."
+        "result": "Exact-head API Quality passed every configured gate on ec271d7. Current candidate source/evidence checks are green. The subsequent ledger-only commit a4d185f adds fresh local CONTRACTS regression evidence and still requires its own exact-head CI after push."
       },
       "safety": "No contract/API production deployment, migration, or Base Sepolia transaction has been performed under this amendment. Preserve unrelated dirty files in the CONTRACTS checkout."
     }
@@ -925,6 +925,12 @@
             "The prior focused Foundry suite at parent contract commit 2b19d9d passed 56/56; this follow-up commit changes documentation only."
           ],
           "limitation": "The PR #189 hosted Foundry/Security jobs were not started because GitHub Actions billing/spending limit is blocked. The block-based queue correction remains unmerged and undeployed; API-04 still requires deployed facet and 446/446 read aggregate evidence."
+        },
+        {
+          "sourceCommit": "5a1706a5d816379ae263e257fa98a61ba1bf880b",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "command": "forge test --match-path test/foundry/governance/ProposalFacet.t.sol -vv",
+          "result": "Repeated the complete focused ProposalFacet Foundry file on PR #189 head; 56 passed, 0 failed, 0 skipped. The block-based queue expiry regression passed. The suite validates source behavior only; corrected facet deployment, deployed ABI/revision and tx/block evidence, plus the 446/446 API fork aggregate remain outstanding."
         }
       ],
       "deliveredCommit": null,
@@ -2675,6 +2681,12 @@
           "ciRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49659859914",
           "command": "forge test --match-path test/foundry/token/vesting/VestingEdgeCaseTest.t.sol --match-test test_StandardRelease_CreditsBeneficiaryAndConservesSupply -vv",
           "result": "Repeated the focused beneficiary-payout regression on the current PR #191 head; it passes (1 passed, 0 failed). This proves the local implementation moves releasable value to the beneficiary liquid balance while conserving total supply. It does not prove deployed behavior. Hosted Foundry/security checks remain blocked before execution by GitHub billing/spending-limit errors; treasury roles/approval and deployment evidence remain outstanding."
+        },
+        {
+          "sourceCommit": "6cf6334f67f90746ee4928e21aa3bc78a3acf6ac",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "command": "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol -vv",
+          "result": "Repeated the complete focused PaymentFacet Foundry file on PR #190 head; 36 passed, 0 failed, 0 skipped. Treasury approval event fields, signer/count readback, invalid/insufficient approval paths, and approval reset after execution pass locally. Hosted checks remain blocked before execution by CONTRACTS billing/spending-limit errors; deployed treasury admin/signer roles and deployed approval proof remain outstanding."
         }
       ],
       "deliveredCommit": null,
@@ -5598,6 +5610,12 @@
           "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49661930596",
           "result": "Exact-head API Quality workflow passed on candidate a41b8f7. Dependency audit, codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red-team, indexer assurance, and evidence-preservation gates all succeeded. This is candidate evidence only; default-branch delivery and upstream deployment/privacy/security acceptance remain open."
+        },
+        {
+          "sourceCommit": "ec271d77714897bb8ebd5e33f9bc5d98c38acf02",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49666335187",
+          "result": "Exact-head API Quality workflow passed all configured gates on candidate ec271d7: dependency audit, codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red-team, indexer assurance and evidence preservation. This confirms candidate source/evidence quality; deployment, remaining method proofs, live Base Sepolia scenarios, and privacy/security owner release acceptance remain open."
         }
       ],
       "deliveredCommit": null,
