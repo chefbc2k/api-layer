@@ -18,7 +18,49 @@
     "waiting_external": "Pause with open items and exact owner/action; resume only on changed prerequisite.",
     "waiting_dependency": "Pause with open items; dependency coordinator resumes existing owner after prerequisite delivery."
   },
-  "scopePolicy": "API-layer repository and its own contract/API integration only. Do not execute work in other source repositories or Paperclip companies. F01 and PC-* are excluded_scope, never acceptance prerequisites or accepted completion. No non-API job may be resumed.",
+  "scopePolicy": "API-layer repository plus the explicitly user-authorized ProposalFacet, treasury-role, approval-observability, and vesting contract changes needed for this API release. Contract work is limited to those release paths; preserve unrelated contract checkout edits. F01 and PC-* remain excluded_scope. No non-API job may be resumed.",
+  "scopeAmendments": [
+    {
+      "requestedOn": "2026-12-15",
+      "source": "User direction in this chat",
+      "status": "in_progress",
+      "denominatorPolicy": "Map these additions to existing acceptance rows API-04/API-05/API-06/API-07/C20/PRIV-ROLLOUT; do not double-count as new independent rows. DELIVERY-01 is already accepted on default and is not reopened unless a distinct newer inventory is identified.",
+      "requirements": [
+        {
+          "acceptanceId": "DELIVERY-01",
+          "requirement": "Reconcile the frozen 83 worktree records and the 31 candidate-pending dispositions against actual default delivery. Preserve retained user work; merge only reviewed in-scope passengers.",
+          "currentEvidence": "The default ledger records DELIVERY-01 accepted: all 134 frozen branch records and 83 worktree records have dispositions; the 31 historical candidate-pending dispositions were later reconciled as part of 34 superseded-in-candidate rows delivered through PR #16. Eleven user-work records were retained."
+        },
+        {
+          "acceptanceId": "API-04",
+          "requirement": "Review the deployed proposal packet/interface for release readability and APLA readiness; correct ProposalFacet.queue if required, then verify the updated packet on the currently used contract with transaction/block and ABI/revision evidence plus a clean 446-read API fork aggregate."
+        },
+        {
+          "acceptanceId": "API-05",
+          "requirement": "Resolve the mismatch between static write-invariant inventory and durable method-level receipts; produce exact method proof for the remaining 133 keys or reviewed exclusions with acceptance evidence."
+        },
+        {
+          "acceptanceId": "API-06",
+          "requirement": "Verify or implement deployed treasury roles and approval observability, then prove beneficiary vesting payout on the deployed revision with transaction, actor, role, event, and balance evidence."
+        },
+        {
+          "acceptanceId": "API-07",
+          "requirement": "After API-04 prerequisites, use explicit Express Live opt-in, approved RPC7 configuration, and distinct funded actors to execute the two authorized fixture-backed Base Sepolia workflows and record transaction/block/actor/state/event evidence."
+        },
+        {
+          "acceptanceId": "C20/PRIV-ROLLOUT",
+          "requirement": "After preceding acceptance evidence is complete, deploy the approved API revision to the authorized test identity/scope with owner-scoped identities, migration/grants attestation, rollback target, and security-advisory disposition; verify deployed behavior."
+        }
+      ],
+      "currentBlockers": [
+        "API-05 RPC settings resolve to loopback port 8548, where no listener is available; no eligible transaction artifacts are configured in the evidence checkout.",
+        "Base Sepolia RPC7 approval, explicit live opt-in, distinct funded actors, and actor role setup are not evidenced.",
+        "Contract PR #189 and #190 hosted CI jobs cannot start because the CONTRACTS GitHub account reports failed recent payments or a spending-limit issue; focused local Foundry suites passed, but hosted/security acceptance and deployment proof remain outstanding.",
+        "Production API deployment still needs the exact deployed revision, authorized owner-scoped test identities, current migration/grants attestation, rollback target, and security-advisory disposition."
+      ],
+      "safety": "No contract/API production deployment, migration, or Base Sepolia transaction has been performed under this amendment. Preserve unrelated dirty files in the CONTRACTS checkout."
+    }
+  ],
   "snapshotLocalBranchCount": 134,
   "snapshotWorktreeCount": 83,
   "items": [
