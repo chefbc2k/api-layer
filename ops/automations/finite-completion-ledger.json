@@ -61,10 +61,10 @@
         "CONTRACTS Dependabot API on 2026-12-15 reports 500 open alerts (14 critical, 247 high, 190 medium, 49 low; 8 critical and 176 high in runtime scope; 64 direct dependencies). Owner triage and release-path disposition are outstanding; alert reachability/exploitability is not established."
       ],
       "candidateEvidence": {
-        "sourceCommit": "989ad119c719166ed4b71042274e62a7622fedf9",
-        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49655813670",
+        "sourceCommit": "a41b8f759cfbef4c6b88b28501b9247860244713",
+        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49661930596",
         "ciConclusion": "success",
-        "result": "Exact-head API Quality workflow passed after the scope amendment: dependency audit, codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor, red-team, indexer, and evidence-preservation gates all passed. This is candidate evidence only; the branch remains an open draft PR and is not default delivery."
+        "result": "Exact-head API Quality workflow passed all configured gates on the current candidate. This validates API source/evidence checks, but does not prove the required contract deployment, RPC-backed method receipts, live Base Sepolia scenarios, or production rollout/privacy acceptance."
       },
       "safety": "No contract/API production deployment, migration, or Base Sepolia transaction has been performed under this amendment. Preserve unrelated dirty files in the CONTRACTS checkout."
     }
@@ -2152,6 +2152,11 @@
           "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49613976303",
           "result": "The latest candidate commit, including sanitized RPC readiness evidence and the exact 133-method proof queue, passed the complete hosted API quality workflow. This validates the release evidence update and does not raise the accepted durable method count above 127/260."
+        },
+        {
+          "sourceCommit": "a41b8f759cfbef4c6b88b28501b9247860244713",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/49661930596",
+          "result": "Revalidated current API-05 proof prerequisites: the 133-key queue is fully enumerated, but scripts/run-local-fork-indexer-proof.ts requires eligible write transaction artifacts and their successful receipts on the same configured fork. Current RPC resolves to unavailable loopback port 8548 and no eligible artifacts are present in this evidence checkout; the runner cannot safely produce additional exact-method proofs until the approved fork profile/history is restored. No live transactions were substituted or sent."
         }
       ],
       "deliveredCommit": null,
@@ -2662,6 +2667,13 @@
             "The PR #191 Foundry/Security hosted jobs did not start; GitHub annotations identify failed recent payments or a spending-limit issue. Halmos was skipped."
           ],
           "limitation": "PR #191 is draft and unmerged. No deployed facet revision, beneficiary payout receipt, treasury-role provisioning, or vesting revocation policy disposition is established."
+        },
+        {
+          "sourceCommit": "d82e5c85beef1a33f029a5c1543043acb9168e09",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "ciRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49659859914",
+          "command": "forge test --match-path test/foundry/token/vesting/VestingEdgeCaseTest.t.sol --match-test test_StandardRelease_CreditsBeneficiaryAndConservesSupply -vv",
+          "result": "Repeated the focused beneficiary-payout regression on the current PR #191 head; it passes (1 passed, 0 failed). This proves the local implementation moves releasable value to the beneficiary liquid balance while conserving total supply. It does not prove deployed behavior. Hosted Foundry/security checks remain blocked before execution by GitHub billing/spending-limit errors; treasury roles/approval and deployment evidence remain outstanding."
         }
       ],
       "deliveredCommit": null,
@@ -5579,6 +5591,12 @@
             "TypeScript, Vercel entrypoint types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance and evidence preservation passed."
           ],
           "limitation": "This verifies default delivery and coverage only. API-08 remains open pending API-04/API-05/API-06/API-07 and C19/C20/PRIV-ROLLOUT acceptance."
+        },
+        {
+          "sourceCommit": "a41b8f759cfbef4c6b88b28501b9247860244713",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49661930596",
+          "result": "Exact-head API Quality workflow passed on candidate a41b8f7. Dependency audit, codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red-team, indexer assurance, and evidence-preservation gates all succeeded. This is candidate evidence only; default-branch delivery and upstream deployment/privacy/security acceptance remain open."
         }
       ],
       "deliveredCommit": null,
