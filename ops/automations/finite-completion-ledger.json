@@ -57,7 +57,8 @@
         "Base Sepolia RPC7 approval, explicit live opt-in, distinct funded actors, and actor role setup are not evidenced.",
         "Contract PR #189, #190, and #191 hosted CI jobs cannot start because the CONTRACTS GitHub account reports failed recent payments or a spending-limit issue; focused local Foundry suites passed, but hosted/security acceptance and deployment proof remain outstanding.",
         "Vesting revocation policy still needs the contract owner's disposition: the current contract marks a schedule revoked and leaves its remaining locked amount in place; no refund recipient is stored.",
-        "Production API deployment still needs the exact deployed revision, authorized owner-scoped test identities, current migration/grants attestation, rollback target, and security-advisory disposition."
+        "Production API deployment still needs the exact deployed revision, authorized owner-scoped test identities, current migration/grants attestation, rollback target, and security-advisory disposition.",
+        "CONTRACTS Dependabot API on 2026-12-15 reports 500 open alerts (14 critical, 247 high, 190 medium, 49 low; 8 critical and 176 high in runtime scope; 64 direct dependencies). Owner triage and release-path disposition are outstanding; alert reachability/exploitability is not established."
       ],
       "candidateEvidence": {
         "sourceCommit": "989ad119c719166ed4b71042274e62a7622fedf9",
@@ -9777,6 +9778,19 @@
           "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49613976303",
           "result": "Latest candidate head passed every configured API quality gate after the C20 audit artifacts and API-05 release evidence were added. Production audit remains 0 critical/high/moderate and 1 low; security-owner acceptance and integrated runtime/migration evidence remain outstanding."
+        },
+        {
+          "sourceCommit": "d83be41eba71925fbe35c13fd95eecad24f1916a",
+          "url": "https://github.com/chefbc2k/CONTRACTS/security/dependabot",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "ciRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49659859914",
+          "result": "Current read-only CONTRACTS security review found 500 open Dependabot alerts: 14 critical, 247 high, 190 medium and 49 low. Runtime scope has 8 critical, 176 high, 134 medium and 32 low; 64 alerts are direct dependencies. These are triage findings, not confirmed exploitability. CONTRACTS PR #191 hosted Foundry/Slither/Aderyn checks failed before execution because GitHub reports account billing/spending-limit failure; Halmos was skipped. Local focused vesting regression passes, but contract CI/security disposition and release-owner triage remain outstanding.",
+          "checks": [
+            "GitHub API aggregation of all open CONTRACTS Dependabot alerts on 2026-12-15: 500 total; severity/scope counts recorded in result.",
+            "CONTRACTS PR #191 head d82e5c85beef1a33f029a5c1543043acb9168e09; hosted check annotations report billing/spending-limit issue.",
+            "API-layer exact-head workflow 49660122142 remains in progress; coverage stage is running."
+          ],
+          "limitation": "No advisory reachability assessment or production deployment was performed. Security owner must triage findings and disposition those in the release dependency path."
         }
       ],
       "deliveredCommit": "9daadafc021b8f9c102308cd044e1b5dfdefa671",
