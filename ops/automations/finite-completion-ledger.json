@@ -2124,6 +2124,23 @@
             "The targeted emergency workflow fix is being verified separately; it does not increase the durable method count absent indexer persistence/replay evidence."
           ],
           "limitation": "API-05 remains in_progress. The 25% per-run completion target was not met; no methods were credited from this failed aggregate."
+        },
+        {
+          "sourceCommit": "b9e8c9378e03048d7eef53092f123341022af170",
+          "url": "https://github.com/chefbc2k/api-layer/commit/b9e8c9378e03048d7eef53092f123341022af170",
+          "runMode": "local-fork",
+          "artifact": "output/api-release-emergency-resume-proof-2026-12-15-b9e8c93.json",
+          "artifactSha256": "f1c41740465554c76a12fa23d4ddd27b284faf2c3df838c1769865f8cea59bf6",
+          "testFile": "packages/api/src/app.contract-integration.test.ts",
+          "testName": "proves the emergency incident, containment, scheduled-resume, and immediate-resume receipts",
+          "testCommand": "NODE_OPTIONS='--import=dotenv/config' DOTENV_CONFIG_PATH=<primary .env> API_LAYER_PARENT_REPO_DIR=/Users/chef/Public/CONTRACTS API_LAYER_DEPLOYMENT_MANIFEST=reviewed/ci-deployment-selectors.json API_LAYER_RUN_CONTRACT_INTEGRATION=1 pnpm exec vitest run packages/api/src/app.contract-integration.test.ts -t 'proves the emergency incident, containment, scheduled-resume, and immediate-resume receipts' --maxWorkers 1",
+          "result": "Focused committed-source local-fork scenario passed: 1 selected test passed and 35 were skipped. The resume deadline now allows the multi-transaction workflow to finish before scheduling. The test checks the HTTP receipts and expected facet events/state transitions.",
+          "checks": [
+            "Source commit b9e8c93 contains the deadline adjustment from 120 to 3600 seconds.",
+            "The scenario ran against a disposable loopback fork on chain 84532; no live chain write was enabled.",
+            "The existing accepted durable method count remains 127/260; no PostgreSQL ingestion/idempotent replay proof was produced by this selected test."
+          ],
+          "limitation": "Supporting API-05 receipt evidence only. This selected test does not satisfy the exact-method durable indexer requirement or the per-run batch target."
         }
       ],
       "deliveredCommit": null,
