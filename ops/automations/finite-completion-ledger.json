@@ -2165,6 +2165,15 @@
           "sourceCommit": "a41b8f759cfbef4c6b88b28501b9247860244713",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/49661930596",
           "result": "Revalidated current API-05 proof prerequisites: the 133-key queue is fully enumerated, but scripts/run-local-fork-indexer-proof.ts requires eligible write transaction artifacts and their successful receipts on the same configured fork. Current RPC resolves to unavailable loopback port 8548 and no eligible artifacts are present in this evidence checkout; the runner cannot safely produce additional exact-method proofs until the approved fork profile/history is restored. No live transactions were substituted or sent."
+        },
+        {
+          "sourceCommit": "2021947cbcebf23b92a2980482f6aacaf0b8439f",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49673966465",
+          "ciRunId": 49673966465,
+          "ciConclusion": "success",
+          "result": "Exact-head API Quality CI succeeded on candidate 2021947; configured assurance gates passed. This does not change the durable exact-method receipt count: 127/260 proven, 133 outstanding. The 260/260 invariant gate is static registry/invariant coverage, not 260 runtime method proofs.",
+          "limitation": "This CI did not run the API-05 transaction proof flow. The latest prerequisite inspection records an unavailable loopback RPC and no eligible matching artifacts in its proof checkout; API-05 acceptance remains in_progress."
         }
       ],
       "deliveredCommit": null,
@@ -2187,7 +2196,7 @@
             "status": "provisional_fail_closed_exclusion"
           }
         ],
-        "countInterpretation": "The indexer artifact has 126/260 exact-receipt methods and 134 receipt-unproven keys. Two are reviewed or provisional HTTP exclusions; 132 mounted contract-backed writes remain without exact receipt proof. The 260-key denominator is unchanged."
+        "countInterpretation": "The 260-key total is the static write-invariant registry size; passing 260/260 invariant checks establishes registry/codegen invariant coverage, not runtime execution or durable method-level proof. The durable receipt/indexer artifact proves 127/260 exact methods and leaves 133 without exact receipt/post-state/PostgreSQL/replay proof. Of those 133, 131 are mounted HTTP writes lacking proof; one legacy ProposalFacet overload is a reviewed contract-only exception and AccessControlFacet.setPaused remains a provisional fail-closed exclusion. The 260-key denominator is unchanged."
       }
     },
     {
@@ -5663,6 +5672,16 @@
           "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49672100544",
           "result": "Exact-head API Quality passed every configured gate on candidate 15248f3: dependency audit, codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red-team, indexer assurance and evidence preservation. This run validates source/evidence checks only; contract deployment, RPC-backed receipt completion, direct Base Sepolia workflows, and owner-scoped privacy/security rollout remain open."
+        },
+        {
+          "sourceCommit": "2021947cbcebf23b92a2980482f6aacaf0b8439f",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49673966465",
+          "ciRunId": 49673966465,
+          "ciConclusion": "success",
+          "ciHeadCommit": "2021947cbcebf23b92a2980482f6aacaf0b8439f",
+          "result": "Exact-head API Quality CI passed every configured gate on candidate 2021947. This verifies candidate source and evidence gates only; it does not close deployment, exact-method proof, Base Sepolia workflow, security-owner or privacy rollout criteria.",
+          "limitation": "Candidate is not default-branch delivery. API-04/API-05/API-06/API-07, C19/C20 and PRIV-ROLLOUT remain unaccepted."
         }
       ],
       "deliveredCommit": null,
