@@ -63,10 +63,10 @@
         "PR #190 now enforces the configured treasury signer quorum; local tests require 3 approvals for the current 3-of-N configuration. User decision is pending on using an existing third approved signer or provisioning a third test signer."
       ],
       "candidateEvidence": {
-        "sourceCommit": "6bbe9cab48675b1c93e2f5d851d73ca3ffe63baa",
-        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49670596961",
+        "sourceCommit": "15248f39f87f4b5677f56c6e7fdd92fd42e77941",
+        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49672100544",
         "ciConclusion": "success",
-        "result": "Exact-head API Quality passed all configured gates on 6bbe9ca. A following candidate ledger and access-role bootstrap check records quorum requirements and is being pushed; that new commit will require its own exact-head run."
+        "result": "Exact-head API Quality passed all configured gates on 15248f3, including the role-admin/quorum actor bootstrap evidence. The local ledger commit 05a3011 records this result and the latest contract PR head; its exact-head CI will run after push."
       },
       "safety": "No contract/API production deployment, migration, or Base Sepolia transaction has been performed under this amendment. Preserve unrelated dirty files in the CONTRACTS checkout."
     }
@@ -2718,6 +2718,16 @@
           "apiCandidateCommit": "6bbe9cab48675b1c93e2f5d851d73ca3ffe63baa",
           "apiCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/49670596961",
           "result": "The candidate including the quorum-enforcing treasury scenario adapters passed exact-head API Quality CI: dependency audit, build/type/lint, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red-team, indexer assurance and evidence preservation all succeeded. Contract source remains proposed in PR #190 and requires deployment evidence; hosted contract checks still cannot start because of billing/spending-limit failure."
+        },
+        {
+          "sourceCommit": "1dce696495ff8aac9b2268d4fb379c18f0aa378f",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "ciRuns": [
+            "https://github.com/chefbc2k/CONTRACTS/actions/runs/49672572922",
+            "https://github.com/chefbc2k/CONTRACTS/actions/runs/49672572860"
+          ],
+          "command": "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol -vv",
+          "result": "Added a contract regression asserting the supported grant-admin chain TIMELOCK_ROLE -> BOARD_MEMBER_ROLE -> TREASURY_ROLE -> TREASURY_SIGNER_ROLE and the configured required signer count of 3. The complete PaymentFacetBranchCoverage suite passed 37/37, including quorum enforcement, approval event/readback, reset, limit behavior, and the role-admin chain; forge fmt --check and git diff --check passed. Hosted CONTRACTS checks on this head are queued and have not yet concluded. No deployed role or withdrawal proof exists."
         }
       ],
       "deliveredCommit": null,
@@ -5647,6 +5657,12 @@
           "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49666335187",
           "result": "Exact-head API Quality workflow passed all configured gates on candidate ec271d7: dependency audit, codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red-team, indexer assurance and evidence preservation. This confirms candidate source/evidence quality; deployment, remaining method proofs, live Base Sepolia scenarios, and privacy/security owner release acceptance remain open."
+        },
+        {
+          "sourceCommit": "15248f39f87f4b5677f56c6e7fdd92fd42e77941",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49672100544",
+          "result": "Exact-head API Quality passed every configured gate on candidate 15248f3: dependency audit, codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red-team, indexer assurance and evidence preservation. This run validates source/evidence checks only; contract deployment, RPC-backed receipt completion, direct Base Sepolia workflows, and owner-scoped privacy/security rollout remain open."
         }
       ],
       "deliveredCommit": null,
