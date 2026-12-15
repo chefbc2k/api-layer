@@ -63,10 +63,10 @@
         "PR #190 now enforces the configured treasury signer quorum; local tests require 3 approvals for the current 3-of-N configuration. User decision is pending on using an existing third approved signer or provisioning a third test signer."
       ],
       "candidateEvidence": {
-        "sourceCommit": "064bd14f482207bff679fc33a05d3a304dbcc7be",
-        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49668369764",
+        "sourceCommit": "6bbe9cab48675b1c93e2f5d851d73ca3ffe63baa",
+        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49670596961",
         "ciConclusion": "success",
-        "result": "Exact-head API Quality passed all configured gates on candidate 064bd14. Matching scenario-adapter updates for the newly enforced treasury quorum are now in local candidate changes and still require commit/push plus exact-head CI."
+        "result": "Exact-head API Quality passed all configured gates on 6bbe9ca. A following candidate ledger and access-role bootstrap check records quorum requirements and is being pushed; that new commit will require its own exact-head run."
       },
       "safety": "No contract/API production deployment, migration, or Base Sepolia transaction has been performed under this amendment. Preserve unrelated dirty files in the CONTRACTS checkout."
     }
@@ -2711,6 +2711,13 @@
           "apiCandidateCommit": "6bbe9cab48675b1c93e2f5d851d73ca3ffe63baa",
           "apiCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/49670596961",
           "result": "Treasury contract now enforces the configured AccessControl TREASURY_SIGNER_ROLE quorum instead of trusting a weaker caller-supplied threshold. Test/scenario proof uses getRequiredSigners and three distinct funded actors for the current 3-of-N setup. Solidity code and Foundry regressions are in CONTRACTS PR #190; API local scenario adapters were updated on candidate 6bbe9ca. API exact-head CI is running. CONTRACTS hosted Foundry/security jobs failed to start due account billing/spending-limit annotations. No deployed role or withdrawal evidence exists."
+        },
+        {
+          "sourceCommit": "240a77f0521d0ee0fbb19770273c443a2ae04525",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "apiCandidateCommit": "6bbe9cab48675b1c93e2f5d851d73ca3ffe63baa",
+          "apiCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/49670596961",
+          "result": "The candidate including the quorum-enforcing treasury scenario adapters passed exact-head API Quality CI: dependency audit, build/type/lint, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red-team, indexer assurance and evidence preservation all succeeded. Contract source remains proposed in PR #190 and requires deployment evidence; hosted contract checks still cannot start because of billing/spending-limit failure."
         }
       ],
       "deliveredCommit": null,
