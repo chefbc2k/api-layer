@@ -10134,6 +10134,16 @@
             "Status audit uses local automation TOMLs and the current finite-completion ledger; all listed models remain gpt-6-luna at low reasoning effort.",
             "No automation status was changed."
           ]
+        },
+        {
+          "sourceCommit": "888c0b86009bf91b4eb9dc94ccbb188aa7559ac1",
+          "artifact": "output/api-automation-status-review-2026-12-15.json",
+          "result": "Refreshed the API-scoped automation inventory from current local scheduler TOMLs: three ACTIVE and ten PAUSED. All three active automations have unfinished acceptance criteria; none is eligible to pause as completed. This corrects the prior ledger note that four remained active. All 13 reviewed entries use gpt-6-luna at low reasoning effort.",
+          "checks": [
+            "The active entries are Economic Invariants, Production Indexer Write Coverage, and API release completion coordinator.",
+            "The other ten API-scoped automations, including the Coinbase backend job, are PAUSED.",
+            "No automation status was changed."
+          ]
         }
       ],
       "deliveredCommit": null,

@@ -1,0 +1,106 @@
+{
+  "generatedAt": "2026-12-15T23:42:00Z",
+  "source": "local Codex automation TOMLs",
+  "scope": "API release automations and the API-scoped Coinbase backend completion automation",
+  "counts": {
+    "total": 13,
+    "active": 3,
+    "paused": 10,
+    "activeWithUnfinishedAcceptance": 3,
+    "activeEligibleToPauseAsCompleted": 0
+  },
+  "automations": [
+    {
+      "id": "api-assurance-abi-gap-report",
+      "name": "API Assurance: ABI Gap Report",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    {
+      "id": "api-assurance-actor-negative-paths",
+      "name": "API Assurance: Actor Negative Paths",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    {
+      "id": "api-assurance-base-sepolia-promotion",
+      "name": "API Assurance: Base Sepolia Promotion",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    {
+      "id": "api-assurance-daily-branch-consolidation",
+      "name": "API assurance bounded delivery",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    {
+      "id": "api-assurance-economic-invariants",
+      "name": "API Assurance: Economic Invariants",
+      "status": "ACTIVE",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    {
+      "id": "api-assurance-event-indexer-proof",
+      "name": "API Assurance: Event Indexer Proof",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    {
+      "id": "api-assurance-local-fork-automation",
+      "name": "API Assurance: Local Fork Automation",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    {
+      "id": "api-assurance-production-indexer-write-coverage",
+      "name": "API Assurance: Production Indexer Write Coverage",
+      "status": "ACTIVE",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    {
+      "id": "api-assurance-red-team-harness",
+      "name": "API Assurance: Red Team Harness",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    {
+      "id": "api-assurance-report-driven-gap-completion",
+      "name": "API Assurance: Report-Driven Gap Completion",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    {
+      "id": "api-assurance-write-invariants",
+      "name": "API Assurance: Write Invariants",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    {
+      "id": "contracts-api",
+      "name": "API release completion coordinator",
+      "status": "ACTIVE",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "low"
+    },
+    {
+      "id": "coinbase-usdc-daily-build-10-days",
+      "name": "API Coinbase USDC backend completion",
+      "status": "PAUSED",
+      "model": null,
+      "reasoning_effort": null
+    }
+  ],
+  "finding": "Three automations remain ACTIVE and all own unfinished acceptance work: Economic Invariants, Production Indexer Write Coverage, and API release completion coordinator. Ten are PAUSED. No active automation is complete/eligible to pause. The prior coordinator ledger evidence saying four active is stale."
+}
