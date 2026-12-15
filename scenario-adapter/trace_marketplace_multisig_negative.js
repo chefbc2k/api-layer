@@ -51,8 +51,10 @@ async function main() {
   const treasury = wallets.treasury;
   const signerA = wallets.signerA;
   const signerB = wallets.signerB;
+  const signerC = wallets.extra;
   const signerAAddress = await signerA.getAddress();
   const signerBAddress = await signerB.getAddress();
+  const signerCAddress = await signerC.getAddress();
   const treasuryAddress = await treasury.getAddress();
   const usdcAddress = await usdc.getAddress();
 
@@ -64,6 +66,8 @@ async function main() {
   }
   await ensureRole(access, founder, ROLE.TREASURY_SIGNER_ROLE, signerAAddress, "TREASURY_SIGNER_ROLE:A");
   await ensureRole(access, founder, ROLE.TREASURY_SIGNER_ROLE, signerBAddress, "TREASURY_SIGNER_ROLE:B");
+  await ensureRole(access, founder, ROLE.TREASURY_SIGNER_ROLE, signerCAddress, "TREASURY_SIGNER_ROLE:C");
+  const requiredSigners = await access.getRequiredSigners(ROLE.TREASURY_SIGNER_ROLE);
 
   const creatorAddress = await creator.getAddress();
   const buyerAddress = await buyer.getAddress();
@@ -85,8 +89,13 @@ async function main() {
     "approveMultisigWithdrawal:duplicate"
   );
   await expectRevert(
-    () => payment.connect(treasury).executeMultisigWithdrawal.staticCall(usdcAddress, withdrawalAmount, treasuryAddress, 2),
-    "executeMultisigWithdrawal:insufficient-approvals"
+    () => payment.connect(treasury).executeMultisigWithdrawal.staticCall(
+      usdcAddress,
+      withdrawalAmount,
+      treasuryAddress,
+      requiredSigners - 1n
+    ),
+    "executeMultisigWithdrawal:below-role-quorum"
   );
 
   await sendAndWait(
@@ -94,17 +103,31 @@ async function main() {
     "approveMultisigWithdrawal:B"
   );
   await expectRevert(
-    () => payment.connect(treasury).executeMultisigWithdrawal.staticCall(usdcAddress, withdrawalAmount, treasuryAddress, 3),
-    "executeMultisigWithdrawal:too-many-required"
+    () => payment.connect(treasury).executeMultisigWithdrawal.staticCall(
+      usdcAddress,
+      withdrawalAmount,
+      treasuryAddress,
+      requiredSigners
+    ),
+    "executeMultisigWithdrawal:missing-third-approval"
   );
 
   await sendAndWait(
-    payment.connect(treasury).executeMultisigWithdrawal(usdcAddress, withdrawalAmount, treasuryAddress, 2),
+    payment.connect(signerC).approveMultisigWithdrawal(usdcAddress, withdrawalAmount, treasuryAddress),
+    "approveMultisigWithdrawal:C"
+  );
+  await sendAndWait(
+    payment.connect(treasury).executeMultisigWithdrawal(usdcAddress, withdrawalAmount, treasuryAddress, requiredSigners),
     "executeMultisigWithdrawal"
   );
   await expectRevert(
-    () => payment.connect(treasury).executeMultisigWithdrawal.staticCall(usdcAddress, withdrawalAmount, treasuryAddress, 2),
-    "executeMultisigWithdrawal:replay"
+    () => payment.connect(treasury).executeMultisigWithdrawal.staticCall(
+      usdcAddress,
+      withdrawalAmount,
+      treasuryAddress,
+      requiredSigners
+    ),
+    "executeMultisigWithdrawal:approval-reset"
   );
 
   console.log("TRACE_MARKETPLACE_MULTISIG_NEGATIVE: PASS");

@@ -59,13 +59,14 @@
         "Vesting revocation policy still needs the contract owner's disposition: the current contract marks a schedule revoked and leaves its remaining locked amount in place; no refund recipient is stored.",
         "Production API deployment still needs the exact deployed revision, authorized owner-scoped test identities, current migration/grants attestation, rollback target, and security-advisory disposition.",
         "CONTRACTS Dependabot API on 2026-12-15 reports 500 open alerts (14 critical, 247 high, 190 medium, 49 low; 8 critical and 176 high in runtime scope; 64 direct dependencies). Owner triage and release-path disposition are outstanding; alert reachability/exploitability is not established.",
-        "Contract alert triage identified 4 distinct runtime critical package advisories across 8 lockfile alerts (tar, form-data, proxy-addr, elliptic), each with an upstream patched version listed. Security owner must verify resolution in deployed dependency paths and disposition the advisories; lockfile classification alone does not establish exploitability."
+        "Contract alert triage identified 4 distinct runtime critical package advisories across 8 lockfile alerts (tar, form-data, proxy-addr, elliptic), each with an upstream patched version listed. Security owner must verify resolution in deployed dependency paths and disposition the advisories; lockfile classification alone does not establish exploitability.",
+        "PR #190 now enforces the configured treasury signer quorum; local tests require 3 approvals for the current 3-of-N configuration. User decision is pending on using an existing third approved signer or provisioning a third test signer."
       ],
       "candidateEvidence": {
-        "sourceCommit": "ec271d77714897bb8ebd5e33f9bc5d98c38acf02",
-        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49666335187",
+        "sourceCommit": "064bd14f482207bff679fc33a05d3a304dbcc7be",
+        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49668369764",
         "ciConclusion": "success",
-        "result": "Exact-head API Quality passed every configured gate on ec271d7. Current candidate source/evidence checks are green. The subsequent ledger-only commit a4d185f adds fresh local CONTRACTS regression evidence and still requires its own exact-head CI after push."
+        "result": "Exact-head API Quality passed all configured gates on candidate 064bd14. Matching scenario-adapter updates for the newly enforced treasury quorum are now in local candidate changes and still require commit/push plus exact-head CI."
       },
       "safety": "No contract/API production deployment, migration, or Base Sepolia transaction has been performed under this amendment. Preserve unrelated dirty files in the CONTRACTS checkout."
     }
@@ -2687,6 +2688,22 @@
           "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
           "command": "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol -vv",
           "result": "Repeated the complete focused PaymentFacet Foundry file on PR #190 head; 36 passed, 0 failed, 0 skipped. Treasury approval event fields, signer/count readback, invalid/insufficient approval paths, and approval reset after execution pass locally. Hosted checks remain blocked before execution by CONTRACTS billing/spending-limit errors; deployed treasury admin/signer roles and deployed approval proof remain outstanding."
+        },
+        {
+          "sourceCommit": "240a77f0521d0ee0fbb19770273c443a2ae04525",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "ciRuns": [
+            "https://github.com/chefbc2k/CONTRACTS/actions/runs/49670260052",
+            "https://github.com/chefbc2k/CONTRACTS/actions/runs/49670260048"
+          ],
+          "commands": [
+            "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol -vv",
+            "forge test --match-path test/foundry/branch-coverage/PaymentFacetCoverage.t.sol -vv",
+            "forge fmt --check contracts/marketplace/facets/PaymentFacet.sol test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol",
+            "node --check scripts/deployment/scenarios/trace_marketplace_treasury_controls.js",
+            "node --check scripts/deployment/scenarios/trace_marketplace_multisig_negative.js"
+          ],
+          "result": "Fixed a treasury-policy inconsistency: executeMultisigWithdrawal previously trusted its caller-supplied requiredApprovals and could accept 2 approvals even when AccessControl configured a 3-of-N signer quorum. It now rejects thresholds below LibAccessControl.getRequiredSigners(TREASURY_SIGNER_ROLE). Updated Foundry regressions and both local scenario scripts to use the configured quorum and a third distinct signer. PaymentFacetBranchCoverage passed 36/36; PaymentFacetCoverage passed 34/34; formatting, JS syntax, and diff checks passed. Mutation check: removing the configured-quorum guard makes test_TreasuryWithdrawal_RejectsWeakRequiredApprovals fail because the two-approval withdrawal succeeds unexpectedly. PR #190 head is 240a77f0. Hosted Foundry/Slither/Aderyn checks are blocked before job start by GitHub's failed-payment/spending-limit annotation; Halmos is skipped. The change is proposed, not deployed."
         }
       ],
       "deliveredCommit": null,

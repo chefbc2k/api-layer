@@ -66,11 +66,13 @@ async function main() {
   const treasury = wallets.treasury;
   const signerA = wallets.signerA;
   const signerB = wallets.signerB;
+  const signerC = wallets.extra;
   const creatorAddress = await creator.getAddress();
   const buyerAddress = await buyer.getAddress();
   const treasuryAddress = await treasury.getAddress();
   const signerAAddress = await signerA.getAddress();
   const signerBAddress = await signerB.getAddress();
+  const signerCAddress = await signerC.getAddress();
   const usdcAddress = await usdc.getAddress();
 
   if (!(await access.hasRole(ROLE.BOARD_MEMBER_ROLE, await founder.getAddress()))) {
@@ -87,6 +89,8 @@ async function main() {
   }
   await ensureRole(access, founder, ROLE.TREASURY_SIGNER_ROLE, signerAAddress, "TREASURY_SIGNER_ROLE:A");
   await ensureRole(access, founder, ROLE.TREASURY_SIGNER_ROLE, signerBAddress, "TREASURY_SIGNER_ROLE:B");
+  await ensureRole(access, founder, ROLE.TREASURY_SIGNER_ROLE, signerCAddress, "TREASURY_SIGNER_ROLE:C");
+  const requiredSigners = await access.getRequiredSigners(ROLE.TREASURY_SIGNER_ROLE);
 
   await sendAndWait(usdc.mint(creatorAddress, 1_000_000_000n), "mintUSDC:creator");
   await sendAndWait(usdc.mint(buyerAddress, 1_000_000_000n), "mintUSDC:buyer");
@@ -119,10 +123,14 @@ async function main() {
     payment.connect(signerB).approveMultisigWithdrawal(usdcAddress, multisigAmount, treasuryAddress),
     "approveMultisigWithdrawal:B"
   );
+  await sendAndWait(
+    payment.connect(signerC).approveMultisigWithdrawal(usdcAddress, multisigAmount, treasuryAddress),
+    "approveMultisigWithdrawal:C"
+  );
 
   const treasuryBalanceBefore = await usdc.balanceOf(treasuryAddress);
   await sendAndWait(
-    payment.connect(treasury).executeMultisigWithdrawal(usdcAddress, multisigAmount, treasuryAddress, 2),
+    payment.connect(treasury).executeMultisigWithdrawal(usdcAddress, multisigAmount, treasuryAddress, requiredSigners),
     "executeMultisigWithdrawal"
   );
   const treasuryBalanceAfter = await usdc.balanceOf(treasuryAddress);
