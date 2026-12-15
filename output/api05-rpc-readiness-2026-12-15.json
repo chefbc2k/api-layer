@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-15T17:59:36.498Z",
+  "sourceCheckout": "/Users/chef/Public/api-layer",
+  "credentialsRedacted": true,
+  "rpc": {
+    "RPC_URL": {
+      "configured": true,
+      "target": "loopback",
+      "port": 8548,
+      "listener": false
+    },
+    "ALCHEMY_RPC_URL": {
+      "configured": true,
+      "target": "loopback",
+      "port": 8548,
+      "listener": false
+    },
+    "CBDP_RPC_URL": {
+      "configured": false
+    }
+  },
+  "diamondAddressConfigured": true,
+  "diamondAddressValueOmitted": true,
+  "proofRunnerRequirements": [
+    "RPC_URL or CBDP_RPC_URL",
+    "DIAMOND_ADDRESS",
+    "eligible transaction artifacts"
+  ],
+  "durableProofCount": "127/260",
+  "newProofAttempted": false,
+  "transactionsSent": false,
+  "limitation": "Both available RPC settings resolve to loopback and no listener was reachable on the configured endpoint; no proof was attempted."
+}
