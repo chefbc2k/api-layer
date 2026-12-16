@@ -7743,5 +7743,56 @@ describeLive("HTTP API contract integration", () => {
 
     await submit("POST", "/v1/tokenomics/commands/supply-finish-minting", {}, "MintingFinished");
     expect(await tokenSupplyFacet.supplyIsMintingFinished()).toBe(true);
+
+    if ((await burnThresholdFacet.thresholdGetBurnLimit()) === 0n) {
+      const configureBurnLimit = await apiCall(port, "POST", "/v1/tokenomics/commands/threshold-set-burn-limit", {
+        body: { threshold: "2500" },
+      });
+      expect(configureBurnLimit.status, JSON.stringify(configureBurnLimit.payload)).toBe(202);
+      await expectReceipt(extractTxHash(configureBurnLimit.payload));
+    }
+    const burnable = (await tokenSupplyFacet.tokenBalanceOf(founderAddress))
+      * await burnThresholdFacet.thresholdGetBurnLimit() / 10_000n;
+    expect(burnable).toBeGreaterThan(0n);
+
+    const thresholdBurnAmount = 1n;
+    const founderBalanceBeforeThresholdBurn = await tokenSupplyFacet.tokenBalanceOf(founderAddress);
+    const supplyBeforeThresholdBurn = await tokenSupplyFacet.totalSupply();
+    const thresholdBurnResponse = await apiCall(port, "POST", "/v1/tokenomics/commands/threshold-burn-tokens", {
+      body: { amount: thresholdBurnAmount.toString() },
+    });
+    expect(thresholdBurnResponse.status, JSON.stringify(thresholdBurnResponse.payload)).toBe(202);
+    const thresholdBurnTxHash = extractTxHash(thresholdBurnResponse.payload);
+    await expectReceipt(thresholdBurnTxHash);
+    const thresholdBurnReceipt = await provider.getTransactionReceipt(thresholdBurnTxHash);
+    expect(thresholdBurnReceipt?.status).toBe(1);
+    const thresholdBurnEvent = thresholdBurnReceipt!.logs.flatMap((log) => {
+      try {
+        return [burnThresholdFacet.interface.parseLog(log)].filter((event) => event?.name === "ThresholdBurn");
+      } catch {
+        return [];
+      }
+    });
+    expect(thresholdBurnEvent).toHaveLength(1);
+    expect(thresholdBurnEvent[0]?.args[0]).toBe(founderAddress);
+    expect(thresholdBurnEvent[0]?.args[1]).toBe(thresholdBurnAmount);
+    expect(await tokenSupplyFacet.tokenBalanceOf(founderAddress)).toBe(
+      founderBalanceBeforeThresholdBurn - thresholdBurnAmount,
+    );
+    expect(await tokenSupplyFacet.totalSupply()).toBe(supplyBeforeThresholdBurn - thresholdBurnAmount);
+    const indexedThresholdBurn = await waitFor(
+      () => apiCall(port, "POST", "/v1/tokenomics/events/threshold-burn/query", {
+        apiKey: "read-key",
+        body: {
+          fromBlock: String(thresholdBurnReceipt!.blockNumber),
+          toBlock: String(thresholdBurnReceipt!.blockNumber),
+        },
+      }),
+      (response) => response.status === 200 && Array.isArray(response.payload) && response.payload.some(
+        (log) => (log as Record<string, unknown>).transactionHash === thresholdBurnTxHash,
+      ),
+      "tokenomics threshold burn event query",
+    );
+    expect(indexedThresholdBurn.status).toBe(200);
   }, 120_000);
 });
