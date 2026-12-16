@@ -1635,8 +1635,8 @@
         "mode": "required",
         "checks": [
           {
-            "method": "DelegationFacet.getTotalVotingPower",
-            "assertion": "DelegationFacet.getTotalVotingPower reflects the receipt-confirmed DelegationFacet.updateDelegatedVotingPower transition for the affected identifiers and actor."
+            "method": "VotingPowerFacet.getDelegatedVotingPower",
+            "assertion": "VotingPowerFacet.getDelegatedVotingPower reflects the reconciled delegated amount for the affected delegate after the receipt-confirmed DelegationFacet.updateDelegatedVotingPower transition."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
@@ -1644,9 +1644,9 @@
       "emittedEvents": {
         "mode": "all",
         "events": [
-          "DelegationFacet.VotingPowerUpdated"
+          "DelegationFacet.DelegateVotesChanged(address,uint256,uint256)"
         ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
+        "rationale": "The contract emits DelegateVotesChanged when delegated power is reconciled; VotingPowerUpdated is not emitted by this method."
       },
       "balanceEffects": {
         "mode": "none",
@@ -1668,7 +1668,7 @@
       "indexerExpectations": {
         "mode": "required",
         "events": [
-          "DelegationFacet.VotingPowerUpdated"
+          "DelegationFacet.DelegateVotesChanged(address,uint256,uint256)"
         ],
         "projections": [
           "governance_delegations:current"
@@ -1705,8 +1705,8 @@
         "mode": "required",
         "checks": [
           {
-            "method": "DelegationFacet.getTotalVotingPower",
-            "assertion": "DelegationFacet.getTotalVotingPower reflects the receipt-confirmed DelegationFacet.updateDelegatedVotingPowerBatch transition for the affected identifiers and actor."
+            "method": "VotingPowerFacet.getDelegatedVotingPower",
+            "assertion": "VotingPowerFacet.getDelegatedVotingPower reflects the reconciled delegated amounts for the affected delegates after the receipt-confirmed DelegationFacet.updateDelegatedVotingPowerBatch transition."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
@@ -1714,9 +1714,9 @@
       "emittedEvents": {
         "mode": "all",
         "events": [
-          "DelegationFacet.VotingPowerUpdated"
+          "DelegationFacet.DelegateVotesChanged(address,uint256,uint256)"
         ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
+        "rationale": "The contract emits DelegateVotesChanged for each delegate whose power changes; VotingPowerUpdated is not emitted by this method."
       },
       "balanceEffects": {
         "mode": "none",
@@ -1738,7 +1738,7 @@
       "indexerExpectations": {
         "mode": "required",
         "events": [
-          "DelegationFacet.VotingPowerUpdated"
+          "DelegationFacet.DelegateVotesChanged(address,uint256,uint256)"
         ],
         "projections": [
           "governance_delegations:current"

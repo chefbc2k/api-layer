@@ -6924,6 +6924,46 @@ describeLive("HTTP API contract integration", () => {
     expect(await delegationFacet.delegates(outsiderWallet.address)).toBe(transfereeWallet.address);
     expect(await delegationFacet.getCurrentVotes(transfereeWallet.address)).toBeGreaterThan(delegateVotesBefore);
 
+    const singleReconcileTarget = 850n;
+    await submit("/v1/staking/commands/setup-initial-voting-power", {
+      account: outsiderWallet.address,
+      votingPower: singleReconcileTarget.toString(),
+    });
+    const singleReconcile = await submit("/v1/staking/commands/update-delegated-voting-power", {
+      account: transfereeWallet.address,
+    });
+    const singleReconcileReceipt = await provider.getTransactionReceipt(singleReconcile.txHash);
+    expect(singleReconcileReceipt).not.toBeNull();
+    const singleReconcileEvents = singleReconcileReceipt!.logs.flatMap((log) => {
+      try {
+        return [delegationFacet.interface.parseLog(log)?.name].filter((name): name is string => Boolean(name));
+      } catch {
+        return [];
+      }
+    });
+    expect(singleReconcileEvents).toContain("DelegateVotesChanged");
+    expect(await votingPowerFacet.getDelegatedVotingPower(transfereeWallet.address)).toBe(singleReconcileTarget);
+
+    const batchReconcileTarget = 925n;
+    await submit("/v1/staking/commands/setup-initial-voting-power", {
+      account: outsiderWallet.address,
+      votingPower: batchReconcileTarget.toString(),
+    });
+    const batchReconcile = await submit("/v1/staking/commands/update-delegated-voting-power-batch", {
+      accounts: [transfereeWallet.address],
+    });
+    const batchReconcileReceipt = await provider.getTransactionReceipt(batchReconcile.txHash);
+    expect(batchReconcileReceipt).not.toBeNull();
+    const batchReconcileEvents = batchReconcileReceipt!.logs.flatMap((log) => {
+      try {
+        return [delegationFacet.interface.parseLog(log)?.name].filter((name): name is string => Boolean(name));
+      } catch {
+        return [];
+      }
+    });
+    expect(batchReconcileEvents).toContain("DelegateVotesChanged");
+    expect(await votingPowerFacet.getDelegatedVotingPower(transfereeWallet.address)).toBe(batchReconcileTarget);
+
     const multiplierRole = id(`INDEXER_ROLE_MULTIPLIER_${Date.now()}_${Math.random().toString(16).slice(2)}`);
     const founderRole = id("FOUNDER_ROLE");
     const configureRoleResponse = await apiCall(port, "POST", "/v1/access-control/admin/configure-role", {
