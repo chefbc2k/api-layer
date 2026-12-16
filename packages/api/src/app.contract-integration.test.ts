@@ -7056,6 +7056,76 @@ describeLive("HTTP API contract integration", () => {
     expect(await votingPowerFacet.calculateBaseRoleMultiplier(outsiderWallet.address)).toBe(BigInt(multiplier));
   }, 120_000);
 
+  it("proves staking tier configuration receipts, state readback, and replay through HTTP", async (ctx) => {
+    if (!isLoopbackRpcUrl(activeRpcUrl)) {
+      ctx.skip();
+      return;
+    }
+    if (await skipWhenFundingBlocked(ctx, "staking tier configuration receipt proof", [
+      { address: founderAddress, minimumWei: ethers.parseEther("0.00005") },
+    ])) {
+      return;
+    }
+
+    const original = await stakingFacet.getTierConfig();
+    const originalThresholds = Array.from(original[0] as readonly bigint[]);
+    const originalMultipliers = Array.from(original[1] as readonly bigint[]);
+    expect(originalThresholds.length).toBeGreaterThan(0);
+    // The contract requires one more multiplier than threshold. Some deployed
+    // revisions expose legacy state that does not satisfy that rule; because
+    // this test only runs on a disposable fork, replace such state with a valid
+    // deterministic fixture rather than submitting an invalid restoration.
+    const canRestoreOriginal = originalMultipliers.length === originalThresholds.length + 1;
+    const targetThresholds = canRestoreOriginal
+      ? [...originalThresholds]
+      : [2_000n, 20_001n];
+    if (canRestoreOriginal) {
+      targetThresholds[targetThresholds.length - 1] += 1n;
+    }
+    const targetMultipliers = canRestoreOriginal ? originalMultipliers : [15_000n, 12_500n, 10_000n];
+
+    const submit = async (thresholds: readonly bigint[], multipliers: readonly bigint[]) => {
+      expect(multipliers).toHaveLength(thresholds.length + 1);
+      const response = await apiCall(port, "POST", "/v1/staking/commands/queue-tier-config-update", {
+        body: {
+          thresholds: thresholds.map(String),
+          multipliers: multipliers.map(String),
+        },
+      });
+      expect(response.status, JSON.stringify(response.payload)).toBe(202);
+      const txHash = extractTxHash(response.payload);
+      await expectReceipt(txHash);
+      const receipt = await provider.getTransactionReceipt(txHash);
+      expect(receipt?.status).toBe(1);
+      const eventNames = receipt!.logs.flatMap((log) => {
+        try {
+          return [stakingFacet.interface.parseLog(log)?.name].filter((name): name is string => Boolean(name));
+        } catch {
+          return [];
+        }
+      });
+      expect(eventNames).toContain("TierConfigUpdated");
+      return txHash;
+    };
+
+    await submit(targetThresholds, targetMultipliers);
+    const afterTransition = await stakingFacet.getTierConfig();
+    expect(Array.from(afterTransition[0] as readonly bigint[])).toEqual(targetThresholds);
+    expect(Array.from(afterTransition[1] as readonly bigint[])).toEqual(targetMultipliers);
+
+    await submit(targetThresholds, targetMultipliers);
+    const afterReplay = await stakingFacet.getTierConfig();
+    expect(Array.from(afterReplay[0] as readonly bigint[])).toEqual(targetThresholds);
+    expect(Array.from(afterReplay[1] as readonly bigint[])).toEqual(targetMultipliers);
+
+    if (canRestoreOriginal) {
+      await submit(originalThresholds, originalMultipliers);
+      const restored = await stakingFacet.getTierConfig();
+      expect(Array.from(restored[0] as readonly bigint[])).toEqual(originalThresholds);
+      expect(Array.from(restored[1] as readonly bigint[])).toEqual(originalMultipliers);
+    }
+  }, 120_000);
+
   it("proves disposable access-control configuration, eventless globals, and self-renunciation receipts", async (ctx) => {
     if (!isLoopbackRpcUrl(activeRpcUrl)) {
       ctx.skip();

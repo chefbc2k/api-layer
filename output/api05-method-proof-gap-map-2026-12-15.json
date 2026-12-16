@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T02:58:24Z",
+  "generatedAt": "2026-12-16T03:27:12Z",
   "sourceCommit": "999c3ea86e9d96202b06109c4406e0ece876670d",
   "inventory": {
     "staticWriteInvariantKeys": 260,
@@ -6669,15 +6669,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "GOVERNANCE_ROLE",
-          "PAUSER_ROLE"
+          "PLATFORM_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable GOVERNANCE_ROLE or PAUSER_ROLE privilege for StakingFacet."
+        "description": "The signer must hold PLATFORM_ADMIN_ROLE for StakingFacet; the deployed implementation enforces this role directly."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable GOVERNANCE_ROLE or PAUSER_ROLE privilege for StakingFacet."
+          "description": "The signer must hold PLATFORM_ADMIN_ROLE for StakingFacet."
         },
         {
           "kind": "argument",
@@ -6685,7 +6684,7 @@
         },
         {
           "kind": "argument",
-          "description": "Array inputs are non-empty where required, length-compatible, bounded, and contain no prohibited duplicates."
+          "description": "Thresholds must be non-empty and strictly increasing; multipliers must contain exactly one more entry than thresholds, satisfy the contract bounds, and have a higher first tier multiplier than last."
         },
         {
           "kind": "protocol-state",
@@ -10139,7 +10138,8 @@
     "This is the current execution gap map. It records 130 of 260 exact write methods as durably proven; 130 keys remain without the complete method-level evidence bundle or a reviewed no-route disposition.",
     "Two no-route methods retain distinct policy states: one reviewed legacy overload and one provisional fail-closed setPaused exclusion.",
     "Three recent delegation methods were exercised over mounted HTTP routes, read back after state changes, indexed into PostgreSQL, and replayed idempotently. See evidenceArtifact and recentlyProvenMethods.",
-    "Further method proof requires eligible fixture-backed transactions on a matching disposable fork plus method-specific post-state, events, projection, and replay evidence."
+    "Further method proof requires eligible fixture-backed transactions on a matching disposable fork plus method-specific post-state, events, projection, and replay evidence.",
+    "The local-fork state exposed legacy tier arrays that fail the current contract length rule; the proof uses a valid config on a disposable fork and does not claim those legacy values were restored."
   ],
   "evidenceArtifact": {
     "path": "verify-local-fork-indexer-output.json",
