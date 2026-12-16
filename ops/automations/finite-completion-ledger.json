@@ -1005,6 +1005,28 @@
             "No active proposal packet was returned; full APLA readability review remains unavailable."
           ],
           "limitation": "API-04 remains waiting_dependency until PR #189 is reviewed, merged, deployed, and verified on this diamond with the required transaction/block and clean 446-read API fork evidence."
+        },
+        {
+          "sourceCommit": "a52fcad6bb7fd2b32bcaccdb75b6785cfb3ea4ee",
+          "url": "https://github.com/chefbc2k/api-layer/commit/a52fcad6bb7fd2b32bcaccdb75b6785cfb3ea4ee",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-16-run3.json",
+          "artifactSha256": "1d36bae113404fc8eae8683e4bddb67a53b23de3c3724e402bb3de1310eb3136",
+          "runMode": "local-fork",
+          "result": "Exact-source 12-stage local-fork assurance completed with every runner stage passing. The aggregate safe-read/event probe passed 445/446 checks; ProposalFacet.queue is the sole gap and returned HTTP 500 with ProposalExpired(uint256). API-04 remains waiting_dependency until the corrected ProposalFacet revision is deployed and the aggregate is clean.",
+          "checks": [
+            "Executed pnpm run verify:local-fork -- --continue-on-gap --output .runtime/api-release-assurance-2026-12-16-run3.json with API_LAYER_AUTO_FORK=1 and API_LAYER_RUN_CONTRACT_INTEGRATION=1; the runner started disposable Anvil at loopback on chain 84532.",
+            "All 12 stages passed, including HTTP contract proof, control-plane admin proof, marketplace purchase, governance, event indexer, and safe-read probes.",
+            "Safe reads/events: 445 passed of 446; ProposalFacet.queue returned HTTP 500 because the current forked deployed facet reverted with ProposalExpired(uint256).",
+            "No Base Sepolia transactions or production deployment were performed.",
+            "Durable local-fork report SHA-256: 1d36bae113404fc8eae8683e4bddb67a53b23de3c3724e402bb3de1310eb3136."
+          ],
+          "limitation": "The local fork reflects the currently deployed block-timestamp expiry behavior. The corrected block-based ProposalFacet queue implementation has not been merged/deployed; no API-04 acceptance is claimed.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49692887209",
+          "ciRunId": 49692887209,
+          "ciConclusion": "success",
+          "ciHeadCommit": "dd96e864a73a90fe6d246cb2d526ea433df243c5",
+          "ciArtifactId": 16951652818,
+          "ciArtifactSha256": "24c5b96a909a39021ee6702038f54fb21b26e369a5116119b69147dd05cf3795"
         }
       ],
       "deliveredCommit": null,
@@ -2247,12 +2269,44 @@
           "ciConclusion": "success",
           "result": "Exact-head API Quality CI succeeded on candidate 2021947; configured assurance gates passed. This does not change the durable exact-method receipt count: 127/260 proven, 133 outstanding. The 260/260 invariant gate is static registry/invariant coverage, not 260 runtime method proofs.",
           "limitation": "This CI did not run the API-05 transaction proof flow. The latest prerequisite inspection records an unavailable loopback RPC and no eligible matching artifacts in its proof checkout; API-05 acceptance remains in_progress."
+        },
+        {
+          "sourceCommit": "a52fcad6bb7fd2b32bcaccdb75b6785cfb3ea4ee",
+          "url": "https://github.com/chefbc2k/api-layer/commit/a52fcad6bb7fd2b32bcaccdb75b6785cfb3ea4ee",
+          "artifact": "verify-local-fork-indexer-output.json",
+          "artifactSha256": "ee78f7b6810485cdfc61dd40f1913c3a9f80afcd5729b180933bb1bced54962d",
+          "supplementalArtifacts": [
+            {
+              "path": "output/api-release-local-fork-assurance-2026-12-16-run3.json",
+              "sha256": "1d36bae113404fc8eae8683e4bddb67a53b23de3c3724e402bb3de1310eb3136"
+            },
+            {
+              "path": "verify-control-plane-admin-output.json",
+              "sha256": "c1c4dcf02b011953557ba6585131d64ba76a6fd9afff305b94b720eb32b94f4d"
+            }
+          ],
+          "runMode": "local-fork",
+          "result": "The refreshed cumulative durable artifact still proves 127/260 exact mounted write methods and leaves 133 open; it contains 3,127 indexed receipts, 4,735 raw events, and 3,150 projection rows. Its method records include successful receipt, decoded event, PostgreSQL projection, post-state, and idempotent-replay evidence. The 126 methods exercised by the fresh run all overlap the pre-existing 127 accepted keys, so this run adds zero unique method proofs.",
+          "checks": [
+            "The 12-stage exact-source local-fork assurance passed all runner stages with no skipped event-indexer artifacts in its fresh stage.",
+            "Fresh event-indexer report: 126 proven keys from 224 receipt hashes; all 126 keys were already in the pre-run accepted 127-key set.",
+            "Cumulative durable report: 3,127 receipt hashes and receipts, 127 proven methods, 133 remaining, 4,735 raw events, 3,150 projection rows.",
+            "Replay verification in the aggregate event-indexer stage reported identical persisted projection counts before and after replay.",
+            "No live RPC writes were performed; the runner used disposable local Anvil."
+          ],
+          "limitation": "No new method moved into the accepted set. Continue with fixture-backed successful lifecycle proofs for the 131 mounted unproven writes and explicit review/disposition of the two no-route cases.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49692887209",
+          "ciRunId": 49692887209,
+          "ciConclusion": "success",
+          "ciHeadCommit": "dd96e864a73a90fe6d246cb2d526ea433df243c5",
+          "ciArtifactId": 16951652818,
+          "ciArtifactSha256": "24c5b96a909a39021ee6702038f54fb21b26e369a5116119b69147dd05cf3795"
         }
       ],
       "deliveredCommit": null,
       "blocker": {
-        "owner": "API release operator / API-05 proof operator",
-        "action": "Restore the approved local Base Sepolia fork endpoint and matching fixture/receipt history, or provide an approved secure RPC profile and run the authorized fixture proof flow; ensure DIAMOND_ADDRESS and eligible transaction artifacts are available to scripts/run-local-fork-indexer-proof.ts. Current config resolves to a loopback RPC with no listener; do not substitute live transactions for local-fork proof."
+        "owner": "API-05 proof operator",
+        "action": "The prior no-listener RPC blocker is cleared: verify:local-fork successfully starts disposable Anvil and produced a complete local-fork report. Continue the missing-method matrix: 131 mounted writes still need eligible successful exact-method receipts, operation-specific state/event evidence, PostgreSQL projection and idempotent replay; one provisional fail-closed exclusion and one reviewed no-route policy exception still need their documented dispositions. Current durable proof remains 127/260 (133 open); the latest fixture run repeated 126 already-proven methods and added no unique method key."
       },
       "scopeReconciliation": {
         "frozenWriteInvariantKeys": 260,
@@ -5812,6 +5866,72 @@
             "Coverage counters: lines 6832/6832, statements 7360/7360, functions 1648/1648, branches 6353/6353.",
             "This CI does not establish durable exact-method write proof, corrected contract deployment, Base Sepolia scenarios, provider sandbox acceptance, or deployed privacy rollout."
           ]
+        },
+        {
+          "sourceCommit": "dd96e864a73a90fe6d246cb2d526ea433df243c5",
+          "url": "https://github.com/chefbc2k/api-layer/commit/dd96e864a73a90fe6d246cb2d526ea433df243c5",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49692887209",
+          "ciRunId": 49692887209,
+          "ciConclusion": "success",
+          "ciHeadCommit": "dd96e864a73a90fe6d246cb2d526ea433df243c5",
+          "hostedArtifactId": 16951652818,
+          "hostedArtifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/49692887209/artifacts/16951652818",
+          "hostedArtifactZipSha256": "24c5b96a909a39021ee6702038f54fb21b26e369a5116119b69147dd05cf3795",
+          "artifact": "coverage/coverage-raw-summary.json",
+          "coveragePercent": {
+            "lines": 100,
+            "statements": 100,
+            "functions": 100,
+            "branches": 100
+          },
+          "coverageCounts": {
+            "lines": "6832/6832",
+            "statements": "7360/7360",
+            "functions": "1648/1648",
+            "branches": "6353/6353"
+          },
+          "result": "The ledger update commit dd96e86 passed exact-head API Quality CI. Its retained hosted artifact independently confirms 100% raw lines, statements, functions, and branches. This validates the current candidate\u2019s numeric coverage requirement; API-08 remains open for default delivery and unresolved contract, method-proof, deployment, provider, and privacy/security acceptance.",
+          "checks": [
+            "Every configured job and step completed successfully on exact PR head dd96e864a73a90fe6d246cb2d526ea433df243c5, including dependency audit, generated-source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded and inspected hosted artifact 16951652818, coverage/coverage-raw-summary.json: lines 6832/6832, statements 7360/7360, functions 1648/1648, branches 6353/6353.",
+            "Workflow artifact ZIP SHA-256: 24c5b96a909a39021ee6702038f54fb21b26e369a5116119b69147dd05cf3795.",
+            "This is candidate-only evidence; origin/master remains e4ee669d0eb41c110b5c5f2f18959f331b1dba6b."
+          ],
+          "limitation": "PR #24 remains draft/open. The passing API Quality workflow is not a contract deployment, a live Base Sepolia promotion, provider sandbox acceptance, completion of API-05, or owner approval of production rollout."
+        },
+        {
+          "sourceCommit": "dd96e864a73a90fe6d246cb2d526ea433df243c5",
+          "url": "https://github.com/chefbc2k/api-layer/commit/dd96e864a73a90fe6d246cb2d526ea433df243c5",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49692887209",
+          "ciRunId": 49692887209,
+          "ciConclusion": "success",
+          "ciHeadCommit": "dd96e864a73a90fe6d246cb2d526ea433df243c5",
+          "hostedArtifactId": 16951652818,
+          "hostedArtifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/49692887209/artifacts/16951652818",
+          "hostedArtifactZipSha256": "24c5b96a909a39021ee6702038f54fb21b26e369a5116119b69147dd05cf3795",
+          "artifact": "coverage/coverage-raw-summary.json",
+          "coveragePercent": {
+            "lines": 100,
+            "statements": 100,
+            "functions": 100,
+            "branches": 100
+          },
+          "coverageCounts": {
+            "lines": "6832/6832",
+            "statements": "7360/7360",
+            "functions": "1648/1648",
+            "branches": "6353/6353"
+          },
+          "result": "The ledger update commit dd96e86 passed exact-head API Quality CI. Its retained hosted artifact independently confirms 100% raw lines, statements, functions, and branches. This validates the current candidate\u2019s numeric coverage requirement; API-08 remains open for default delivery and unresolved contract, method-proof, deployment, provider, and privacy/security acceptance.",
+          "checks": [
+            "Every configured job and step completed successfully on exact PR head dd96e864a73a90fe6d246cb2d526ea433df243c5, including dependency audit, generated-source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded and inspected hosted artifact 16951652818, coverage/coverage-raw-summary.json: lines 6832/6832, statements 7360/7360, functions 1648/1648, branches 6353/6353.",
+            "Workflow artifact ZIP SHA-256: 24c5b96a909a39021ee6702038f54fb21b26e369a5116119b69147dd05cf3795.",
+            "This is candidate-only evidence; origin/master remains e4ee669d0eb41c110b5c5f2f18959f331b1dba6b."
+          ],
+          "limitation": "PR #24 remains draft/open. The passing API Quality workflow is not a contract deployment, a live Base Sepolia promotion, provider sandbox acceptance, completion of API-05, or owner approval of production rollout."
         }
       ],
       "deliveredCommit": null,
