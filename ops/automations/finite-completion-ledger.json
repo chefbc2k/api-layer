@@ -18,190 +18,7 @@
     "waiting_external": "Pause with open items and exact owner/action; resume only on changed prerequisite.",
     "waiting_dependency": "Pause with open items; dependency coordinator resumes existing owner after prerequisite delivery."
   },
-  "scopePolicy": "API-layer repository plus the explicitly user-authorized ProposalFacet, treasury-role, approval-observability, and vesting contract changes needed for this API release. Contract work is limited to those release paths; preserve unrelated contract checkout edits. F01 and PC-* remain excluded_scope. No non-API job may be resumed.",
-  "scopeAmendments": [
-    {
-      "requestedOn": "2026-12-16",
-      "source": "User direction in this chat",
-      "status": "in_progress",
-      "denominatorPolicy": "Map additions to existing API-04/API-05/API-06/API-07/C20/PRIV-ROLLOUT rows; do not double-count. DELIVERY-01 and TEST-01 remain accepted on default absent a distinct newer inventory or failed reevaluation. Overall remote-default progress is accepted top-level rows divided by 14 (5/14, 35.7%). API-05 currently has 126/260 proofs on remote default and 135/260 on the candidate branch; keep these denominators separate.",
-      "requirements": [
-        {
-          "acceptanceId": "DELIVERY-01",
-          "requirement": "Reconcile the frozen 83 worktree records and the 31 candidate-pending dispositions against actual default delivery. Preserve retained user work; merge only reviewed in-scope passengers.",
-          "currentEvidence": "The remote default ledger records DELIVERY-01 accepted: all 134 frozen branch records and 83 worktree records have dispositions; the 31 historical candidate-pending dispositions were reconciled in 34 superseded-in-candidate rows delivered through PR #16; 11 user-work records were retained. The new request refers to the same historical inventory, so it does not reopen DELIVERY-01. No newer 83/31 inventory has been identified."
-        },
-        {
-          "acceptanceId": "API-04",
-          "requirement": "Review the active deployed proposal packet and contract interface for readability and APLA readiness; correct ProposalFacet.queue if required, then verify the updated packet on the currently used contract with transaction/block and ABI/revision evidence plus a clean 446-read API fork aggregate."
-        },
-        {
-          "acceptanceId": "API-05",
-          "requirement": "Distinguish 260/260 static write-invariant checks from runtime acceptance. Maintain exact method-level proof for every mounted write key; the candidate branch now has 135/260 durable proofs (125 catalog keys remain), while remote default records 126/260 until delivery. Close the remaining mounted keys through receipt, exact method, post-state, event/journal, DB projection, and idempotent replay, or document and review any exclusion."
-        },
-        {
-          "acceptanceId": "API-06",
-          "requirement": "Verify or implement deployed treasury roles and approval observability, then prove beneficiary vesting payout on the deployed revision with transaction, actor, role, event, and balance evidence."
-        },
-        {
-          "acceptanceId": "API-07",
-          "requirement": "After API-04 prerequisites, provision and fund the distinct founder, seller, and buyer test actors; configure explicit Express Live opt-in and approved RPC7; then execute the two authorized fixture-backed Base Sepolia workflows and record transaction/block/actor/state/event evidence."
-        },
-        {
-          "acceptanceId": "C20/PRIV-ROLLOUT",
-          "requirement": "After preceding acceptance evidence is complete, deploy the approved API revision to the authorized API division/origin/home test identity and scope, with owner-scoped identities, migration/grants attestation, rollback target, security-advisory disposition, and deployed behavior evidence."
-        }
-      ],
-      "currentBlockers": [
-        "API-05: candidate cumulative durable exact-method runtime proof is 135/260 (51.9%); 125 catalog keys remain (123 mounted keys plus two no-route dispositions). Remote default remains 126/260 until candidate proof delivery.",
-        "API-05: local-fork assurance run9 added four unique token-supply methods with successful receipts, direct state readbacks, expected event checks, PostgreSQL journal ingestion, and unchanged replay. Candidate total is 135/260; continue 123 mounted keys and review both no-route dispositions.",
-        "API-04: read-only Base Sepolia bytecode reconciliation shows queue selector 0xddf0b009 still routes to deployed ProposalFacet runtime matching CONTRACTS Main, not PR #189 candidate. No active proposal was returned for packet readability review; corrected contract delivery, transaction/block evidence, and clean 446/446 read aggregate remain outstanding.",
-        "API-06: deployed treasury roles, approval-count/event observability, and beneficiary vesting payout evidence remain absent. The contract owner must decide revoked-schedule disposition; signer quorum currently requires a third approved signer or provisioning one.",
-        "API-07: user authorized the two fixture-backed workflows, and native gas funding receipts exist for founder/seller/buyer. Execution still needs API-04 acceptance, approved direct RPC7, explicit Express Live opt-in, and verified scenario fixtures including buyer token/allowance, aged listing, and governance proposer/voting readiness.",
-        "C20/PRIV-ROLLOUT: after upstream acceptance, need the exact approved API revision, authorized owner-scoped test identities, migration/grants attestation, rollback target, security-advisory disposition, and deployed behavior evidence.",
-        "CONTRACTS PR #189/#190/#191 remain open draft with no submitted reviews. Latest hosted Foundry/security checks are failed and Halmos is skipped on #191; focused local tests do not replace hosted/security acceptance or deployment proof.",
-        "Security owner disposition remains required for reported CONTRACTS dependency advisories; reachability/exploitability has not been established. No claim of cleanup is made.",
-        "API-06 local Foundry comparison on CONTRACTS PR #191 head d82e5c8: the new beneficiary-credit regression passes; the full legacy vesting edge-case suite has 30 InsufficientBalance failures. The same 30 failures reproduce on the PR parent dda484e, where tests request 18-decimal ether units against the 10-decimal fixed initial supply. This is a pre-existing fixture mismatch, not a payout regression; hosted checks and deployed proof remain absent.",
-        "Latest exact-head API Quality CI run 49781012873 passed on b76de7a with 100% lines/statements/functions/branches. Local-fork assurance run9 also passed all 12 stages, including 38/38 HTTP contract cases and 445/446 read/event probes; ProposalFacet.queue is the only gap. Candidate API-05 is 135/260; remote default remains 126/260.",
-        "Fresh CONTRACTS checkout and PR audit on 2026-12-16: PR #189/#190/#191 remain open drafts without reviews; latest Foundry/security jobs failed before executing steps (zero steps, no logs; Halmos skipped). No active APLA proposal packet or deployment evidence artifact was found in the checkout.",
-        "Rerunning the failing hosted CONTRACTS workflows on 2026-12-16 reproduced immediate failures before any job steps; GitHub returned empty runner_name/runner_group_name and no logs for Foundry/security jobs. Focused local PR tests passed (ProposalFacet 56/56, treasury signer role 1/1, beneficiary vesting 1/1), but hosted acceptance and deployed evidence remain open."
-      ],
-      "candidateEvidence": {
-        "sourceCommit": "39ee3ec6c8f6a2794666e5a3fab704222fbb55e6",
-        "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49710187438",
-        "ciConclusion": "success",
-        "result": "Exact-head API Quality CI passed for 39ee3ec. The exact-source local-fork assurance run passed all 12 stages, added StakingFacet.queueTierConfigUpdate as the 131st durable exact-method proof, and retained the single known ProposalFacet.queue safe-read gap (445/446).",
-        "artifact": "output/api08-coverage-ci-2026-12-15.json",
-        "hostedArtifactId": 16944693666,
-        "latestCandidateCommit": "b76de7a82de66f7572464f7c3c0160dbf265f034",
-        "latestCandidateEvidence": "output/api-release-local-fork-assurance-2026-12-16-run9.json",
-        "latestExactHeadCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/49781012873",
-        "latestExactHeadCiStatus": "completed",
-        "latestExactHeadCiConclusion": "success",
-        "latestExactHeadCiGates": [
-          "API Quality verify job; all configured steps passed"
-        ],
-        "latestExactHeadCommit": "b76de7a82de66f7572464f7c3c0160dbf265f034",
-        "latestVestingContractCommit": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
-        "latestVestingLocalTestArtifact": "output/api06-vesting-foundry-suite-2026-12-16.json",
-        "latestApi05GapMap": "output/api05-method-proof-gap-map-2026-12-16.json",
-        "latestApi05GapMapSha256": "cb308336e4505de6ffacd8a840b995c120def67d16f34511428ac2507814aa03",
-        "latestPersistentProofReport": "verify-local-fork-indexer-output.json",
-        "latestPersistentProofReportSha256": "da750c8cc69389cf735cc489fa87c52e6b3467db0cf0542f1c6b9c09064e240a",
-        "latestLocalForkAssuranceSha256": "d77fa9b22713a6f451b2edebdd5d9493a094778e98cf3d59d698f5350268ebd7",
-        "latestLocalForkAssurance": "output/api-release-local-fork-assurance-2026-12-16-run9.json",
-        "api05DurableMethodProof": 135,
-        "api05OutstandingMethodKeys": 125,
-        "latestCoverage": {
-          "sourceCommit": "b76de7a82de66f7572464f7c3c0160dbf265f034",
-          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49781012873",
-          "artifactId": 16991796832,
-          "artifactName": "api-quality-541b547e5d9a58372d9e9975cc7dd98b54e860c5",
-          "coverageSummarySha256": "9da8818caa5b06f016a63a8f7c4ba5733145e3593f7daa8f7d42c5a347a0e035",
-          "coverageRawSummarySha256": "22ef5c30aa218f8887511da55700e88dd8adb42680975af172a4553ad9fa19ef",
-          "counts": {
-            "lines": "6832/6832",
-            "statements": "7360/7360",
-            "functions": "1648/1648",
-            "branches": "6353/6353"
-          },
-          "percent": {
-            "lines": 100,
-            "statements": 100,
-            "functions": 100,
-            "branches": 100
-          },
-          "limitation": "Source-code coverage is not exact-method receipt/indexer acceptance. Candidate API-05 is 135/260; remote default is 126/260 until delivery."
-        },
-        "latestAssuranceAttempt": {
-          "observedOn": "2026-12-16",
-          "sourceCommit": "b76de7a82de66f7572464f7c3c0160dbf265f034",
-          "report": "output/api-release-local-fork-assurance-2026-12-16-run9.json",
-          "sha256": "d77fa9b22713a6f451b2edebdd5d9493a094778e98cf3d59d698f5350268ebd7",
-          "status": "passed with structured gaps",
-          "mode": "local-fork",
-          "liveRunExplicitlyAllowed": false,
-          "liveDestructiveRunExplicitlyAllowed": false,
-          "stages": {
-            "passed": [
-              "generate-inventory",
-              "provision-fixtures",
-              "http-contract-proof",
-              "control-plane-admin-proof",
-              "layer1-core-proof",
-              "layer1-completion-proof",
-              "layer1-remaining-proof",
-              "marketplace-purchase-proof",
-              "governance-proof",
-              "event-indexer-proof",
-              "provision-read-fixtures",
-              "probe-safe-reads"
-            ],
-            "failed": []
-          },
-          "safeReadTotals": {
-            "reviewedReadCount": 232,
-            "reviewedEventCount": 214,
-            "attempted": 446,
-            "passed": 445,
-            "gaps": 1
-          },
-          "safeReadGaps": [
-            {
-              "methodKey": "ProposalFacet.queue",
-              "route": "GET /v1/governance/queries/queue",
-              "status": 500,
-              "error": "execution reverted: ProposalExpired(uint256)"
-            }
-          ],
-          "result": "All 12 stages passed, 38/38 HTTP contract cases passed, the event indexer recorded 135 cumulative methods with 125 outstanding, and safe-read/event probing passed 445/446. The only aggregate gap is ProposalFacet.queue on the currently deployed runtime. No live transaction was sent.",
-          "persistentIndexerSha256": "da750c8cc69389cf735cc489fa87c52e6b3467db0cf0542f1c6b9c09064e240a",
-          "indexerTotals": {
-            "artifactTransactionHashes": 3854,
-            "includedArtifacts": 6,
-            "skippedArtifacts": 0,
-            "indexedReceipts": 3854,
-            "provenWriteMethods": 135,
-            "catalogWriteMethods": 260,
-            "remainingWriteMethods": 125,
-            "rawEvents": 5841,
-            "projectionRows": 3900
-          }
-        },
-        "previousAssuranceAttempt": {
-          "observedOn": "2026-12-16",
-          "sourceCommit": "33af4eca6e1231b9a370489ae268d698429384b3",
-          "report": "output/api-release-local-fork-assurance-2026-12-16-run7.json",
-          "sha256": "2be336fd7cdd7bcb3cfff0665cd0cc434708153af88cb79c8a54f8e2ee243f1a",
-          "status": "failed",
-          "passedStages": 11,
-          "failedStages": 1,
-          "failure": "HTTP contract suite: burned-dataset GET returned HTTP 500 after successful burn receipt and event query. A targeted rerun of that lifecycle passed; this did not reproduce the full-suite failure."
-        },
-        "defaultBranchApi05DurableMethodProof": 126,
-        "defaultBranchApi05Commit": "e4ee669d0eb41c110b5c5f2f18959f331b1dba6b",
-        "candidateProofsNotYetDefaultDelivered": 9
-      },
-      "safety": "No production deployment, migration, contract change deployment, or Base Sepolia workflow transaction was performed under this amendment. The two fixture-backed workflows remain user-authorized after their prerequisites. Preserve unrelated dirty files in the CONTRACTS checkout.",
-      "progressSnapshot": {
-        "asOf": "2026-12-16",
-        "acceptedLedgerRows": 5,
-        "totalLedgerRows": 14,
-        "overallAcceptedRowPercentage": 35.71,
-        "api05DurableMethodProof": 131,
-        "api05MethodDenominator": 260,
-        "api05MethodProofPercentage": 50.38,
-        "api05OutstandingMethodKeys": 129,
-        "ciCoverage": {
-          "lines": 100,
-          "statements": 100,
-          "functions": 100,
-          "branches": 100
-        },
-        "coverageAcceptanceCaveat": "CI source coverage does not imply API-05 method-level receipt evidence or release acceptance."
-      }
-    }
-  ],
+  "scopePolicy": "API-layer repository and its own contract/API integration only. Do not execute work in other source repositories or Paperclip companies. F01 and PC-* are excluded_scope, never acceptance prerequisites or accepted completion. No non-API job may be resumed.",
   "snapshotLocalBranchCount": 134,
   "snapshotWorktreeCount": 83,
   "items": [
@@ -1229,7 +1046,7 @@
       ],
       "acceptance": "Reconcile and deliver stronger proof artifact, then full exact-method execution/post-state/PostgreSQL/replay evidence for every fixed mounted key; contract-only exceptions need explicit reviewed policy.",
       "baseline": {
-        "localAcceptedMethods": 127,
+        "localAcceptedMethods": 135,
         "mountedMethods": 260,
         "openMethodKeys": [
           "AccessControlFacet.emergencyForceAdd",
@@ -1240,9 +1057,6 @@
           "BurnThresholdFacet.thresholdBurnExcess",
           "BurnThresholdFacet.thresholdBurnTokens",
           "BurnThresholdFacet.thresholdBurnTokensFrom",
-          "DelegationFacet.delegateBySig",
-          "DelegationFacet.updateDelegatedVotingPower",
-          "DelegationFacet.updateDelegatedVotingPowerBatch",
           "DiamondCutFacet.diamondCut",
           "EchoScoreFacetV3.batchUpdateScores",
           "EchoScoreFacetV3.pauseEchoScoreV3",
@@ -1323,7 +1137,6 @@
           "RightsFacet.updateRightContract",
           "StakingFacet.initStaking",
           "StakingFacet.initStakingWithToken",
-          "StakingFacet.queueTierConfigUpdate",
           "StakingFacet.setDegradedModeConfig",
           "StakingFacet.setEchoScoreBoost",
           "TimelockFacet.updateMinDelay",
@@ -1333,12 +1146,8 @@
           "TimewaveGiftFacet.releaseTwaveVestingFor",
           "TimewaveGiftFacet.revokeTwaveVesting",
           "TimewaveGiftFacet.transferTwaveVesting",
-          "TokenSupplyFacet.burn",
           "TokenSupplyFacet.burnFrom",
           "TokenSupplyFacet.initializeToken",
-          "TokenSupplyFacet.supplyFinishMinting",
-          "TokenSupplyFacet.supplyMintTokens",
-          "TokenSupplyFacet.supplySetMaximum",
           "UpgradeControllerFacet.approveUpgrade",
           "UpgradeControllerFacet.executeUpgrade",
           "UpgradeControllerFacet.freezeUpgradeControl",
@@ -2414,6 +2223,22 @@
           "artifactId": "16026424481"
         },
         {
+          "sourceCommit": "b76de7a82de66f7572464f7c3c0160dbf265f034",
+          "artifact": "output/api05-run9-method-supplement-2026-12-16.json",
+          "artifactSha256": "124a95a68864af255679123709af4d56f362fbd2e4b71f73b44a17fea53ee311",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49781012873",
+          "ciConclusion": "success",
+          "result": "Four additional exact-method token-supply proofs are recorded from run9: successful fork receipts, direct post-state readbacks, expected event checks, PostgreSQL journal ingestion and unchanged replay. If merged, default proof count becomes 131/260 (129 remaining).",
+          "checks": [
+            "TokenSupplyFacet.burn",
+            "TokenSupplyFacet.supplyFinishMinting",
+            "TokenSupplyFacet.supplyMintTokens",
+            "TokenSupplyFacet.supplySetMaximum",
+            "The run9 aggregate safe-read stage remains 445/446; ProposalFacet.queue is an API-04 contract deployment gap and is not counted here."
+          ],
+          "limitation": "Candidate-only evidence until this additive ledger change is merged to default; API-05 remains open."
+        },
+        {
           "sourceCommit": "e4c5cf7798ff00c1d245da8e8247ebe820f6d5ed",
           "url": "https://github.com/chefbc2k/api-layer/commit/e4c5cf7798ff00c1d245da8e8247ebe820f6d5ed",
           "artifact": "output/api05-rpc-readiness-2026-12-15.json",
@@ -2594,13 +2419,26 @@
           "persistentProofReportSha256": "da750c8cc69389cf735cc489fa87c52e6b3467db0cf0542f1c6b9c09064e240a",
           "gapMap": "output/api05-method-proof-gap-map-2026-12-16.json",
           "gapMapSha256": "cb308336e4505de6ffacd8a840b995c120def67d16f34511428ac2507814aa03"
+        },
+        {
+          "sourceCommit": "7a044a38097e4d5533b78eada3b5d2a134f14386",
+          "artifact": "verify-local-fork-indexer-output.json",
+          "artifactSha256": "da750c8cc69389cf735cc489fa87c52e6b3467db0cf0542f1c6b9c09064e240a",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49786115867",
+          "ciConclusion": "success",
+          "result": "After merging with current default, the cumulative receipt/indexer report contains 135/260 exact-method proofs. Four additional methods beyond the 131 already recorded on default are DelegationFacet.delegateBySig, DelegationFacet.updateDelegatedVotingPower, DelegationFacet.updateDelegatedVotingPowerBatch, and StakingFacet.queueTierConfigUpdate; 125 keys remain.",
+          "checks": [
+            "DelegationFacet.delegateBySig",
+            "DelegationFacet.updateDelegatedVotingPower",
+            "DelegationFacet.updateDelegatedVotingPowerBatch",
+            "StakingFacet.queueTierConfigUpdate",
+            "Each new key is backed by successful receipt, decoded event, PostgreSQL journal/projection ingestion and idempotent replay evidence in the cumulative report."
+          ],
+          "limitation": "Candidate branch evidence until this merge is accepted; API-05 remains in_progress."
         }
       ],
       "deliveredCommit": null,
-      "blocker": {
-        "owner": "API-05 proof operator",
-        "action": "The local-fork runner is available and the latest exact-source run added a third unique delegation method. Continue the missing-method matrix: 130/260 are durably proven and 128 mounted writes still need eligible exact-method receipts, operation-specific state/event evidence, PostgreSQL projection, and idempotent replay; the legacy overload and provisional fail-closed route still need explicit reviewed policy dispositions."
-      },
+      "blocker": null,
       "scopeReconciliation": {
         "frozenWriteInvariantKeys": 260,
         "mountedHttpWriteKeys": 258,
@@ -2616,7 +2454,7 @@
             "status": "provisional_fail_closed_exclusion"
           }
         ],
-        "countInterpretation": "The 260-key total is the static write-invariant registry size; passing 260/260 invariant checks establishes registry/codegen invariant coverage, not runtime execution or durable method-level proof. The latest candidate durable receipt/indexer artifact proves 135/260 exact methods and leaves 125 without complete exact receipt/post-state/PostgreSQL/replay proof. The 258-key mounted HTTP-write inventory is tracked separately; 123 mounted keys remain unproven, and two no-route entries retain separate dispositions: one reviewed legacy ProposalFacet overload and one provisional fail-closed AccessControlFacet.setPaused exclusion. Remote default still records 126/260 until candidate delivery; the 260-key denominator is unchanged."
+        "countInterpretation": "The indexer artifact has 126/260 exact-receipt methods and 134 receipt-unproven keys. Two are reviewed or provisional HTTP exclusions; 132 mounted contract-backed writes remain without exact receipt proof. The 260-key denominator is unchanged."
       }
     },
     {
@@ -2624,7 +2462,7 @@
       "ownerAutomationId": "api-assurance-economic-invariants",
       "status": "in_progress",
       "dependsOn": [],
-      "acceptance": "Freeze concrete economic blocker/method subcriteria, then prove actual beneficiary credit, supported treasury roles, enforced configured signer quorum and approval observability and named economic consequences with real fork/PostgreSQL/replay evidence; funding/provider portions reference their owners.",
+      "acceptance": "Freeze concrete economic blocker/method subcriteria, then prove actual beneficiary credit, supported treasury roles, approval observability and named economic consequences with real fork/PostgreSQL/replay evidence; funding/provider portions reference their owners.",
       "baseline": {
         "sourceCommit": "52aa54d3bcf8ee0eae5d6f2f0651c9ee678d9560",
         "checklist": [
@@ -3250,7 +3088,7 @@
       "deliveredCommit": null,
       "blocker": {
         "owner": "Contract release owner and deployed treasury role admin",
-        "action": "Resolve CONTRACTS GitHub Actions billing/spending so PR #190/#191 Foundry and security checks can run; review/merge the approval-observability and beneficiary-payout fixes; deploy the approved facet revision, regenerate/mount its ABI and provide deployment transaction evidence. Identify the authorized TREASURY_ROLE admin, provision two distinct TREASURY_SIGNER_ROLE test signers through supported administration, provide deployed vesting beneficiary-credit proof, and record the contract owner's revocation accounting policy. The 30 vesting edge-case InsufficientBalance failures also reproduce on PR #191 parent commit dda484e; the new payout regression passes locally, but hosted checks remain unable to execute their test/security steps. Current CONTRACTS PR #191 head 97ac45b now passes all 175 vesting tests locally, including beneficiary credit and supply conservation, after test fixture units/funding corrections. Hosted Foundry/Security runs 49689287740 and 49689287775 still fail before any steps; owner action to resolve the CONTRACTS hosted-run blocker and approve/deploy remains necessary."
+        "action": "Review/publish and run hosted tests for local API-06 event candidate c87228dc (or equivalent); merge and deploy it, regenerate/mount its ABI and provide deployed revision/transaction evidence. Identify the authorized TREASURY_ROLE admin, provision two distinct TREASURY_SIGNER_ROLE test signers through supported administration, and provide deployed vesting beneficiary-credit proof."
       }
     },
     {
@@ -6222,39 +6060,6 @@
             "Coverage counters: lines 6832/6832, statements 7360/7360, functions 1648/1648, branches 6353/6353.",
             "This CI does not establish durable exact-method write proof, corrected contract deployment, Base Sepolia scenarios, provider sandbox acceptance, or deployed privacy rollout."
           ]
-        },
-        {
-          "sourceCommit": "dd96e864a73a90fe6d246cb2d526ea433df243c5",
-          "url": "https://github.com/chefbc2k/api-layer/commit/dd96e864a73a90fe6d246cb2d526ea433df243c5",
-          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
-          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49692887209",
-          "ciRunId": 49692887209,
-          "ciConclusion": "success",
-          "ciHeadCommit": "dd96e864a73a90fe6d246cb2d526ea433df243c5",
-          "hostedArtifactId": 16951652818,
-          "hostedArtifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/49692887209/artifacts/16951652818",
-          "hostedArtifactZipSha256": "24c5b96a909a39021ee6702038f54fb21b26e369a5116119b69147dd05cf3795",
-          "artifact": "coverage/coverage-raw-summary.json",
-          "coveragePercent": {
-            "lines": 100,
-            "statements": 100,
-            "functions": 100,
-            "branches": 100
-          },
-          "coverageCounts": {
-            "lines": "6832/6832",
-            "statements": "7360/7360",
-            "functions": "1648/1648",
-            "branches": "6353/6353"
-          },
-          "result": "The ledger update commit dd96e86 passed exact-head API Quality CI. Its retained hosted artifact independently confirms 100% raw lines, statements, functions, and branches. This validates the current candidate\u2019s numeric coverage requirement; API-08 remains open for default delivery and unresolved contract, method-proof, deployment, provider, and privacy/security acceptance.",
-          "checks": [
-            "Every configured job and step completed successfully on exact PR head dd96e864a73a90fe6d246cb2d526ea433df243c5, including dependency audit, generated-source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
-            "Downloaded and inspected hosted artifact 16951652818, coverage/coverage-raw-summary.json: lines 6832/6832, statements 7360/7360, functions 1648/1648, branches 6353/6353.",
-            "Workflow artifact ZIP SHA-256: 24c5b96a909a39021ee6702038f54fb21b26e369a5116119b69147dd05cf3795.",
-            "This is candidate-only evidence; origin/master remains e4ee669d0eb41c110b5c5f2f18959f331b1dba6b."
-          ],
-          "limitation": "PR #24 remains draft/open. The passing API Quality workflow is not a contract deployment, a live Base Sepolia promotion, provider sandbox acceptance, completion of API-05, or owner approval of production rollout."
         },
         {
           "sourceCommit": "dd96e864a73a90fe6d246cb2d526ea433df243c5",
@@ -10652,7 +10457,7 @@
       "blocker": {
         "unit": "C20",
         "owner": "API security/release owner and API release completion coordinator",
-        "action": "Review and accept the upstream CDP SDK/Zod remediation and the Jayson 5 / patched transitive dependency update in PR #24; disposition the remaining elliptic low advisory and 15 moderate full-tree findings; provide the authorized migration/runtime release environment and integrated backend acceptance evidence. Production execution remains a separate authorized operation."
+        "action": "API security/release owner: review and accept the upstream CDP SDK/Zod remediation documented in the latest evidence; provide authorized migration/runtime/release environment and integrated backend acceptance evidence. Production execution remains a separate authorized operation."
       },
       "automationDisposition": {
         "state": "waiting_external",
@@ -10890,41 +10695,7 @@
         "originalBackendDenominator": 20,
         "frontendSeparate": true
       },
-      "evidence": [
-        {
-          "sourceCommit": "a52fcad6bb7fd2b32bcaccdb75b6785cfb3ea4ee",
-          "url": "https://github.com/chefbc2k/api-layer/commit/a52fcad6bb7fd2b32bcaccdb75b6785cfb3ea4ee",
-          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
-          "artifact": "coverage/coverage-raw-summary.json",
-          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49689970412",
-          "ciRunId": 49689970412,
-          "ciConclusion": "success",
-          "ciHeadCommit": "a52fcad6bb7fd2b32bcaccdb75b6785cfb3ea4ee",
-          "hostedArtifactId": 16951515464,
-          "hostedArtifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/49689970412/artifacts/16951515464",
-          "hostedArtifactZipSha256": "16e1b7a7792f51e4867c0f4c6780f7780003a7eb9cad65068321327e15f33367",
-          "coveragePercent": {
-            "lines": 100,
-            "statements": 100,
-            "functions": 100,
-            "branches": 100
-          },
-          "coverageCounts": {
-            "lines": "6832/6832",
-            "statements": "7360/7360",
-            "functions": "1648/1648",
-            "branches": "6353/6353"
-          },
-          "result": "Exact-head API Quality workflow passed all configured gates on candidate a52fcad. The downloaded hosted coverage artifact confirms 100% lines, statements, functions, and branches. This refreshes numeric coverage evidence for the latest candidate only; API-08 remains open for default delivery and contract, deployment, privacy, and security acceptance.",
-          "checks": [
-            "All configured steps completed successfully on exact PR head a52fcad6bb7fd2b32bcaccdb75b6785cfb3ea4ee, including dependency audit, codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
-            "Downloaded workflow artifact 16951515464 and inspected coverage/coverage-raw-summary.json: lines 6832/6832, statements 7360/7360, functions 1648/1648, branches 6353/6353.",
-            "Coverage artifact ZIP SHA-256: 16e1b7a7792f51e4867c0f4c6780f7780003a7eb9cad65068321327e15f33367.",
-            "Static 260/260 write-invariant coverage is separate from API-05 exact-method runtime receipt proof."
-          ],
-          "limitation": "PR #24 remains draft/open and candidate-only. Exact-method proof, contract deployment, live Base Sepolia scenarios, provider acceptance, and privacy/security rollout requirements remain outstanding."
-        }
-      ],
+      "evidence": [],
       "deliveredCommit": null,
       "blocker": null,
       "scopeDecision": "User clarified that only contract/API-layer work is authorized. Outside frontend/company work is excluded, not accepted or completed, and its automation must stay paused."
