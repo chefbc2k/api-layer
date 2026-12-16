@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-16T11:22:33.491Z",
+  "source": {
+    "candidateCommit": "b76de7a82de66f7572464f7c3c0160dbf265f034",
+    "assuranceRunPath": "output/api-release-local-fork-assurance-2026-12-16-run9.json",
+    "assuranceRunSha256": "d77fa9b22713a6f451b2edebdd5d9493a094778e98cf3d59d698f5350268ebd7",
+    "cumulativeProofPath": "verify-local-fork-indexer-output.json",
+    "cumulativeProofSha256": "da750c8cc69389cf735cc489fa87c52e6b3467db0cf0542f1c6b9c09064e240a",
+    "exactHeadCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/49781012873",
+    "runMode": "local-fork"
+  },
+  "scope": {
+    "addedMethods": [
+      "TokenSupplyFacet.burn",
+      "TokenSupplyFacet.supplyFinishMinting",
+      "TokenSupplyFacet.supplyMintTokens",
+      "TokenSupplyFacet.supplySetMaximum"
+    ],
+    "priorDefaultProvenMethods": 127,
+    "newlyProven": 4,
+    "afterDeliveryProvenMethods": 131,
+    "catalogMethods": 260,
+    "remainingMethods": 129
+  },
+  "methodProofs": {
+    "TokenSupplyFacet.burn": {
+      "routes": [
+        "DELETE /v1/tokenomics/commands/burn"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "TokenSupplyFacet.burn",
+          "affectedFacet": "TokenSupplyFacet",
+          "methodSignature": "burn(uint256)",
+          "txHash": "0xc0c3a62413e6ddd7cf6a8846cab0bb7619df22f86bf8fcd18a225376e8ff2552",
+          "blockNumber": 72488892,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "248",
+              "logIndex": 0,
+              "eventKey": "TokenSupplyFacet.Transfer(address,address,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "248"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "72488892",
+                  "block_hash": "0x590e9e518c2e0f451a4dc17bae3dd8887bd2206be17a2b917f74873a52bcfdb6"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/http-contract-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "TokenSupplyFacet.supplyFinishMinting": {
+      "routes": [
+        "POST /v1/tokenomics/commands/supply-finish-minting"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "TokenSupplyFacet.supplyFinishMinting",
+          "affectedFacet": "TokenSupplyFacet",
+          "methodSignature": "supplyFinishMinting()",
+          "txHash": "0xb5aff46629eabc6f6bf68430d27d8bd3fb88d214877ddc060f25e4a48be5e6de",
+          "blockNumber": 72488894,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "250",
+              "logIndex": 0,
+              "eventKey": "TokenSupplyFacet.MintingFinished()"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "250"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "72488894",
+                  "block_hash": "0xa92503d8f4be294964e63ac5bf4226355af3a3563a61c27fe786d1a2bbdf718f"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/http-contract-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "TokenSupplyFacet.supplyMintTokens": {
+      "routes": [
+        "POST /v1/tokenomics/commands/supply-mint-tokens"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "TokenSupplyFacet.supplyMintTokens",
+          "affectedFacet": "TokenSupplyFacet",
+          "methodSignature": "supplyMintTokens(address,uint256)",
+          "txHash": "0x68db339096773db472609b597444410052dfdf130efb4548ba9066e4ea4e61ce",
+          "blockNumber": 72488893,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "249",
+              "logIndex": 0,
+              "eventKey": "TokenSupplyFacet.Transfer(address,address,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "249"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "72488893",
+                  "block_hash": "0xf6228745981f51af1ef8ae121ac366bc4b07e678f383bfb4c80f944372965f4a"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/http-contract-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "TokenSupplyFacet.supplySetMaximum": {
+      "routes": [
+        "POST /v1/tokenomics/commands/supply-set-maximum"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "TokenSupplyFacet.supplySetMaximum",
+          "affectedFacet": "TokenSupplyFacet",
+          "methodSignature": "supplySetMaximum(uint256)",
+          "txHash": "0x323d1a6a752526c5241cf09adddee65aa0f15750c5e176c0ca8d3ad444069ecb",
+          "blockNumber": 72488890,
+          "receipt": {
+            "status": 1,
+            "logCount": 0
+          },
+          "decodedEvents": [],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 0,
+              "rowIds": []
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "72488890",
+                  "block_hash": "0x5e05ceb5b11d542216f10f58e04b0adcac78e34857e0f57bd31e6d1758b7e9b9"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/http-contract-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "TokenSupplyFacet.supplySetMaximum",
+          "affectedFacet": "TokenSupplyFacet",
+          "methodSignature": "supplySetMaximum(uint256)",
+          "txHash": "0xb8765d8f1612e77248639cf3af9084c402b582665946583cfd41dee6d895c6b1",
+          "blockNumber": 72488891,
+          "receipt": {
+            "status": 1,
+            "logCount": 0
+          },
+          "decodedEvents": [],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 0,
+              "rowIds": []
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "72488891",
+                  "block_hash": "0x8ceb4049798470613082df33e3a9ea81557c6832391312a793867b06a6d570e4"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/http-contract-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    }
+  },
+  "runSummary": {
+    "status": "passed with structured gaps",
+    "stages": [
+      {
+        "id": "generate-inventory",
+        "status": "passed"
+      },
+      {
+        "id": "provision-fixtures",
+        "status": "passed"
+      },
+      {
+        "id": "http-contract-proof",
+        "status": "passed"
+      },
+      {
+        "id": "control-plane-admin-proof",
+        "status": "passed"
+      },
+      {
+        "id": "layer1-core-proof",
+        "status": "passed"
+      },
+      {
+        "id": "layer1-completion-proof",
+        "status": "passed"
+      },
+      {
+        "id": "layer1-remaining-proof",
+        "status": "passed"
+      },
+      {
+        "id": "marketplace-purchase-proof",
+        "status": "passed"
+      },
+      {
+        "id": "governance-proof",
+        "status": "passed"
+      },
+      {
+        "id": "event-indexer-proof",
+        "status": "passed"
+      },
+      {
+        "id": "provision-read-fixtures",
+        "status": "passed"
+      },
+      {
+        "id": "probe-safe-reads",
+        "status": "passed"
+      }
+    ],
+    "gaps": [
+      {
+        "id": "safe-read:ProposalFacet.queue",
+        "classification": "needs fixture",
+        "stageId": "probe-safe-reads",
+        "methodKey": "ProposalFacet.queue",
+        "route": "GET /v1/governance/queries/queue",
+        "detail": "safe read returned HTTP 500"
+      }
+    ]
+  }
+}

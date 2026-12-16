@@ -892,7 +892,7 @@
       ],
       "acceptance": "Reconcile and deliver stronger proof artifact, then full exact-method execution/post-state/PostgreSQL/replay evidence for every fixed mounted key; contract-only exceptions need explicit reviewed policy.",
       "baseline": {
-        "localAcceptedMethods": 127,
+        "localAcceptedMethods": 131,
         "mountedMethods": 260,
         "openMethodKeys": [
           "AccessControlFacet.emergencyForceAdd",
@@ -996,12 +996,8 @@
           "TimewaveGiftFacet.releaseTwaveVestingFor",
           "TimewaveGiftFacet.revokeTwaveVesting",
           "TimewaveGiftFacet.transferTwaveVesting",
-          "TokenSupplyFacet.burn",
           "TokenSupplyFacet.burnFrom",
           "TokenSupplyFacet.initializeToken",
-          "TokenSupplyFacet.supplyFinishMinting",
-          "TokenSupplyFacet.supplyMintTokens",
-          "TokenSupplyFacet.supplySetMaximum",
           "UpgradeControllerFacet.approveUpgrade",
           "UpgradeControllerFacet.executeUpgrade",
           "UpgradeControllerFacet.freezeUpgradeControl",
@@ -2075,6 +2071,22 @@
             "Exact-head API quality workflow passed: dependency audit, generated source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, measured evidence preservation."
           ],
           "artifactId": "16026424481"
+        },
+        {
+          "sourceCommit": "b76de7a82de66f7572464f7c3c0160dbf265f034",
+          "artifact": "output/api05-run9-method-supplement-2026-12-16.json",
+          "artifactSha256": "124a95a68864af255679123709af4d56f362fbd2e4b71f73b44a17fea53ee311",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49781012873",
+          "ciConclusion": "success",
+          "result": "Four additional exact-method token-supply proofs are recorded from run9: successful fork receipts, direct post-state readbacks, expected event checks, PostgreSQL journal ingestion and unchanged replay. If merged, default proof count becomes 131/260 (129 remaining).",
+          "checks": [
+            "TokenSupplyFacet.burn",
+            "TokenSupplyFacet.supplyFinishMinting",
+            "TokenSupplyFacet.supplyMintTokens",
+            "TokenSupplyFacet.supplySetMaximum",
+            "The run9 aggregate safe-read stage remains 445/446; ProposalFacet.queue is an API-04 contract deployment gap and is not counted here."
+          ],
+          "limitation": "Candidate-only evidence until this additive ledger change is merged to default; API-05 remains open."
         }
       ],
       "deliveredCommit": null,
