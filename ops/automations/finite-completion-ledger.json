@@ -61,7 +61,9 @@
         "C20/PRIV-ROLLOUT: after upstream acceptance, need the exact approved API revision, authorized owner-scoped test identities, migration/grants attestation, rollback target, security-advisory disposition, and deployed behavior evidence.",
         "CONTRACTS PR #189/#190/#191 remain open draft with no submitted reviews. Latest hosted Foundry/security checks are failed and Halmos is skipped on #191; focused local tests do not replace hosted/security acceptance or deployment proof.",
         "Security owner disposition remains required for reported CONTRACTS dependency advisories; reachability/exploitability has not been established. No claim of cleanup is made.",
-        "API-06 local Foundry comparison on CONTRACTS PR #191 head d82e5c8: the new beneficiary-credit regression passes; the full legacy vesting edge-case suite has 30 InsufficientBalance failures. The same 30 failures reproduce on the PR parent dda484e, where tests request 18-decimal ether units against the 10-decimal fixed initial supply. This is a pre-existing fixture mismatch, not a payout regression; hosted checks and deployed proof remain absent."
+        "API-06 local Foundry comparison on CONTRACTS PR #191 head d82e5c8: the new beneficiary-credit regression passes; the full legacy vesting edge-case suite has 30 InsufficientBalance failures. The same 30 failures reproduce on the PR parent dda484e, where tests request 18-decimal ether units against the 10-decimal fixed initial supply. This is a pre-existing fixture mismatch, not a payout regression; hosted checks and deployed proof remain absent.",
+        "Latest exact-head API Quality CI on 33af4ec is green with 100% code coverage in every dimension, but run8 local-fork assurance failed after Base Sepolia upstream RPC timeouts/resets prevented fixture provisioning and caused dependent proof stages to fail; cumulative API-05 evidence remains 131/260.",
+        "Fresh CONTRACTS checkout and PR audit on 2026-12-16: PR #189/#190/#191 remain open drafts without reviews; latest Foundry/security jobs failed before executing steps (zero steps, no logs; Halmos skipped). No active APLA proposal packet or deployment evidence artifact was found in the checkout."
       ],
       "candidateEvidence": {
         "sourceCommit": "39ee3ec6c8f6a2794666e5a3fab704222fbb55e6",
@@ -70,25 +72,93 @@
         "result": "Exact-head API Quality CI passed for 39ee3ec. The exact-source local-fork assurance run passed all 12 stages, added StakingFacet.queueTierConfigUpdate as the 131st durable exact-method proof, and retained the single known ProposalFacet.queue safe-read gap (445/446).",
         "artifact": "output/api08-coverage-ci-2026-12-15.json",
         "hostedArtifactId": 16944693666,
-        "latestCandidateCommit": "39ee3ec6c8f6a2794666e5a3fab704222fbb55e6",
-        "latestCandidateEvidence": "output/api-release-local-fork-assurance-2026-12-16-run6.json",
-        "latestExactHeadCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/49710187438",
+        "latestCandidateCommit": "33af4eca6e1231b9a370489ae268d698429384b3",
+        "latestCandidateEvidence": "output/api-release-local-fork-assurance-2026-12-16-run8.json",
+        "latestExactHeadCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/49713605007",
         "latestExactHeadCiStatus": "completed",
         "latestExactHeadCiConclusion": "success",
         "latestExactHeadCiGates": [
           "API Quality verify job"
         ],
-        "latestExactHeadCommit": "39ee3ec6c8f6a2794666e5a3fab704222fbb55e6",
+        "latestExactHeadCommit": "33af4eca6e1231b9a370489ae268d698429384b3",
         "latestVestingContractCommit": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
         "latestVestingLocalTestArtifact": "output/api06-vesting-foundry-suite-2026-12-16.json",
         "latestApi05GapMap": "output/api05-method-proof-gap-map-2026-12-15.json",
         "latestApi05GapMapSha256": "5ee3fcd94be7dbd89dc81ecabefcb21cd6b2c6f2b0d827781f3c906c3e980d31",
         "latestPersistentProofReport": "verify-local-fork-indexer-output.json",
-        "latestPersistentProofReportSha256": "715828c3eb600f33f064d7d893da8113fbc900b7ce2736e613fc2c2776a60f61",
-        "latestLocalForkAssuranceSha256": "9cf2110dcbcd9df0e3a7743df1d4b2cdd0c9070b7023645a0a4f86dd9d1043df",
-        "latestLocalForkAssurance": "output/api-release-local-fork-assurance-2026-12-16-run6.json",
+        "latestPersistentProofReportSha256": "03951c6359f99637f8d54f010a27aa5b9f0398bf2a8374abb300e6d3abb83138",
+        "latestLocalForkAssuranceSha256": "98254bfa556af42ab76392ba2b2b87b189cb5e0ad57d14a9dbb306028457f982",
+        "latestLocalForkAssurance": "output/api-release-local-fork-assurance-2026-12-16-run8.json",
         "api05DurableMethodProof": 131,
-        "api05OutstandingMethodKeys": 129
+        "api05OutstandingMethodKeys": 129,
+        "latestCoverage": {
+          "sourceCommit": "33af4eca6e1231b9a370489ae268d698429384b3",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49713605007",
+          "artifactId": 16960154354,
+          "artifactName": "api-quality-7dfb7da5c15b191aaa306fd181db97568300fbc4",
+          "coverageSummarySha256": "9da8818caa5b06f016a63a8f7c4ba5733145e3593f7daa8f7d42c5a347a0e035",
+          "coverageRawSummarySha256": "22ef5c30aa218f8887511da55700e88dd8adb42680975af172a4553ad9fa19ef",
+          "counts": {
+            "lines": "6832/6832",
+            "statements": "7360/7360",
+            "functions": "1648/1648",
+            "branches": "6353/6353"
+          },
+          "percent": {
+            "lines": 100,
+            "statements": 100,
+            "functions": 100,
+            "branches": 100
+          },
+          "limitation": "Source-code coverage is not exact-method receipt/indexer acceptance. API-05 remains at 131/260."
+        },
+        "latestAssuranceAttempt": {
+          "observedOn": "2026-12-16",
+          "sourceCommit": "33af4eca6e1231b9a370489ae268d698429384b3",
+          "report": "output/api-release-local-fork-assurance-2026-12-16-run8.json",
+          "sha256": "98254bfa556af42ab76392ba2b2b87b189cb5e0ad57d14a9dbb306028457f982",
+          "status": "failed",
+          "mode": "local-fork",
+          "liveRunExplicitlyAllowed": false,
+          "stages": {
+            "passed": [
+              "generate-inventory",
+              "control-plane-admin-proof",
+              "layer1-core-proof",
+              "layer1-completion-proof",
+              "governance-proof",
+              "event-indexer-proof"
+            ],
+            "failed": [
+              "provision-fixtures",
+              "http-contract-proof",
+              "layer1-remaining-proof",
+              "marketplace-purchase-proof",
+              "provision-read-fixtures",
+              "probe-safe-reads"
+            ]
+          },
+          "result": "The upstream Base Sepolia RPC timed out/reset during fixture setup and requests. The fixture file was therefore absent and dependent checks could not complete. The HTTP suite had multiple timeout/failure cases on both attempts. Event indexer tooling passed, but its fresh merge left the cumulative exact-method count at 131/260 (129 remaining). No API-05 increment or release acceptance is claimed.",
+          "persistentIndexerSha256": "03951c6359f99637f8d54f010a27aa5b9f0398bf2a8374abb300e6d3abb83138",
+          "indexerTotals": {
+            "indexedReceipts": 3683,
+            "provenWriteMethods": 131,
+            "catalogWriteMethods": 260,
+            "remainingWriteMethods": 129,
+            "rawEvents": 5586,
+            "projectionRows": 3731
+          }
+        },
+        "previousAssuranceAttempt": {
+          "observedOn": "2026-12-16",
+          "sourceCommit": "33af4eca6e1231b9a370489ae268d698429384b3",
+          "report": "output/api-release-local-fork-assurance-2026-12-16-run7.json",
+          "sha256": "2be336fd7cdd7bcb3cfff0665cd0cc434708153af88cb79c8a54f8e2ee243f1a",
+          "status": "failed",
+          "passedStages": 11,
+          "failedStages": 1,
+          "failure": "HTTP contract suite: burned-dataset GET returned HTTP 500 after successful burn receipt and event query. A targeted rerun of that lifecycle passed; this did not reproduce the full-suite failure."
+        }
       },
       "safety": "No production deployment, migration, contract change deployment, or Base Sepolia workflow transaction was performed under this amendment. The two fixture-backed workflows remain user-authorized after their prerequisites. Preserve unrelated dirty files in the CONTRACTS checkout.",
       "progressSnapshot": {
@@ -1086,6 +1156,19 @@
             "No Base Sepolia write transaction was sent."
           ],
           "limitation": "API-04 remains waiting_dependency on contract correction review/merge/deployment and a clean 446/446 aggregate."
+        },
+        {
+          "observedOn": "2026-12-16",
+          "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "headCommit": "5a1706a5d816379ae263e257fa98a61ba1bf880b",
+          "ciRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49412464770",
+          "ciConclusion": "failure",
+          "reviewDecision": "none",
+          "pullRequestState": "open-draft",
+          "hostedFoundryJob": "failed before any steps; no logs available",
+          "packetSearch": "No active APLA proposal packet or deployment evidence artifact was found in the CONTRACTS checkout; source contains deployment tooling only.",
+          "deployedQueueEvidence": "Still absent; prior read-only ledger evidence says deployed queue selector resolves to Main runtime rather than the PR candidate.",
+          "result": "API-04 remains waiting_dependency; local focused contract tests and this failed/no-step hosted check do not establish review, deployment, or clean 446/446 API fork acceptance."
         }
       ],
       "deliveredCommit": null,
@@ -3072,6 +3155,20 @@
           "localTestResult": "175 passed, 0 failed, 11 suites on the exact PR #191 head in its isolated contract worktree (previously recorded local run).",
           "result": "Current PR #190 and #191 heads remain open/draft with no reviews. Their latest hosted Foundry/security workflows fail; #191 Halmos is skipped, and hosted jobs return no step-level details. Local vesting tests pass on #191 but do not replace hosted security acceptance, deployed treasury roles, signer quorum/approval observability, or beneficiary payout proof.",
           "limitation": "No contract merge/deployment or testnet treasury transaction was performed. The release requires contract owner action, test actor identities and supported deployed role setup."
+        },
+        {
+          "observedOn": "2026-12-16",
+          "treasuryPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "treasuryHeadCommit": "1dce696495ff8aac9b2268d4fb379c18f0aa378f",
+          "treasuryFoundryRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49672572922",
+          "treasurySecurityRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49672572860",
+          "vestingPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "vestingHeadCommit": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
+          "vestingFoundryRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287740",
+          "vestingSecurityRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287775",
+          "pullRequestStates": "Both draft/open with no review decision.",
+          "hostedChecks": "Foundry and security jobs failed before any steps; Halmos was skipped; no hosted logs were available.",
+          "result": "Local focused tests remain insufficient for deployed role/approval/beneficiary payout acceptance. Deployed revision and transaction evidence are absent."
         }
       ],
       "deliveredCommit": null,
@@ -6181,6 +6278,30 @@
             "Candidate PR #24 remains open/draft; default master remains e4ee669d0eb41c110b5c5f2f18959f331b1dba6b."
           ],
           "limitation": "This passing exact-head CI does not deploy CONTRACTS, create supported testnet roles or funding, execute Base Sepolia promotion, close API-05, or provide production rollout authorization/evidence."
+        },
+        {
+          "sourceCommit": "33af4eca6e1231b9a370489ae268d698429384b3",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49713605007",
+          "ciRunId": 49713605007,
+          "ciConclusion": "success",
+          "hostedArtifactId": 16960154354,
+          "hostedArtifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/49713605007/artifacts/16960154354",
+          "coverageSummarySha256": "9da8818caa5b06f016a63a8f7c4ba5733145e3593f7daa8f7d42c5a347a0e035",
+          "rawCoverageSummarySha256": "22ef5c30aa218f8887511da55700e88dd8adb42680975af172a4553ad9fa19ef",
+          "coverageCounts": {
+            "lines": "6832/6832",
+            "statements": "7360/7360",
+            "functions": "1648/1648",
+            "branches": "6353/6353"
+          },
+          "coveragePercent": {
+            "lines": 100,
+            "statements": 100,
+            "functions": 100,
+            "branches": 100
+          },
+          "result": "Exact-head API Quality CI passed on 33af4eca6e1231b9a370489ae268d698429384b3. Downloaded hosted artifact confirms 100% lines, statements, functions, and branches.",
+          "limitation": "This coverage evidence does not close API-05 exact-method receipt/indexer proof or API-04/API-06/API-07/C20/PRIV-ROLLOUT deployment dependencies. The latest local-fork assurance report run8 failed."
         }
       ],
       "deliveredCommit": null,

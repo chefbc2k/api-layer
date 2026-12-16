@@ -1759,7 +1759,7 @@ describeLive("HTTP API contract integration", () => {
       `/v1/datasets/queries/get-dataset?datasetId=${encodeURIComponent(datasetId)}`,
       { apiKey: "read-key" },
     );
-    expect(getBurnedDatasetResponse.status).toBe(200);
+    expect(getBurnedDatasetResponse.status, JSON.stringify(getBurnedDatasetResponse.payload)).toBe(200);
     expect(getBurnedDatasetResponse.payload).not.toBeNull();
   }, 300_000);
 
