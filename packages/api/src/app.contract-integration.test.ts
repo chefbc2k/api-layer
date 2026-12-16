@@ -7658,4 +7658,90 @@ describeLive("HTTP API contract integration", () => {
     expect(defaultRoyaltyRead.status).toBe(200);
     expect(defaultRoyaltyRead.payload).toBe(normalize(await voiceAsset.getDefaultRoyaltyRate()));
   }, 300_000);
+
+  it("preserves token supply receipts for durable indexer proof on a disposable fork", async (ctx) => {
+    if (!isLoopbackRpcUrl(activeRpcUrl)) {
+      ctx.skip();
+      return;
+    }
+    if (await skipWhenFundingBlocked(ctx, "durable token supply receipt proof", [
+      { address: founderAddress, minimumWei: ethers.parseEther("0.00003") },
+    ])) {
+      return;
+    }
+
+    const minterRole = id("MINTER_ROLE");
+    const supplyManagerRole = id("SUPPLY_MANAGER_ROLE");
+    for (const role of [minterRole, supplyManagerRole]) {
+      if (!(await accessControl.hasRole(role, founderAddress))) {
+        const grantReceipt = await (
+          await accessControl.connect(founderWallet).grantRole(role, founderAddress, ethers.MaxUint256)
+        ).wait();
+        expect(grantReceipt?.status).toBe(1);
+      }
+    }
+
+    const tokenStorageBase = BigInt(id("speak.token.storage"));
+    const tokenFlagsSlot = tokenStorageBase + 11n;
+    const originalTokenFlags = BigInt(await provider.getStorage(diamondAddress, ethers.toBeHex(tokenFlagsSlot, 32)));
+    const mintingEnabledFlags = originalTokenFlags & ~(0xffn << 8n);
+    await provider.send("anvil_setStorageAt", [
+      diamondAddress,
+      ethers.toBeHex(tokenFlagsSlot, 32),
+      ethers.toBeHex(mintingEnabledFlags, 32),
+    ]);
+    await provider.send("evm_mine", []);
+    expect(await tokenSupplyFacet.supplyIsMintingFinished()).toBe(false);
+
+    const submit = async (
+      method: "POST" | "DELETE",
+      route: string,
+      body: Record<string, unknown>,
+      expectedEvent?: string,
+    ) => {
+      const response = await apiCall(port, method, route, { body });
+      expect(response.status, JSON.stringify(response.payload)).toBe(202);
+      const txHash = extractTxHash(response.payload);
+      await expectReceipt(txHash);
+      const receipt = await provider.getTransactionReceipt(txHash);
+      expect(receipt?.status).toBe(1);
+      const eventNames = receipt!.logs.flatMap((log) => {
+        try {
+          return [tokenSupplyFacet.interface.parseLog(log)?.name].filter((name): name is string => Boolean(name));
+        } catch {
+          return [];
+        }
+      });
+      if (expectedEvent) expect(eventNames).toContain(expectedEvent);
+      else expect(eventNames).toEqual([]);
+      return { txHash, receipt };
+    };
+
+    const supplyBefore = await tokenSupplyFacet.totalSupply();
+    const maximum = supplyBefore + 1_000_000n;
+    await submit("POST", "/v1/tokenomics/commands/supply-set-maximum", { maxSupply_: maximum.toString() });
+    expect(await tokenSupplyFacet.supplyGetMaximum()).toBe(maximum);
+    await submit("POST", "/v1/tokenomics/commands/supply-set-maximum", { maxSupply_: maximum.toString() });
+    expect(await tokenSupplyFacet.supplyGetMaximum()).toBe(maximum);
+
+    const burnAmount = 1n;
+    const founderBalanceBeforeBurn = await tokenSupplyFacet.tokenBalanceOf(founderAddress);
+    const totalSupplyBeforeBurn = await tokenSupplyFacet.totalSupply();
+    await submit("DELETE", "/v1/tokenomics/commands/burn", { amount: burnAmount.toString() }, "Transfer");
+    expect(await tokenSupplyFacet.tokenBalanceOf(founderAddress)).toBe(founderBalanceBeforeBurn - burnAmount);
+    expect(await tokenSupplyFacet.totalSupply()).toBe(totalSupplyBeforeBurn - burnAmount);
+
+    const mintAmount = 13n;
+    const recipientBalanceBeforeMint = await tokenSupplyFacet.tokenBalanceOf(transfereeWallet.address);
+    const totalSupplyBeforeMint = await tokenSupplyFacet.totalSupply();
+    await submit("POST", "/v1/tokenomics/commands/supply-mint-tokens", {
+      to: transfereeWallet.address,
+      amount: mintAmount.toString(),
+    }, "Transfer");
+    expect(await tokenSupplyFacet.tokenBalanceOf(transfereeWallet.address)).toBe(recipientBalanceBeforeMint + mintAmount);
+    expect(await tokenSupplyFacet.totalSupply()).toBe(totalSupplyBeforeMint + mintAmount);
+
+    await submit("POST", "/v1/tokenomics/commands/supply-finish-minting", {}, "MintingFinished");
+    expect(await tokenSupplyFacet.supplyIsMintingFinished()).toBe(true);
+  }, 120_000);
 });
