@@ -4,10 +4,10 @@ The user's scope clarification supersedes the earlier cross-repository completio
 
 ## Applied state
 
-- **7 API jobs active; 9 API jobs paused.** All other Codex automations are paused.
-- Both newly created Paperclip heartbeat jobs are paused. Their companies/projects are not completion prerequisites.
-- The separate Paperclip scheduler is also stopped: three active companies paused, all 47 workers paused via the supported endpoint (which cancels their active runs), and Swarm Scout paused. Writing Loop was already paused. No tasks/projects were deleted or marked done, and no non-API implementation was performed.
-- No further automation creation or non-API resumption is authorized by this plan. API coordination may resume only unfinished API owners waiting on a changed dependency; completed and consolidated jobs stay paused.
+- **Current Codex automation inventory checked December 16, 2026:** 3 active and 34 paused across 37 automations. The 3 active API jobs are `api-assurance-production-indexer-write-coverage`, `api-assurance-economic-invariants`, and `contracts-api`; each still owns open API-04/API-05, API-06, or API-08/rollout work.
+- **13 of the 16 API-scoped jobs are paused.** This includes completed/consolidated owners (API-01, API-02, DELIVERY-01, TEST-01) and dependency/external-waiting owners (API-07, C19/C20). There is no completed job among the 3 active jobs to pause at this snapshot.
+- The other 21 Codex automations are paused. The prior Paperclip stop receipt remains historical; no Paperclip work is part of this API release.
+- No further automation creation or non-API resumption is authorized by this plan. Resume a paused API owner only when its recorded dependency changes.
 
 ## API jobs that can stop
 
@@ -25,21 +25,20 @@ The user's scope clarification supersedes the earlier cross-repository completio
 
 Current verification is actual GitHub [API quality run 43797771150](https://github.com/chefbc2k/api-layer/actions/runs/43797771150) for delivered default source `3e75b84765bb541ddda159151f6cdecd913cca14`. It completed successfully with pinned canonical generation, TypeScript, lint, build, PostgreSQL/native-USDC fork, 2,785 regression tests, measured coverage, surface checks, 1,034 actor checks, 277 red-team checks and 272 active indexer checks. Skipped live/fork cases are not new acceptance. CI's deterministic red-team/native-funding proofs do not claim the outstanding full protocol fork-runner or every exact-method receipt proof.
 
-## Seven remaining active jobs
+## Three currently active jobs
 
 | Job | Owned API scope | Stopping point |
 | --- | --- | --- |
-| Production Indexer Write Coverage | API-03, API-04, API-05: actual fork/runner validation and exact-method receipt/indexer proof | Reconcile local 113/260 vs default 107/260, then accept every fixed mounted-method key with actual receipt, meaningful post-state, real PostgreSQL and replay; deliver artifacts |
-| Economic Invariants | API-06: concrete API/contract economic blockers | Accept fixed method/blocker checklist with actual beneficiary/state/balance consequences; outside company-finance concepts do not add scope |
-| Base Sepolia Promotion | API-07: safe API marketplace and governance scenarios | Both real gated scenarios accepted with tx/block/delta/event evidence and delivery |
-| Coinbase backend completion | C19, C20 only | PAUSED waiting_external November 16 after verified SDK collection-bound backport/default delivery; C19/C20 blocked_external, 18/20 (90%). Exact CDP administrator/API acceptance and security/release owner actions are in the owned ledger. F01 excluded; resume only on changed prerequisites |
-| API release completion coordinator | API-08, PRIV-ROLLOUT, COORD-01 | Verify API-only release/deployment criteria and permitted dependency handoffs; never resume outside or completed jobs |
-| API assurance bounded delivery | DELIVERY-01 | Evidence-backed disposition of 134 frozen branch tips/83 worktrees; deliver only approved API passengers without arbitrary autosaves |
-| API release regression gap completion | TEST-01 | Close meaningful test gaps within the frozen API release interval; unrelated future work does not expand scope |
+| Production Indexer Write Coverage | API-04/API-05; API-03 is already accepted | Correct and deploy the ProposalFacet expiry fix, rerun API-04, and continue exact-method receipt/PostgreSQL/replay proof. Latest artifact has 136/260 local proofs; default is 108/260 after PR #27 delivery, leaving 124 local method keys open. |
+| Economic Invariants | API-06 | Finish deployed treasury role/approval observability and vesting beneficiary-credit proof. Candidate contract PR #190 has 10 focused Foundry tests passing locally; hosted checks have failed before any steps and deployment evidence is absent. |
+| API release completion coordinator | API-08, PRIV-ROLLOUT, COORD-01 | Close only after API release, owner-scoped privacy rollout, security/deployment and coordination criteria have verified evidence. |
+
+Base Sepolia Promotion and Coinbase backend completion are paused while their API-04 or external prerequisites are unresolved; they are not among the active jobs. DELIVERY-01 and TEST-01 are accepted and their owner automations are paused.
+
 
 ## Ledger and stop rules
 
-`ops/automations/finite-completion-ledger.json` now contains **14 API acceptance items**. API-01/API-02 are accepted with the exact-source CI receipt. API-03/API-04 stay open under the existing proof owner. The 24 removed PC/frontend items remain preserved under `excludedItems` with `excluded_scope`; exclusions are not earned completion and are not prerequisites. Do not average heterogeneous ticket/method/unit counts into a production-readiness percentage.
+`ops/automations/finite-completion-ledger.json` contains **14 API acceptance items**. API-01/API-02/API-03, DELIVERY-01, and TEST-01 are accepted (5/14 top-level items, 35.7%); API-04/API-05/API-06/API-08 and external/dependency items remain open. The 24 removed PC/frontend items remain preserved under `excludedItems` with `excluded_scope`; exclusions are not earned completion and are not prerequisites. Do not average heterogeneous ticket/method/unit counts into a production-readiness percentage.
 
 Read the latest actual default branch and owning instructions before edits, preserve unrelated worktrees, use pinned dependencies and explicit deployment selection, and update only owned ledger fields from current source. Source and commits belong to this repo and its isolated worktrees. Never blindly replace concurrent JSON owner updates. Validate meaningful affected tests and all required gates; unavailable integrations remain blockers. Safely deliver scoped changes to the actual default `master`, verify remote refs and real CI, and retain exact proof/source/command/result/commit evidence.
 
