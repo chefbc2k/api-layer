@@ -1567,8 +1567,8 @@
         "mode": "required",
         "checks": [
           {
-            "method": "DelegationFacet.getCurrentVotes",
-            "assertion": "DelegationFacet.getCurrentVotes reflects the receipt-confirmed DelegationFacet.delegateBySig transition for the affected identifiers and actor."
+            "method": "DelegationFacet.delegates",
+            "assertion": "DelegationFacet.delegates reflects the receipt-confirmed signature-authorized delegatee for the recovered signer after DelegationFacet.delegateBySig."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."

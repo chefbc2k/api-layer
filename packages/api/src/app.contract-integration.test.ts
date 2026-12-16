@@ -6964,6 +6964,52 @@ describeLive("HTTP API contract integration", () => {
     expect(batchReconcileEvents).toContain("DelegateVotesChanged");
     expect(await votingPowerFacet.getDelegatedVotingPower(transfereeWallet.address)).toBe(batchReconcileTarget);
 
+    const signedDelegatee = licenseeWallet.address;
+    const nonce = 0n;
+    const latestBlock = await provider.getBlock("latest");
+    expect(latestBlock).not.toBeNull();
+    const expiry = BigInt(latestBlock!.timestamp + 3_600);
+    const chainId = Number((await provider.getNetwork()).chainId);
+    const typedSignature = await outsiderWallet.signTypedData(
+      { name: "USpeaks", chainId, verifyingContract: diamondAddress },
+      {
+        Delegation: [
+          { name: "delegatee", type: "address" },
+          { name: "nonce", type: "uint256" },
+          { name: "expiry", type: "uint256" },
+        ],
+      },
+      { delegatee: signedDelegatee, nonce, expiry },
+    );
+    const signature = ethers.Signature.from(typedSignature);
+    const signedDelegateVotesBefore = await delegationFacet.getCurrentVotes(signedDelegatee);
+    const signedDelegateResponse = await apiCall(port, "POST", "/v1/staking/commands/delegate-by-sig", {
+      apiKey: "delegation-proof-key",
+      body: {
+        delegatee: signedDelegatee,
+        nonce: nonce.toString(),
+        expiry: expiry.toString(),
+        v: signature.v.toString(),
+        r: signature.r,
+        s: signature.s,
+      },
+    });
+    expect(signedDelegateResponse.status, JSON.stringify(signedDelegateResponse.payload)).toBe(202);
+    const signedDelegateTxHash = extractTxHash(signedDelegateResponse.payload);
+    await expectReceipt(signedDelegateTxHash);
+    const signedDelegateReceipt = await provider.getTransactionReceipt(signedDelegateTxHash);
+    expect(signedDelegateReceipt).not.toBeNull();
+    const signedDelegateEvents = signedDelegateReceipt!.logs.flatMap((log) => {
+      try {
+        return [delegationFacet.interface.parseLog(log)?.name].filter((name): name is string => Boolean(name));
+      } catch {
+        return [];
+      }
+    });
+    expect(signedDelegateEvents).toEqual(expect.arrayContaining(["DelegateChanged", "VotingPowerUpdated"]));
+    expect(await delegationFacet.delegates(outsiderWallet.address)).toBe(signedDelegatee);
+    expect(await delegationFacet.getCurrentVotes(signedDelegatee)).toBeGreaterThan(signedDelegateVotesBefore);
+
     const multiplierRole = id(`INDEXER_ROLE_MULTIPLIER_${Date.now()}_${Math.random().toString(16).slice(2)}`);
     const founderRole = id("FOUNDER_ROLE");
     const configureRoleResponse = await apiCall(port, "POST", "/v1/access-control/admin/configure-role", {
