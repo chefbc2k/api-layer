@@ -1021,12 +1021,36 @@
             "Durable local-fork report SHA-256: 1d36bae113404fc8eae8683e4bddb67a53b23de3c3724e402bb3de1310eb3136."
           ],
           "limitation": "The local fork reflects the currently deployed block-timestamp expiry behavior. The corrected block-based ProposalFacet queue implementation has not been merged/deployed; no API-04 acceptance is claimed.",
-          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49692887209",
-          "ciRunId": 49692887209,
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49694655098",
+          "ciRunId": 49694655098,
           "ciConclusion": "success",
-          "ciHeadCommit": "dd96e864a73a90fe6d246cb2d526ea433df243c5",
-          "ciArtifactId": 16951652818,
-          "ciArtifactSha256": "24c5b96a909a39021ee6702038f54fb21b26e369a5116119b69147dd05cf3795"
+          "ciHeadCommit": "575c0d0a74a668350c38d10abdd28f79bde4943f",
+          "ciArtifactId": 16953545507,
+          "ciArtifactSha256": "302965e794ea5419309cfd9f07e4a964b7107421d2db3a9c7d0176b9ad3f4717"
+        },
+        {
+          "sourceCommit": "5a1706a5d816379ae263e257fa98a61ba1bf880b",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "observedOn": "2026-12-16",
+          "ciChecks": [
+            {
+              "runId": 49412464869,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49412464869",
+              "workflow": "Security",
+              "conclusion": "failure",
+              "jobSteps": "No step details returned."
+            },
+            {
+              "runId": 49412464770,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49412464770",
+              "workflow": "Foundry Tests",
+              "conclusion": "failure",
+              "jobSteps": "No step details returned."
+            }
+          ],
+          "result": "Current PR #189 head remains open/draft and has no submitted reviews. Both current exact-head hosted workflows are failed. The corrected deployed facet revision and transaction/block evidence are still absent; the current API local-fork run still reproduces ProposalFacet.queue expiry as the only safe-read gap.",
+          "limitation": "No contract merge or deployment was performed; contract repository changes and deployment are owned by the contract release process."
         }
       ],
       "deliveredCommit": null,
@@ -2295,12 +2319,12 @@
             "No live RPC writes were performed; the runner used disposable local Anvil."
           ],
           "limitation": "No new method moved into the accepted set. Continue with fixture-backed successful lifecycle proofs for the 131 mounted unproven writes and explicit review/disposition of the two no-route cases.",
-          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49692887209",
-          "ciRunId": 49692887209,
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49694655098",
+          "ciRunId": 49694655098,
           "ciConclusion": "success",
-          "ciHeadCommit": "dd96e864a73a90fe6d246cb2d526ea433df243c5",
-          "ciArtifactId": 16951652818,
-          "ciArtifactSha256": "24c5b96a909a39021ee6702038f54fb21b26e369a5116119b69147dd05cf3795"
+          "ciHeadCommit": "575c0d0a74a668350c38d10abdd28f79bde4943f",
+          "ciArtifactId": 16953545507,
+          "ciArtifactSha256": "302965e794ea5419309cfd9f07e4a964b7107421d2db3a9c7d0176b9ad3f4717"
         }
       ],
       "deliveredCommit": null,
@@ -2889,6 +2913,41 @@
           "hostedLimitation": "Foundry, Slither, and Aderyn hosted jobs failed with empty step lists; Halmos was skipped. No hosted tests/security analysis ran. API-06 remains in_progress pending owner review, successful hosted checks, ABI integration/deployment, authorized role provisioning, and deployed payout proof.",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49688412110",
           "ciConclusion": "success"
+        },
+        {
+          "sourceCommit": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "observedOn": "2026-12-16",
+          "relatedPullRequests": [
+            {
+              "url": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+              "head": "1dce696495ff8aac9b2268d4fb379c18f0aa378f",
+              "state": "open",
+              "draft": true,
+              "reviews": [],
+              "foundryRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49672572922",
+              "foundryConclusion": "failure",
+              "securityRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49672572860",
+              "securityConclusion": "failure"
+            },
+            {
+              "url": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+              "head": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
+              "state": "open",
+              "draft": true,
+              "reviews": [],
+              "foundryRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287740",
+              "foundryConclusion": "failure",
+              "securityRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287775",
+              "securityConclusion": "failure",
+              "halmos": "skipped"
+            }
+          ],
+          "localTestCommand": "forge test --match-path 'test/foundry/token/vesting/**/*.t.sol' -vv",
+          "localTestResult": "175 passed, 0 failed, 11 suites on the exact PR #191 head in its isolated contract worktree (previously recorded local run).",
+          "result": "Current PR #190 and #191 heads remain open/draft with no reviews. Their latest hosted Foundry/security workflows fail; #191 Halmos is skipped, and hosted jobs return no step-level details. Local vesting tests pass on #191 but do not replace hosted security acceptance, deployed treasury roles, signer quorum/approval observability, or beneficiary payout proof.",
+          "limitation": "No contract merge/deployment or testnet treasury transaction was performed. The release requires contract owner action, test actor identities and supported deployed role setup."
         }
       ],
       "deliveredCommit": null,
@@ -5932,6 +5991,39 @@
             "This is candidate-only evidence; origin/master remains e4ee669d0eb41c110b5c5f2f18959f331b1dba6b."
           ],
           "limitation": "PR #24 remains draft/open. The passing API Quality workflow is not a contract deployment, a live Base Sepolia promotion, provider sandbox acceptance, completion of API-05, or owner approval of production rollout."
+        },
+        {
+          "sourceCommit": "575c0d0a74a668350c38d10abdd28f79bde4943f",
+          "url": "https://github.com/chefbc2k/api-layer/commit/575c0d0a74a668350c38d10abdd28f79bde4943f",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49694655098",
+          "ciRunId": 49694655098,
+          "ciConclusion": "success",
+          "ciHeadCommit": "575c0d0a74a668350c38d10abdd28f79bde4943f",
+          "hostedArtifactId": 16953545507,
+          "hostedArtifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/49694655098/artifacts/16953545507",
+          "hostedArtifactZipSha256": "302965e794ea5419309cfd9f07e4a964b7107421d2db3a9c7d0176b9ad3f4717",
+          "artifact": "coverage/coverage-raw-summary.json",
+          "coveragePercent": {
+            "lines": 100,
+            "statements": 100,
+            "functions": 100,
+            "branches": 100
+          },
+          "coverageCounts": {
+            "lines": "6832/6832",
+            "statements": "7360/7360",
+            "functions": "1648/1648",
+            "branches": "6353/6353"
+          },
+          "result": "Exact-head API Quality CI completed successfully on candidate 575c0d0, including the refreshed local-fork release evidence. The downloaded hosted artifact confirms 100% lines, statements, functions, and branches. API-08 remains open for default delivery and unresolved contract, exact-method, provider, deployment, and privacy/security acceptance.",
+          "checks": [
+            "All 26 workflow steps completed successfully: dependency audit, generated-source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded artifact 16953545507 and inspected coverage/coverage-raw-summary.json: lines 6832/6832; statements 7360/7360; functions 1648/1648; branches 6353/6353.",
+            "Workflow artifact ZIP SHA-256: 302965e794ea5419309cfd9f07e4a964b7107421d2db3a9c7d0176b9ad3f4717",
+            "Candidate PR #24 remains open/draft; origin/master remains e4ee669d0eb41c110b5c5f2f18959f331b1dba6b."
+          ],
+          "limitation": "This passing exact-head CI does not deploy CONTRACTS, create supported testnet roles or funding, execute Base Sepolia promotion, close API-05, or provide production rollout authorization/evidence."
         }
       ],
       "deliveredCommit": null,
