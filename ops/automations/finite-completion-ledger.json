@@ -60,7 +60,8 @@
         "Production API deployment still needs the exact deployed revision, authorized owner-scoped test identities, current migration/grants attestation, rollback target, and security-advisory disposition.",
         "CONTRACTS Dependabot API on 2026-12-15 reports 500 open alerts (14 critical, 247 high, 190 medium, 49 low; 8 critical and 176 high in runtime scope; 64 direct dependencies). Owner triage and release-path disposition are outstanding; alert reachability/exploitability is not established.",
         "Contract alert triage identified 4 distinct runtime critical package advisories across 8 lockfile alerts (tar, form-data, proxy-addr, elliptic), each with an upstream patched version listed. Security owner must verify resolution in deployed dependency paths and disposition the advisories; lockfile classification alone does not establish exploitability.",
-        "PR #190 now enforces the configured treasury signer quorum; local tests require 3 approvals for the current 3-of-N configuration. User decision is pending on using an existing third approved signer or provisioning a third test signer."
+        "PR #190 now enforces the configured treasury signer quorum; local tests require 3 approvals for the current 3-of-N configuration. User decision is pending on using an existing third approved signer or provisioning a third test signer.",
+        "Read-only Base Sepolia bytecode reconciliation proves the configured diamond queue selector still routes to the current Main ProposalFacet runtime (timestamp expiry validation), not PR #189’s block-based fix; merge/deployment and active proposal packet review remain outstanding."
       ],
       "candidateEvidence": {
         "sourceCommit": "cf761e757bc66504e2319e8f23b6d138b7b58754",
@@ -934,6 +935,35 @@
           "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
           "command": "forge test --match-path test/foundry/governance/ProposalFacet.t.sol -vv",
           "result": "Repeated the complete focused ProposalFacet Foundry file on PR #189 head; 56 passed, 0 failed, 0 skipped. The block-based queue expiry regression passed. The suite validates source behavior only; corrected facet deployment, deployed ABI/revision and tx/block evidence, plus the 446/446 API fork aggregate remain outstanding."
+        },
+        {
+          "sourceCommit": "e4ee669d0eb41c110b5c5f2f18959f331b1dba6b",
+          "artifact": "output/api04-deployed-proposalfacet-readonly-2026-12-16.json",
+          "artifactSha256": "060a30f3b63827a428cf85c66cc6e701fec7dad97ab5736bd28ffa93555302ef",
+          "contractDefaultCommit": "dda484e5568db61fa96bd10e6837614b7aa9bd1c",
+          "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "contractPullRequestHead": "5a1706a5d816379ae263e257fa98a61ba1bf880b",
+          "network": {
+            "name": "Base Sepolia",
+            "chainId": 84532,
+            "latestBlock": 72297526,
+            "rpc": "https://sepolia.base.org",
+            "access": "read-only"
+          },
+          "diamondAddress": "0xa14088AcbF0639EF1C3655768a3001E6B8DC9669",
+          "queueSelector": "0xddf0b009",
+          "deployedFacetAddress": "0xefd7621c19b460983bc2abdf31f2d28e00c6ac2b",
+          "deployedFacetRuntimeKeccak256": "0x7536f8bcca907b946b50bcba07666c901fc341855c6b3d32fced6708978e5da7",
+          "defaultCompiledRuntimeKeccak256": "0x7536f8bcca907b946b50bcba07666c901fc341855c6b3d32fced6708978e5da7",
+          "proposedFixRuntimeKeccak256": "0x66ff841f35d0f7356ac6ef071b80d22fcae55550390b3e70f33e051c7f56cb70",
+          "result": "The deployed queue facet runtime exactly matches the compiled artifact for the current remote CONTRACTS default ProposalFacet source, whose queue validation uses block.timestamp. It does not match the compiled PR #189 fix artifact. The correction is not deployed at this diamond.",
+          "checks": [
+            "Read-only eth_chainId, eth_blockNumber, eth_getCode, DiamondLoupeFacet.facetAddress(queue selector), getActiveProposals, and proposalExists calls completed against Base Sepolia.",
+            "ProposalFacet.sol source keccak from remote Main equals the source hash embedded in the compiled default artifact.",
+            "Deployed queue facet runtime keccak exactly equals the compiled default artifact and differs from the PR #189 fix artifact.",
+            "No active proposal packet was returned; full APLA readability review remains unavailable."
+          ],
+          "limitation": "API-04 remains waiting_dependency until PR #189 is reviewed, merged, deployed, and verified on this diamond with the required transaction/block and clean 446-read API fork evidence."
         }
       ],
       "deliveredCommit": null,
