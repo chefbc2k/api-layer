@@ -1028,12 +1028,24 @@
           "result": "The run passed all stages and confirmed ProposalFacet.queue remains the sole safe-read gap: GET /v1/governance/queries/queue returned HTTP 500 with ProposalExpired(uint256); 445/446 probes passed. This fork uses the deployed old ProposalFacet runtime. PR #189 candidate deployment/revision evidence and a clean aggregate remain outstanding.",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49781012873",
           "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-16",
+          "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "contractHeadCommit": "5a1706a5d816379ae263e257fa98a61ba1bf880b",
+          "localCommand": "forge test --match-path test/foundry/governance/ProposalFacet.t.sol --match-test test_QueueViewFunction_UsesBlockBasedExpiryWindow -vv",
+          "localResult": "1 passed, 0 failed on exact PR head.",
+          "hostedFoundryRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49412464770",
+          "hostedSecurityRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49412464869",
+          "billingAnnotation": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49412464770/job/153898421984",
+          "hostedResult": "GitHub Actions annotation: recent account payments have failed or the spending limit needs to be increased; jobs did not start and no workflow steps ran.",
+          "limitation": "Candidate remains draft and undeployed; the old deployed ProposalFacet still produces the API-04 queue gap (445/446 probes)."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "CONTRACTS release owner",
-        "action": "Review and merge the block-based ProposalFacet expiry fix in CONTRACTS PR #189, deploy the corrected facet through the approved release process, provide deployed ABI/revision and transaction/block evidence, then rerun the API-04 local-fork aggregate. The API candidate fix and focused Foundry tests exist, but no deployed change or API acceptance rerun is evidenced."
+        "action": "Review and merge the block-based ProposalFacet expiry fix in CONTRACTS PR #189, deploy the corrected facet through the approved release process, provide deployed ABI/revision and transaction/block evidence, then rerun the API-04 local-fork aggregate. The API candidate fix and focused Foundry tests exist, but no deployed change or API acceptance rerun is evidenced. Hosted Foundry/security checks are also blocked before any workflow steps: GitHub Actions reports recent account payment failure or a spending limit that must be increased. Resolve the repository account billing/spending-limit gate, then rerun hosted checks."
       },
       "handoffNote": "Standalone tooling buildout job paused as consolidated. Required actual guarded-fork/full-runner release evidence remains OPEN here; deterministic CI does not claim that evidence."
     },
@@ -3136,12 +3148,26 @@
           "hostedReruns": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49672572922; https://github.com/chefbc2k/CONTRACTS/actions/runs/49672572860; https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287740; https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287775",
           "hostedRerunResult": "Foundry/security jobs again failed before steps; runner identity/group absent; no logs; Halmos skipped.",
           "limitation": "Local regressions pass but deployed treasury-role, approval observability, and beneficiary payout evidence remain absent."
+        },
+        {
+          "observedOn": "2026-12-16",
+          "treasuryPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "treasuryHeadCommit": "1dce696495ff8aac9b2268d4fb379c18f0aa378f",
+          "treasuryLocalCommand": "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol --match-test test_Treasury -vv",
+          "treasuryLocalResult": "10 passed, 0 failed on exact PR head, including supported role-admin chain, approval status/event paths, quorum and withdrawal limits.",
+          "hostedFoundryRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49672572922",
+          "hostedSecurityRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49672572860",
+          "billingAnnotation": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49672572922/job/153898433751",
+          "hostedResult": "GitHub Actions annotation: recent account payments have failed or the spending limit needs to be increased; no workflow steps ran.",
+          "vestingPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "vestingRegression": "1 passed, 0 failed on exact PR head (previously recorded); hosted checks also hit the account billing gate.",
+          "limitation": "No candidate is deployed and deployed treasury roles, observable approvals or beneficiary payout have not been evidenced."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "Contract release owner and deployed treasury role admin",
-        "action": "Review/publish and run hosted tests for local API-06 event candidate c87228dc (or equivalent); merge and deploy it, regenerate/mount its ABI and provide deployed revision/transaction evidence. Identify the authorized TREASURY_ROLE admin, provision two distinct TREASURY_SIGNER_ROLE test signers through supported administration, and provide deployed vesting beneficiary-credit proof."
+        "action": "Review/publish and run hosted tests for local API-06 event candidate c87228dc (or equivalent); merge and deploy it, regenerate/mount its ABI and provide deployed revision/transaction evidence. Identify the authorized TREASURY_ROLE admin, provision two distinct TREASURY_SIGNER_ROLE test signers through supported administration, and provide deployed vesting beneficiary-credit proof. Hosted contract CI is blocked before steps by the same GitHub account payment/spending-limit gate; restore billing capacity and rerun Foundry/security workflows before merge or deployment."
       }
     },
     {
@@ -6310,7 +6336,7 @@
       "deliveredCommit": null,
       "blocker": {
         "owner": "API release coordinator and deployment/security owners",
-        "action": "The 100% raw coverage threshold is verified on exact-head hosted CI. Keep API-08 open until its upstream release requirements are accepted and delivered: API-04 deployed ProposalFacet.queue correction and 446/446 read aggregate; API-05 remaining 124 exact-method proofs at the latest local aggregate (136/260, including this threshold-burn method); the remote default ledger is now 108/260 after delivery of the threshold-burn proof, and the other 124 local method keys still need proof or reviewed policy dispositions; API-06 deployed treasury roles/approval and vesting beneficiary proof; API-07 the two authorized fixture-backed Base Sepolia workflows; C19/C20/PRIV-ROLLOUT deployment, security and owner-scoped privacy acceptance; and DELIVERY-01 default-branch delivery."
+        "action": "The 100% raw coverage threshold is verified on exact-head hosted CI. Keep API-08 open until its upstream release requirements are accepted and delivered: API-04 deployed ProposalFacet.queue correction and 446/446 read aggregate; API-05 remaining 124 exact-method proofs at the latest local aggregate (136/260, including this threshold-burn method); the remote default ledger is now 108/260 after delivery of the threshold-burn proof, and the other 124 local method keys still need proof or reviewed policy dispositions; API-06 deployed treasury roles/approval and vesting beneficiary proof; API-07 the two authorized fixture-backed Base Sepolia workflows; C19/C20/PRIV-ROLLOUT deployment, security and owner-scoped privacy acceptance; and DELIVERY-01 default-branch delivery. Contract candidate validation also requires restoration of GitHub Actions account billing/spending capacity; current CONTRACTS workflow annotations confirm jobs are blocked before steps."
       }
     },
     {
