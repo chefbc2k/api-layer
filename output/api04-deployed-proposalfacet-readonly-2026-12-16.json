@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "kind": "api04-deployed-proposalfacet-readonly-inspection",
+  "observedAt": "2026-12-16T00:31:00Z",
+  "network": {
+    "name": "Base Sepolia",
+    "chainId": 84532,
+    "latestBlock": 72297526,
+    "rpc": "https://sepolia.base.org",
+    "access": "read-only"
+  },
+  "configuredDiamondAddress": "0xa14088AcbF0639EF1C3655768a3001E6B8DC9669",
+  "diamondCodeBytes": 1291,
+  "queueMethod": {
+    "signature": "queue(uint256)",
+    "selector": "0xddf0b009",
+    "facetAddress": "0xefd7621c19b460983bc2abdf31f2d28e00c6ac2b",
+    "facetRuntimeBytes": 18694,
+    "facetRuntimeKeccak256": "0x7536f8bcca907b946b50bcba07666c901fc341855c6b3d32fced6708978e5da7"
+  },
+  "sourceComparisons": {
+    "remoteContractDefault": {
+      "ref": "origin/Main",
+      "commit": "dda484e5568db61fa96bd10e6837614b7aa9bd1c",
+      "proposalFacetSourceKeccak256": "0x11476ba34c8fdcb41c9a1faf301569e6e432abe0e266f5e16d79cd89107ffb34",
+      "queueExpiryValidation": "_validateProposalExpiry(proposal, block.timestamp)",
+      "compiledRuntimeKeccak256": "0x7536f8bcca907b946b50bcba07666c901fc341855c6b3d32fced6708978e5da7",
+      "compiledRuntimeBytes": 18694
+    },
+    "proposalFixCandidate": {
+      "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+      "commit": "5a1706a5d816379ae263e257fa98a61ba1bf880b",
+      "proposalFacetSourceKeccak256": "0x9e8ffc6b074dd62adc594cdc4542b5119fadafe1aee5bdf66bb20625784240ab",
+      "queueExpiryValidation": "_validateProposalExpiry(proposal) using the block-based expiry window",
+      "compiledRuntimeKeccak256": "0x66ff841f35d0f7356ac6ef071b80d22fcae55550390b3e70f33e051c7f56cb70",
+      "compiledRuntimeBytes": 18668
+    }
+  },
+  "proposalReadability": {
+    "activeProposalIds": [],
+    "proposalExistsForId1": true,
+    "limitation": "No active proposal packet was returned for a complete APLA readability review."
+  },
+  "result": "The deployed queue facet runtime exactly matches the compiled artifact for the current remote CONTRACTS default ProposalFacet source, whose queue validation uses block.timestamp. It does not match the compiled PR #189 fix artifact. The correction is not deployed at this diamond.",
+  "safety": {
+    "readOnlyCallsOnly": true,
+    "transactionsSent": false,
+    "signaturesRequested": false
+  },
+  "acceptanceEffect": "API-04 remains waiting_dependency until PR #189 is reviewed, merged, deployed, and verified on this diamond with the required transaction/block and clean 446-read API fork evidence."
+}

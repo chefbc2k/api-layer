@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-16",
+  "purpose": "Compare the vesting payout PR test result with its exact parent so baseline fixture failures are not attributed to the payout change.",
+  "testPath": "test/foundry/token/vesting/VestingEdgeCaseTest.t.sol",
+  "pullRequest": {
+    "repository": "chefbc2k/CONTRACTS",
+    "number": 191,
+    "url": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+    "headCommit": "d82e5c85beef1a33f029a5c1543043acb9168e09",
+    "parentCommit": "dda484e5568db61fa96bd10e6837614b7aa9bd1c"
+  },
+  "headRun": {
+    "command": "forge test --match-path test/foundry/token/vesting/VestingEdgeCaseTest.t.sol -vv",
+    "passed": 6,
+    "failed": 30,
+    "skipped": 0,
+    "newRegression": "test_StandardRelease_CreditsBeneficiaryAndConservesSupply",
+    "newRegressionResult": "passed",
+    "commonFailure": "30 existing tests revert with InsufficientBalance during vesting schedule setup."
+  },
+  "parentRun": {
+    "command": "forge test --match-path test/foundry/token/vesting/VestingEdgeCaseTest.t.sol -vv",
+    "passed": 5,
+    "failed": 30,
+    "skipped": 0,
+    "commonFailure": "The exact same 30 existing tests revert with InsufficientBalance during vesting schedule setup."
+  },
+  "trace": {
+    "command": "forge test --match-path test/foundry/token/vesting/VestingEdgeCaseTest.t.sol --match-test testMinimumVestingDuration -vvvv",
+    "failurePoint": "VestingFacet.createFounderVesting -> _reserveVestingAmount checks vestingManager balance and reverts InsufficientBalance.",
+    "fixtureMismatch": "TokenConstants.TOKEN_DECIMALS is 10 and INITIAL_SUPPLY is 42_000_000 * 10**10, while existing vesting tests use 1000 ether (10**21) amounts. The same failure is present at the parent commit."
+  },
+  "hostedChecks": {
+    "pr191Foundry": "failed before running test steps",
+    "security": "Slither and Aderyn jobs failed before analysis; Halmos skipped",
+    "limitation": "Local comparison isolates this known pre-existing vesting test-fixture failure and verifies the new payout regression, but does not replace successful hosted contract/security checks, review, deployment, or deployed beneficiary proof."
+  },
+  "safety": {
+    "testnetTransactionsSent": false,
+    "productionDeploymentPerformed": false,
+    "temporaryParentWorktreeRemoved": true,
+    "contractPRWorktreeModified": false
+  }
+}

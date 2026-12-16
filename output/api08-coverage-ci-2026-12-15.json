@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "kind": "api08-canonical-coverage-ci-evidence",
+  "observedOn": "2026-12-15",
+  "sourceCommit": "cf761e757bc66504e2319e8f23b6d138b7b58754",
+  "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49676856286",
+  "ciRunId": 49676856286,
+  "ciConclusion": "success",
+  "hostedArtifactId": 16944693666,
+  "hostedArtifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/49676856286/artifacts/16944693666",
+  "coverageSummarySha256": "9da8818caa5b06f016a63a8f7c4ba5733145e3593f7daa8f7d42c5a347a0e035",
+  "coverageRawSummarySha256": "22ef5c30aa218f8887511da55700e88dd8adb42680975af172a4553ad9fa19ef",
+  "coverage": {
+    "lines": {
+      "covered": 6832,
+      "total": 6832,
+      "pct": 100
+    },
+    "statements": {
+      "covered": 7360,
+      "total": 7360,
+      "pct": 100
+    },
+    "functions": {
+      "covered": 1648,
+      "total": 1648,
+      "pct": 100
+    },
+    "branches": {
+      "covered": 6353,
+      "total": 6353,
+      "pct": 100
+    }
+  },
+  "checks": [
+    "Frozen pnpm lockfile install",
+    "Critical dependency audit",
+    "Pinned codegen",
+    "TypeScript and Vercel types",
+    "Lint and build",
+    "Disposable PostgreSQL/native-USDC fork",
+    "Regression",
+    "Coverage",
+    "API surface",
+    "Actor boundaries",
+    "Red team",
+    "Indexer assurance",
+    "Evidence preservation"
+  ],
+  "limitation": "This establishes the numeric coverage requirement on this candidate head only. API-08 remains open pending default delivery and other upstream API/deployment/privacy acceptance."
+}

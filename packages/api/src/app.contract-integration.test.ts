@@ -1759,7 +1759,7 @@ describeLive("HTTP API contract integration", () => {
       `/v1/datasets/queries/get-dataset?datasetId=${encodeURIComponent(datasetId)}`,
       { apiKey: "read-key" },
     );
-    expect(getBurnedDatasetResponse.status).toBe(200);
+    expect(getBurnedDatasetResponse.status, JSON.stringify(getBurnedDatasetResponse.payload)).toBe(200);
     expect(getBurnedDatasetResponse.payload).not.toBeNull();
   }, 300_000);
 
@@ -6924,6 +6924,92 @@ describeLive("HTTP API contract integration", () => {
     expect(await delegationFacet.delegates(outsiderWallet.address)).toBe(transfereeWallet.address);
     expect(await delegationFacet.getCurrentVotes(transfereeWallet.address)).toBeGreaterThan(delegateVotesBefore);
 
+    const singleReconcileTarget = 850n;
+    await submit("/v1/staking/commands/setup-initial-voting-power", {
+      account: outsiderWallet.address,
+      votingPower: singleReconcileTarget.toString(),
+    });
+    const singleReconcile = await submit("/v1/staking/commands/update-delegated-voting-power", {
+      account: transfereeWallet.address,
+    });
+    const singleReconcileReceipt = await provider.getTransactionReceipt(singleReconcile.txHash);
+    expect(singleReconcileReceipt).not.toBeNull();
+    const singleReconcileEvents = singleReconcileReceipt!.logs.flatMap((log) => {
+      try {
+        return [delegationFacet.interface.parseLog(log)?.name].filter((name): name is string => Boolean(name));
+      } catch {
+        return [];
+      }
+    });
+    expect(singleReconcileEvents).toContain("DelegateVotesChanged");
+    expect(await votingPowerFacet.getDelegatedVotingPower(transfereeWallet.address)).toBe(singleReconcileTarget);
+
+    const batchReconcileTarget = 925n;
+    await submit("/v1/staking/commands/setup-initial-voting-power", {
+      account: outsiderWallet.address,
+      votingPower: batchReconcileTarget.toString(),
+    });
+    const batchReconcile = await submit("/v1/staking/commands/update-delegated-voting-power-batch", {
+      accounts: [transfereeWallet.address],
+    });
+    const batchReconcileReceipt = await provider.getTransactionReceipt(batchReconcile.txHash);
+    expect(batchReconcileReceipt).not.toBeNull();
+    const batchReconcileEvents = batchReconcileReceipt!.logs.flatMap((log) => {
+      try {
+        return [delegationFacet.interface.parseLog(log)?.name].filter((name): name is string => Boolean(name));
+      } catch {
+        return [];
+      }
+    });
+    expect(batchReconcileEvents).toContain("DelegateVotesChanged");
+    expect(await votingPowerFacet.getDelegatedVotingPower(transfereeWallet.address)).toBe(batchReconcileTarget);
+
+    const signedDelegatee = licenseeWallet.address;
+    const nonce = 0n;
+    const latestBlock = await provider.getBlock("latest");
+    expect(latestBlock).not.toBeNull();
+    const expiry = BigInt(latestBlock!.timestamp + 3_600);
+    const chainId = Number((await provider.getNetwork()).chainId);
+    const typedSignature = await outsiderWallet.signTypedData(
+      { name: "USpeaks", chainId, verifyingContract: diamondAddress },
+      {
+        Delegation: [
+          { name: "delegatee", type: "address" },
+          { name: "nonce", type: "uint256" },
+          { name: "expiry", type: "uint256" },
+        ],
+      },
+      { delegatee: signedDelegatee, nonce, expiry },
+    );
+    const signature = ethers.Signature.from(typedSignature);
+    const signedDelegateVotesBefore = await delegationFacet.getCurrentVotes(signedDelegatee);
+    const signedDelegateResponse = await apiCall(port, "POST", "/v1/staking/commands/delegate-by-sig", {
+      apiKey: "delegation-proof-key",
+      body: {
+        delegatee: signedDelegatee,
+        nonce: nonce.toString(),
+        expiry: expiry.toString(),
+        v: signature.v.toString(),
+        r: signature.r,
+        s: signature.s,
+      },
+    });
+    expect(signedDelegateResponse.status, JSON.stringify(signedDelegateResponse.payload)).toBe(202);
+    const signedDelegateTxHash = extractTxHash(signedDelegateResponse.payload);
+    await expectReceipt(signedDelegateTxHash);
+    const signedDelegateReceipt = await provider.getTransactionReceipt(signedDelegateTxHash);
+    expect(signedDelegateReceipt).not.toBeNull();
+    const signedDelegateEvents = signedDelegateReceipt!.logs.flatMap((log) => {
+      try {
+        return [delegationFacet.interface.parseLog(log)?.name].filter((name): name is string => Boolean(name));
+      } catch {
+        return [];
+      }
+    });
+    expect(signedDelegateEvents).toEqual(expect.arrayContaining(["DelegateChanged", "VotingPowerUpdated"]));
+    expect(await delegationFacet.delegates(outsiderWallet.address)).toBe(signedDelegatee);
+    expect(await delegationFacet.getCurrentVotes(signedDelegatee)).toBeGreaterThan(signedDelegateVotesBefore);
+
     const multiplierRole = id(`INDEXER_ROLE_MULTIPLIER_${Date.now()}_${Math.random().toString(16).slice(2)}`);
     const founderRole = id("FOUNDER_ROLE");
     const configureRoleResponse = await apiCall(port, "POST", "/v1/access-control/admin/configure-role", {
@@ -6968,6 +7054,76 @@ describeLive("HTTP API contract integration", () => {
       }
     })).toBe(true);
     expect(await votingPowerFacet.calculateBaseRoleMultiplier(outsiderWallet.address)).toBe(BigInt(multiplier));
+  }, 120_000);
+
+  it("proves staking tier configuration receipts, state readback, and replay through HTTP", async (ctx) => {
+    if (!isLoopbackRpcUrl(activeRpcUrl)) {
+      ctx.skip();
+      return;
+    }
+    if (await skipWhenFundingBlocked(ctx, "staking tier configuration receipt proof", [
+      { address: founderAddress, minimumWei: ethers.parseEther("0.00005") },
+    ])) {
+      return;
+    }
+
+    const original = await stakingFacet.getTierConfig();
+    const originalThresholds = Array.from(original[0] as readonly bigint[]);
+    const originalMultipliers = Array.from(original[1] as readonly bigint[]);
+    expect(originalThresholds.length).toBeGreaterThan(0);
+    // The contract requires one more multiplier than threshold. Some deployed
+    // revisions expose legacy state that does not satisfy that rule; because
+    // this test only runs on a disposable fork, replace such state with a valid
+    // deterministic fixture rather than submitting an invalid restoration.
+    const canRestoreOriginal = originalMultipliers.length === originalThresholds.length + 1;
+    const targetThresholds = canRestoreOriginal
+      ? [...originalThresholds]
+      : [2_000n, 20_001n];
+    if (canRestoreOriginal) {
+      targetThresholds[targetThresholds.length - 1] += 1n;
+    }
+    const targetMultipliers = canRestoreOriginal ? originalMultipliers : [15_000n, 12_500n, 10_000n];
+
+    const submit = async (thresholds: readonly bigint[], multipliers: readonly bigint[]) => {
+      expect(multipliers).toHaveLength(thresholds.length + 1);
+      const response = await apiCall(port, "POST", "/v1/staking/commands/queue-tier-config-update", {
+        body: {
+          thresholds: thresholds.map(String),
+          multipliers: multipliers.map(String),
+        },
+      });
+      expect(response.status, JSON.stringify(response.payload)).toBe(202);
+      const txHash = extractTxHash(response.payload);
+      await expectReceipt(txHash);
+      const receipt = await provider.getTransactionReceipt(txHash);
+      expect(receipt?.status).toBe(1);
+      const eventNames = receipt!.logs.flatMap((log) => {
+        try {
+          return [stakingFacet.interface.parseLog(log)?.name].filter((name): name is string => Boolean(name));
+        } catch {
+          return [];
+        }
+      });
+      expect(eventNames).toContain("TierConfigUpdated");
+      return txHash;
+    };
+
+    await submit(targetThresholds, targetMultipliers);
+    const afterTransition = await stakingFacet.getTierConfig();
+    expect(Array.from(afterTransition[0] as readonly bigint[])).toEqual(targetThresholds);
+    expect(Array.from(afterTransition[1] as readonly bigint[])).toEqual(targetMultipliers);
+
+    await submit(targetThresholds, targetMultipliers);
+    const afterReplay = await stakingFacet.getTierConfig();
+    expect(Array.from(afterReplay[0] as readonly bigint[])).toEqual(targetThresholds);
+    expect(Array.from(afterReplay[1] as readonly bigint[])).toEqual(targetMultipliers);
+
+    if (canRestoreOriginal) {
+      await submit(originalThresholds, originalMultipliers);
+      const restored = await stakingFacet.getTierConfig();
+      expect(Array.from(restored[0] as readonly bigint[])).toEqual(originalThresholds);
+      expect(Array.from(restored[1] as readonly bigint[])).toEqual(originalMultipliers);
+    }
   }, 120_000);
 
   it("proves disposable access-control configuration, eventless globals, and self-renunciation receipts", async (ctx) => {
@@ -7502,4 +7658,90 @@ describeLive("HTTP API contract integration", () => {
     expect(defaultRoyaltyRead.status).toBe(200);
     expect(defaultRoyaltyRead.payload).toBe(normalize(await voiceAsset.getDefaultRoyaltyRate()));
   }, 300_000);
+
+  it("preserves token supply receipts for durable indexer proof on a disposable fork", async (ctx) => {
+    if (!isLoopbackRpcUrl(activeRpcUrl)) {
+      ctx.skip();
+      return;
+    }
+    if (await skipWhenFundingBlocked(ctx, "durable token supply receipt proof", [
+      { address: founderAddress, minimumWei: ethers.parseEther("0.00003") },
+    ])) {
+      return;
+    }
+
+    const minterRole = id("MINTER_ROLE");
+    const supplyManagerRole = id("SUPPLY_MANAGER_ROLE");
+    for (const role of [minterRole, supplyManagerRole]) {
+      if (!(await accessControl.hasRole(role, founderAddress))) {
+        const grantReceipt = await (
+          await accessControl.connect(founderWallet).grantRole(role, founderAddress, ethers.MaxUint256)
+        ).wait();
+        expect(grantReceipt?.status).toBe(1);
+      }
+    }
+
+    const tokenStorageBase = BigInt(id("speak.token.storage"));
+    const tokenFlagsSlot = tokenStorageBase + 11n;
+    const originalTokenFlags = BigInt(await provider.getStorage(diamondAddress, ethers.toBeHex(tokenFlagsSlot, 32)));
+    const mintingEnabledFlags = originalTokenFlags & ~(0xffn << 8n);
+    await provider.send("anvil_setStorageAt", [
+      diamondAddress,
+      ethers.toBeHex(tokenFlagsSlot, 32),
+      ethers.toBeHex(mintingEnabledFlags, 32),
+    ]);
+    await provider.send("evm_mine", []);
+    expect(await tokenSupplyFacet.supplyIsMintingFinished()).toBe(false);
+
+    const submit = async (
+      method: "POST" | "DELETE",
+      route: string,
+      body: Record<string, unknown>,
+      expectedEvent?: string,
+    ) => {
+      const response = await apiCall(port, method, route, { body });
+      expect(response.status, JSON.stringify(response.payload)).toBe(202);
+      const txHash = extractTxHash(response.payload);
+      await expectReceipt(txHash);
+      const receipt = await provider.getTransactionReceipt(txHash);
+      expect(receipt?.status).toBe(1);
+      const eventNames = receipt!.logs.flatMap((log) => {
+        try {
+          return [tokenSupplyFacet.interface.parseLog(log)?.name].filter((name): name is string => Boolean(name));
+        } catch {
+          return [];
+        }
+      });
+      if (expectedEvent) expect(eventNames).toContain(expectedEvent);
+      else expect(eventNames).toEqual([]);
+      return { txHash, receipt };
+    };
+
+    const supplyBefore = await tokenSupplyFacet.totalSupply();
+    const maximum = supplyBefore + 1_000_000n;
+    await submit("POST", "/v1/tokenomics/commands/supply-set-maximum", { maxSupply_: maximum.toString() });
+    expect(await tokenSupplyFacet.supplyGetMaximum()).toBe(maximum);
+    await submit("POST", "/v1/tokenomics/commands/supply-set-maximum", { maxSupply_: maximum.toString() });
+    expect(await tokenSupplyFacet.supplyGetMaximum()).toBe(maximum);
+
+    const burnAmount = 1n;
+    const founderBalanceBeforeBurn = await tokenSupplyFacet.tokenBalanceOf(founderAddress);
+    const totalSupplyBeforeBurn = await tokenSupplyFacet.totalSupply();
+    await submit("DELETE", "/v1/tokenomics/commands/burn", { amount: burnAmount.toString() }, "Transfer");
+    expect(await tokenSupplyFacet.tokenBalanceOf(founderAddress)).toBe(founderBalanceBeforeBurn - burnAmount);
+    expect(await tokenSupplyFacet.totalSupply()).toBe(totalSupplyBeforeBurn - burnAmount);
+
+    const mintAmount = 13n;
+    const recipientBalanceBeforeMint = await tokenSupplyFacet.tokenBalanceOf(transfereeWallet.address);
+    const totalSupplyBeforeMint = await tokenSupplyFacet.totalSupply();
+    await submit("POST", "/v1/tokenomics/commands/supply-mint-tokens", {
+      to: transfereeWallet.address,
+      amount: mintAmount.toString(),
+    }, "Transfer");
+    expect(await tokenSupplyFacet.tokenBalanceOf(transfereeWallet.address)).toBe(recipientBalanceBeforeMint + mintAmount);
+    expect(await tokenSupplyFacet.totalSupply()).toBe(totalSupplyBeforeMint + mintAmount);
+
+    await submit("POST", "/v1/tokenomics/commands/supply-finish-minting", {}, "MintingFinished");
+    expect(await tokenSupplyFacet.supplyIsMintingFinished()).toBe(true);
+  }, 120_000);
 });

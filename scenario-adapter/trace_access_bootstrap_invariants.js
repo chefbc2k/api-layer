@@ -72,9 +72,19 @@ async function main() {
   if ((await access.getRoleAdmin(ROLE.OWNER_ROLE)).toLowerCase() !== ROLE.PLATFORM_ADMIN_ROLE.toLowerCase()) {
     throw new Error("OWNER_ROLE admin should be PLATFORM_ADMIN_ROLE");
   }
+  if ((await access.getRoleAdmin(ROLE.BOARD_MEMBER_ROLE)).toLowerCase() !== ROLE.TIMELOCK_ROLE.toLowerCase()) {
+    throw new Error("BOARD_MEMBER_ROLE admin should be TIMELOCK_ROLE");
+  }
+  if ((await access.getRoleAdmin(ROLE.TREASURY_ROLE)).toLowerCase() !== ROLE.BOARD_MEMBER_ROLE.toLowerCase()) {
+    throw new Error("TREASURY_ROLE admin should be BOARD_MEMBER_ROLE");
+  }
   if ((await access.getRoleAdmin(ROLE.TREASURY_SIGNER_ROLE)).toLowerCase() !== ROLE.TREASURY_ROLE.toLowerCase()) {
     throw new Error("TREASURY_SIGNER_ROLE admin should be TREASURY_ROLE");
   }
+  const treasurySignerConfig = await access.getRoleConfig(ROLE.TREASURY_SIGNER_ROLE);
+  if (treasurySignerConfig.minMemberLimit !== 3n) throw new Error("treasury signer minimum should be three");
+  if (treasurySignerConfig.quorumBps !== 6000n) throw new Error("treasury signer quorum should be 60 percent");
+  if (treasurySignerConfig.absoluteMinQuorum !== 3n) throw new Error("treasury signer absolute quorum should be three");
 
   const founderConfig = await access.getRoleConfig(ROLE.FOUNDER_ROLE);
   if (founderConfig.memberLimit !== 1n) throw new Error("founder memberLimit should be 1");

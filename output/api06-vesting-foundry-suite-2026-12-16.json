@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-16",
+  "repository": "chefbc2k/CONTRACTS",
+  "pullRequest": 191,
+  "contractHeadCommit": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
+  "command": "forge test --match-path test/foundry/token/vesting/**/*.t.sol -vv",
+  "result": {
+    "suites": 11,
+    "passed": 175,
+    "failed": 0,
+    "skipped": 0
+  },
+  "coverageOfChange": [
+    "vesting test fixture now funds vestingManager from initialized fixed supply",
+    "fixture amounts use TokenConstants.TOKEN_DECIMALS",
+    "maximum vesting amount cases use the protocol fixed supply limit",
+    "standard vesting release credits beneficiary liquid balance and preserves total supply"
+  ],
+  "hostedChecks": [
+    {
+      "runId": 49689287740,
+      "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287740",
+      "workflow": "Foundry Tests",
+      "conclusion": "failure",
+      "stepsExecuted": 0
+    },
+    {
+      "runId": 49689287775,
+      "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287775",
+      "workflow": "Security",
+      "conclusion": "failure",
+      "stepsExecuted": 0,
+      "jobs": {
+        "Slither": "failure",
+        "Aderyn": "failure",
+        "Halmos": "skipped"
+      }
+    }
+  ],
+  "limitation": "Local Foundry suite passed, but hosted contract Foundry/security checks still did not execute any steps; review, contract deployment, ABI integration, and deployed beneficiary payout evidence remain outstanding.",
+  "safety": {
+    "testnetTransactionsSent": false,
+    "productionDeploymentPerformed": false
+  }
+}

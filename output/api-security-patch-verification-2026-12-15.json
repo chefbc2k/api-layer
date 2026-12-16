@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-15T17:43:40.574Z",
+  "baseCommit": "e4ee669d0eb41c110b5c5f2f18959f331b1dba6b",
+  "scope": "isolated pnpm security overrides; no deployed changes",
+  "patches": {
+    "braceExpansion": [
+      "1.1.21",
+      "5.0.12"
+    ],
+    "crossSpawn": "7.1.1",
+    "esbuild": "0.28.2",
+    "jayson": "5.0.0",
+    "lodash": "4.18.1",
+    "picomatch": "4.0.7",
+    "qs": "6.17.2",
+    "uuid": "11.1.1"
+  },
+  "compatibilityProof": {
+    "test": "packages/api/src/shared/security-dependency-compatibility.test.ts",
+    "behavior": "@solana/web3.js 1.98.4 Connection.getVersion through Jayson browser RPC client against ephemeral 127.0.0.1 JSON-RPC server",
+    "result": "1 test passed",
+    "response": {
+      "solanaCore": "local-jayson-compatibility-proof",
+      "featureSet": 1
+    }
+  },
+  "productionAudit": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 1,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0
+    },
+    "artifact": "output/api-production-audit-after-patches-2026-12-15.json",
+    "sha256": "b7ffc28af2f2439364dc7cc747c25d0279ad8d4d2ee5fcfc8e605681352c3a73",
+    "remaining": "elliptic low-severity GHSA-848j-6mx2-7j84; no patched version available"
+  },
+  "allDependencyAudit": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 1,
+      "moderate": 15,
+      "high": 0,
+      "critical": 0
+    },
+    "artifact": "output/api-full-audit-after-patches-2026-12-15.json",
+    "sha256": "01afa832d4f6bcbb5317542ac2e89c97f9559c7983a46b37ce8def11533cdaf0"
+  },
+  "validation": {
+    "install": "pnpm install --frozen-lockfile --registry=https://registry.npmjs.org passed",
+    "criticalAudit": "pnpm audit --registry=https://registry.npmjs.org --audit-level critical passed",
+    "productionAudit": "0 critical, 0 high, 0 moderate, 1 low",
+    "codegen": "passed; 492 mounted methods, 260/260 write invariants",
+    "typeScript": "pnpm exec tsc -b and pnpm run typecheck:vercel passed",
+    "lint": "pnpm run lint passed",
+    "build": "pnpm run build passed",
+    "postgresFork": "93/93 tests passed, including native-USDC local fork/database handoff",
+    "regression": "194 files passed, 10 skipped; 3047 passed, 135 skipped",
+    "coverage": "passed; 100% lines/statements/functions/branches in measured aggregate",
+    "actorBoundaries": "1082/1082 passed",
+    "redTeam": "335/335 passed",
+    "indexerAssurance": "284 passed, 6 skipped",
+    "newCompatibilityTest": "1/1 passed"
+  },
+  "limitations": [
+    "All-dependency audit retains 15 moderate and 1 low findings, principally development/transitive scope.",
+    "No live Base Sepolia promotion or production deployment was performed.",
+    "C20 remains blocked_external pending security-owner review and integrated migration/runtime acceptance."
+  ]
+}
