@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-16T15:19:30Z",
+  "sourceDefaultCommit": "4dce20d46ada080145e1b77c6468cf8a8eee7dfd",
+  "inventoryPath": "/Users/chef/.codex/automations/*/automation.toml",
+  "automationCount": 37,
+  "activeCount": 3,
+  "pausedCount": 34,
+  "automations": [
+    {
+      "id": "api-assurance-abi-gap-report",
+      "name": "API Assurance: ABI Gap Report",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "tomlSha256": "d0648d0fe068019101cf9a79352b5c6c18476b2337884b00590a0b591f9558fd"
+    },
+    {
+      "id": "api-assurance-actor-negative-paths",
+      "name": "API Assurance: Actor Negative Paths",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "tomlSha256": "8d05d333b2393d872a0f592f96487080be37ce5b371cc422f9a1b434615a59f9"
+    },
+    {
+      "id": "api-assurance-base-sepolia-promotion",
+      "name": "API Assurance: Base Sepolia Promotion",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "tomlSha256": "330bbcb76cf54559a0a80f40ece75aa84b0d2b1ba8eb0090b0ef738f09a83c70"
+    },
+    {
+      "id": "api-assurance-daily-branch-consolidation",
+      "name": "API assurance bounded delivery",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "tomlSha256": "a86db5581cddd7a4908c827f4e170319d44d752e79021727f88eb4c1d3004325"
+    },
+    {
+      "id": "api-assurance-economic-invariants",
+      "name": "API Assurance: Economic Invariants",
+      "status": "ACTIVE",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "tomlSha256": "bd98ee8d91c0c0a470baae4bca643fa0425e37320c3232fd0f4e35d0c1d28a63"
+    },
+    {
+      "id": "api-assurance-event-indexer-proof",
+      "name": "API Assurance: Event Indexer Proof",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "tomlSha256": "10ebf1b6784201269849bcd696f259f144b3c7a479ae379686ee87617d12dc31"
+    },
+    {
+      "id": "api-assurance-local-fork-automation",
+      "name": "API Assurance: Local Fork Automation",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "tomlSha256": "ea9f28f84eb8b21e043e709fcbb30266dab70ba1f7a9d3c621711fb7220c5fc7"
+    },
+    {
+      "id": "api-assurance-production-indexer-write-coverage",
+      "name": "API Assurance: Production Indexer Write Coverage",
+      "status": "ACTIVE",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "tomlSha256": "9fed7e43ce451b3ea273a07e48d5da777e4a3e2cac320324eb62692ad182d272"
+    },
+    {
+      "id": "api-assurance-red-team-harness",
+      "name": "API Assurance: Red Team Harness",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "tomlSha256": "cc9b627352c20bdf9c0456f3bfb0fd5f7aa89d45935b88236855a7b7fb028d5a"
+    },
+    {
+      "id": "api-assurance-report-driven-gap-completion",
+      "name": "API Assurance: Report-Driven Gap Completion",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "tomlSha256": "485cbffc9e9a0ce38d68fbc14db0b1d943b62c8b5199e8d5e07cc87f7b8d9471"
+    },
+    {
+      "id": "api-assurance-write-invariants",
+      "name": "API Assurance: Write Invariants",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "tomlSha256": "be8acb4eac07747a8758ea9a55818a0ae581299478f32b6cd7c53ecc965404b6"
+    },
+    {
+      "id": "coinbase-usdc-daily-build-10-days",
+      "name": "API Coinbase USDC backend completion",
+      "status": "PAUSED",
+      "model": null,
+      "reasoningEffort": null,
+      "tomlSha256": "bfc5bc8d5b3bd0ce0a8394ab4f9274b22418237301c421178fae3eefba960e99"
+    },
+    {
+      "id": "contracts-api",
+      "name": "API release completion coordinator",
+      "status": "ACTIVE",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "tomlSha256": "f4a797edfa55916888bdef0f4d91e7abdfa82e9a7b39cbe71e815aba50e612fe"
+    },
+    {
+      "id": "daily-feature-idea-proposals",
+      "name": "Daily feature idea proposals",
+      "status": "PAUSED",
+      "model": null,
+      "reasoningEffort": null,
+      "tomlSha256": "4ef55cd8c5cd42efeef23d98b9551de4846dcc92b557b685562774776306f24d"
+    },
+    {
+      "id": "daily-improvement-agent-prompt",
+      "name": "# Daily Improvement Agent Prompt",
+      "status": "PAUSED",
+      "model": "gpt-5.4",
+      "reasoningEffort": "medium",
+      "tomlSha256": "11bb501c0db39bbc55ea528a34d879668030eebbb5b0370885d7ddf2be823472"
+    },
+    {
+      "id": "mandtory",
+      "name": "mandtory",
+      "status": "PAUSED",
+      "model": null,
+      "reasoningEffort": null,
+      "tomlSha256": "837f13e21de62b7346f505a05afc50918ca6d4eaf59bf223438b56d5d774c4f0"
+    },
+    {
+      "id": "md-swarm",
+      "name": "md swarm",
+      "status": "PAUSED",
+      "model": null,
+      "reasoningEffort": null,
+      "tomlSha256": "388bf89b3439a36e27b97eb38371f640c15fe1e36ba79c0b5eed46836dd8f021"
+    },
+    {
+      "id": "molt-daily-git-deploy-and-skill-maintenance",
+      "name": "MOLT daily git deploy and skill maintenance",
+      "status": "PAUSED",
+      "model": "gpt-5.5",
+      "reasoningEffort": "high",
+      "tomlSha256": "e54970bff7e68c77db0e250332f78d8caf30eae7bab2f269a8ba1d61713db3b0"
+    },
+    {
+      "id": "molt-feature-execution-daily",
+      "name": "MOLT moonshot phase execution daily",
+      "status": "PAUSED",
+      "model": "gpt-5.5",
+      "reasoningEffort": "high",
+      "tomlSha256": "7dd88a4fb5bb06c7371fde596ca7b6878c0833be0cfd3a52ce0ab7bff3c45d5d"
+    },
+    {
+      "id": "molt-feature-planning-daily",
+      "name": "MOLT moonshot feature planning daily",
+      "status": "PAUSED",
+      "model": "gpt-5.5",
+      "reasoningEffort": "high",
+      "tomlSha256": "7b76c5ffb470d1ad05dd2d7be075d26857cf9e2d433e3ca7d881e0a8efb66ede"
+    },
+    {
+      "id": "molt-moonshot-feature-brainstorming-daily",
+      "name": "MOLT moonshot feature brainstorming daily",
+      "status": "PAUSED",
+      "model": "gpt-5.5",
+      "reasoningEffort": "high",
+      "tomlSha256": "a326f1bffc8eae03a1f171f483eaedbbfcb37b30c4b82b285796cc10c9865a80"
+    },
+    {
+      "id": "molt-platform-operating-daily-log",
+      "name": "MOLT platform operating daily log",
+      "status": "PAUSED",
+      "model": "gpt-5.5",
+      "reasoningEffort": "high",
+      "tomlSha256": "8748bf24e747907f8063b50bd4bb420d8d66faf7997b1d4e2911f9ee2c39ce6e"
+    },
+    {
+      "id": "molt-studio",
+      "name": "Molt Studio",
+      "status": "PAUSED",
+      "model": "gpt-5.5",
+      "reasoningEffort": "medium",
+      "tomlSha256": "5102786a914ac7186674b9c96eee10bd0c44c0bc0f6a894d7781f2bbb23a246a"
+    },
+    {
+      "id": "molt-x-onboarding-story-creation-daily",
+      "name": "MOLT X onboarding story creation daily",
+      "status": "PAUSED",
+      "model": "gpt-5.5",
+      "reasoningEffort": "high",
+      "tomlSha256": "6d0846b94e7544e5c5cb34abc1204d413a3dda02f7d922ad8056d4dfbab604db"
+    },
+    {
+      "id": "office-2-0-gap-builder",
+      "name": "Office 2.0 Gap Builder",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "tomlSha256": "d68ed8deeec72edca5d01266866e63d97babe60dd84a395ddcf62350a9ee7aaa"
+    },
+    {
+      "id": "office-2-0-gap-checker",
+      "name": "Office 2.0 Gap Checker",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "tomlSha256": "94621933adfd570ce22788c542cde5e5eb31c4d9407fdfacda89652607c4762f"
+    },
+    {
+      "id": "paperclip-project-acceptance-and-completion",
+      "name": "Paperclip project acceptance and completion",
+      "status": "PAUSED",
+      "model": null,
+      "reasoningEffort": null,
+      "tomlSha256": "d65a97660b5e52094133aa3a4ca6a3ff66f84fb6c066f4f33abc127e7556f10c"
+    },
+    {
+      "id": "paperclip-runtime-recovery-and-finite-stopping-controls",
+      "name": "Paperclip runtime recovery and finite stopping controls",
+      "status": "PAUSED",
+      "model": null,
+      "reasoningEffort": null,
+      "tomlSha256": "b19335aa4d0a323f847f7e701cda4ad386a8eff715f9e4a6971b103f5c8a9daf"
+    },
+    {
+      "id": "paperclip-tasks",
+      "name": "paperclip tasks",
+      "status": "PAUSED",
+      "model": "gpt-5.4",
+      "reasoningEffort": "medium",
+      "tomlSha256": "0ae5626175b2da4caf6d11ada81e4fc7f2d85036f8fc9ba4775a82397ac7b4d8"
+    },
+    {
+      "id": "skill-progression-map",
+      "name": "Skill progression map",
+      "status": "PAUSED",
+      "model": "gpt-5.4",
+      "reasoningEffort": "medium",
+      "tomlSha256": "b8c572acafdfc4c952111d9f944653563d1512fec74c61b1387df656a14c63b4"
+    },
+    {
+      "id": "test-gap-detection",
+      "name": "API release regression gap completion",
+      "status": "PAUSED",
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "tomlSha256": "a931b7f8e2c38f7a1c9d36e6eb2633550ec3bf39856147c99c3b220dd7431eec"
+    },
+    {
+      "id": "tv-guide-page-build-out",
+      "name": "TV guide page build out",
+      "status": "PAUSED",
+      "model": "gpt-5.5",
+      "reasoningEffort": "medium",
+      "tomlSha256": "c7f986016ace00f1d92055314e7df8a213eee3ccf4988705f2ad092e59f8a549"
+    },
+    {
+      "id": "update-agents-md",
+      "name": "Update AGENTS.md",
+      "status": "PAUSED",
+      "model": "gpt-5.4",
+      "reasoningEffort": "medium",
+      "tomlSha256": "58ed58657f6aec679dd5f2ab3b167a250806627051eaf4d5b0bd4d6c392ff0d6"
+    },
+    {
+      "id": "update-agents-md-2",
+      "name": "Update AGENTS.md",
+      "status": "PAUSED",
+      "model": "gpt-5.4",
+      "reasoningEffort": "medium",
+      "tomlSha256": "77a899e5850841326f6a34075644ae468bbb440b6f3f8561468d168c6546973a"
+    },
+    {
+      "id": "weekly-release-notes",
+      "name": "MOLT weekly feature and Vercel analytics summary",
+      "status": "PAUSED",
+      "model": "gpt-5.5",
+      "reasoningEffort": "high",
+      "tomlSha256": "585ff97b4a68ae2907bb57c0cda8c860bb573dfec76d19bd301fb40510feef4c"
+    },
+    {
+      "id": "x-search-first-time-artist",
+      "name": "x search first time artist",
+      "status": "PAUSED",
+      "model": "gpt-5.3-codex",
+      "reasoningEffort": "medium",
+      "tomlSha256": "31f95184b9cd7aa2302ba7632694addeeb028cb21e53a4ecd2d73f7decead40a"
+    },
+    {
+      "id": "x-search-for-contract-issues",
+      "name": "x search for contract issues",
+      "status": "PAUSED",
+      "model": null,
+      "reasoningEffort": null,
+      "tomlSha256": "704b98add6795dd98cdff1cf22c51e91998bd04f969fa7dfceafd0d38ce665fc"
+    }
+  ],
+  "activeOwnerMap": {
+    "api-assurance-economic-invariants": [
+      "API-06"
+    ],
+    "api-assurance-production-indexer-write-coverage": [
+      "API-04",
+      "API-05"
+    ],
+    "contracts-api": [
+      "API-08",
+      "C19",
+      "C20",
+      "PRIV-ROLLOUT",
+      "COORD-01"
+    ]
+  },
+  "result": "All three active automations are API release owners and each owns unfinished acceptance. The other 34 automations are paused. No active automation is eligible to pause as completed; no scheduler state was changed."
+}

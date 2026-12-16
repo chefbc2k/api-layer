@@ -2435,6 +2435,21 @@
             "Each new key is backed by successful receipt, decoded event, PostgreSQL journal/projection ingestion and idempotent replay evidence in the cumulative report."
           ],
           "limitation": "Candidate branch evidence until this merge is accepted; API-05 remains in_progress."
+        },
+        {
+          "sourceCommit": "4dce20d46ada080145e1b77c6468cf8a8eee7dfd",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
+          "mergeCommit": "4dce20d46ada080145e1b77c6468cf8a8eee7dfd",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49812430104",
+          "ciConclusion": "success",
+          "artifact": "verify-local-fork-indexer-output.json",
+          "artifactSha256": "da750c8cc69389cf735cc489fa87c52e6b3467db0cf0542f1c6b9c09064e240a",
+          "result": "PR #24 merged to default and post-merge API quality CI passed. The durable default proof is 135/260 exact methods, with 125 remaining. Four methods beyond the prior 131 are DelegationFacet.delegateBySig, DelegationFacet.updateDelegatedVotingPower, DelegationFacet.updateDelegatedVotingPowerBatch, and StakingFacet.queueTierConfigUpdate.",
+          "checks": [
+            "Each of the four new keys has a successful exact receipt, decoded event, PostgreSQL journal/projection ingestion, and idempotent replay record.",
+            "Default exact-head CI run 49812430104 passed all configured API quality gates."
+          ],
+          "limitation": "API-05 remains in_progress until all remaining keys have proof or reviewed policy disposition."
         }
       ],
       "deliveredCommit": null,
@@ -3341,6 +3356,21 @@
             "No Base Sepolia live-target query or marketplace/governance scenario transaction was run."
           ],
           "limitation": "This verifies delivery of the ledger update only; API-07 scenario acceptance remains blocked by API-04 and the current direct-RPC/opt-in/fixture prerequisites."
+        },
+        {
+          "sourceCommit": "7a044a38097e4d5533b78eada3b5d2a134f14386",
+          "artifact": "output/api07-preflight-2026-12-16.json",
+          "artifactSha256": "7d9d0e20b38c0633d185b274cc935488ba6506f8b3ca6aa4457cd721dd521259",
+          "observedOn": "2026-12-16",
+          "command": "pnpm exec tsx scripts/promote-base-sepolia-scenarios.ts --preflight",
+          "result": "Fresh preflight remains blocked. Network, chain ID, diamond address, and distinct founder/seller/buyer keys are configured, but the isolated checkout has no .env, explicit live opt-in is absent, and both RPC origins resolve to loopback. The runner exited before querying the live target; no workflow transactions were sent.",
+          "checks": [
+            "readiness.status=blocked",
+            "liveTarget.checked=false",
+            "txHashes=[]",
+            "explicit-live-opt-in, direct-live-rpc, and direct-diagnostics-rpc failed"
+          ],
+          "limitation": "API-07 remains waiting_dependency on API-04 acceptance plus approved direct non-loopback RPC configuration and explicit opt-in."
         }
       ],
       "deliveredCommit": null,
@@ -6215,6 +6245,28 @@
           "ciConclusion": "success",
           "ciArtifactId": 16991796832,
           "result": "Exact-head API Quality CI passed on b76de7a. The hosted artifact verifies 100% lines, statements, functions, and branches (6832/6832 lines, 7360/7360 statements, 1648/1648 functions, 6353/6353 branches). The same exact source completed the 12-stage local-fork assurance with one ProposalFacet.queue safe-read gap."
+        },
+        {
+          "sourceCommit": "4dce20d46ada080145e1b77c6468cf8a8eee7dfd",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49812430104",
+          "ciConclusion": "success",
+          "artifactId": 17009510645,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/49812430104/artifacts/17009510645",
+          "coverageCounts": {
+            "lines": "6832/6832",
+            "statements": "7360/7360",
+            "functions": "1648/1648",
+            "branches": "6353/6353"
+          },
+          "coveragePercent": {
+            "lines": 100,
+            "statements": 100,
+            "functions": 100,
+            "branches": 100
+          },
+          "rawSummarySha256": "22ef5c30aa218f8887511da55700e88dd8adb42680975af172a4553ad9fa19ef",
+          "result": "Post-merge default API quality CI passed. Downloaded hosted coverage reports 100% in all frozen dimensions; raw summary SHA-256 is recorded and matches the expected canonical summary.",
+          "limitation": "API-08 remains open on runtime, deployment, external security/privacy and release acceptance criteria despite full coverage."
         }
       ],
       "deliveredCommit": null,
@@ -10676,6 +10728,18 @@
             "The active entries are Economic Invariants, Production Indexer Write Coverage, and API release completion coordinator.",
             "The other ten API-scoped automations, including the Coinbase backend job, are PAUSED.",
             "No automation status was changed."
+          ]
+        },
+        {
+          "sourceCommit": "4dce20d46ada080145e1b77c6468cf8a8eee7dfd",
+          "artifact": "output/api-automation-status-review-2026-12-16.json",
+          "artifactSha256": "29fc5d54253cf87ace3852819195c4a9fcd219cb19b8ae48532dee15d8de5a14",
+          "observedOn": "2026-12-16",
+          "result": "Rechecked the full local Codex automation inventory against the current default acceptance ledger. Of 37 automations, three are active and 34 are paused. All three active automations are API release owners with unfinished acceptance: economic invariants \u2192 API-06; production indexer/write coverage \u2192 API-04/API-05; contracts-api \u2192 API-08/C19/C20/PRIV-ROLLOUT/COORD-01. No active automation is eligible to pause as completed; no scheduler state was changed.",
+          "checks": [
+            "All three active API automations use gpt-6-luna with low reasoning effort.",
+            "Base Sepolia promotion remains paused behind API-04.",
+            "Daily branch consolidation remains paused after DELIVERY-01 acceptance."
           ]
         }
       ],
