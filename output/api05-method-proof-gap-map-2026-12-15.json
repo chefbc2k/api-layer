@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T03:27:12Z",
-  "sourceCommit": "999c3ea86e9d96202b06109c4406e0ece876670d",
+  "generatedAt": "2026-12-16T03:40:59Z",
+  "sourceCommit": "39ee3ec6c8f6a2794666e5a3fab704222fbb55e6",
   "inventory": {
     "staticWriteInvariantKeys": 260,
-    "durableProvenMethods": 130,
-    "missingDurableMethodKeys": 130,
+    "durableProvenMethods": 131,
+    "missingDurableMethodKeys": 129,
     "mountedHttpWriteKeys": 258,
     "reviewedOrProvisionalNoRouteExceptions": 2,
-    "receiptCount": 3448,
-    "rawEvents": 5228,
-    "projectionRows": 3478
+    "receiptCount": 3633,
+    "rawEvents": 5507,
+    "projectionRows": 3667
   },
   "categories": {
-    "mounted_unproven": 128,
+    "mounted_unproven": 127,
     "provisional_fail_closed_exclusion": 1,
     "reviewed_policy_exception": 1
   },
@@ -6655,84 +6655,6 @@
       }
     },
     {
-      "methodKey": "StakingFacet.queueTierConfigUpdate",
-      "signature": "queueTierConfigUpdate(uint256[],uint256[])",
-      "category": "write",
-      "proofStatus": "missing_exact_durable_proof",
-      "disposition": "mounted write requires exact HTTP execution, successful receipt, operation-specific post-state/economic verification, event or reviewed eventless journal, and durable PostgreSQL idempotent replay evidence",
-      "http": {
-        "method": "POST",
-        "path": "/v1/staking/commands/queue-tier-config-update",
-        "domain": "staking",
-        "classification": "action"
-      },
-      "requiredActor": {
-        "kind": "role",
-        "roles": [
-          "PLATFORM_ADMIN_ROLE"
-        ],
-        "description": "The signer must hold PLATFORM_ADMIN_ROLE for StakingFacet; the deployed implementation enforces this role directly."
-      },
-      "preconditions": [
-        {
-          "kind": "authorization",
-          "description": "The signer must hold PLATFORM_ADMIN_ROLE for StakingFacet."
-        },
-        {
-          "kind": "argument",
-          "description": "Numeric amounts, rates, shares, thresholds, and durations remain within the contract-defined non-zero and upper bounds."
-        },
-        {
-          "kind": "argument",
-          "description": "Thresholds must be non-empty and strictly increasing; multipliers must contain exactly one more entry than thresholds, satisfy the contract bounds, and have a higher first tier multiplier than last."
-        },
-        {
-          "kind": "protocol-state",
-          "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
-        }
-      ],
-      "postStateReadbacks": {
-        "mode": "required",
-        "checks": [
-          {
-            "method": "StakingFacet.getTierConfig",
-            "assertion": "StakingFacet.getTierConfig reflects the receipt-confirmed StakingFacet.queueTierConfigUpdate transition for the affected identifiers and actor."
-          }
-        ],
-        "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
-      },
-      "emittedEvents": {
-        "mode": "all",
-        "events": [
-          "StakingFacet.TierConfigUpdated"
-        ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
-      },
-      "balanceEffects": {
-        "mode": "none",
-        "effects": [],
-        "rationale": "This write changes protocol configuration or lifecycle state without moving an asset balance."
-      },
-      "replayConstraints": {
-        "mode": "repeatable",
-        "keyFields": [
-          "thresholds",
-          "multipliers"
-        ],
-        "assertion": "Repeated calls are allowed only when each call independently satisfies authorization and state guards; each receipt must reconcile its own effects."
-      },
-      "indexerExpectations": {
-        "mode": "required",
-        "events": [
-          "StakingFacet.TierConfigUpdated"
-        ],
-        "projections": [
-          "staking_positions:current"
-        ],
-        "assertion": "Every expected log is decoded and projected once; duplicate ingestion is idempotent and the current/ledger projection matches post-state readbacks."
-      }
-    },
-    {
       "methodKey": "StakingFacet.setDegradedModeConfig",
       "signature": "setDegradedModeConfig(bool,uint256,uint256)",
       "category": "write",
@@ -10135,15 +10057,15 @@
     }
   ],
   "limitations": [
-    "This is the current execution gap map. It records 130 of 260 exact write methods as durably proven; 130 keys remain without the complete method-level evidence bundle or a reviewed no-route disposition.",
+    "This is the current execution gap map. It records 131 of 260 exact write methods as durably proven; 129 keys remain without the complete method-level evidence bundle or a reviewed no-route disposition.",
     "Two no-route methods retain distinct policy states: one reviewed legacy overload and one provisional fail-closed setPaused exclusion.",
-    "Three recent delegation methods were exercised over mounted HTTP routes, read back after state changes, indexed into PostgreSQL, and replayed idempotently. See evidenceArtifact and recentlyProvenMethods.",
+    "Four recent methods were exercised over mounted HTTP routes, read back after state changes, indexed into PostgreSQL, and replayed idempotently: three delegation methods and StakingFacet.queueTierConfigUpdate. See evidenceArtifact and recentlyProvenMethods.",
     "Further method proof requires eligible fixture-backed transactions on a matching disposable fork plus method-specific post-state, events, projection, and replay evidence.",
     "The local-fork state exposed legacy tier arrays that fail the current contract length rule; the proof uses a valid config on a disposable fork and does not claim those legacy values were restored."
   ],
   "evidenceArtifact": {
     "path": "verify-local-fork-indexer-output.json",
-    "sha256": "69454270145ddbc5cdaa8fbfda891e3684ddf77241b3d5bbea139a3257933f2d"
+    "sha256": "715828c3eb600f33f064d7d893da8113fbc900b7ce2736e613fc2c2776a60f61"
   },
   "recentlyProvenMethods": [
     {
@@ -10191,6 +10113,22 @@
       ],
       "projectionTables": [
         "governance_delegations"
+      ],
+      "replay": {
+        "status": "idempotent",
+        "unchanged": true
+      }
+    },
+    {
+      "methodKey": "StakingFacet.queueTierConfigUpdate",
+      "signature": "queueTierConfigUpdate(uint256[],uint256[])",
+      "txHash": "0x3ced259259f619c045c814bfa8b626d4b1f03af0d78ccc23fefc843a4057172a",
+      "blockNumber": 72349212,
+      "events": [
+        "StakingFacet.TierConfigUpdated(uint256[],uint256[],uint256)"
+      ],
+      "projectionTables": [
+        "staking_positions"
       ],
       "replay": {
         "status": "idempotent",
