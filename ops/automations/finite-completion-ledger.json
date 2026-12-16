@@ -1021,12 +1021,12 @@
             "Durable local-fork report SHA-256: 1d36bae113404fc8eae8683e4bddb67a53b23de3c3724e402bb3de1310eb3136."
           ],
           "limitation": "The local fork reflects the currently deployed block-timestamp expiry behavior. The corrected block-based ProposalFacet queue implementation has not been merged/deployed; no API-04 acceptance is claimed.",
-          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49694655098",
-          "ciRunId": 49694655098,
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49696136467",
+          "ciRunId": 49696136467,
           "ciConclusion": "success",
-          "ciHeadCommit": "575c0d0a74a668350c38d10abdd28f79bde4943f",
-          "ciArtifactId": 16953545507,
-          "ciArtifactSha256": "302965e794ea5419309cfd9f07e4a964b7107421d2db3a9c7d0176b9ad3f4717"
+          "ciHeadCommit": "0746f8bf856fb9a4385c09e355b008d13a581e30",
+          "ciArtifactId": 16954206075,
+          "ciArtifactSha256": "960e66a2a029400200d5f61f6b660d6714d32634915fe14a3fcd6ea7bc5e49a5"
         },
         {
           "sourceCommit": "5a1706a5d816379ae263e257fa98a61ba1bf880b",
@@ -2319,12 +2319,12 @@
             "No live RPC writes were performed; the runner used disposable local Anvil."
           ],
           "limitation": "No new method moved into the accepted set. Continue with fixture-backed successful lifecycle proofs for the 131 mounted unproven writes and explicit review/disposition of the two no-route cases.",
-          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49694655098",
-          "ciRunId": 49694655098,
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49696136467",
+          "ciRunId": 49696136467,
           "ciConclusion": "success",
-          "ciHeadCommit": "575c0d0a74a668350c38d10abdd28f79bde4943f",
-          "ciArtifactId": 16953545507,
-          "ciArtifactSha256": "302965e794ea5419309cfd9f07e4a964b7107421d2db3a9c7d0176b9ad3f4717"
+          "ciHeadCommit": "0746f8bf856fb9a4385c09e355b008d13a581e30",
+          "ciArtifactId": 16954206075,
+          "ciArtifactSha256": "960e66a2a029400200d5f61f6b660d6714d32634915fe14a3fcd6ea7bc5e49a5"
         }
       ],
       "deliveredCommit": null,
@@ -6022,6 +6022,39 @@
             "Downloaded artifact 16953545507 and inspected coverage/coverage-raw-summary.json: lines 6832/6832; statements 7360/7360; functions 1648/1648; branches 6353/6353.",
             "Workflow artifact ZIP SHA-256: 302965e794ea5419309cfd9f07e4a964b7107421d2db3a9c7d0176b9ad3f4717",
             "Candidate PR #24 remains open/draft; origin/master remains e4ee669d0eb41c110b5c5f2f18959f331b1dba6b."
+          ],
+          "limitation": "This passing exact-head CI does not deploy CONTRACTS, create supported testnet roles or funding, execute Base Sepolia promotion, close API-05, or provide production rollout authorization/evidence."
+        },
+        {
+          "sourceCommit": "0746f8bf856fb9a4385c09e355b008d13a581e30",
+          "url": "https://github.com/chefbc2k/api-layer/commit/0746f8bf856fb9a4385c09e355b008d13a581e30",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49696136467",
+          "ciRunId": 49696136467,
+          "ciConclusion": "success",
+          "ciHeadCommit": "0746f8bf856fb9a4385c09e355b008d13a581e30",
+          "hostedArtifactId": 16954206075,
+          "hostedArtifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/49696136467/artifacts/16954206075",
+          "hostedArtifactZipSha256": "960e66a2a029400200d5f61f6b660d6714d32634915fe14a3fcd6ea7bc5e49a5",
+          "artifact": "coverage/coverage-raw-summary.json",
+          "coveragePercent": {
+            "lines": 100,
+            "statements": 100,
+            "functions": 100,
+            "branches": 100
+          },
+          "coverageCounts": {
+            "lines": "6832/6832",
+            "statements": "7360/7360",
+            "functions": "1648/1648",
+            "branches": "6353/6353"
+          },
+          "result": "Exact-head API Quality CI completed successfully on 0746f8b, including the refreshed local-fork release evidence. The downloaded hosted artifact confirms 100% lines, statements, functions, and branches. API-08 remains open for default delivery and unresolved contract, exact-method, provider, deployment, and privacy/security acceptance.",
+          "checks": [
+            "All 26 exact-head workflow steps completed successfully, including dependency audit, generated-source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded hosted artifact 16954206075 and inspected coverage/coverage-raw-summary.json: lines 6832/6832, statements 7360/7360, functions 1648/1648, branches 6353/6353.",
+            "Workflow artifact ZIP SHA-256: 960e66a2a029400200d5f61f6b660d6714d32634915fe14a3fcd6ea7bc5e49a5",
+            "Candidate PR #24 remains open/draft; default master remains e4ee669d0eb41c110b5c5f2f18959f331b1dba6b."
           ],
           "limitation": "This passing exact-head CI does not deploy CONTRACTS, create supported testnet roles or funding, execute Base Sepolia promotion, close API-05, or provide production rollout authorization/evidence."
         }
