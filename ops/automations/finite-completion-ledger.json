@@ -60,7 +60,8 @@
         "API-07: user authorized the two fixture-backed workflows, and native gas funding receipts exist for founder/seller/buyer. Execution still needs API-04 acceptance, approved direct RPC7, explicit Express Live opt-in, and verified scenario fixtures including buyer token/allowance, aged listing, and governance proposer/voting readiness.",
         "C20/PRIV-ROLLOUT: after upstream acceptance, need the exact approved API revision, authorized owner-scoped test identities, migration/grants attestation, rollback target, security-advisory disposition, and deployed behavior evidence.",
         "CONTRACTS PR #189/#190/#191 hosted checks remain unable to start due billing/spending-limit issue; focused local tests do not replace hosted/security acceptance or deployment proof.",
-        "Security owner disposition remains required for reported CONTRACTS dependency advisories; reachability/exploitability has not been established. No claim of cleanup is made."
+        "Security owner disposition remains required for reported CONTRACTS dependency advisories; reachability/exploitability has not been established. No claim of cleanup is made.",
+        "API-06 local Foundry comparison on CONTRACTS PR #191 head d82e5c8: the new beneficiary-credit regression passes; the full legacy vesting edge-case suite has 30 InsufficientBalance failures. The same 30 failures reproduce on the PR parent dda484e, where the tests request 18-decimal ether units against the 10-decimal fixed initial supply. This is a pre-existing fixture mismatch, not a payout regression; hosted Foundry/security checks still fail before their test/analysis steps and no deployed proof exists."
       ],
       "candidateEvidence": {
         "sourceCommit": "cf761e757bc66504e2319e8f23b6d138b7b58754",
@@ -71,8 +72,26 @@
         "hostedArtifactId": 16944693666,
         "latestCandidateCommit": "a640441a3e07e2b1c5ad455fd70a6741883a30ee",
         "latestCandidateEvidence": "output/api04-deployed-proposalfacet-readonly-2026-12-16.json",
-        "latestExactHeadCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/49685384196",
-        "latestExactHeadCiStatus": "in progress at ledger update; re-check before acceptance"
+        "latestExactHeadCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/49686772274",
+        "latestExactHeadCiStatus": "success",
+        "latestExactHeadCiConclusion": "success",
+        "latestExactHeadCiGates": [
+          "dependency audit",
+          "pinned codegen",
+          "TypeScript",
+          "Vercel types",
+          "lint",
+          "build",
+          "disposable PostgreSQL/native-USDC fork",
+          "regression",
+          "coverage",
+          "API surface",
+          "actor boundaries",
+          "red team",
+          "indexer assurance",
+          "evidence preservation"
+        ],
+        "latestExactHeadCommit": "7407413fae7fd2268e69b23d3a9f99fd8a73f9d6"
       },
       "safety": "No production deployment, migration, contract change deployment, or Base Sepolia workflow transaction was performed under this amendment. The two fixture-backed workflows remain user-authorized after their prerequisites. Preserve unrelated dirty files in the CONTRACTS checkout.",
       "progressSnapshot": {
@@ -2789,12 +2808,22 @@
           ],
           "command": "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol -vv",
           "result": "Added a contract regression asserting the supported grant-admin chain TIMELOCK_ROLE -> BOARD_MEMBER_ROLE -> TREASURY_ROLE -> TREASURY_SIGNER_ROLE and the configured required signer count of 3. The complete PaymentFacetBranchCoverage suite passed 37/37, including quorum enforcement, approval event/readback, reset, limit behavior, and the role-admin chain; forge fmt --check and git diff --check passed. Hosted CONTRACTS checks on this head are queued and have not yet concluded. No deployed role or withdrawal proof exists."
+        },
+        {
+          "sourceCommit": "7407413fae7fd2268e69b23d3a9f99fd8a73f9d6",
+          "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "artifact": "output/api06-vesting-foundry-baseline-2026-12-16.json",
+          "contractHead": "d82e5c85beef1a33f029a5c1543043acb9168e09",
+          "parentCommit": "dda484e5568db61fa96bd10e6837614b7aa9bd1c",
+          "result": "Local exact-head Foundry run passed the new test_StandardRelease_CreditsBeneficiaryAndConservesSupply regression. The suite had 6 passed and 30 failed. The same 30 InsufficientBalance failures reproduced on the exact parent (5 passed, 30 failed), with trace locating the issue in existing fixture funding/decimal assumptions during vesting setup. This comparison does not establish hosted contract CI, deployment, ABI integration, treasury roles, or deployed beneficiary payout acceptance.",
+          "localCommand": "forge test --match-path test/foundry/token/vesting/VestingEdgeCaseTest.t.sol -vv",
+          "hostedLimitation": "PR #191 hosted Foundry, Slither, and Aderyn jobs failed before their relevant steps; Halmos was skipped. Billing/spending-limit issue remains recorded separately."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "Contract release owner and deployed treasury role admin",
-        "action": "Resolve CONTRACTS GitHub Actions billing/spending so PR #190/#191 Foundry and security checks can run; review/merge the approval-observability and beneficiary-payout fixes; deploy the approved facet revision, regenerate/mount its ABI and provide deployment transaction evidence. Identify the authorized TREASURY_ROLE admin, provision two distinct TREASURY_SIGNER_ROLE test signers through supported administration, provide deployed vesting beneficiary-credit proof, and record the contract owner's revocation accounting policy."
+        "action": "Resolve CONTRACTS GitHub Actions billing/spending so PR #190/#191 Foundry and security checks can run; review/merge the approval-observability and beneficiary-payout fixes; deploy the approved facet revision, regenerate/mount its ABI and provide deployment transaction evidence. Identify the authorized TREASURY_ROLE admin, provision two distinct TREASURY_SIGNER_ROLE test signers through supported administration, provide deployed vesting beneficiary-credit proof, and record the contract owner's revocation accounting policy. The 30 vesting edge-case InsufficientBalance failures also reproduce on PR #191 parent commit dda484e; the new payout regression passes locally, but hosted checks remain unable to execute their test/security steps."
       }
     },
     {
