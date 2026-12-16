@@ -24,7 +24,7 @@
       "requestedOn": "2026-12-16",
       "source": "User direction in this chat",
       "status": "in_progress",
-      "denominatorPolicy": "Map additions to existing API-04/API-05/API-06/API-07/C20/PRIV-ROLLOUT acceptance rows; do not double-count. DELIVERY-01 and TEST-01 remain accepted on default absent a distinct newer inventory or failed reevaluation. Overall progress is accepted top-level rows divided by the 14 current ledger rows; nested method proof remains 130/260 (50%), a separate denominator.",
+      "denominatorPolicy": "Map additions to existing API-04/API-05/API-06/API-07/C20/PRIV-ROLLOUT acceptance rows; do not double-count. DELIVERY-01 and TEST-01 remain accepted on default absent a distinct newer inventory or failed reevaluation. Overall progress is accepted top-level rows divided by the 14 current ledger rows; nested method proof remains 131/260 (50.4%), a separate denominator.",
       "requirements": [
         {
           "acceptanceId": "DELIVERY-01",
@@ -45,11 +45,11 @@
         },
         {
           "acceptanceId": "API-07",
-          "requirement": "After API-04 prerequisites, use explicit Express Live opt-in, approved RPC7 configuration, and distinct funded actors to execute the two authorized fixture-backed Base Sepolia workflows and record transaction/block/actor/state/event evidence."
+          "requirement": "After API-04 prerequisites, provision and fund the distinct founder, seller, and buyer test actors; configure explicit Express Live opt-in and approved RPC7; then execute the two authorized fixture-backed Base Sepolia workflows and record transaction/block/actor/state/event evidence."
         },
         {
           "acceptanceId": "C20/PRIV-ROLLOUT",
-          "requirement": "After preceding acceptance evidence is complete, deploy the approved API revision to the authorized test identity/scope with owner-scoped identities, migration/grants attestation, rollback target, and security-advisory disposition; verify deployed behavior."
+          "requirement": "After preceding acceptance evidence is complete, deploy the approved API revision to the authorized API division/origin/home test identity and scope, with owner-scoped identities, migration/grants attestation, rollback target, security-advisory disposition, and deployed behavior evidence."
         }
       ],
       "currentBlockers": [
@@ -75,13 +75,13 @@
         "hostedArtifactId": 16944693666,
         "latestCandidateCommit": "09a4a10761c258756f821924f63cac7b3711d6bb",
         "latestCandidateEvidence": "output/api-release-local-fork-assurance-2026-12-16-run8.json",
-        "latestExactHeadCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/49754236701",
+        "latestExactHeadCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/49771113144",
         "latestExactHeadCiStatus": "completed",
         "latestExactHeadCiConclusion": "success",
         "latestExactHeadCiGates": [
           "API Quality verify job; all configured steps passed"
         ],
-        "latestExactHeadCommit": "09a4a10761c258756f821924f63cac7b3711d6bb",
+        "latestExactHeadCommit": "7ae4b06a745e79c03a550745e1393719ecb23caf",
         "latestVestingContractCommit": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
         "latestVestingLocalTestArtifact": "output/api06-vesting-foundry-suite-2026-12-16.json",
         "latestApi05GapMap": "output/api05-method-proof-gap-map-2026-12-15.json",
@@ -111,7 +111,7 @@
             "functions": 100,
             "branches": 100
           },
-          "limitation": "Source-code coverage is not exact-method receipt/indexer acceptance. API-05 remains at 131/260."
+          "limitation": "Source-code coverage is not exact-method receipt/indexer acceptance. API-05 remains at 131/260; latest exact-head CI on 7ae4b06 passed."
         },
         "latestAssuranceAttempt": {
           "observedOn": "2026-12-16",
@@ -2565,7 +2565,7 @@
             "status": "provisional_fail_closed_exclusion"
           }
         ],
-        "countInterpretation": "The 260-key total is the static write-invariant registry size; passing 260/260 invariant checks establishes registry/codegen invariant coverage, not runtime execution or durable method-level proof. The durable receipt/indexer artifact proves 127/260 exact methods and leaves 133 without exact receipt/post-state/PostgreSQL/replay proof. Of those 133, 131 are mounted HTTP writes lacking proof; one legacy ProposalFacet overload is a reviewed contract-only exception and AccessControlFacet.setPaused remains a provisional fail-closed exclusion. The 260-key denominator is unchanged."
+        "countInterpretation": "The 260-key total is the static write-invariant registry size; passing 260/260 invariant checks establishes registry/codegen invariant coverage, not runtime execution or durable method-level proof. The latest durable receipt/indexer artifact proves 131/260 exact methods and leaves 129 without complete exact receipt/post-state/PostgreSQL/replay proof. The 258-key mounted HTTP-write inventory is tracked separately; outstanding keys also include a legacy ProposalFacet overload that is a reviewed contract-only exception and AccessControlFacet.setPaused, which remains a provisional fail-closed exclusion. The 260-key denominator is unchanged."
       }
     },
     {
