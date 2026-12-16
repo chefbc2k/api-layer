@@ -29,8 +29,8 @@ Current verification is actual GitHub [API quality run 43797771150](https://gith
 
 | Job | Owned API scope | Stopping point |
 | --- | --- | --- |
-| Production Indexer Write Coverage | API-04/API-05; API-03 is already accepted | Correct and deploy the ProposalFacet expiry fix, rerun API-04, and continue exact-method receipt/PostgreSQL/replay proof. Latest artifact has 136/260 local proofs; default is 108/260 after PR #27 delivery, leaving 124 local method keys open. |
-| Economic Invariants | API-06 | Finish deployed treasury role/approval observability and vesting beneficiary-credit proof. Candidate contract PR #190 has 10 focused Foundry tests passing locally; hosted checks have failed before any steps and deployment evidence is absent. |
+| Production Indexer Write Coverage | API-04/API-05; API-03 is already accepted | Correct and deploy the ProposalFacet expiry fix, rerun API-04, and continue exact-method receipt/PostgreSQL/replay proof. Hosted contract validation is currently blocked by GitHub account payment/spending-limit enforcement. Latest artifact has 136/260 local proofs; default is 108/260 after PR #27 delivery, leaving 124 local method keys open. |
+| Economic Invariants | API-06 | Finish deployed treasury role/approval observability and vesting beneficiary-credit proof. Candidate contract PR #190 has 10 focused Foundry tests passing locally; hosted checks cannot start because GitHub reports account payment failure or an insufficient spending limit. Resolve billing before hosted validation; deployment evidence is also absent. |
 | API release completion coordinator | API-08, PRIV-ROLLOUT, COORD-01 | Close only after API release, owner-scoped privacy rollout, security/deployment and coordination criteria have verified evidence. |
 
 Base Sepolia Promotion and Coinbase backend completion are paused while their API-04 or external prerequisites are unresolved; they are not among the active jobs. DELIVERY-01 and TEST-01 are accepted and their owner automations are paused.
