@@ -10292,7 +10292,41 @@
         "originalBackendDenominator": 20,
         "frontendSeparate": true
       },
-      "evidence": [],
+      "evidence": [
+        {
+          "sourceCommit": "a52fcad6bb7fd2b32bcaccdb75b6785cfb3ea4ee",
+          "url": "https://github.com/chefbc2k/api-layer/commit/a52fcad6bb7fd2b32bcaccdb75b6785cfb3ea4ee",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/24",
+          "artifact": "coverage/coverage-raw-summary.json",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49689970412",
+          "ciRunId": 49689970412,
+          "ciConclusion": "success",
+          "ciHeadCommit": "a52fcad6bb7fd2b32bcaccdb75b6785cfb3ea4ee",
+          "hostedArtifactId": 16951515464,
+          "hostedArtifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/49689970412/artifacts/16951515464",
+          "hostedArtifactZipSha256": "16e1b7a7792f51e4867c0f4c6780f7780003a7eb9cad65068321327e15f33367",
+          "coveragePercent": {
+            "lines": 100,
+            "statements": 100,
+            "functions": 100,
+            "branches": 100
+          },
+          "coverageCounts": {
+            "lines": "6832/6832",
+            "statements": "7360/7360",
+            "functions": "1648/1648",
+            "branches": "6353/6353"
+          },
+          "result": "Exact-head API Quality workflow passed all configured gates on candidate a52fcad. The downloaded hosted coverage artifact confirms 100% lines, statements, functions, and branches. This refreshes numeric coverage evidence for the latest candidate only; API-08 remains open for default delivery and contract, deployment, privacy, and security acceptance.",
+          "checks": [
+            "All configured steps completed successfully on exact PR head a52fcad6bb7fd2b32bcaccdb75b6785cfb3ea4ee, including dependency audit, codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Downloaded workflow artifact 16951515464 and inspected coverage/coverage-raw-summary.json: lines 6832/6832, statements 7360/7360, functions 1648/1648, branches 6353/6353.",
+            "Coverage artifact ZIP SHA-256: 16e1b7a7792f51e4867c0f4c6780f7780003a7eb9cad65068321327e15f33367.",
+            "Static 260/260 write-invariant coverage is separate from API-05 exact-method runtime receipt proof."
+          ],
+          "limitation": "PR #24 remains draft/open and candidate-only. Exact-method proof, contract deployment, live Base Sepolia scenarios, provider acceptance, and privacy/security rollout requirements remain outstanding."
+        }
+      ],
       "deliveredCommit": null,
       "blocker": null,
       "scopeDecision": "User clarified that only contract/API-layer work is authorized. Outside frontend/company work is excluded, not accepted or completed, and its automation must stay paused."
