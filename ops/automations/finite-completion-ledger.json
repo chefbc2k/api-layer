@@ -1046,7 +1046,7 @@
       ],
       "acceptance": "Reconcile and deliver stronger proof artifact, then full exact-method execution/post-state/PostgreSQL/replay evidence for every fixed mounted key; contract-only exceptions need explicit reviewed policy.",
       "baseline": {
-        "localAcceptedMethods": 135,
+        "localAcceptedMethods": 136,
         "mountedMethods": 260,
         "openMethodKeys": [
           "AccessControlFacet.emergencyForceAdd",
@@ -1055,7 +1055,6 @@
           "AccessControlFacet.setPaused",
           "AccessControlFacet.setRecoveryActive",
           "BurnThresholdFacet.thresholdBurnExcess",
-          "BurnThresholdFacet.thresholdBurnTokens",
           "BurnThresholdFacet.thresholdBurnTokensFrom",
           "DiamondCutFacet.diamondCut",
           "EchoScoreFacetV3.batchUpdateScores",
@@ -2450,6 +2449,36 @@
             "Default exact-head CI run 49812430104 passed all configured API quality gates."
           ],
           "limitation": "API-05 remains in_progress until all remaining keys have proof or reviewed policy disposition."
+        },
+        {
+          "sourceCommit": "8688126fd7f66b61493cfe23484d1bfe844a0885",
+          "artifact": "verify-local-fork-indexer-output.json",
+          "artifactSha256": "c7bca27fcb5fededa4f45d1333546141359813ff10dcbfc479be3dd327dbda93",
+          "aggregateArtifact": "output/api-release-local-fork-assurance-2026-12-16-burn-threshold-retry.json",
+          "aggregateArtifactSha256": "c6cdf6677b8869b5d91c474305846df07ed796bef7e3dcd7fac334e79add7c90",
+          "controlPlaneArtifact": "verify-control-plane-admin-output.json",
+          "controlPlaneArtifactSha256": "bb24843de827ec852638fecf8d957b5b1a0b7d7554ca342df9f6b823d536c1dc",
+          "command": "pnpm run verify:local-fork --output output/api-release-local-fork-assurance-2026-12-16-burn-threshold-retry.json --continue-on-gap",
+          "runMode": "local-fork; disposable Base Sepolia fork on loopback; live flags disabled",
+          "result": "The full 12-stage API local-fork assurance completed. The cumulative durable indexer proof increased from 135/260 to 136/260 mounted write methods; 124 remain locally. BurnThresholdFacet.thresholdBurnTokens now has a successful receipt, decoded ThresholdBurn event, exact PostgreSQL raw-event and block-journal rows, and unchanged idempotent replay. The safe-read/event sweep passed 445/446; ProposalFacet.queue remains the sole structured gap. No Base Sepolia promotion or production deployment occurred.",
+          "checks": [
+            "Focused marketplace withdrawal custody/failure/rounding/replay case passed on a fresh loopback fork: 1 passed, 37 skipped.",
+            "Focused token-supply durable receipt case passed on a fresh loopback fork: 1 passed, 37 skipped; it verified threshold-burn receipt status 1, event args, founder balance decrement, total-supply decrement, and mounted event query containing the transaction hash.",
+            "Aggregate stages generate-inventory, provision-fixtures, HTTP contract proof, control-plane admin, layer1 core/completion/remaining, marketplace purchase, governance, event-indexer proof, fixture provision, and safe-read probe all completed successfully.",
+            "Indexer transaction 0xe2a9413d70c031e022585c6985017cea9bf57b98a8703061d408438f3310a2e4 at block 72690755: two raw event rows (IDs 252 and 253), one indexer_blocks row, idempotent replay unchanged.",
+            "Exact TypeScript build (pnpm exec tsc -b), focused ESLint (pnpm exec eslint packages/api/src/app.contract-integration.test.ts), and git diff --check passed."
+          ],
+          "totals": {
+            "artifactTransactionHashes": 4018,
+            "indexedReceipts": 4018,
+            "provenWriteMethods": 136,
+            "catalogWriteMethods": 260,
+            "remainingWriteMethods": 124,
+            "rawEvents": 6087,
+            "projectionRows": 4064
+          },
+          "defaultBranchAcceptedMethodsBeforeDelivery": 107,
+          "limitation": "The exact-method evidence is local until this commit is delivered to the real default branch and exact-head CI passes. API-05 remains in_progress."
         }
       ],
       "deliveredCommit": null,
@@ -6272,7 +6301,7 @@
       "deliveredCommit": null,
       "blocker": {
         "owner": "API release coordinator and deployment/security owners",
-        "action": "The 100% raw coverage threshold is verified on exact-head hosted CI. Keep API-08 open until its upstream release requirements are accepted and delivered: API-04 deployed ProposalFacet.queue correction and 446/446 read aggregate; API-05 remaining 133 exact-method receipts/post-state/PostgreSQL/replay proofs or approved policy dispositions; API-06 deployed treasury roles/approval and vesting beneficiary proof; API-07 the two authorized fixture-backed Base Sepolia workflows; C19/C20/PRIV-ROLLOUT deployment, security and owner-scoped privacy acceptance; and DELIVERY-01 default-branch delivery."
+        "action": "The 100% raw coverage threshold is verified on exact-head hosted CI. Keep API-08 open until its upstream release requirements are accepted and delivered: API-04 deployed ProposalFacet.queue correction and 446/446 read aggregate; API-05 remaining 124 exact-method proofs at the latest local aggregate (136/260, including this threshold-burn method); the remote default ledger remains 107/260 until this evidence is delivered, and the other 124 local method keys still need proof or reviewed policy dispositions; API-06 deployed treasury roles/approval and vesting beneficiary proof; API-07 the two authorized fixture-backed Base Sepolia workflows; C19/C20/PRIV-ROLLOUT deployment, security and owner-scoped privacy acceptance; and DELIVERY-01 default-branch delivery."
       }
     },
     {
