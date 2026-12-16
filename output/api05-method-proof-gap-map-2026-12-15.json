@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T02:43:04Z",
-  "sourceCommit": "d9bcf0a15f6c8b0bab01e445ffadd9129bd9ddb9",
+  "generatedAt": "2026-12-16T02:58:24Z",
+  "sourceCommit": "999c3ea86e9d96202b06109c4406e0ece876670d",
   "inventory": {
     "staticWriteInvariantKeys": 260,
-    "durableProvenMethods": 129,
-    "missingDurableMethodKeys": 131,
+    "durableProvenMethods": 130,
+    "missingDurableMethodKeys": 130,
     "mountedHttpWriteKeys": 258,
     "reviewedOrProvisionalNoRouteExceptions": 2,
-    "receiptCount": 3302,
-    "rawEvents": 4997,
-    "projectionRows": 3326
+    "receiptCount": 3448,
+    "rawEvents": 5228,
+    "projectionRows": 3478
   },
   "categories": {
-    "mounted_unproven": 129,
+    "mounted_unproven": 128,
     "provisional_fail_closed_exclusion": 1,
     "reviewed_policy_exception": 1
   },
@@ -632,87 +632,6 @@
         ],
         "projections": [],
         "assertion": "The raw log is decoded, deduplicated by chain/log identity, and remains replay-safe."
-      }
-    },
-    {
-      "methodKey": "DelegationFacet.delegateBySig",
-      "signature": "delegateBySig(address,uint256,uint256,uint8,bytes32,bytes32)",
-      "category": "write",
-      "proofStatus": "missing_exact_durable_proof",
-      "disposition": "mounted write requires exact HTTP execution, successful receipt, operation-specific post-state/economic verification, event or reviewed eventless journal, and durable PostgreSQL idempotent replay evidence",
-      "http": {
-        "method": "POST",
-        "path": "/v1/staking/commands/delegate-by-sig",
-        "domain": "staking",
-        "classification": "action"
-      },
-      "requiredActor": {
-        "kind": "self",
-        "roles": [],
-        "description": "The signer acts on its own allowance, entitlement, position, or beneficiary state."
-      },
-      "preconditions": [
-        {
-          "kind": "authorization",
-          "description": "The signer acts on its own allowance, entitlement, position, or beneficiary state."
-        },
-        {
-          "kind": "argument",
-          "description": "All required address inputs are non-zero, distinct where required, and authorized for their declared relationship."
-        },
-        {
-          "kind": "timing",
-          "description": "The supplied time boundary is valid at the mined block and has not expired or bypassed a required delay."
-        },
-        {
-          "kind": "lifecycle",
-          "description": "The nonce or commitment has not been consumed and resolves to the submitted payload."
-        },
-        {
-          "kind": "protocol-state",
-          "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
-        }
-      ],
-      "postStateReadbacks": {
-        "mode": "required",
-        "checks": [
-          {
-            "method": "DelegationFacet.getCurrentVotes",
-            "assertion": "DelegationFacet.getCurrentVotes reflects the receipt-confirmed DelegationFacet.delegateBySig transition for the affected identifiers and actor."
-          }
-        ],
-        "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
-      },
-      "emittedEvents": {
-        "mode": "all",
-        "events": [
-          "DelegationFacet.DelegateChanged(address,address,address)",
-          "DelegationFacet.VotingPowerUpdated"
-        ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
-      },
-      "balanceEffects": {
-        "mode": "none",
-        "effects": [],
-        "rationale": "This write changes protocol configuration or lifecycle state without moving an asset balance."
-      },
-      "replayConstraints": {
-        "mode": "nonce-and-deadline",
-        "keyFields": [
-          "nonce"
-        ],
-        "assertion": "A signature, nonce, commitment, or deadline can authorize only its intended payload and cannot be reused after consumption or expiry."
-      },
-      "indexerExpectations": {
-        "mode": "required",
-        "events": [
-          "DelegationFacet.DelegateChanged(address,address,address)",
-          "DelegationFacet.VotingPowerUpdated"
-        ],
-        "projections": [
-          "governance_delegations:current"
-        ],
-        "assertion": "Every expected log is decoded and projected once; duplicate ingestion is idempotent and the current/ledger projection matches post-state readbacks."
       }
     },
     {
@@ -10217,14 +10136,14 @@
     }
   ],
   "limitations": [
-    "This is the current execution gap map. It records 129 of 260 exact write methods as durably proven; 131 mounted HTTP writes remain without the complete method-level evidence bundle.",
+    "This is the current execution gap map. It records 130 of 260 exact write methods as durably proven; 130 keys remain without the complete method-level evidence bundle or a reviewed no-route disposition.",
     "Two no-route methods retain distinct policy states: one reviewed legacy overload and one provisional fail-closed setPaused exclusion.",
-    "The two recent delegation methods were exercised over the mounted HTTP routes, read back after state reconciliation, indexed into PostgreSQL, and replayed idempotently. See evidenceArtifact and recentlyProvenMethods.",
+    "Three recent delegation methods were exercised over mounted HTTP routes, read back after state changes, indexed into PostgreSQL, and replayed idempotently. See evidenceArtifact and recentlyProvenMethods.",
     "Further method proof requires eligible fixture-backed transactions on a matching disposable fork plus method-specific post-state, events, projection, and replay evidence."
   ],
   "evidenceArtifact": {
     "path": "verify-local-fork-indexer-output.json",
-    "sha256": "7b11cf3bbc793edafd6bc8d178adaa0b204d73226e46ab3b4406b6e9aaf3bf6e"
+    "sha256": "69454270145ddbc5cdaa8fbfda891e3684ddf77241b3d5bbea139a3257933f2d"
   },
   "recentlyProvenMethods": [
     {
@@ -10250,6 +10169,25 @@
       "blockNumber": 72331975,
       "events": [
         "DelegationFacet.DelegateVotesChanged(address,uint256,uint256)"
+      ],
+      "projectionTables": [
+        "governance_delegations"
+      ],
+      "replay": {
+        "status": "idempotent",
+        "unchanged": true
+      }
+    },
+    {
+      "methodKey": "DelegationFacet.delegateBySig",
+      "signature": "delegateBySig(address,uint256,uint256,uint8,bytes32,bytes32)",
+      "txHash": "0xceb19fa379d5449b08d40ef43ae0e73f7dc2260ebcbd8f1ab7ffe4b71e827391",
+      "blockNumber": 72337251,
+      "events": [
+        "DelegationFacet.VotingPowerUpdated(address,uint256,uint256)",
+        "DelegationFacet.VotingPowerUpdated(address,uint256,uint256)",
+        "DelegationFacet.VotingPowerUpdated(address,uint256,uint256)",
+        "DelegationFacet.DelegateChanged(address,address,address)"
       ],
       "projectionTables": [
         "governance_delegations"
