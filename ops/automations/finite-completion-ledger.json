@@ -24,7 +24,7 @@
       "requestedOn": "2026-12-16",
       "source": "User direction in this chat",
       "status": "in_progress",
-      "denominatorPolicy": "Map additions to existing API-04/API-05/API-06/API-07/C20/PRIV-ROLLOUT acceptance rows; do not double-count. DELIVERY-01 and TEST-01 remain accepted on default absent a distinct newer inventory or failed reevaluation. Overall progress is accepted top-level rows divided by the 14 current ledger rows; nested method proof remains 127/260 (49%), a separate denominator.",
+      "denominatorPolicy": "Map additions to existing API-04/API-05/API-06/API-07/C20/PRIV-ROLLOUT acceptance rows; do not double-count. DELIVERY-01 and TEST-01 remain accepted on default absent a distinct newer inventory or failed reevaluation. Overall progress is accepted top-level rows divided by the 14 current ledger rows; nested method proof remains 129/260 (49.6%), a separate denominator.",
       "requirements": [
         {
           "acceptanceId": "DELIVERY-01",
@@ -37,7 +37,7 @@
         },
         {
           "acceptanceId": "API-05",
-          "requirement": "Distinguish 260/260 static write-invariant checks from runtime acceptance. Maintain exact method-level proof for every mounted write key, currently 127/260 durable proofs and 133 outstanding; close the remaining keys through receipt, exact method, post-state, event/journal, DB projection, and idempotent replay, or document and review any exclusion."
+          "requirement": "Distinguish 260/260 static write-invariant checks from runtime acceptance. Maintain exact method-level proof for every mounted write key, currently 129/260 durable proofs and 131 outstanding; close the remaining keys through receipt, exact method, post-state, event/journal, DB projection, and idempotent replay, or document and review any exclusion."
         },
         {
           "acceptanceId": "API-06",
@@ -53,25 +53,25 @@
         }
       ],
       "currentBlockers": [
-        "API-05: current durable exact-method runtime proof is 127/260 (49%); 133 mounted keys lack the complete receipt-to-database-and-replay evidence bundle. The 260/260 invariant registry proves static invariant coverage and does not certify 260 runtime executions.",
-        "API-05: the earlier no-listener finding is superseded. The local-fork runner successfully starts disposable Anvil; the latest current-source cumulative report still has 127/260 exact method proofs, and a 126-key fixture batch added no unique method key. Improve fixture coverage or execute targeted mounted methods to close the 133-key queue.",
-        "API-04: read-only Base Sepolia bytecode reconciliation shows queue selector 0xddf0b009 still routes to deployed ProposalFacet runtime matching CONTRACTS Main, not PR #189 candidate. No active proposal was returned for packet readability review; corrected contract delivery, transaction/block evidence, and clean 446-read aggregate remain outstanding.",
+        "API-05: current cumulative durable exact-method runtime proof is 129/260 (49.6%); 131 mounted keys still lack the complete receipt-to-database-and-replay evidence bundle. The 260/260 invariant registry is static inventory validation, not 260 runtime proofs.",
+        "API-05: the local-fork runner starts disposable Anvil. The latest run added two unique methods\u2014DelegationFacet.updateDelegatedVotingPower and updateDelegatedVotingPowerBatch\u2014with receipt, DelegateVotesChanged event, governance_delegations PostgreSQL projection, direct state assertions, and unchanged replay. Continue closing the remaining 131 mounted keys and review both no-route cases.",
+        "API-04: read-only Base Sepolia bytecode reconciliation shows queue selector 0xddf0b009 still routes to deployed ProposalFacet runtime matching CONTRACTS Main, not PR #189 candidate. No active proposal was returned for packet readability review; corrected contract delivery, transaction/block evidence, and clean 446/446 read aggregate remain outstanding.",
         "API-06: deployed treasury roles, approval-count/event observability, and beneficiary vesting payout evidence remain absent. The contract owner must decide revoked-schedule disposition; signer quorum currently requires a third approved signer or provisioning one.",
         "API-07: user authorized the two fixture-backed workflows, and native gas funding receipts exist for founder/seller/buyer. Execution still needs API-04 acceptance, approved direct RPC7, explicit Express Live opt-in, and verified scenario fixtures including buyer token/allowance, aged listing, and governance proposer/voting readiness.",
         "C20/PRIV-ROLLOUT: after upstream acceptance, need the exact approved API revision, authorized owner-scoped test identities, migration/grants attestation, rollback target, security-advisory disposition, and deployed behavior evidence.",
         "CONTRACTS PR #189/#190/#191 remain open draft with no submitted reviews. Latest hosted Foundry/security checks are failed and Halmos is skipped on #191; focused local tests do not replace hosted/security acceptance or deployment proof.",
         "Security owner disposition remains required for reported CONTRACTS dependency advisories; reachability/exploitability has not been established. No claim of cleanup is made.",
-        "API-06 local Foundry comparison on CONTRACTS PR #191 head d82e5c8: the new beneficiary-credit regression passes; the full legacy vesting edge-case suite has 30 InsufficientBalance failures. The same 30 failures reproduce on the PR parent dda484e, where the tests request 18-decimal ether units against the 10-decimal fixed initial supply. This is a pre-existing fixture mismatch, not a payout regression; hosted Foundry/security checks still fail before their test/analysis steps and no deployed proof exists."
+        "API-06 local Foundry comparison on CONTRACTS PR #191 head d82e5c8: the new beneficiary-credit regression passes; the full legacy vesting edge-case suite has 30 InsufficientBalance failures. The same 30 failures reproduce on the PR parent dda484e, where tests request 18-decimal ether units against the 10-decimal fixed initial supply. This is a pre-existing fixture mismatch, not a payout regression; hosted checks and deployed proof remain absent."
       ],
       "candidateEvidence": {
-        "sourceCommit": "cf761e757bc66504e2319e8f23b6d138b7b58754",
+        "sourceCommit": "d9bcf0a15f6c8b0bab01e445ffadd9129bd9ddb9",
         "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49676856286",
         "ciConclusion": "success",
-        "result": "Exact-head API Quality CI passed on cf761e7; coverage was 100% lines/statements/functions/branches. Durable exact-method runtime proof remains 127/260 (49%; 133 open). Coverage, static invariant counts, and runtime proof are distinct measurements; this is candidate evidence and not default-delivered acceptance.",
+        "result": "Candidate code and exact-source disposable local-fork evidence now add two unique API-05 method proofs (129/260 cumulative; 131 remain). Latest local run passed all 12 stages except the known ProposalFacet.queue read gap (445/446); exact-head hosted CI for this source is pending.",
         "artifact": "output/api08-coverage-ci-2026-12-15.json",
         "hostedArtifactId": 16944693666,
-        "latestCandidateCommit": "d778f4fa5466af4e77f48092aa9356753d1ae9de",
-        "latestCandidateEvidence": "output/api04-deployed-proposalfacet-readonly-2026-12-16.json",
+        "latestCandidateCommit": "d9bcf0a15f6c8b0bab01e445ffadd9129bd9ddb9",
+        "latestCandidateEvidence": "output/api-release-local-fork-assurance-2026-12-16-run4.json",
         "latestExactHeadCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/49688412110",
         "latestExactHeadCiStatus": "success",
         "latestExactHeadCiConclusion": "success",
@@ -93,7 +93,12 @@
         ],
         "latestExactHeadCommit": "d778f4fa5466af4e77f48092aa9356753d1ae9de",
         "latestVestingContractCommit": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
-        "latestVestingLocalTestArtifact": "output/api06-vesting-foundry-suite-2026-12-16.json"
+        "latestVestingLocalTestArtifact": "output/api06-vesting-foundry-suite-2026-12-16.json",
+        "latestApi05GapMap": "output/api05-method-proof-gap-map-2026-12-15.json",
+        "latestApi05GapMapSha256": "425a488eff5eefd1a84c2b6783fc6db740368379e72cd31840f5de0310ec4046",
+        "latestPersistentProofReport": "verify-local-fork-indexer-output.json",
+        "latestPersistentProofReportSha256": "7b11cf3bbc793edafd6bc8d178adaa0b204d73226e46ab3b4406b6e9aaf3bf6e",
+        "latestLocalForkAssuranceSha256": "715878fa6efb05bf841f7e0887372a008aaa5540b957a00cac9f9ff2c81b6290"
       },
       "safety": "No production deployment, migration, contract change deployment, or Base Sepolia workflow transaction was performed under this amendment. The two fixture-backed workflows remain user-authorized after their prerequisites. Preserve unrelated dirty files in the CONTRACTS checkout.",
       "progressSnapshot": {
@@ -101,10 +106,10 @@
         "acceptedLedgerRows": 5,
         "totalLedgerRows": 14,
         "overallAcceptedRowPercentage": 35.71,
-        "api05DurableMethodProof": 127,
+        "api05DurableMethodProof": 129,
         "api05MethodDenominator": 260,
-        "api05MethodProofPercentage": 48.85,
-        "api05OutstandingMethodKeys": 133,
+        "api05MethodProofPercentage": 49.62,
+        "api05OutstandingMethodKeys": 131,
         "ciCoverage": {
           "lines": 100,
           "statements": 100,
@@ -1051,6 +1056,19 @@
           ],
           "result": "Current PR #189 head remains open/draft and has no submitted reviews. Both current exact-head hosted workflows are failed. The corrected deployed facet revision and transaction/block evidence are still absent; the current API local-fork run still reproduces ProposalFacet.queue expiry as the only safe-read gap.",
           "limitation": "No contract merge or deployment was performed; contract repository changes and deployment are owned by the contract release process."
+        },
+        {
+          "sourceCommit": "d9bcf0a15f6c8b0bab01e445ffadd9129bd9ddb9",
+          "url": "https://github.com/chefbc2k/api-layer/commit/d9bcf0a15f6c8b0bab01e445ffadd9129bd9ddb9",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-16-run4.json",
+          "artifactSha256": "715878fa6efb05bf841f7e0887372a008aaa5540b957a00cac9f9ff2c81b6290",
+          "result": "Current exact-source local-fork safe-read aggregate passed 445/446 probes. ProposalFacet.queue remains the only gap and returned ProposalExpired(uint256); deployed bytecode still matches current CONTRACTS Main rather than the PR #189 correction.",
+          "checks": [
+            "The other 445 safe-read/event probes passed.",
+            "No active proposal packet was returned for the complete APLA readability review.",
+            "No live transaction was sent; this was a disposable local fork."
+          ],
+          "limitation": "API-04 remains waiting_dependency on contract review/merge/deployment and a clean 446/446 aggregate."
         }
       ],
       "deliveredCommit": null,
@@ -2325,12 +2343,39 @@
           "ciHeadCommit": "0746f8bf856fb9a4385c09e355b008d13a581e30",
           "ciArtifactId": 16954206075,
           "ciArtifactSha256": "960e66a2a029400200d5f61f6b660d6714d32634915fe14a3fcd6ea7bc5e49a5"
+        },
+        {
+          "sourceCommit": "d9bcf0a15f6c8b0bab01e445ffadd9129bd9ddb9",
+          "url": "https://github.com/chefbc2k/api-layer/commit/d9bcf0a15f6c8b0bab01e445ffadd9129bd9ddb9",
+          "artifact": "verify-local-fork-indexer-output.json",
+          "artifactSha256": "7b11cf3bbc793edafd6bc8d178adaa0b204d73226e46ab3b4406b6e9aaf3bf6e",
+          "supplementalArtifacts": [
+            {
+              "path": "output/api-release-local-fork-assurance-2026-12-16-run4.json",
+              "sha256": "715878fa6efb05bf841f7e0887372a008aaa5540b957a00cac9f9ff2c81b6290"
+            },
+            {
+              "path": "output/api05-method-proof-gap-map-2026-12-15.json",
+              "sha256": "425a488eff5eefd1a84c2b6783fc6db740368379e72cd31840f5de0310ec4046"
+            }
+          ],
+          "runMode": "disposable-local-fork",
+          "result": "The exact-source 12-stage local-fork assurance added two unique mounted write proofs: DelegationFacet.updateDelegatedVotingPower and DelegationFacet.updateDelegatedVotingPowerBatch. Cumulative durable proof advanced from 127/260 to 129/260; 131 methods remain.",
+          "checks": [
+            "The full HTTP contract integration passed 36/36 tests, including the two new delegation reconciliation calls and direct post-state assertions.",
+            "The event-indexer stage indexed successful receipts, confirmed DelegateVotesChanged, persisted governance_delegations projection rows, and verified unchanged replay for both methods.",
+            "Cumulative report now records 3,302 indexed receipt hashes, 4,997 raw events, and 3,326 projection rows; 129/260 methods are proven.",
+            "All 12 runner stages completed; the safe-read stage passed 445/446 with ProposalFacet.queue as the single remaining HTTP 500 gap.",
+            "The runner used disposable Anvil at loopback; no public testnet writes were sent.",
+            "Exact-head hosted CI for this new source commit is pending; prior green CI is not represented as covering this change."
+          ],
+          "limitation": "API-05 remains in_progress with 131 mounted methods lacking the full durable proof bundle and two no-route cases requiring explicit disposition."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "API-05 proof operator",
-        "action": "The prior no-listener RPC blocker is cleared: verify:local-fork successfully starts disposable Anvil and produced a complete local-fork report. Continue the missing-method matrix: 131 mounted writes still need eligible successful exact-method receipts, operation-specific state/event evidence, PostgreSQL projection and idempotent replay; one provisional fail-closed exclusion and one reviewed no-route policy exception still need their documented dispositions. Current durable proof remains 127/260 (133 open); the latest fixture run repeated 126 already-proven methods and added no unique method key."
+        "action": "The local-fork runner is available and the latest exact-source run added two unique method proofs. Continue the missing-method matrix: 129/260 are durably proven and 131 mounted writes still need eligible successful exact-method receipts, operation-specific state/event evidence, PostgreSQL projection, and idempotent replay; explicitly review the provisional no-route exclusion and legacy overload policy disposition."
       },
       "scopeReconciliation": {
         "frozenWriteInvariantKeys": 260,

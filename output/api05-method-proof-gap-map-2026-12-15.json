@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T18:01:55.031Z",
-  "sourceCommit": "e4c5cf7798ff00c1d245da8e8247ebe820f6d5ed",
+  "generatedAt": "2026-12-16T02:43:04Z",
+  "sourceCommit": "d9bcf0a15f6c8b0bab01e445ffadd9129bd9ddb9",
   "inventory": {
     "staticWriteInvariantKeys": 260,
-    "durableProvenMethods": 127,
-    "missingDurableMethodKeys": 133,
+    "durableProvenMethods": 129,
+    "missingDurableMethodKeys": 131,
     "mountedHttpWriteKeys": 258,
     "reviewedOrProvisionalNoRouteExceptions": 2,
-    "receiptCount": 2985,
-    "rawEvents": 4516,
-    "projectionRows": 3004
+    "receiptCount": 3302,
+    "rawEvents": 4997,
+    "projectionRows": 3326
   },
   "categories": {
-    "mounted_unproven": 131,
+    "mounted_unproven": 129,
     "provisional_fail_closed_exclusion": 1,
     "reviewed_policy_exception": 1
   },
@@ -707,152 +707,6 @@
         "mode": "required",
         "events": [
           "DelegationFacet.DelegateChanged(address,address,address)",
-          "DelegationFacet.VotingPowerUpdated"
-        ],
-        "projections": [
-          "governance_delegations:current"
-        ],
-        "assertion": "Every expected log is decoded and projected once; duplicate ingestion is idempotent and the current/ledger projection matches post-state readbacks."
-      }
-    },
-    {
-      "methodKey": "DelegationFacet.updateDelegatedVotingPower",
-      "signature": "updateDelegatedVotingPower(address)",
-      "category": "write",
-      "proofStatus": "missing_exact_durable_proof",
-      "disposition": "mounted write requires exact HTTP execution, successful receipt, operation-specific post-state/economic verification, event or reviewed eventless journal, and durable PostgreSQL idempotent replay evidence",
-      "http": {
-        "method": "PATCH",
-        "path": "/v1/staking/commands/update-delegated-voting-power",
-        "domain": "staking",
-        "classification": "update"
-      },
-      "requiredActor": {
-        "kind": "permissionless",
-        "roles": [],
-        "description": "Any caller may advance or reconcile this deterministic state transition."
-      },
-      "preconditions": [
-        {
-          "kind": "authorization",
-          "description": "The caller may be arbitrary, but the transition must satisfy all on-chain guards."
-        },
-        {
-          "kind": "argument",
-          "description": "All required address inputs are non-zero, distinct where required, and authorized for their declared relationship."
-        },
-        {
-          "kind": "protocol-state",
-          "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
-        }
-      ],
-      "postStateReadbacks": {
-        "mode": "required",
-        "checks": [
-          {
-            "method": "DelegationFacet.getTotalVotingPower",
-            "assertion": "DelegationFacet.getTotalVotingPower reflects the receipt-confirmed DelegationFacet.updateDelegatedVotingPower transition for the affected identifiers and actor."
-          }
-        ],
-        "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
-      },
-      "emittedEvents": {
-        "mode": "all",
-        "events": [
-          "DelegationFacet.VotingPowerUpdated"
-        ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
-      },
-      "balanceEffects": {
-        "mode": "none",
-        "effects": [],
-        "rationale": "This write changes protocol configuration or lifecycle state without moving an asset balance."
-      },
-      "replayConstraints": {
-        "mode": "idempotent",
-        "keyFields": [
-          "account"
-        ],
-        "assertion": "Repeating the same target state either leaves state unchanged or reverts without additional balance, event-projection, or lifecycle effects."
-      },
-      "indexerExpectations": {
-        "mode": "required",
-        "events": [
-          "DelegationFacet.VotingPowerUpdated"
-        ],
-        "projections": [
-          "governance_delegations:current"
-        ],
-        "assertion": "Every expected log is decoded and projected once; duplicate ingestion is idempotent and the current/ledger projection matches post-state readbacks."
-      }
-    },
-    {
-      "methodKey": "DelegationFacet.updateDelegatedVotingPowerBatch",
-      "signature": "updateDelegatedVotingPowerBatch(address[])",
-      "category": "write",
-      "proofStatus": "missing_exact_durable_proof",
-      "disposition": "mounted write requires exact HTTP execution, successful receipt, operation-specific post-state/economic verification, event or reviewed eventless journal, and durable PostgreSQL idempotent replay evidence",
-      "http": {
-        "method": "PATCH",
-        "path": "/v1/staking/commands/update-delegated-voting-power-batch",
-        "domain": "staking",
-        "classification": "update"
-      },
-      "requiredActor": {
-        "kind": "permissionless",
-        "roles": [],
-        "description": "Any caller may advance or reconcile this deterministic state transition."
-      },
-      "preconditions": [
-        {
-          "kind": "authorization",
-          "description": "The caller may be arbitrary, but the transition must satisfy all on-chain guards."
-        },
-        {
-          "kind": "argument",
-          "description": "All required address inputs are non-zero, distinct where required, and authorized for their declared relationship."
-        },
-        {
-          "kind": "argument",
-          "description": "Array inputs are non-empty where required, length-compatible, bounded, and contain no prohibited duplicates."
-        },
-        {
-          "kind": "protocol-state",
-          "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
-        }
-      ],
-      "postStateReadbacks": {
-        "mode": "required",
-        "checks": [
-          {
-            "method": "DelegationFacet.getTotalVotingPower",
-            "assertion": "DelegationFacet.getTotalVotingPower reflects the receipt-confirmed DelegationFacet.updateDelegatedVotingPowerBatch transition for the affected identifiers and actor."
-          }
-        ],
-        "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
-      },
-      "emittedEvents": {
-        "mode": "all",
-        "events": [
-          "DelegationFacet.VotingPowerUpdated"
-        ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
-      },
-      "balanceEffects": {
-        "mode": "none",
-        "effects": [],
-        "rationale": "This write changes protocol configuration or lifecycle state without moving an asset balance."
-      },
-      "replayConstraints": {
-        "mode": "idempotent",
-        "keyFields": [
-          "accounts"
-        ],
-        "assertion": "Repeating the same target state either leaves state unchanged or reverts without additional balance, event-projection, or lifecycle effects."
-      },
-      "indexerExpectations": {
-        "mode": "required",
-        "events": [
           "DelegationFacet.VotingPowerUpdated"
         ],
         "projections": [
@@ -10363,8 +10217,47 @@
     }
   ],
   "limitations": [
-    "This is an execution queue, not new receipt acceptance. It does not change the 127/260 durable method count.",
+    "This is the current execution gap map. It records 129 of 260 exact write methods as durably proven; 131 mounted HTTP writes remain without the complete method-level evidence bundle.",
     "Two no-route methods retain distinct policy states: one reviewed legacy overload and one provisional fail-closed setPaused exclusion.",
-    "New method evidence requires the approved fork/RPC, transaction fixtures, and a matching diamond address."
+    "The two recent delegation methods were exercised over the mounted HTTP routes, read back after state reconciliation, indexed into PostgreSQL, and replayed idempotently. See evidenceArtifact and recentlyProvenMethods.",
+    "Further method proof requires eligible fixture-backed transactions on a matching disposable fork plus method-specific post-state, events, projection, and replay evidence."
+  ],
+  "evidenceArtifact": {
+    "path": "verify-local-fork-indexer-output.json",
+    "sha256": "7b11cf3bbc793edafd6bc8d178adaa0b204d73226e46ab3b4406b6e9aaf3bf6e"
+  },
+  "recentlyProvenMethods": [
+    {
+      "methodKey": "DelegationFacet.updateDelegatedVotingPower",
+      "signature": "updateDelegatedVotingPower(address)",
+      "txHash": "0xd7ab753f0da168dbadd1aeffef3a8169a5033b68f05e940b63d0d33d87d410ce",
+      "blockNumber": 72331973,
+      "events": [
+        "DelegationFacet.DelegateVotesChanged(address,uint256,uint256)"
+      ],
+      "projectionTables": [
+        "governance_delegations"
+      ],
+      "replay": {
+        "status": "idempotent",
+        "unchanged": true
+      }
+    },
+    {
+      "methodKey": "DelegationFacet.updateDelegatedVotingPowerBatch",
+      "signature": "updateDelegatedVotingPowerBatch(address[])",
+      "txHash": "0xa61ddf9ddd0ac3822d5dec3f3636120e0fa08c03ed53e714a90a49adff4696d2",
+      "blockNumber": 72331975,
+      "events": [
+        "DelegationFacet.DelegateVotesChanged(address,uint256,uint256)"
+      ],
+      "projectionTables": [
+        "governance_delegations"
+      ],
+      "replay": {
+        "status": "idempotent",
+        "unchanged": true
+      }
+    }
   ]
 }
