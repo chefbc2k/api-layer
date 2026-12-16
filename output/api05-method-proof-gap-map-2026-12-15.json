@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T03:40:59Z",
-  "sourceCommit": "39ee3ec6c8f6a2794666e5a3fab704222fbb55e6",
+  "generatedAt": "2026-12-16T03:53:00Z",
+  "sourceCommit": "74c78630cf9d7edabbb9168e14646393551c6c40",
   "inventory": {
     "staticWriteInvariantKeys": 260,
     "durableProvenMethods": 131,
@@ -7666,16 +7666,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "MINTER_ROLE",
-          "SUPPLY_MANAGER_ROLE",
-          "BURNER_ROLE"
+          "SUPPLY_MANAGER_ROLE"
         ],
-        "description": "The signer must hold the applicable MINTER_ROLE or SUPPLY_MANAGER_ROLE or BURNER_ROLE privilege for TokenSupplyFacet."
+        "description": "The signer must hold SUPPLY_MANAGER_ROLE for TokenSupplyFacet.supplyFinishMinting."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable MINTER_ROLE or SUPPLY_MANAGER_ROLE or BURNER_ROLE privilege for TokenSupplyFacet."
+          "description": "The signer must hold SUPPLY_MANAGER_ROLE for TokenSupplyFacet.supplyFinishMinting."
         },
         {
           "kind": "funding",
@@ -7720,9 +7718,9 @@
         "rationale": "This method can change ownership, custody, allowance, entitlement, supply, or a withdrawable balance."
       },
       "replayConstraints": {
-        "mode": "repeatable",
+        "mode": "state-transition",
         "keyFields": [],
-        "assertion": "Repeated calls are allowed only when each call independently satisfies authorization and state guards; each receipt must reconcile its own effects."
+        "assertion": "Once minting is finalized, repeating supplyFinishMinting must revert without any additional state or economic effects."
       },
       "indexerExpectations": {
         "mode": "raw-event-only",
@@ -7748,16 +7746,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "MINTER_ROLE",
-          "SUPPLY_MANAGER_ROLE",
-          "BURNER_ROLE"
+          "MINTER_ROLE"
         ],
-        "description": "The signer must hold the applicable MINTER_ROLE or SUPPLY_MANAGER_ROLE or BURNER_ROLE privilege for TokenSupplyFacet."
+        "description": "The signer must hold MINTER_ROLE for TokenSupplyFacet.supplyMintTokens."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable MINTER_ROLE or SUPPLY_MANAGER_ROLE or BURNER_ROLE privilege for TokenSupplyFacet."
+          "description": "The signer must hold MINTER_ROLE for TokenSupplyFacet.supplyMintTokens."
         },
         {
           "kind": "argument",
@@ -7845,16 +7841,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "MINTER_ROLE",
-          "SUPPLY_MANAGER_ROLE",
-          "BURNER_ROLE"
+          "SUPPLY_MANAGER_ROLE"
         ],
-        "description": "The signer must hold the applicable MINTER_ROLE or SUPPLY_MANAGER_ROLE or BURNER_ROLE privilege for TokenSupplyFacet."
+        "description": "The signer must hold SUPPLY_MANAGER_ROLE for TokenSupplyFacet.supplySetMaximum."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable MINTER_ROLE or SUPPLY_MANAGER_ROLE or BURNER_ROLE privilege for TokenSupplyFacet."
+          "description": "The signer must hold SUPPLY_MANAGER_ROLE for TokenSupplyFacet.supplySetMaximum."
         },
         {
           "kind": "argument",
