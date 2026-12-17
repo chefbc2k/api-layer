@@ -9471,15 +9471,15 @@
           "candidateRecord": 83,
           "branch": "codex/autosave-20261104-event-indexer-proof",
           "sourceCommit": "867131ed53871658890a686c5fb78c145fdbcd64",
-          "reviewedAgainstDefaultCommit": "e87e9997abba4e16eaab07c2f39d4426e684950b",
+          "reviewedAgainstDefaultCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
           "disposition": "superseded",
           "reviewKind": "new_disposition",
           "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
           "references": [
             "https://github.com/chefbc2k/api-layer/commit/867131ed53871658890a686c5fb78c145fdbcd64",
-            "https://github.com/chefbc2k/api-layer/blob/e87e9997abba4e16eaab07c2f39d4426e684950b/packages/api/src/app.contract-integration.test.ts",
-            "https://github.com/chefbc2k/api-layer/blob/e87e9997abba4e16eaab07c2f39d4426e684950b/scripts/verify-local-fork-lib.ts",
-            "https://github.com/chefbc2k/api-layer/blob/e87e9997abba4e16eaab07c2f39d4426e684950b/verify-local-fork-indexer-output.json"
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/app.contract-integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/scripts/verify-local-fork-lib.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/verify-local-fork-indexer-output.json"
           ],
           "result": "The unique positive AccessControl test/runner stage is already present on default, so no source passenger needs porting. The candidate\u2019s four historical method receipt records are not fresh exact-source evidence and are absent from the current cumulative accepted artifact; do not increase API-05 counts. DELIVERY-01 row 83 is superseded by current default source behavior while API-05 remains open until the scenario is executed and its full proof bundle appears in the current artifact.",
           "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
