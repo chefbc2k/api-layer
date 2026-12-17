@@ -3327,6 +3327,18 @@
             "Vested-release accounting equals the credited amount."
           ],
           "limitation": "Local Foundry proof only. Hosted contract checks, merge/deployment, deployed role setup, and deployed beneficiary payout evidence remain open."
+        },
+        {
+          "sourceCommit": "efadd0c2982ed2660b3fceafdf3cb06da3324706",
+          "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "artifact": "output/api06-treasury-approval-recheck-2026-12-17.json",
+          "result": "Re-ran five targeted treasury withdrawal approval tests on exact CONTRACTS PR #190 head efadd0c; all five passed.",
+          "checks": [
+            "Approval event and status readback passed.",
+            "Configured signer quorum enforcement passed.",
+            "Weak-approval rejection and reset-after-execution passed."
+          ],
+          "limitation": "Local Foundry proof only. Hosted contract validation, merge/deployment, deployed TREASURY_SIGNER_ROLE grants, and deployed approval observability remain open."
         }
       ],
       "deliveredCommit": null,
