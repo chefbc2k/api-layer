@@ -378,6 +378,7 @@
 ### Changed
 
 - Semantically reviewed frozen DELIVERY-01 row 77 and recorded it as superseded by current API surface exclusions and the newer fail-closed Base Sepolia preflight. No candidate branch was modified; API-07 remains blocked pending approved live RPC configuration and opt-in.
+- Semantically reviewed frozen DELIVERY-01 row 80; its API-surface change is only a generated timestamp and remaining differences are node_modules symlink artifacts, with no source or proof passenger to port.
 
 ## [0.1.406] - 2026-10-27
 
