@@ -554,8 +554,8 @@
           "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
           "result": "Verified the block-based ProposalFacet expiry change with the focused expiry-boundary test and the complete ProposalFacet Foundry test file on the exact PR head. All 56 tests passed. Contract hosted CI remains red before providing a clean all-green acceptance result; deployment and API aggregate proof remain absent.",
           "checks": [
-            "In isolated worktree at contract commit 2b19d9d730e49fc482398d7439fcfa041757bf35: forge test --match-path test/foundry/governance/ProposalFacet.t.sol --match-test test_QueueViewFunction_UsesBlockBasedExpiryWindow \u2014 1 passed.",
-            "In the same exact-source worktree: forge test --match-path test/foundry/governance/ProposalFacet.t.sol \u2014 56 passed, 0 failed.",
+            "In isolated worktree at contract commit 2b19d9d730e49fc482398d7439fcfa041757bf35: forge test --match-path test/foundry/governance/ProposalFacet.t.sol --match-test test_QueueViewFunction_UsesBlockBasedExpiryWindow — 1 passed.",
+            "In the same exact-source worktree: forge test --match-path test/foundry/governance/ProposalFacet.t.sol — 56 passed, 0 failed.",
             "Hosted Foundry Tests run 47066471447 failed at repository-wide lint before the test gate. Hosted Security run 47066471471 failed at Aderyn setup and SARIF upload. No hosted successful complete workflow is evidenced."
           ],
           "limitation": "Source-level Foundry tests do not prove contract review/merge, deployed ABI or revision, deployment transaction/block, or the API-04 safe-read aggregate against the deployed fix. API-04 remains waiting_dependency."
@@ -1074,7 +1074,7 @@
               "revert": "ProposalExpired(uint256)"
             }
           },
-          "rootCauseReconciliation": "The aggregate labels the gap \u201cneeds fixture,\u201d but its governance-proof output records proposalId 43 in state 1 at block 72704241 before the safe-read sweep. The queue request therefore used a created proposal fixture, and the recorded ProposalExpired(uint256) revert is evidence of the deployed ProposalFacet expiry logic rejecting that proposal, not a missing fixture. CONTRACTS PR #189 changes _validateProposalExpiry from comparing proposal.endBlock against block.timestamp to calculating an expiry block from endBlock plus the delay converted to blocks. This identifies a deployed contract logic/revision gap, not an API route defect.",
+          "rootCauseReconciliation": "The aggregate labels the gap “needs fixture,” but its governance-proof output records proposalId 43 in state 1 at block 72704241 before the safe-read sweep. The queue request therefore used a created proposal fixture, and the recorded ProposalExpired(uint256) revert is evidence of the deployed ProposalFacet expiry logic rejecting that proposal, not a missing fixture. CONTRACTS PR #189 changes _validateProposalExpiry from comparing proposal.endBlock against block.timestamp to calculating an expiry block from endBlock plus the delay converted to blocks. This identifies a deployed contract logic/revision gap, not an API route defect.",
           "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
           "contractHeadCommit": "5daf06f11937c516d0b85c18f5d34404fd9c8b72",
           "regressionCommand": "forge test --match-path test/foundry/governance/ProposalFacet.t.sol --match-test test_QueueViewFunction_UsesBlockBasedExpiryWindow -vv",
@@ -2080,7 +2080,7 @@
             "verify-local-fork-indexer-output.json totals: 126 of 260 exact write methods, 134 remaining; comparison shows the 14 localFork inventory-only extras are reads/events.",
             "git diff --check passed."
           ],
-          "limitation": "The report is static evidence attribution and its \u201cready\u201d classification is not execution acceptance. API-05 still requires full exact write-method execution, post-state, PostgreSQL, and replay evidence, plus delivery."
+          "limitation": "The report is static evidence attribution and its “ready” classification is not execution acceptance. API-05 still requires full exact write-method execution, post-state, PostgreSQL, and replay evidence, plus delivery."
         },
         {
           "sourceCommit": "3597e4c934346f469b2e3c1fd5360db0d906c01b",
@@ -2168,7 +2168,7 @@
             "All 12 stages passed, including fixture provisioning, HTTP/control-plane/admin workflows, lifecycle, marketplace purchase, governance, event-indexer PostgreSQL ingestion/replay, and safe-read probing.",
             "Safe-read sweep attempted 446 reviewed reads/events; 445 passed. Remaining gap: GET /v1/governance/queries/queue (ProposalFacet.queue) returned HTTP 500.",
             "Event indexer run observed 222 receipts across 7 artifacts, 326 raw events, 217 projection rows; replay passed. Cumulative artifact totals: 2,634 receipts, 3,980 raw events, 2,639 projection rows; 126 proven methods and 134 remaining. Comparison against the prior cumulative method set found no new distinct method credit.",
-            "Focused launcher tests: pnpm exec vitest run scripts/alchemy-debug-lib.test.ts \u2014 54 passed.",
+            "Focused launcher tests: pnpm exec vitest run scripts/alchemy-debug-lib.test.ts — 54 passed.",
             "Exact-head API quality CI run 47668815002 passed on ledger commit 8447e6ed7c69c75539feed8bff843d63312389b9; retained artifact 15996830989."
           ],
           "limitation": "API-05 remains in_progress: 134 exact mounted-write keys lack proof and the bounded new-method target was not met. API-04 remains waiting_dependency on corrected deployed ProposalFacet.queue evidence.",
@@ -2909,7 +2909,7 @@
           "artifactSha256": "bcd604ebd5c1fe8827b4cccd62a9fab5dda02ce54f51544cf3da781cbc2f9bdd",
           "result": "The isolated-fork contract integration suite passed its regression that detects the vesting release custody deficit and verifies revoke accounting. This reconfirms an existing deployed economic defect; it does not prove a corrected beneficiary payout.",
           "checks": [
-            "The test \u201cdetects the vesting release custody deficit and proves revoke accounting on an isolated fork\u201d passed in both HTTP proof attempts.",
+            "The test “detects the vesting release custody deficit and proves revoke accounting on an isolated fork” passed in both HTTP proof attempts.",
             "All writes were confined to the disposable loopback fork; live opt-ins were false.",
             "The local-fork report and exact-source hosted CI are linked above; report SHA-256 bcd604ebd5c1fe8827b4cccd62a9fab5dda02ce54f51544cf3da781cbc2f9bdd."
           ],
@@ -3461,7 +3461,7 @@
           "url": "https://github.com/chefbc2k/api-layer/pull/16",
           "result": "The user authorized the two fixture-backed Base Sepolia workflows conditional on API-04 completion. This records the limited write authorization; it does not establish approved RPC configuration, funded actors, or workflow execution.",
           "checks": [
-            "Conversation decision: user replied \u201c1\u201d to the explicit question asking authorization for the two fixture-backed Base Sepolia workflows.",
+            "Conversation decision: user replied “1” to the explicit question asking authorization for the two fixture-backed Base Sepolia workflows.",
             "No live RPC request or testnet transaction was performed during this verification."
           ]
         },
@@ -3644,7 +3644,7 @@
             "functions": "1648/1648",
             "branches": "6350/6361"
           },
-          "result": "Full canonical sharded coverage passed with 100% lines, statements, and functions, and 99.82% branches (6350/6361). The decoder\u2019s impossible empty-word branch was removed after proving the loop precondition guarantees a full word. API-08 remains open with 11 branch outcomes.",
+          "result": "Full canonical sharded coverage passed with 100% lines, statements, and functions, and 99.82% branches (6350/6361). The decoder’s impossible empty-word branch was removed after proving the loop precondition guarantees a full word. API-08 remains open with 11 branch outcomes.",
           "checks": [
             "pnpm run test:coverage passed every shard; 811/811 workflow integration tests passed.",
             "The focused stake-and-delegate suite passed 20/20, including selector-only and malformed short-payload cases.",
@@ -5640,7 +5640,7 @@
           "result": "Refreshed the broad API evidence inventory and validated its generator tests. This does not meet the frozen 100% canonical coverage requirement: the last exact detailed coverage review remains 7,331/7,339 statements, 6,326/6,351 branches, 1,642/1,644 functions, and 6,855/6,860 lines.",
           "checks": [
             "pnpm run test:gap-report: 41 tests passed.",
-            "Regenerated evidence counts increased workflow 335\u2192341, negativePath 348\u2192355, and economic 201\u2192202.",
+            "Regenerated evidence counts increased workflow 335→341, negativePath 348→355, and economic 201→202.",
             "The current exact detailed coverage artifact remains below 100% and the refreshed gap report does not alter coverage counters."
           ],
           "limitation": "API-08 remains open pending complete current-source canonical coverage and backend privacy/release acceptance evidence."
@@ -5760,8 +5760,8 @@
           "url": "https://github.com/chefbc2k/api-layer/commit/ffd6916ed2a07c034e8c11f9d8fd1cbb5f07189e",
           "result": "Added a workflow-level regression that supplies a stale first vesting readback (released amount unchanged, releasable unchanged) and verifies the workflow retries until both values reflect the release. Focused test passed 6/6 and the canonical full coverage run completed successfully. The global coverage totals remain below 100%, so API-08 remains open.",
           "checks": [
-            "pnpm exec vitest run packages/api/src/workflows/release-beneficiary-vesting.test.ts --maxWorkers 1 \u2014 passed 6/6.",
-            "pnpm run test:coverage \u2014 passed; final totals lines 6858/6863 (99.92%), statements 7334/7342 (99.89%), functions 1643/1645 (99.87%), branches 6329/6356 (99.57%).",
+            "pnpm exec vitest run packages/api/src/workflows/release-beneficiary-vesting.test.ts --maxWorkers 1 — passed 6/6.",
+            "pnpm run test:coverage — passed; final totals lines 6858/6863 (99.92%), statements 7334/7342 (99.89%), functions 1643/1645 (99.87%), branches 6329/6356 (99.57%).",
             "The test proves the post-write readback predicate waits for convergence instead of treating stale state as accepted."
           ]
         },
@@ -5975,7 +5975,7 @@
           "uncoveredStatements": 6,
           "uncoveredFunctions": 0,
           "uncoveredBranches": 24,
-          "result": "Exact-head hosted CI passed on b66fec6; a full local run of the same coverage command completed successfully and produced the detailed uncovered-counter report. Coverage remains 99.94% lines, 99.91% statements, 100% functions, and 99.62% branches, below API-08\u2019s frozen 100% target.",
+          "result": "Exact-head hosted CI passed on b66fec6; a full local run of the same coverage command completed successfully and produced the detailed uncovered-counter report. Coverage remains 99.94% lines, 99.91% statements, 100% functions, and 99.62% branches, below API-08’s frozen 100% target.",
           "checks": [
             "Full command pnpm run test:coverage exited successfully across all discovered coverage shards.",
             "Local merged coverage totals match the hosted artifact from run 47737926883.",
@@ -6001,7 +6001,7 @@
           "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/47743156127/artifacts/16027247283",
           "coverageAuditArtifact": "output/api08-raw-coverage-review-2026-12-07.json",
           "coverageAuditSha256": "736556a3a78c0a34b742097be6b9b0aa9f0f6d46a15882c8619fe30d6a271aac",
-          "result": "Exact-head API quality CI passed. The uploaded summary is normalized by scripts/run-test-coverage.ts, which changes zero counters to one for 1 statement and 20 branch arms. Merging the exact head\u2019s 189 raw shard fragments without normalization yielded 99.94% lines, 99.90% statements, 100% functions, and 99.30% branches. API-08 remains open; neither report meets the original 100% coverage requirement.",
+          "result": "Exact-head API quality CI passed. The uploaded summary is normalized by scripts/run-test-coverage.ts, which changes zero counters to one for 1 statement and 20 branch arms. Merging the exact head’s 189 raw shard fragments without normalization yielded 99.94% lines, 99.90% statements, 100% functions, and 99.30% branches. API-08 remains open; neither report meets the original 100% coverage requirement.",
           "checks": [
             "Exact-head workflow 47743156127 passed all configured gates.",
             "Local pnpm run test:coverage emitted the expected 7 shard / 189 raw-fragment coverage set.",
@@ -6304,7 +6304,7 @@
             "functions": "1648/1648",
             "branches": "6353/6353"
           },
-          "result": "The ledger update commit dd96e86 passed exact-head API Quality CI. Its retained hosted artifact independently confirms 100% raw lines, statements, functions, and branches. This validates the current candidate\u2019s numeric coverage requirement; API-08 remains open for default delivery and unresolved contract, method-proof, deployment, provider, and privacy/security acceptance.",
+          "result": "The ledger update commit dd96e86 passed exact-head API Quality CI. Its retained hosted artifact independently confirms 100% raw lines, statements, functions, and branches. This validates the current candidate’s numeric coverage requirement; API-08 remains open for default delivery and unresolved contract, method-proof, deployment, provider, and privacy/security acceptance.",
           "checks": [
             "Every configured job and step completed successfully on exact PR head dd96e864a73a90fe6d246cb2d526ea433df243c5, including dependency audit, generated-source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
             "Downloaded and inspected hosted artifact 16951652818, coverage/coverage-raw-summary.json: lines 6832/6832, statements 7360/7360, functions 1648/1648, branches 6353/6353.",
@@ -6608,7 +6608,7 @@
             "name": "codex/api-assurance-gap-completion-20260922",
             "commit": "c6c09a3053fb2ca3fde30aa1d1b9940e44b3864b",
             "disposition": "superseded",
-            "dispositionEvidence": "The branch\u2019s runner changes and behavior tests are present in the current candidate: reportClassification, scenarioGate and baseOutput are exported, and the candidate promotion-runner suite has 45 passing tests including malformed actor rejection, fixture gating and safe output. The separate exploratory comparison that expected nested leaf values failed against collectPromotionEvidence\u2019s source-path object contract; those exploratory changes were reverted and are not counted as passing evidence."
+            "dispositionEvidence": "The branch’s runner changes and behavior tests are present in the current candidate: reportClassification, scenarioGate and baseOutput are exported, and the candidate promotion-runner suite has 45 passing tests including malformed actor rejection, fixture gating and safe output. The separate exploratory comparison that expected nested leaf values failed against collectPromotionEvidence’s source-path object contract; those exploratory changes were reverted and are not counted as passing evidence."
           },
           {
             "name": "codex/api-assurance-gap-completion-20261008",
@@ -6708,7 +6708,7 @@
             "name": "codex/autosave-20260928-base-sepolia-promotion",
             "commit": "5a5641c18fd11346fcd04bb677ca48affa315693",
             "disposition": "superseded",
-            "dispositionEvidence": "Superseded by the tested promotion runner in API candidate 2e199f3 and exact-head CI 47732148062. Current code preserves the original direct-target opt-in, distinct actors, env-file handling, and transaction/evidence extraction; it restores the frozen branch\u2019s explicit runtime-over-file precedence and adds stricter blocked-readiness, read-only preflight, fixture refresh, artifact freshness, sanitization, cleanup, and safe-output checks. The full current promotion suite passed 47/47 locally and Regression/Coverage passed hosted. This dispositions only the old automation-code snapshot; it does not claim Base Sepolia scenarios executed or deliver the candidate to default."
+            "dispositionEvidence": "Superseded by the tested promotion runner in API candidate 2e199f3 and exact-head CI 47732148062. Current code preserves the original direct-target opt-in, distinct actors, env-file handling, and transaction/evidence extraction; it restores the frozen branch’s explicit runtime-over-file precedence and adds stricter blocked-readiness, read-only preflight, fixture refresh, artifact freshness, sanitization, cleanup, and safe-output checks. The full current promotion suite passed 47/47 locally and Regression/Coverage passed hosted. This dispositions only the old automation-code snapshot; it does not claim Base Sepolia scenarios executed or deliver the candidate to default."
           },
           {
             "name": "codex/autosave-20261001-economic-invariants",
@@ -6738,7 +6738,7 @@
             "name": "codex/autosave-20261008-write-invariants",
             "commit": "0e9239e84a75000ef06a4242220ba4f296f819c7",
             "disposition": "superseded",
-            "dispositionEvidence": "Superseded by current candidate write-invariant generator at 2e199f3. The historical branch\u2019s projection-only merge behavior remains in current source; the candidate adds a fail-closed merge helper, updates the EmergencyFacet.setEmergencyTimeout event inventory, and derives the AccessControlFacet.setPaused role, delegated readback, and event invariant. Its write-invariant tests remain in the candidate and current Regression/Coverage gates passed. The old node_modules links and dated generated reports are not release passengers."
+            "dispositionEvidence": "Superseded by current candidate write-invariant generator at 2e199f3. The historical branch’s projection-only merge behavior remains in current source; the candidate adds a fail-closed merge helper, updates the EmergencyFacet.setEmergencyTimeout event inventory, and derives the AccessControlFacet.setPaused role, delegated readback, and event invariant. Its write-invariant tests remain in the candidate and current Regression/Coverage gates passed. The old node_modules links and dated generated reports are not release passengers."
           },
           {
             "name": "codex/autosave-20261011-abi-gap-report",
@@ -6790,7 +6790,7 @@
             "name": "codex/autosave-20261016-api-assurance-gap-completion",
             "commit": "5b9170ee8b9c0eae07f68f2b4f74484b9d47db9c",
             "disposition": "superseded",
-            "dispositionEvidence": "The branch\u2019s ECDSA canonicality passenger is present in candidate source fec3f459b97646e6b043db0771f6414d385fa653, an ancestor of the current release head. Review confirms scalar-range, high-s malleability, recovery-id, signed-domain, and role-ID checks; focused red-team tests passed 332 tests across 17 files and exact-head CI 47768429893 succeeded. Mark superseded in candidate pending default delivery; API-08 and release acceptance remain open. Review: output/delivery-01-20261016-red-team-canonical-signature-branch-review-2026-12-07.json. CI: https://github.com/chefbc2k/api-layer/actions/runs/47768429893. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
+            "dispositionEvidence": "The branch’s ECDSA canonicality passenger is present in candidate source fec3f459b97646e6b043db0771f6414d385fa653, an ancestor of the current release head. Review confirms scalar-range, high-s malleability, recovery-id, signed-domain, and role-ID checks; focused red-team tests passed 332 tests across 17 files and exact-head CI 47768429893 succeeded. Mark superseded in candidate pending default delivery; API-08 and release acceptance remain open. Review: output/delivery-01-20261016-red-team-canonical-signature-branch-review-2026-12-07.json. CI: https://github.com/chefbc2k/api-layer/actions/runs/47768429893. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261016-base-sepolia-conflict-preserved",
@@ -6814,7 +6814,7 @@
             "name": "codex/autosave-20261018-api-assurance-gap-completion",
             "commit": "7a9e4f323d7bc8fd7414ba5d189b81666928966e",
             "disposition": "superseded",
-            "dispositionEvidence": "The branch\u2019s direct MultiSigFacet storage seeding is not carried forward because the current candidate control-plane admin proof passes without manual storage mutation; the review artifact records this stage passing. Exact-head CI 47768429893 succeeded on reviewed candidate fec3f459b97646e6b043db0771f6414d385fa653, an ancestor of the current release head. Mark superseded in candidate pending default delivery; this does not accept API-04. Review: output/delivery-01-20261018-multisig-fixture-seed-branch-review-2026-12-07.json. CI: https://github.com/chefbc2k/api-layer/actions/runs/47768429893. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
+            "dispositionEvidence": "The branch’s direct MultiSigFacet storage seeding is not carried forward because the current candidate control-plane admin proof passes without manual storage mutation; the review artifact records this stage passing. Exact-head CI 47768429893 succeeded on reviewed candidate fec3f459b97646e6b043db0771f6414d385fa653, an ancestor of the current release head. Mark superseded in candidate pending default delivery; this does not accept API-04. Review: output/delivery-01-20261018-multisig-fixture-seed-branch-review-2026-12-07.json. CI: https://github.com/chefbc2k/api-layer/actions/runs/47768429893. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261018-api-assurance-gap-completion-2",
@@ -6980,7 +6980,7 @@
             "name": "codex/autosave-20261027-gap-completion-daily",
             "commit": "b4cf76b7ff6bffeca21dab0459b6377af9a369d2",
             "disposition": "superseded",
-            "dispositionEvidence": "Candidate retains the frozen control-plane and rights/staking/token test titles and all 27 target keys. The branch\u2019s two extra HTTP routes (AccessControlFacet.setPaused and the legacy ProposalFacet.propose overload) are intentionally excluded by current reviewed surface policy and have dedicated deny-by-absence tests. The seed script restores both exclusions. Exact-head CI 48095131960 passed on 2e23c58; compared source is unchanged at 36375b3. Review: output/delivery-01-20261027-gap-completion-daily-review-2026-12-08.json. Default delivery remains pending. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
+            "dispositionEvidence": "Candidate retains the frozen control-plane and rights/staking/token test titles and all 27 target keys. The branch’s two extra HTTP routes (AccessControlFacet.setPaused and the legacy ProposalFacet.propose overload) are intentionally excluded by current reviewed surface policy and have dedicated deny-by-absence tests. The seed script restores both exclusions. Exact-head CI 48095131960 passed on 2e23c58; compared source is unchanged at 36375b3. Review: output/delivery-01-20261027-gap-completion-daily-review-2026-12-08.json. Default delivery remains pending. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261027-local-fork-automation",
@@ -7034,7 +7034,7 @@
             "name": "codex/autosave-20261029-api-assurance-gap-completion-late",
             "commit": "f2f397f43e9ca0109e78aa426e3dc650004fa3fa",
             "disposition": "superseded",
-            "dispositionEvidence": "The unique legacy ProposalFacet.propose overload verifier and HTTP exclusion registry are not required as mounted-route acceptance: the current reviewed method policy marks the legacy overload contract-only and the dedicated legacy-proposal-exclusion-safety integration test proves deny-by-absence. Its other new command-safety cases are represented by current suites. The verifier was not credited as method receipt evidence because it was not run and its old branch\u2019s runner changes were not integrated. Exact-head CI 48107432290 passed on candidate 3062ec1. Remote default remains 67feb5d; no default delivery is claimed. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
+            "dispositionEvidence": "The unique legacy ProposalFacet.propose overload verifier and HTTP exclusion registry are not required as mounted-route acceptance: the current reviewed method policy marks the legacy overload contract-only and the dedicated legacy-proposal-exclusion-safety integration test proves deny-by-absence. Its other new command-safety cases are represented by current suites. The verifier was not credited as method receipt evidence because it was not run and its old branch’s runner changes were not integrated. Exact-head CI 48107432290 passed on candidate 3062ec1. Remote default remains 67feb5d; no default delivery is claimed. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/autosave-20261029-event-indexer-proof",
@@ -7106,7 +7106,7 @@
             "name": "codex/base-sepolia-promotion-20260927",
             "commit": "30a770f06eda59c2997908184851a359b92624e3",
             "disposition": "superseded",
-            "dispositionEvidence": "Superseded by the tested promotion runner in API candidate 2e199f3 and exact-head CI 47732148062. Current code preserves the original direct-target opt-in, distinct actors, env-file handling, and transaction/evidence extraction; it restores the frozen branch\u2019s explicit runtime-over-file precedence and adds stricter blocked-readiness, read-only preflight, fixture refresh, artifact freshness, sanitization, cleanup, and safe-output checks. The full current promotion suite passed 47/47 locally and Regression/Coverage passed hosted. This dispositions only the old automation-code snapshot; it does not claim Base Sepolia scenarios executed or deliver the candidate to default."
+            "dispositionEvidence": "Superseded by the tested promotion runner in API candidate 2e199f3 and exact-head CI 47732148062. Current code preserves the original direct-target opt-in, distinct actors, env-file handling, and transaction/evidence extraction; it restores the frozen branch’s explicit runtime-over-file precedence and adds stricter blocked-readiness, read-only preflight, fixture refresh, artifact freshness, sanitization, cleanup, and safe-output checks. The full current promotion suite passed 47/47 locally and Regression/Coverage passed hosted. This dispositions only the old automation-code snapshot; it does not claim Base Sepolia scenarios executed or deliver the candidate to default."
           },
           {
             "name": "codex/base-sepolia-promotion-20261010",
@@ -7118,7 +7118,7 @@
             "name": "codex/base-sepolia-promotion-20261025",
             "commit": "f42a28a9498873bbca4576f0905ee0f4e250b425",
             "disposition": "superseded",
-            "dispositionEvidence": "Every newly added implementation/test path in the frozen branch is present in the current candidate, including economic-invariants, treasury-multisig-withdrawal, and red-team-auth-boundaries. The branch\u2019s Base Sepolia preflight output reports explicit opt-in and loopback RPC blockers, liveTarget.checked=false, and no transaction evidence; the current operator preflight records the same no-live-write state and current exact-head CI 48107432290 passed. This branch does not prove testnet promotion. Remote default remains 67feb5d; no default delivery is claimed. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
+            "dispositionEvidence": "Every newly added implementation/test path in the frozen branch is present in the current candidate, including economic-invariants, treasury-multisig-withdrawal, and red-team-auth-boundaries. The branch’s Base Sepolia preflight output reports explicit opt-in and loopback RPC blockers, liveTarget.checked=false, and no transaction evidence; the current operator preflight records the same no-live-write state and current exact-head CI 48107432290 passed. This branch does not prove testnet promotion. Remote default remains 67feb5d; no default delivery is claimed. Default delivery verified: candidate content was merged by PR #16 at 87fd9c949078f1b3efaaa7a1e98353466bed726e; default-branch API quality CI 48706116549 passed. This frozen branch is represented by merged candidate content and needs no separate merge."
           },
           {
             "name": "codex/coinbase-usdc-20261021",
@@ -7408,21 +7408,21 @@
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": null,
             "disposition": "superseded",
-            "dispositionEvidence": "Frozen commit 66bf0e188ca505aa1dc157c063ba72b2ae2f6d85 is identical to branch refs already classified superseded (codex/autosave-20261109-root-assurance, codex/contracts-api-20261110, codex/office-gap-build-20261109\u2026). Worktree path is absent at reconciliation; no files or refs were changed."
+            "dispositionEvidence": "Frozen commit 66bf0e188ca505aa1dc157c063ba72b2ae2f6d85 is identical to branch refs already classified superseded (codex/autosave-20261109-root-assurance, codex/contracts-api-20261110, codex/office-gap-build-20261109…). Worktree path is absent at reconciliation; no files or refs were changed."
           },
           {
             "path": "/private/tmp/api-layer-office-gap-20261112-run",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": null,
             "disposition": "superseded",
-            "dispositionEvidence": "Frozen commit 66bf0e188ca505aa1dc157c063ba72b2ae2f6d85 is identical to branch refs already classified superseded (codex/autosave-20261109-root-assurance, codex/contracts-api-20261110, codex/office-gap-build-20261109\u2026). Worktree path is absent at reconciliation; no files or refs were changed."
+            "dispositionEvidence": "Frozen commit 66bf0e188ca505aa1dc157c063ba72b2ae2f6d85 is identical to branch refs already classified superseded (codex/autosave-20261109-root-assurance, codex/contracts-api-20261110, codex/office-gap-build-20261109…). Worktree path is absent at reconciliation; no files or refs were changed."
           },
           {
             "path": "/private/tmp/api-layer-office-gap-20261113",
             "commit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
             "branch": null,
             "disposition": "superseded",
-            "dispositionEvidence": "Frozen commit 66bf0e188ca505aa1dc157c063ba72b2ae2f6d85 is identical to branch refs already classified superseded (codex/autosave-20261109-root-assurance, codex/contracts-api-20261110, codex/office-gap-build-20261109\u2026). Worktree path is absent at reconciliation; no files or refs were changed."
+            "dispositionEvidence": "Frozen commit 66bf0e188ca505aa1dc157c063ba72b2ae2f6d85 is identical to branch refs already classified superseded (codex/autosave-20261109-root-assurance, codex/contracts-api-20261110, codex/office-gap-build-20261109…). Worktree path is absent at reconciliation; no files or refs were changed."
           },
           {
             "path": "/private/tmp/api-local-fork-automation-20261115/master",
@@ -7471,7 +7471,7 @@
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
             "branch": null,
             "disposition": "superseded",
-            "dispositionEvidence": "Frozen commit e74cae8794e7633ef3a44f9a691010d4df3e6876 is identical to branch refs already classified superseded (codex/autosave-20261114-root-assurance, codex/office-gap-builder-20261114, codex/office-gap-builder-20261114-fresh\u2026). Worktree path is absent at reconciliation; no files or refs were changed."
+            "dispositionEvidence": "Frozen commit e74cae8794e7633ef3a44f9a691010d4df3e6876 is identical to branch refs already classified superseded (codex/autosave-20261114-root-assurance, codex/office-gap-builder-20261114, codex/office-gap-builder-20261114-fresh…). Worktree path is absent at reconciliation; no files or refs were changed."
           },
           {
             "path": "/private/tmp/office-gap-check-20261114-run2",
@@ -7485,21 +7485,21 @@
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
             "branch": null,
             "disposition": "superseded",
-            "dispositionEvidence": "Frozen commit e74cae8794e7633ef3a44f9a691010d4df3e6876 is identical to branch refs already classified superseded (codex/autosave-20261114-root-assurance, codex/office-gap-builder-20261114, codex/office-gap-builder-20261114-fresh\u2026). Worktree path is absent at reconciliation; no files or refs were changed."
+            "dispositionEvidence": "Frozen commit e74cae8794e7633ef3a44f9a691010d4df3e6876 is identical to branch refs already classified superseded (codex/autosave-20261114-root-assurance, codex/office-gap-builder-20261114, codex/office-gap-builder-20261114-fresh…). Worktree path is absent at reconciliation; no files or refs were changed."
           },
           {
             "path": "/private/tmp/office-gap-run-20261115",
             "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
             "branch": null,
             "disposition": "superseded",
-            "dispositionEvidence": "Frozen commit e74cae8794e7633ef3a44f9a691010d4df3e6876 is identical to branch refs already classified superseded (codex/autosave-20261114-root-assurance, codex/office-gap-builder-20261114, codex/office-gap-builder-20261114-fresh\u2026). Worktree path is absent at reconciliation; no files or refs were changed."
+            "dispositionEvidence": "Frozen commit e74cae8794e7633ef3a44f9a691010d4df3e6876 is identical to branch refs already classified superseded (codex/autosave-20261114-root-assurance, codex/office-gap-builder-20261114, codex/office-gap-builder-20261114-fresh…). Worktree path is absent at reconciliation; no files or refs were changed."
           },
           {
             "path": "/private/tmp/red-team-harness-20261115",
             "commit": "1b1e0700edcd53d0ed9d51aa383d2ce47d57a9ca",
             "branch": "refs/heads/codex/red-team-harness-20261115",
             "disposition": "retained user work",
-            "dispositionEvidence": "Current worktree at 1b1e0700edcd53d0ed9d51aa383d2ce47d57a9ca has 791 uncommitted status entries (.github/workflows/api-quality.yml, .gitignore, .npm/_update-notifier-last-checked, .tmp/check.ts, .tmp/find-error.js, CHANGELOG.md, \"Library/Application Support/hardhat-nodejs/analytics.json\", Library/Preferences/hardhat-nodejs/vars.json\u2026). Preserved without staging, stashing, deleting, or merging; no passenger is credited from this dirty snapshot."
+            "dispositionEvidence": "Current worktree at 1b1e0700edcd53d0ed9d51aa383d2ce47d57a9ca has 791 uncommitted status entries (.github/workflows/api-quality.yml, .gitignore, .npm/_update-notifier-last-checked, .tmp/check.ts, .tmp/find-error.js, CHANGELOG.md, \"Library/Application Support/hardhat-nodejs/analytics.json\", Library/Preferences/hardhat-nodejs/vars.json…). Preserved without staging, stashing, deleting, or merging; no passenger is credited from this dirty snapshot."
           },
           {
             "path": "/private/tmp/test-gap-detection-20261112",
@@ -8377,8 +8377,8 @@
           "result": "Reviewed frozen contracts/API candidate c6a5334 and superseded its branch record with the later verified API release candidate. Kept the associated unreadable worktree unchanged and unresolved.",
           "checks": [
             "Compared all 33 frozen changed paths against current release candidate 4a505ac: 19 paths are byte-identical; differing test/tooling and generated evidence paths reflect later release state.",
-            "Verified the branch\u2019s exact API read fixtures and command-safety suites are present; candidate adds fuller API surface overload and gap-builder CLI regression coverage.",
-            "Verified current candidate explicitly excludes AccessControlFacet.setPaused because the current contract target\u2019s emergency self-call fails; the exclusion has a dedicated safety regression and reviewed API manifest.",
+            "Verified the branch’s exact API read fixtures and command-safety suites are present; candidate adds fuller API surface overload and gap-builder CLI regression coverage.",
+            "Verified current candidate explicitly excludes AccessControlFacet.setPaused because the current contract target’s emergency self-call fails; the exclusion has a dedicated safety regression and reviewed API manifest.",
             "Current candidate source passed exact-head API quality CI run 47659710645, retaining artifact 15992506575.",
             "Preserved /private/tmp/contracts-api-20261115: frozen worktree record is unreadable and remains unresolved."
           ],
@@ -8431,7 +8431,7 @@
           "result": "Disposed five unique branch records after reviewing frozen path sets and comparing proof/test content to current candidate evidence. Four old indexer/fork artifacts contain no method keys absent from the current cumulative proof; one red-team branch adds no test beyond the byte-identical current privacy test.",
           "checks": [
             "Three old local-fork indexer artifacts with 105/260, 105/260, and 107/260 methods had zero branch-only methods against current 126/260 proof; 21, 21, and 19 current methods respectively are absent from those older snapshots.",
-            "The 2026-10-28 indexer branch\u2019s only historical unique method remains documented but uncredited in output/indexer-receipt-reconciliation-2026-11-22.json.",
+            "The 2026-10-28 indexer branch’s only historical unique method remains documented but uncredited in output/indexer-receipt-reconciliation-2026-11-22.json.",
             "The old reviewed API surface includes AccessControlFacet.setPaused; current fail-closed policy excludes it from HTTP and retains the frozen invariant key.",
             "The red-team privacy test is byte-identical to current candidate; branch package manifest is an older dependency/script state.",
             "No worktree entries match these branch names; no refs were deleted or modified. No API acceptance item was closed."
@@ -8746,7 +8746,7 @@
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/47734161346",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47734161346",
           "ciRunId": 47734161346,
-          "result": "Reviewed six frozen Base Sepolia promotion-runner branch snapshots: four branches have source/tests already byte-identical to actual remote default and their old readiness artifacts are superseded; the remaining two branches\u2019 explicit runtime-over-file configuration behavior is restored and regression-tested in candidate 2e199f3. No live scenario transaction is claimed. Forty frozen branch refs remain unresolved and all nine frozen worktree records are dispositioned.",
+          "result": "Reviewed six frozen Base Sepolia promotion-runner branch snapshots: four branches have source/tests already byte-identical to actual remote default and their old readiness artifacts are superseded; the remaining two branches’ explicit runtime-over-file configuration behavior is restored and regression-tested in candidate 2e199f3. No live scenario transaction is claimed. Forty frozen branch refs remain unresolved and all nine frozen worktree records are dispositioned.",
           "checks": [
             "Four branch source/test pairs match actual origin/master 67feb5d720f24c8519d326eb29bae24c257d0503 exactly; both promotion package commands are present on default, while old output artifacts are superseded by a later default report.",
             "The two remaining runtime-precedence snapshots are superseded by candidate 2e199f3, whose focused promotion suite passed 47/47 and whose exact-head hosted CI run 47732148062 succeeded.",
@@ -9075,7 +9075,7 @@
           "artifact": "output/delivery-01-20261029-gap-completion-late-review-2026-12-08.json",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48107432290",
           "ciRunId": 48107432290,
-          "result": "The unique legacy ProposalFacet.propose overload verifier and HTTP exclusion registry are not required as mounted-route acceptance: the current reviewed method policy marks the legacy overload contract-only and the dedicated legacy-proposal-exclusion-safety integration test proves deny-by-absence. Its other new command-safety cases are represented by current suites. The verifier was not credited as method receipt evidence because it was not run and its old branch\u2019s runner changes were not integrated. Exact-head CI 48107432290 passed on candidate 3062ec1. Remote default remains 67feb5d; no default delivery is claimed.",
+          "result": "The unique legacy ProposalFacet.propose overload verifier and HTTP exclusion registry are not required as mounted-route acceptance: the current reviewed method policy marks the legacy overload contract-only and the dedicated legacy-proposal-exclusion-safety integration test proves deny-by-absence. Its other new command-safety cases are represented by current suites. The verifier was not credited as method receipt evidence because it was not run and its old branch’s runner changes were not integrated. Exact-head CI 48107432290 passed on candidate 3062ec1. Remote default remains 67feb5d; no default delivery is claimed.",
           "checks": [
             "Reviewed the frozen branch delta against current candidate files and current acceptance policy.",
             "Exact-head API quality CI passed on candidate 3062ec1.",
@@ -9089,7 +9089,7 @@
           "artifact": "output/delivery-01-base-sepolia-promotion-branch-review-2026-12-08.json",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48107432290",
           "ciRunId": 48107432290,
-          "result": "Every newly added implementation/test path in the frozen branch is present in the current candidate, including economic-invariants, treasury-multisig-withdrawal, and red-team-auth-boundaries. The branch\u2019s Base Sepolia preflight output reports explicit opt-in and loopback RPC blockers, liveTarget.checked=false, and no transaction evidence; the current operator preflight records the same no-live-write state and current exact-head CI 48107432290 passed. This branch does not prove testnet promotion. Remote default remains 67feb5d; no default delivery is claimed.",
+          "result": "Every newly added implementation/test path in the frozen branch is present in the current candidate, including economic-invariants, treasury-multisig-withdrawal, and red-team-auth-boundaries. The branch’s Base Sepolia preflight output reports explicit opt-in and loopback RPC blockers, liveTarget.checked=false, and no transaction evidence; the current operator preflight records the same no-live-write state and current exact-head CI 48107432290 passed. This branch does not prove testnet promotion. Remote default remains 67feb5d; no default delivery is claimed.",
           "checks": [
             "Reviewed the frozen branch delta against current candidate files and current acceptance policy.",
             "Exact-head API quality CI passed on candidate 3062ec1.",
@@ -9481,7 +9481,7 @@
             "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/scripts/verify-local-fork-lib.ts",
             "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/verify-local-fork-indexer-output.json"
           ],
-          "result": "The unique positive AccessControl test/runner stage is already present on default, so no source passenger needs porting. The candidate\u2019s four historical method receipt records are not fresh exact-source evidence and are absent from the current cumulative accepted artifact; do not increase API-05 counts. DELIVERY-01 row 83 is superseded by current default source behavior while API-05 remains open until the scenario is executed and its full proof bundle appears in the current artifact.",
+          "result": "The unique positive AccessControl test/runner stage is already present on default, so no source passenger needs porting. The candidate’s four historical method receipt records are not fresh exact-source evidence and are absent from the current cumulative accepted artifact; do not increase API-05 counts. DELIVERY-01 row 83 is superseded by current default source behavior while API-05 remains open until the scenario is executed and its full proof bundle appears in the current artifact.",
           "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
           "ciStatus": "pending exact-head CI"
         },
@@ -9500,7 +9500,7 @@
             "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/funding/checkout.ts",
             "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/verify-local-fork-indexer-output.json"
           ],
-          "result": "The candidate\u2019s sandbox order design and schema are superseded by the current documented Headless funding lifecycle; its separate history endpoint is not required by the current C19 acceptance contract. All candidate durable method keys are present in the newer default cumulative report, while old receipts are not fresh API-05 evidence. No unique in-scope source passenger needs porting. C19 provider/deployed acceptance and API-05 exact-source evidence remain open.",
+          "result": "The candidate’s sandbox order design and schema are superseded by the current documented Headless funding lifecycle; its separate history endpoint is not required by the current C19 acceptance contract. All candidate durable method keys are present in the newer default cumulative report, while old receipts are not fresh API-05 evidence. No unique in-scope source passenger needs porting. C19 provider/deployed acceptance and API-05 exact-source evidence remain open.",
           "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
           "ciStatus": "pending exact-head CI"
         },
@@ -9543,14 +9543,197 @@
           "result": "Candidate report is 108/260 and all candidate method keys are present in current default 136/260. Invariant, method-policy, and API-surface registries add no keys absent from default. The remaining candidate-only paths are dated readiness inventory/review documentation from October 2026 and are superseded by later default release evidence; old receipts do not count as fresh API-05 proof. No unique source passenger requires porting; API-05 remains open.",
           "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
           "ciStatus": "pending exact-head CI"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/autosave-20261114-root-assurance",
+          "sourceCommit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+          "worktreePath": "/Users/chef/Public/api-layer",
+          "dirtyEntries": 1,
+          "disposition": "default_equivalent",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-write-invariants.json"
+          ],
+          "result": "The one dirty two-entry PaymentFacet buyback invariant patch is already represented by current default: GOVERNANCE_ROLE, the exact buyback argument constraints, and no asset balance effects. No unique passenger remains; root worktree was left untouched.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/api-assurance-gap-completion-20261115",
+          "sourceCommit": "99f61893231b07fcdfa2d3582fbf43e6ca122984",
+          "worktreePath": "/private/tmp/api-assurance-gap-20261115",
+          "dirtyEntries": 790,
+          "disposition": "unavailable_restore_required",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/db1c5fd961eeefeef66e7e89fb095ee54477937e"
+          ],
+          "result": "Frozen commit is in default, but the worktree currently contains only empty directories/node_modules and no Git metadata or source files. The 790 uncommitted entries cannot be reviewed; restore/export before closure.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/contracts-api-20261115",
+          "sourceCommit": "c6a5334b88ad5dcd07508d15769879f5adef14b0",
+          "worktreePath": "/private/tmp/contracts-api-20261115",
+          "dirtyEntries": null,
+          "disposition": "unreadable_restore_required",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/CONTRACTS"
+          ],
+          "result": "The recorded worktree has no source files or Git metadata; the frozen commit is unavailable in the API-layer and current CONTRACTS repositories. Restore/export the checkout to review its contract passenger.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/red-team-harness-20261115",
+          "sourceCommit": "1b1e0700edcd53d0ed9d51aa383d2ce47d57a9ca",
+          "worktreePath": "/private/tmp/red-team-harness-20261115",
+          "dirtyEntries": 791,
+          "disposition": "unavailable_restore_required",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/db1c5fd961eeefeef66e7e89fb095ee54477937e"
+          ],
+          "result": "Frozen commit is in default, but the worktree currently contains only empty directories/node_modules and no Git metadata or source files. The 791 uncommitted entries cannot be reviewed; restore/export before closure.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/api-assurance-gap-completion-20261110",
+          "sourceCommit": "178e465a4132d6087c0c0ec0d5ac591f753ada61",
+          "worktreePath": "/Users/chef/.codex/worktrees/api-assurance-20261110",
+          "dirtyEntries": 2,
+          "disposition": "superseded_documentation",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/ops/automations/finite-completion-ledger.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/output/api07-preflight-2026-12-16.json"
+          ],
+          "result": "Dirty notes only record the 2026-11-10 blocked promotion preflight with no isolated .env and no live writes. Current default API-07 ledger and 2026-12-16 preflight are newer and still explicitly blocked; no new source passenger.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/api-assurance-gap-completion-20261113",
+          "sourceCommit": "bfb0bfa981bba6582bdc478ed6b9dbb225f1764f",
+          "worktreePath": "/Users/chef/.codex/worktrees/api-assurance-20261113",
+          "dirtyEntries": 1,
+          "disposition": "retain_stale_unmounted_policy",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-method-policy.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/scripts/generate-manifest.ts"
+          ],
+          "result": "The dirty policy adds 20 keys absent from the current mounted surface/policy (492 current policy keys); the current manifest generator rejects every reviewed policy key absent from the mounted manifest. These are not mounted API passengers and must not be merged as current release policy. Preserve the worktree.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/actor-negative-paths-20261111",
+          "sourceCommit": "86f58fab72a93abe524dfbc7810c75ec06e51238",
+          "worktreePath": "/Users/chef/.codex/worktrees/api-assurance-actor-negative-paths-20261111",
+          "dirtyEntries": 1,
+          "disposition": "superseded_documentation",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/ops/automations/finite-completion-ledger.json"
+          ],
+          "result": "The dirty note records a historical run blocked by absent node_modules and says no new actor changes were available. Current API-02 is accepted and current API Quality actor-boundary gates pass; no source passenger is present.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/production-indexer-write-coverage-20261105",
+          "sourceCommit": "a9657c39a4c824789d02ba2706a9c1d6155d043b",
+          "worktreePath": "/Users/chef/.codex/worktrees/production-indexer-write-coverage-20261105/api-layer",
+          "dirtyEntries": 5,
+          "disposition": "superseded_historical_artifacts_and_stale_policy",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-method-policy.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/verify-control-plane-admin-output.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/scripts/generate-manifest.ts"
+          ],
+          "result": "The dirty method policy repeats the 20 unmounted stale keys; its historical control-plane receipt artifact from 2026-11-05 is superseded by the current 2026-12-16 default artifact; the run ledger is historical and generated.local is a local generator note. No current API passenger requires porting.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/red-team-harness-20261113",
+          "sourceCommit": "86f58fab72a93abe524dfbc7810c75ec06e51238",
+          "worktreePath": "/Users/chef/.codex/worktrees/red-team-harness-20261113",
+          "dirtyEntries": 2,
+          "disposition": "superseded_documentation",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/actions/runs/50095829855"
+          ],
+          "result": "Dirty notes state the old baseline was not rerun and no implementation changed. Current default API Quality red-team gate passed on the reviewed exact head; no unique test/source passenger.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/base-sepolia-promotion-20261029",
+          "sourceCommit": "712aa3467f5169b0f2ae777943012486d500576a",
+          "worktreePath": "/Users/chef/Public/api-layer-base-sepolia-promotion-20261015",
+          "dirtyEntries": 3,
+          "disposition": "superseded_preflight_evidence",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/output/api07-preflight-2026-12-16.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/ops/automations/finite-completion-ledger.json"
+          ],
+          "result": "Dirty artifact is a 2026-11-11 blocked preflight with no live target check or transactions. Current default API-07 preflight is dated 2026-12-16 and confirms the same prerequisites remain unmet; no live workflow was run.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/local-fork-automation-20261105",
+          "sourceCommit": "90a62e2ab8d401eddd9f2e015b542881ce22377d",
+          "worktreePath": "/Users/chef/Public/api-layer-local-fork-automation",
+          "dirtyEntries": 5,
+          "disposition": "default_equivalent_or_superseded",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/shared/execution-context.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/shared/execution-context.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e/verify-control-plane-admin-output.json"
+          ],
+          "result": "The raw loopback eth_getTransactionCount nonce reconciliation helper and regression are present in current default. The remaining test-key aliases use the same founder signer as current fixtures; the one restore alias already exists in default. reviewed-api-surface differs only by a generated timestamp, and the Nov 5 receipt artifact is superseded by the Dec 16 default artifact. No unique passenger remains.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
       "blocker": {
         "owner": "API release coordinator",
-        "action": "Review and disposition the 11 retained dirty/unavailable records among the 83 frozen worktrees. All clean in-scope candidate records have now been semantically reviewed against current default; the historical 31 candidate-pending branches reconciled to 34 and all 34 were delivered by PR #16. Preserve unrelated user work and out-of-scope candidates. Three missing or unreadable dirty worktrees need their contents restored/exported before their uncommitted passengers can be evaluated; other retained dirty worktrees still require evidence-based review."
+        "action": "Restore/export the uncommitted contents for three retained records so they can be reviewed: /private/tmp/api-assurance-gap-20261115 (790 dirty entries), /private/tmp/red-team-harness-20261115 (791), and /private/tmp/contracts-api-20261115 (unreadable Git checkout, frozen commit c6a5334b88ad5dcd07508d15769879f5adef14b0). Their frozen committed trees do not expose the missing dirty passenger contents. Eight other retained worktrees have evidence-backed default-equivalent, superseded, or stale-unmounted-policy dispositions; no unrelated local work was modified."
       },
-      "completionNote": "The user expanded DELIVERY-01 to require default delivery or verified default equivalence for every in-scope passenger among 83 frozen worktree records. Baseline: 21 delivered, 51 superseded, 11 retained. Historical candidate-pending branches reconciled to 34 and were delivered by PR #16. All clean in-scope candidates have now been semantically reviewed and superseded or delivered; all 11 retained dirty/unavailable rows still need explicit disposition and dirty contents review."
+      "completionNote": "All clean in-scope candidate rows are now reviewed, and eight of 11 retained worktrees have evidence-backed dispositions. Three retained dirty/unreadable worktrees remain open pending restoration/export of their uncommitted contents. The 31 historical candidate-pending branches reconciled to 34 and were delivered by PR #16."
     },
     {
       "id": "TEST-01",
@@ -10471,7 +10654,7 @@
             "https://github.com/chefbc2k/api-layer/actions/runs/47247261299",
             "Pinned local-fork run: safe reads/events 414/446 passed, 32 gaps; aggregate failed with 41 gaps."
           ],
-          "limitation": "Hosted quality gates passing does not meet TEST-01\u2019s frozen 100% coverage requirement or interval-wide meaningful-gap review. TEST-01 remains open."
+          "limitation": "Hosted quality gates passing does not meet TEST-01’s frozen 100% coverage requirement or interval-wide meaningful-gap review. TEST-01 remains open."
         },
         {
           "sourceCommit": "5f6f8b0fab46b72e5f40973421ce27f24d0748a5",
@@ -10785,7 +10968,7 @@
           "url": "https://github.com/chefbc2k/api-layer/commit/aed982360edf1de7fc03ee363c6579616c36313e",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/47641153156",
           "artifact": "packages/api/src/funding/reconciliation.test.ts",
-          "result": "Added explicit provider status mapping assertions for IN_PROGRESS\u2192PROCESSING and FAILED\u2192FAILED, preserving the existing terminal-state behavior. Focused reconciliation suite passes 38/38. Exact-head CI passed all configured API quality gates.",
+          "result": "Added explicit provider status mapping assertions for IN_PROGRESS→PROCESSING and FAILED→FAILED, preserving the existing terminal-state behavior. Focused reconciliation suite passes 38/38. Exact-head CI passed all configured API quality gates.",
           "checks": [
             "pnpm exec vitest run packages/api/src/funding/reconciliation.test.ts --maxWorkers 1: 38 passed.",
             "Exact-head hosted API quality workflow 47641688798 passed on source and ledger commit 240ab1a6b97fbdca2aac4fe64707278e89a41770. Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
@@ -11111,7 +11294,7 @@
         {
           "sourceCommit": "de30173757e86a81193d99c2d817c34e6553fe34",
           "url": "https://github.com/chefbc2k/api-layer/actions/runs/46583971262",
-          "result": "Resolved the newly surfaced critical cross-spawn advisory with a pnpm override to 7.1.0 and passed the exact-source critical dependency audit in hosted CI. This does not satisfy C20\u2019s existing compatible SDK/Zod backport review or integrated migration/runtime release acceptance; C20 remains blocked_external.",
+          "result": "Resolved the newly surfaced critical cross-spawn advisory with a pnpm override to 7.1.0 and passed the exact-source critical dependency audit in hosted CI. This does not satisfy C20’s existing compatible SDK/Zod backport review or integrated migration/runtime release acceptance; C20 remains blocked_external.",
           "advisory": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
           "checks": [
             "Critical audit: 0 critical advisories after remediation.",
@@ -11259,7 +11442,7 @@
           "result": "Re-read the actual remote default acceptance ledger and local scheduler TOMLs. Four API release automations remain ACTIVE; each owns unfinished acceptance. Nine API assurance automations, including test-gap-detection, are already PAUSED. No active automation is eligible to pause as completed.",
           "checks": [
             "Current default ledger source: origin/master at 67feb5d720f24c8519d326eb29bae24c257d0503.",
-            "Active jobs and owner mapping: daily branch consolidation \u2192 DELIVERY-01 in_progress; production indexer/write coverage \u2192 API-04 waiting_dependency and API-05 in_progress; economic invariants \u2192 API-06 in_progress; contracts-api \u2192 API-08 open, PRIV-ROLLOUT blocked_external, and COORD-01 open.",
+            "Active jobs and owner mapping: daily branch consolidation → DELIVERY-01 in_progress; production indexer/write coverage → API-04 waiting_dependency and API-05 in_progress; economic invariants → API-06 in_progress; contracts-api → API-08 open, PRIV-ROLLOUT blocked_external, and COORD-01 open.",
             "All four active jobs use gpt-6-luna with low reasoning effort. No scheduler state was changed.",
             "Exact-head API quality CI run 48058297388 passed on ca3a3c29faa3f2bcc71926e3a4a676f21403027c."
           ],
@@ -11267,7 +11450,7 @@
         },
         {
           "sourceCommit": "3597e4c934346f469b2e3c1fd5360db0d906c01b",
-          "result": "Automation status review found five active API jobs, each still owns unfinished ledger work: daily branch consolidation \u2192 DELIVERY-01 (in_progress); production indexer/write coverage \u2192 API-04 (waiting_dependency) and API-05 (in_progress); economic invariants \u2192 API-06 (in_progress); release completion coordinator \u2192 API-08/PRIV-ROLLOUT/COORD-01 (open or blocked_external); regression gap completion \u2192 TEST-01 (open). No active API automation has all owned acceptance items accepted, so none is eligible to pause as completed.",
+          "result": "Automation status review found five active API jobs, each still owns unfinished ledger work: daily branch consolidation → DELIVERY-01 (in_progress); production indexer/write coverage → API-04 (waiting_dependency) and API-05 (in_progress); economic invariants → API-06 (in_progress); release completion coordinator → API-08/PRIV-ROLLOUT/COORD-01 (open or blocked_external); regression gap completion → TEST-01 (open). No active API automation has all owned acceptance items accepted, so none is eligible to pause as completed.",
           "checks": [
             "Read local Codex automation TOMLs under /Users/chef/.codex/automations for current ACTIVE/PAUSED status.",
             "Cross-referenced active API job IDs with the current ledger item ownerAutomationId/status mapping.",
@@ -11425,7 +11608,7 @@
           "artifact": "output/api-automation-status-review-2026-12-16.json",
           "artifactSha256": "29fc5d54253cf87ace3852819195c4a9fcd219cb19b8ae48532dee15d8de5a14",
           "observedOn": "2026-12-16",
-          "result": "Rechecked the full local Codex automation inventory against the current default acceptance ledger. Of 37 automations, three are active and 34 are paused. All three active automations are API release owners with unfinished acceptance: economic invariants \u2192 API-06; production indexer/write coverage \u2192 API-04/API-05; contracts-api \u2192 API-08/C19/C20/PRIV-ROLLOUT/COORD-01. No active automation is eligible to pause as completed; no scheduler state was changed.",
+          "result": "Rechecked the full local Codex automation inventory against the current default acceptance ledger. Of 37 automations, three are active and 34 are paused. All three active automations are API release owners with unfinished acceptance: economic invariants → API-06; production indexer/write coverage → API-04/API-05; contracts-api → API-08/C19/C20/PRIV-ROLLOUT/COORD-01. No active automation is eligible to pause as completed; no scheduler state was changed.",
           "checks": [
             "All three active API automations use gpt-6-luna with low reasoning effort.",
             "Base Sepolia promotion remains paused behind API-04.",
@@ -13375,7 +13558,7 @@
           },
           {
             "identifier": "OPS-29",
-            "title": "Wave 1 \u2013 Low-risk cron batch (draft)",
+            "title": "Wave 1 – Low-risk cron batch (draft)",
             "status": "blocked"
           }
         ]

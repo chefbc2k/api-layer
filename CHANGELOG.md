@@ -1,3 +1,7 @@
+## 2026-12-17 — DELIVERY-01 retained worktree review
+
+Reviewed eight accessible retained worktrees: the root metadata patch and local-fork nonce fix are represented on current default; older automation notes/preflight/indexer outputs are superseded; two dirty method-policy copies contain 20 unmounted stale keys rejected by the current manifest generator and remain preserved. Three retained dirty/unreadable worktrees still require restoration/export before their uncommitted contents can be reviewed. API-04 through API-07 acceptance remains unchanged.
+
 ## 2026-12-17 — DELIVERY-01 rows 65 and 75 review
 
 Reviewed frozen production-indexer rows 65 and 75. Their historical 107/260 and 108/260 method sets are subsets of the current default 136/260 evidence; registries add no unique keys. Row 75’s remaining additions are dated readiness documents superseded by current release evidence. No fresh API-05 acceptance is claimed. All clean candidates are now reviewed; 11 retained dirty/unavailable records remain.
