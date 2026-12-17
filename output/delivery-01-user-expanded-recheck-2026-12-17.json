@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-17",
+  "sourceDefaultCommit": "2ed387db4b41c144faf5d8627077afe0f76168de",
+  "frozenInventoryArtifact": "output/delivery-01-current-state-2026-12-06.json",
+  "frozenWorktreeRecords": 83,
+  "currentHostRecheck": {
+    "validGitCheckouts": 63,
+    "presentNonGitDirectories": 5,
+    "missingPaths": 15,
+    "dirtyCheckouts": 10,
+    "cleanCheckoutsAheadOfCurrentDefault": 35,
+    "cleanCheckoutsNotAheadOfCurrentDefault": 18,
+    "scopeNote": "The ahead-checkout set includes 21 office-gap branches/worktrees and is not eligible for this API-only release. The remaining API candidates still require content-level equivalence review before any separate merge."
+  },
+  "candidateDelivery": {
+    "earlierPendingCount": 31,
+    "laterReconciledCount": 34,
+    "deliveredByPullRequest": 16,
+    "mergeCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
+    "postMergeCiRun": 48706116549,
+    "postMergeCiConclusion": "success"
+  },
+  "priorWorktreeDispositions": {
+    "alreadyDelivered": 21,
+    "superseded": 53,
+    "retainedUserWork": 11,
+    "userExtension": "The prior disposition-only status is insufficient for the newly requested merge/closure end state. Reconcile the retained and currently clean non-default API worktrees to default or verified default-equivalent before accepting DELIVERY-01."
+  },
+  "changesMadeByAudit": [],
+  "result": "Read-only current-host recheck; no worktree, branch, or user file was modified. DELIVERY-01 remains open under the user's expanded request until all in-scope unique passengers are proven delivered and retained/missing records are resolved."
+}
