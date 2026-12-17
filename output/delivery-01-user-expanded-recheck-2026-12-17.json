@@ -159,26 +159,6 @@
           "differentPaths": 62
         },
         {
-          "record": 71,
-          "branch": "codex/autosave-20261014-abi-gap-report",
-          "frozenCommit": "872dd3e305a893583d7a0ccf34b81f60d763da05",
-          "currentPathState": "repo",
-          "dirtyEntries": 0,
-          "outOfScope": false,
-          "contentState": "needs_review",
-          "differentPaths": 5
-        },
-        {
-          "record": 72,
-          "branch": "codex/autosave-20261022-abi-gap-report",
-          "frozenCommit": "d82bb03918908d40db215857a9e0566e5a8733c2",
-          "currentPathState": "repo",
-          "dirtyEntries": 0,
-          "outOfScope": false,
-          "contentState": "needs_review",
-          "differentPaths": 5
-        },
-        {
           "record": 75,
           "branch": "codex/autosave-20261022-api-assurance-event-indexer-proof",
           "frozenCommit": "3f0e1a224746700045502e04055e20257ef03e74",
@@ -210,8 +190,8 @@
         }
       ]
     },
-    "cleanNondefaultInScopeCandidateCount": 13,
-    "limitation": "Mechanical triage identified 13 clean in-scope candidates still requiring semantic review; rows 77 and 80 were reviewed and superseded on 2026-12-17."
+    "cleanNondefaultInScopeCandidateCount": 11,
+    "limitation": "Mechanical triage identified 11 clean in-scope candidates still requiring semantic review; rows 71, 72, 77, and 80 were reviewed and superseded on 2026-12-17."
   },
   "candidateDelivery": {
     "earlierPendingCount": 31,
@@ -233,9 +213,10 @@
   },
   "changesMadeByAudit": [
     "Semantic review and superseded disposition recorded for frozen row 77; no frozen candidate branch or worktree was modified.",
-    "Semantic review and superseded disposition recorded for frozen row 80; no frozen candidate branch or worktree was modified."
+    "Semantic review and superseded disposition recorded for frozen row 80; no frozen candidate branch or worktree was modified.",
+    "Semantic reviews and superseded dispositions recorded for frozen rows 71 and 72; no frozen candidate branch or worktree was modified."
   ],
-  "result": "Current-host recheck reconciles the prior disposition arithmetic to exactly 83 rows. Frozen rows 77 and 80 were semantically reviewed and superseded against current default; 13 clean in-scope candidates remain for semantic review. No candidate branches or worktrees were modified.",
+  "result": "Current-host recheck reconciles the prior disposition arithmetic to exactly 83 rows. Frozen rows 71, 72, 77, and 80 were semantically reviewed and superseded against current default; 11 clean in-scope candidates remain for semantic review. No candidate branches or worktrees were modified.",
   "retainedWorktreeBranches": [
     {
       "branch": "refs/heads/codex/autosave-20261114-root-assurance",
@@ -1002,7 +983,17 @@
       "dirtyEntries": 0,
       "outOfScope": false,
       "contentState": "needs_review",
-      "differentPaths": 5
+      "differentPaths": 5,
+      "disposition": "superseded",
+      "semanticReview": {
+        "reviewedAgainstDefaultCommit": "b6bd53a58848f73ed76510af2d2c909b80aecc42",
+        "reviewedOn": "2026-12-17",
+        "result": "The frozen candidate changes only generatedAt/sourceGeneratedAt metadata across reviewed API surface, test-gap report, and gap-builder plan outputs. Current default outputs have later generation dates and current verification state; no source/test passenger is present.",
+        "references": [
+          "https://github.com/chefbc2k/api-layer/commit/872dd3e305a893583d7a0ccf34b81f60d763da05",
+          "https://github.com/chefbc2k/api-layer/commit/b6bd53a58848f73ed76510af2d2c909b80aecc42"
+        ]
+      }
     },
     {
       "record": 72,
@@ -1012,7 +1003,18 @@
       "dirtyEntries": 0,
       "outOfScope": false,
       "contentState": "needs_review",
-      "differentPaths": 5
+      "differentPaths": 5,
+      "disposition": "superseded",
+      "semanticReview": {
+        "reviewedAgainstDefaultCommit": "b6bd53a58848f73ed76510af2d2c909b80aecc42",
+        "reviewedOn": "2026-12-17",
+        "result": "Candidate changes are limited to generated API-surface and gap report/plan artifacts. Its October 21 report says 99 non-ready; current default report from 2026-12-06 records all 710 inventory items ready and current plan reports 0 non-ready. No source/test passenger is present; older generated evidence is superseded.",
+        "references": [
+          "https://github.com/chefbc2k/api-layer/commit/d82bb03918908d40db215857a9e0566e5a8733c2",
+          "https://github.com/chefbc2k/api-layer/blob/b6bd53a58848f73ed76510af2d2c909b80aecc42/output/api-test-gap-report.json",
+          "https://github.com/chefbc2k/api-layer/blob/b6bd53a58848f73ed76510af2d2c909b80aecc42/output/gap-builder-plan.json"
+        ]
+      }
     },
     {
       "record": 73,
@@ -1159,7 +1161,7 @@
       "differentPaths": 15
     }
   ],
-  "reviewedAgainstDefaultCommit": "81428cf146ea6304dbcff9541424ab38df118be2",
+  "reviewedAgainstDefaultCommit": "b6bd53a58848f73ed76510af2d2c909b80aecc42",
   "semanticReviews": [
     {
       "record": 77,
@@ -1196,6 +1198,29 @@
       ],
       "result": "No API behavior, test, or proof delta requires porting from this clean frozen candidate. Its only reviewed-api-surface change is a generated timestamp; remaining differences are node_modules symlink artifacts.",
       "disposition": "superseded"
+    },
+    {
+      "record": 71,
+      "disposition": "superseded",
+      "reviewedAgainstDefaultCommit": "b6bd53a58848f73ed76510af2d2c909b80aecc42",
+      "reviewedOn": "2026-12-17",
+      "result": "The frozen candidate changes only generatedAt/sourceGeneratedAt metadata across reviewed API surface, test-gap report, and gap-builder plan outputs. Current default outputs have later generation dates and current verification state; no source/test passenger is present.",
+      "references": [
+        "https://github.com/chefbc2k/api-layer/commit/872dd3e305a893583d7a0ccf34b81f60d763da05",
+        "https://github.com/chefbc2k/api-layer/commit/b6bd53a58848f73ed76510af2d2c909b80aecc42"
+      ]
+    },
+    {
+      "record": 72,
+      "disposition": "superseded",
+      "reviewedAgainstDefaultCommit": "b6bd53a58848f73ed76510af2d2c909b80aecc42",
+      "reviewedOn": "2026-12-17",
+      "result": "Candidate changes are limited to generated API-surface and gap report/plan artifacts. Its October 21 report says 99 non-ready; current default report from 2026-12-06 records all 710 inventory items ready and current plan reports 0 non-ready. No source/test passenger is present; older generated evidence is superseded.",
+      "references": [
+        "https://github.com/chefbc2k/api-layer/commit/d82bb03918908d40db215857a9e0566e5a8733c2",
+        "https://github.com/chefbc2k/api-layer/blob/b6bd53a58848f73ed76510af2d2c909b80aecc42/output/api-test-gap-report.json",
+        "https://github.com/chefbc2k/api-layer/blob/b6bd53a58848f73ed76510af2d2c909b80aecc42/output/gap-builder-plan.json"
+      ]
     }
   ]
 }
