@@ -1,3 +1,7 @@
+## 2026-12-17 — DELIVERY-01 row 28 review
+
+Reviewed frozen candidate `codex/abi-gap-report-20261025` (commit `3012c10`) across its 53 changed paths. Current default contains the route and integration behavior in evolved suites; its only candidate-only methods are the intentionally excluded `AccessControlFacet.setPaused` and legacy `ProposalFacet.propose` overload. No unique passenger needs porting.
+
 ## 2026-12-17 — DELIVERY-01 row 33 review
 
 Reviewed frozen candidate `codex/autosave-20261024-api-assurance-gap-generated-reports` (commit `68abf8a`). Its 28 method keys and route-safety scenarios are covered by five current default mounted-route command-safety suites. No unique implementation or test behavior needs porting; this disposition does not add API-05 method receipt evidence. Seven clean in-scope candidates and 11 retained dirty/unavailable records remain.
