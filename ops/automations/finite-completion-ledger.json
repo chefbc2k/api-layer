@@ -2592,6 +2592,18 @@
             "PR #42 exact-head API Quality CI run 50034594627 passed all configured gates.",
             "Post-merge default CI is recorded separately when complete."
           ]
+        },
+        {
+          "sourceCommit": "654db69bbf90490f15330f03823ce1bde3ded07d",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/44",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50044865250",
+          "ciConclusion": "success",
+          "result": "Merged the guarded AccessControl receipt/indexer stage to master. Exact-head API Quality CI passed, including PostgreSQL/native-USDC fork, regression, coverage, surface, actor, red-team, and indexer gates. The hosted PostgreSQL/native-USDC step runs the funding-fork proof; it does not enable API_LAYER_RUN_CONTRACT_INTEGRATION or execute the new four-write test against the deployed diamond. No exact-method proof count increase is claimed. Durable receipt/post-state/PostgreSQL/replay evidence for these AccessControl methods remains pending.",
+          "checks": [
+            "The source test asserts receipt success and event absence for setRecoveryActive/emergencyForceAdd, direct getRoleConfig/hasRole post-state, founder-sunset receipt events, and that setPaused failure submits no transaction.",
+            "The proof planner runs this destructive test only on its loopback disposable fork, after safe reads; event-indexer proof follows it.",
+            "The merge did not change API-05 from 136/260 local and 108/260 default method proofs."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -9158,6 +9170,21 @@
             "PR #42 merged AccessControl policy corrections derived from record 83's contract source review; the unique record-83 fork proof stage is still not delivered, so record 83 remains unresolved."
           ],
           "limitation": "DELIVERY-01 remains in_progress. Ten clean in-scope candidates and 11 retained dirty/unavailable rows still require review and explicit disposition. This audit does not change API-04/API-05/API-06/API-07/API-08 acceptance."
+        },
+        {
+          "observedOn": "2026-12-17",
+          "sourceCommit": "654db69bbf90490f15330f03823ce1bde3ded07d",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/44",
+          "mergeCommit": "654db69bbf90490f15330f03823ce1bde3ded07d",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50044865250",
+          "ciConclusion": "success",
+          "result": "Delivered the unique AccessControl receipt test/runner stage and receipt-artifact mapping from frozen candidate record 83 to master. This closes delivery of that source passenger, but record 83 remains open for semantic review of its remaining candidate paths and for actual disposable-fork aggregate execution; the hosted workflow did not execute the gated contract integration test.",
+          "checks": [
+            "Exact-head API Quality CI run 50044865250 passed all 26 steps.",
+            "PR #42 delivered source-backed role/event/readback corrections; PR #44 delivered the guarded fork test and PostgreSQL/indexer stage wiring.",
+            "Frozen baseline arithmetic remains 21 previously delivered, 51 superseded, 11 retained. The 10-clean-candidate count is not reduced until all remaining unique candidate paths are reviewed.",
+            "Local exact-source fork execution was not run in this checkout because the host filesystem ran out of space creating the isolated worktree; the failed partial checkout was removed, the primary dirty file and existing worktrees were preserved."
+          ]
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
