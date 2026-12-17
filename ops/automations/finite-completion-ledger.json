@@ -2519,10 +2519,10 @@
           "result": "Merged to master. Exact-head API quality CI passed; durable threshold-burn method receipt, event, PostgreSQL ingestion and idempotent replay evidence is now delivered on default. Default accepted method count advances from 107/260 to 108/260; local aggregate remains 136/260."
         },
         {
-          "sourceCommit": "97f42a94a2d7ffbc20de2dd2a5a2ed0a7fd2bbf1",
+          "sourceCommit": "072c9cdda873a923c981b7112d36dbb8258f0959",
           "pullRequest": "https://github.com/chefbc2k/api-layer/pull/31",
-          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49942834650",
-          "ciConclusion": "in_progress",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49943128823",
+          "ciConclusion": "in_progress on updated PR head; run 49943128823",
           "testCommand": "pnpm exec vitest run packages/api/src/app.contract-integration.test.ts -t 'preserves token supply receipts for durable indexer proof on a disposable fork' --maxWorkers 1",
           "testResult": "The file collected 38 integration cases and skipped all 38 because the approved RPC/diamond configuration and API_LAYER_RUN_CONTRACT_INTEGRATION opt-in are absent. This did not execute thresholdBurnExcess.",
           "checks": [
@@ -6403,6 +6403,17 @@
             "Exact deployed API origin/revision, owner-scoped test identities, current read-only migration/grants attestation, rollback target, and security-advisory disposition are still required."
           ],
           "limitation": "No contract or API deployment, grant, public testnet transaction, migration write, or production privacy check is claimed by this authorization record. API-08 remains open."
+        },
+        {
+          "sourceCommit": "116f22a5852d129ea5ffbe3e07ffadf10e207c72",
+          "url": "https://github.com/chefbc2k/api-layer/commit/116f22a5852d129ea5ffbe3e07ffadf10e207c72",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/30",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49942238795",
+          "ciConclusion": "success",
+          "artifactId": 17065312442,
+          "artifactSha256": "08d7b60c5ad0093b94485e3738d0bc81fd572628ba2f3e66dda93ce15a07ad5e",
+          "result": "The guarded contract upgrade-path ledger update merged to master. Post-merge API quality run 49942238795 passed every configured gate on the exact default commit, including TypeScript, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+          "limitation": "This validates API repository gates and ledger delivery only. CONTRACTS PRs #189/#190/#191 remain open/draft, hosted contract validation/deployment is not proven, and API-04/API-06/API-08 remain open."
         }
       ],
       "deliveredCommit": null,
