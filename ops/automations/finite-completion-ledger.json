@@ -6415,6 +6415,50 @@
           "artifactSha256": "08d7b60c5ad0093b94485e3738d0bc81fd572628ba2f3e66dda93ce15a07ad5e",
           "result": "The guarded contract upgrade-path ledger update merged to master. Post-merge API quality run 49942238795 passed every configured gate on the exact default commit, including TypeScript, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
           "limitation": "This validates API repository gates and ledger delivery only. CONTRACTS PRs #189/#190/#191 remain open/draft, hosted contract validation/deployment is not proven, and API-04/API-06/API-08 remain open."
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordedAgainstDefaultCommit": "4c5dd4230f0d2ef8ac25f7d80d416655ceba5a63",
+          "result": "Fresh check diagnostics on the current CONTRACTS PR heads confirm hosted Foundry/security validation remains unavailable for all three required contract changes. GitHub did not start the jobs because recent account payments failed or the spending limit must be increased; this is an account-level validation blocker, not a test failure.",
+          "contractChecks": [
+            {
+              "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+              "headCommit": "5daf06f11937c516d0b85c18f5d34404fd9c8b72",
+              "foundryRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49935428834",
+              "foundryJob": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49935428834/job/153909558472",
+              "securityRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49935428661",
+              "securityJobs": [
+                "https://github.com/chefbc2k/CONTRACTS/actions/runs/49935428661/job/153909558973",
+                "https://github.com/chefbc2k/CONTRACTS/actions/runs/49935428661/job/153909558528"
+              ],
+              "result": "Foundry, Aderyn and Slither jobs were not started due to account billing/spending limit."
+            },
+            {
+              "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+              "headCommit": "efadd0c2982ed2660b3fceafdf3cb06da3324706",
+              "foundryRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49938167568",
+              "foundryJob": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49938167568/job/153918964483",
+              "securityRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49938167517",
+              "securityJobs": [
+                "https://github.com/chefbc2k/CONTRACTS/actions/runs/49938167517/job/153918965168",
+                "https://github.com/chefbc2k/CONTRACTS/actions/runs/49938167517/job/153918964599"
+              ],
+              "result": "Foundry, Aderyn and Slither jobs were not started due to account billing/spending limit."
+            },
+            {
+              "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+              "headCommit": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
+              "foundryRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287740",
+              "foundryJob": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287740/job/153273882980",
+              "securityRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287775",
+              "securityJobs": [
+                "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287775/job/153273883693",
+                "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287775/job/153273883053"
+              ],
+              "result": "Foundry, Aderyn and Slither jobs were not started due to account billing/spending limit."
+            }
+          ],
+          "limitation": "No contract validation passed in these runs, and no contract deployment, treasury-role grant, deployed approval observability, or beneficiary payout evidence is established. API-04/API-06/API-08 remain open."
         }
       ],
       "deliveredCommit": null,
