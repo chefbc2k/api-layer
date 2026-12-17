@@ -199,16 +199,6 @@
           "differentPaths": 10
         },
         {
-          "record": 77,
-          "branch": "codex/autosave-20261013-base-sepolia-promotion",
-          "frozenCommit": "c88bfcf109e6575c17ff007b73b4f75dabe23430",
-          "currentPathState": "repo",
-          "dirtyEntries": 0,
-          "outOfScope": false,
-          "contentState": "needs_review",
-          "differentPaths": 4
-        },
-        {
           "record": 80,
           "branch": "codex/autosave-20261021-event-indexer-proof",
           "frozenCommit": "34a75fa1b9ce5b72501102e26fb41b82d5a358e9",
@@ -230,8 +220,8 @@
         }
       ]
     },
-    "cleanNondefaultInScopeCandidateCount": 15,
-    "limitation": "Frozen-commit ancestry and changed-path blob comparisons are mechanical triage only; 15 clean in-scope candidates with non-default tree differences still need semantic review before merge."
+    "cleanNondefaultInScopeCandidateCount": 14,
+    "limitation": "Mechanical triage identified 14 clean in-scope candidates that still require semantic review; row 77 was reviewed and superseded on 2026-12-17."
   },
   "candidateDelivery": {
     "earlierPendingCount": 31,
@@ -251,8 +241,10 @@
     "arithmeticCheck": 83,
     "historicalSummaryError": "A later completion note reported 53 superseded worktrees; the exact 83-row baseline has 51 superseded rows, 21 already-delivered rows, 9 retained user work rows and 2 retained_user_work rows. The 53 figure double-counted two retained rows."
   },
-  "changesMadeByAudit": [],
-  "result": "Current-host recheck reconciles the prior disposition arithmetic to exactly 83 rows. 30 frozen commits are ancestors of current default; 53 are not, and changed paths require semantic review unless superseded by prior candidate review. Fifteen clean in-scope checkout records remain current content-review candidates. No branches or worktrees were modified.",
+  "changesMadeByAudit": [
+    "Semantic review and superseded disposition recorded for frozen row 77; no frozen candidate branch or worktree was modified."
+  ],
+  "result": "Current-host recheck reconciles the prior disposition arithmetic to exactly 83 rows. Frozen row 77 was semantically reviewed against default commit 654db69 and superseded; 14 clean in-scope candidates remain for semantic review. No candidate branches or worktrees were modified.",
   "retainedWorktreeBranches": [
     {
       "branch": "refs/heads/codex/autosave-20261114-root-assurance",
@@ -1079,7 +1071,25 @@
       "dirtyEntries": 0,
       "outOfScope": false,
       "contentState": "needs_review",
-      "differentPaths": 4
+      "differentPaths": 4,
+      "disposition": "superseded",
+      "semanticReview": {
+        "reviewedAgainstDefaultCommit": "654db69bbf90490f15330f03823ce1bde3ded07d",
+        "reviewedOn": "2026-12-17",
+        "paths": {
+          "reviewed/reviewed-api-surface.json": "Candidate adds AccessControlFacet.setPaused; current default omits it. Current scripts/seed-api-surface.ts and scripts/check-http-api-coverage.ts explicitly exclude it, and scripts/verify-local-fork-lib.ts describes the contract blocker.",
+          "verify-base-sepolia-promotion-output.json": "Candidate artifact from 2026-10-13 is superseded by current default artifact from 2026-12-08, which fails closed before provider access with missing isolated env/opt-in/direct RPC configuration.",
+          "CHANGELOG.md": "Candidate note is historical and superseded by later release entries.",
+          "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md": "Candidate status is historical and superseded by current API-07 ledger/preflight evidence."
+        },
+        "references": [
+          "https://github.com/chefbc2k/api-layer/commit/c88bfcf109e6575c17ff007b73b4f75dabe23430",
+          "https://github.com/chefbc2k/api-layer/blob/654db69bbf90490f15330f03823ce1bde3ded07d/scripts/seed-api-surface.ts",
+          "https://github.com/chefbc2k/api-layer/blob/654db69bbf90490f15330f03823ce1bde3ded07d/scripts/check-http-api-coverage.ts",
+          "https://github.com/chefbc2k/api-layer/blob/654db69bbf90490f15330f03823ce1bde3ded07d/scripts/verify-local-fork-lib.ts"
+        ],
+        "result": "No unique API implementation or runtime proof needs porting from row 77. The current default explicitly excludes the stale setPaused surface exposure and records a newer fail-closed promotion preflight. This disposition does not satisfy API-07 or authorize live transactions."
+      }
     },
     {
       "record": 78,
@@ -1140,6 +1150,28 @@
       "outOfScope": false,
       "contentState": "needs_review",
       "differentPaths": 15
+    }
+  ],
+  "reviewedAgainstDefaultCommit": "654db69bbf90490f15330f03823ce1bde3ded07d",
+  "semanticReviews": [
+    {
+      "record": 77,
+      "reviewedAgainstDefaultCommit": "654db69bbf90490f15330f03823ce1bde3ded07d",
+      "reviewedOn": "2026-12-17",
+      "paths": {
+        "reviewed/reviewed-api-surface.json": "Candidate adds AccessControlFacet.setPaused; current default omits it. Current scripts/seed-api-surface.ts and scripts/check-http-api-coverage.ts explicitly exclude it, and scripts/verify-local-fork-lib.ts describes the contract blocker.",
+        "verify-base-sepolia-promotion-output.json": "Candidate artifact from 2026-10-13 is superseded by current default artifact from 2026-12-08, which fails closed before provider access with missing isolated env/opt-in/direct RPC configuration.",
+        "CHANGELOG.md": "Candidate note is historical and superseded by later release entries.",
+        "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md": "Candidate status is historical and superseded by current API-07 ledger/preflight evidence."
+      },
+      "references": [
+        "https://github.com/chefbc2k/api-layer/commit/c88bfcf109e6575c17ff007b73b4f75dabe23430",
+        "https://github.com/chefbc2k/api-layer/blob/654db69bbf90490f15330f03823ce1bde3ded07d/scripts/seed-api-surface.ts",
+        "https://github.com/chefbc2k/api-layer/blob/654db69bbf90490f15330f03823ce1bde3ded07d/scripts/check-http-api-coverage.ts",
+        "https://github.com/chefbc2k/api-layer/blob/654db69bbf90490f15330f03823ce1bde3ded07d/scripts/verify-local-fork-lib.ts"
+      ],
+      "result": "No unique API implementation or runtime proof needs porting from row 77. The current default explicitly excludes the stale setPaused surface exposure and records a newer fail-closed promotion preflight. This disposition does not satisfy API-07 or authorize live transactions.",
+      "disposition": "superseded"
     }
   ]
 }

@@ -372,6 +372,13 @@
 
 > **Mandatory Policy:** All work, including minor and major milestones, architectural shifts, and feature additions, MUST be documented in this changelog. No exceptions. This ensures transparency and a clear "building in public" record for the totality of the repo.
 
+
+## [Unreleased] — Delivery audit
+
+### Changed
+
+- Semantically reviewed frozen DELIVERY-01 row 77 and recorded it as superseded by current API surface exclusions and the newer fail-closed Base Sepolia preflight. No candidate branch was modified; API-07 remains blocked pending approved live RPC configuration and opt-in.
+
 ## [0.1.406] - 2026-10-27
 
 ### Changed
