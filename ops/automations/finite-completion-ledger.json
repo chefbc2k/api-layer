@@ -9126,12 +9126,32 @@
             "User worktrees and local files were preserved.",
             "Exact row-level frozen-commit audit is stored in the linked JSON artifact; mechanical tree differences are not treated as proof of semantic necessity."
           ]
+        },
+        {
+          "observedOn": "2026-12-17",
+          "sourceCommit": "e377263a5190baa81e9422c32e91078d381e89ad",
+          "artifact": "output/delivery-01-clean-candidate-dispositions-2026-12-17.json",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/40",
+          "url": "https://github.com/chefbc2k/api-layer/commit/5c5342bd83f29de9c13b0cc6d1a4bf72c1be566f",
+          "mergeCommit": "5c5342bd83f29de9c13b0cc6d1a4bf72c1be566f",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50030034995",
+          "ciRunId": 50030034995,
+          "ciConclusion": "success",
+          "result": "Five clean in-scope frozen snapshots now have evidence-backed superseded dispositions: records 22 and 71 were timestamp-only generated-report refreshes; record 72 contained only older generated reports; record 77 was an obsolete fail-closed Base Sepolia preflight with no live query or transaction; record 80 contained only host-specific node_modules symlinks and generated timestamp churn. PR #40 merged the audit artifact to default.",
+          "checks": [
+            "Exact-head API Quality CI 50030034995 passed on PR #40, including TypeScript, lint, build, disposable PostgreSQL/fork, regression, coverage, API surface, actor boundaries, red team, and indexer assurance.",
+            "The 2026-12-06 default API Test Gap Report is newer than candidate report artifacts and contains 710 inventory items, 492 functions, and 140 local-fork attribution counts.",
+            "The 2026-12-16 default Base Sepolia preflight supersedes record 77 and still shows explicit opt-in/direct-RPC prerequisites absent; no live transaction was sent.",
+            "Five read-fixture test blobs in record 38 are identical to the current default blobs; record 38 remains open because other integration and proof-planner changes have not been fully reconciled.",
+            "Record 83 contains a unique AccessControl fork receipt proof and runner stage absent from default; it remains open pending contract-state/event/indexer review and exact-head validation."
+          ],
+          "limitation": "DELIVERY-01 remains in_progress. Ten clean in-scope candidates and 11 retained dirty/unavailable rows still require review and explicit disposition. This audit does not change API-04/API-05/API-06/API-07/API-08 acceptance."
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
       "blocker": {
         "owner": "API release coordinator",
-        "action": "Review and deliver all unique in-scope passengers among the 83 frozen worktree records. The exact baseline counts reconcile to 21 already-delivered, 51 superseded, and 11 retained (9 retained user work plus 2 retained_user_work); the later summary's 53 superseded count double-counted two rows. The 31 historical candidate-pending branch count later became 34 and was delivered by PR #16. Current host audit finds 15 clean in-scope non-default candidates requiring semantic review and 11 retained rows requiring review of their dirty/unavailable content. Merge only verified unique in-scope passengers; keep unrelated user work and out-of-scope records intact."
+        "action": "Review and deliver the ten remaining clean in-scope candidate passengers among the 83 frozen worktree records, plus review and disposition all 11 retained dirty/unavailable records. This audit verified five clean candidates as superseded and PR #40 is merged. The baseline remains 21 already-delivered, 51 superseded, 11 retained; the historical 31 candidate-pending branches reconciled to 34 and all 34 were delivered by PR #16. Keep unrelated user work and out-of-scope candidates intact."
       },
       "completionNote": "The prior disposition-only DELIVERY-01 acceptance was marked accepted after PR #16. The user then expanded the requested end state to require actual default delivery or verified default equivalence for each in-scope unique passenger among the 83 frozen worktree records. Row-level audit at output/delivery-01-user-expanded-recheck-2026-12-17.json resolves the baseline as 21 delivered, 51 superseded, and 11 retained (9 plus 2 label variants); a later note's 53 superseded count was an arithmetic error. The 31 earlier pending branches expanded to 34 and were delivered in PR #16. DELIVERY-01 is reopened until 15 clean in-scope candidates and 11 retained worktree rows are reviewed and unique in-scope passengers are delivered."
     },
