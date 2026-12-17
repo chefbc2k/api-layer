@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-17",
+  "sourceDefaultCommit": "e377263a5190baa81e9422c32e91078d381e89ad",
+  "scope": "Semantic review of five clean non-default frozen worktree passengers from DELIVERY-01. Only API-layer files and evidence are considered.",
+  "dispositions": [
+    {
+      "record": 22,
+      "branch": "codex/autosave-20261029-abi-gap-report-revalidation",
+      "frozenCommit": "7b777570e9e592c2b05e850c45015fca2b773271",
+      "disposition": "superseded",
+      "changedPaths": [
+        "output/api-test-gap-report.json",
+        "output/api-test-gap-report.md",
+        "output/gap-builder-plan.json",
+        "output/gap-builder-plan.md",
+        "reviewed/reviewed-api-surface.json"
+      ],
+      "review": "The five path diffs contain generatedAt/sourceGeneratedAt timestamp changes only; report and plan contents are otherwise identical. These generated snapshots are superseded by the later default-branch API Test Gap Report generated 2026-12-06, which records 710/710 items, 492 functions, 140 local-fork proofs, and 218 indexed events.",
+      "evidence": [
+        "https://github.com/chefbc2k/api-layer/commit/e377263a5190baa81e9422c32e91078d381e89ad",
+        "https://github.com/chefbc2k/api-layer/blob/e377263a5190baa81e9422c32e91078d381e89ad/output/api-test-gap-report.json"
+      ]
+    },
+    {
+      "record": 71,
+      "branch": "codex/autosave-20261014-abi-gap-report",
+      "frozenCommit": "872dd3e305a893583d7a0ccf34b81f60d763da05",
+      "disposition": "superseded",
+      "changedPaths": [
+        "output/api-test-gap-report.json",
+        "output/api-test-gap-report.md",
+        "output/gap-builder-plan.json",
+        "output/gap-builder-plan.md",
+        "reviewed/reviewed-api-surface.json"
+      ],
+      "review": "The five path diffs contain generatedAt/sourceGeneratedAt timestamp changes only; report and plan contents are otherwise identical. The current default report generated 2026-12-06 supersedes this snapshot.",
+      "evidence": [
+        "https://github.com/chefbc2k/api-layer/commit/e377263a5190baa81e9422c32e91078d381e89ad",
+        "https://github.com/chefbc2k/api-layer/blob/e377263a5190baa81e9422c32e91078d381e89ad/output/api-test-gap-report.json"
+      ]
+    },
+    {
+      "record": 72,
+      "branch": "codex/autosave-20261022-abi-gap-report",
+      "frozenCommit": "d82bb03918908d40db215857a9e0566e5a8733c2",
+      "disposition": "superseded",
+      "changedPaths": [
+        "output/api-test-gap-report.json",
+        "output/api-test-gap-report.md",
+        "output/gap-builder-plan.json",
+        "output/gap-builder-plan.md",
+        "reviewed/reviewed-api-surface.json"
+      ],
+      "review": "This snapshot changes generated report classifications and test attribution but contains no source or test-file changes relative to the default tree. The later default report generated 2026-12-06 reflects the newer 710-item/492-function inventory and supersedes its generated findings.",
+      "evidence": [
+        "https://github.com/chefbc2k/api-layer/commit/e377263a5190baa81e9422c32e91078d381e89ad",
+        "https://github.com/chefbc2k/api-layer/blob/e377263a5190baa81e9422c32e91078d381e89ad/output/api-test-gap-report.json"
+      ]
+    },
+    {
+      "record": 77,
+      "branch": "codex/autosave-20261013-base-sepolia-promotion",
+      "frozenCommit": "c88bfcf109e6575c17ff007b73b4f75dabe23430",
+      "disposition": "superseded",
+      "changedPaths": [
+        "CHANGELOG.md",
+        "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md",
+        "reviewed/reviewed-api-surface.json",
+        "verify-base-sepolia-promotion-output.json"
+      ],
+      "review": "The recorded promotion attempt was deliberately blocked before provider access: live opt-in was disabled, both RPC origins were loopback, no live target was checked, and no transaction hashes were produced. The 2026-12-16 default preflight is newer and still records the same prerequisite failures; this historical attempt contributes no unique live or implementation proof.",
+      "evidence": [
+        "https://github.com/chefbc2k/api-layer/blob/e377263a5190baa81e9422c32e91078d381e89ad/output/api07-preflight-2026-12-16.json",
+        "https://github.com/chefbc2k/api-layer/commit/e377263a5190baa81e9422c32e91078d381e89ad"
+      ]
+    },
+    {
+      "record": 80,
+      "branch": "codex/autosave-20261021-event-indexer-proof",
+      "frozenCommit": "34a75fa1b9ce5b72501102e26fb41b82d5a358e9",
+      "disposition": "superseded",
+      "changedPaths": [
+        "packages/api/node_modules",
+        "packages/client/node_modules",
+        "packages/indexer/node_modules",
+        "reviewed/reviewed-api-surface.json"
+      ],
+      "review": "The three node_modules entries are host-specific symlinks to the primary checkout dependency directories; the only tracked JSON change is a generatedAt timestamp. No source, test, or proof change is carried by this snapshot.",
+      "evidence": [
+        "https://github.com/chefbc2k/api-layer/commit/e377263a5190baa81e9422c32e91078d381e89ad"
+      ]
+    }
+  ],
+  "partialReviews": [
+    {
+      "record": 38,
+      "branch": "codex/contracts-api-20261110",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "finding": "The five read-fixture test files in this snapshot have identical Git blob IDs on current default: proposal reads 17a771b8f02ba76a3d2f6530baede88de8ab2a7e; rights reads 16c7acfef41743e81bdec885527e1a5a6587853d; vesting reads b730beccdd0f34fea4c31d4432ac65dd2239d9f2; voice asset reads 9302942b331cd307fbde70766ae3b53573f71654; selected gap reads ce2e0d647fcda4378d32e6f9f5d117793011e675. The remaining changed integration and proof-planner paths have not been fully semantically reconciled, so this record remains open."
+    },
+    {
+      "record": 83,
+      "branch": "codex/autosave-20261104-event-indexer-proof",
+      "frozenCommit": "867131ed53871658890a686c5fb78c145fdbcd64",
+      "finding": "Contains a unique guarded local-fork AccessControl receipt test and runner stage for setRecoveryActive, emergencyForceAdd, and founder-sunset scheduling/execution. The current default lacks this test/stage. Its eventless-receipt indexer behavior and contract state assumptions still require source review and exact-head validation; record remains open."
+    }
+  ],
+  "unresolvedCandidateRecords": [
+    28,
+    31,
+    33,
+    34,
+    38,
+    62,
+    65,
+    75,
+    76,
+    83
+  ],
+  "acceptanceEffect": "Five of the 15 clean in-scope non-default candidates now have verified superseded dispositions. This is not sufficient for DELIVERY-01 acceptance; ten clean candidates and the retained worktree records remain open."
+}
