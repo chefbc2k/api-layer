@@ -185,4 +185,40 @@ describe("write invariant metadata", () => {
     expect(output.emittedEvents.events).toContain("EmergencyFacet.EmergencyStateChanged");
     expect(output.indexerExpectations.events).toContain("EmergencyFacet.EmergencyStateChanged");
   });
+
+  it("derives AccessControl recovery writes from their contract roles and event behavior", async () => {
+    const currentRegistry = await readJson<AbiRegistry>(path.join(generatedManifestDir, "abi-method-registry.json"));
+    const currentReviewed = await readJson<ReviewedWriteInvariantFile>(path.resolve("reviewed", "reviewed-write-invariants.json"));
+    const forceKey = "AccessControlFacet.emergencyForceAdd";
+    const recoveryKey = "AccessControlFacet.setRecoveryActive";
+    const force = deriveWriteInvariant(forceKey, currentRegistry.methods[forceKey]!, currentRegistry);
+    const recovery = deriveWriteInvariant(recoveryKey, currentRegistry.methods[recoveryKey]!, currentRegistry);
+
+    expect(force.requiredActor.roles).toEqual(["EMERGENCY_ADMIN_ROLE"]);
+    expect(force.preconditions.map((condition) => condition.description).join(" "))
+      .toContain("BOARD_MEMBER_ROLE, FOUNDER_ROLE, or TREASURY_ROLE");
+    expect(force.postStateReadbacks.checks).toEqual(expect.arrayContaining([
+      expect.objectContaining({ method: "AccessControlFacet.hasRole" }),
+    ]));
+    expect(force.emittedEvents).toMatchObject({ mode: "none", events: [] });
+    expect(force.indexerExpectations).toMatchObject({ mode: "none", events: [], projections: [] });
+    expect(currentReviewed.methods[forceKey]).toMatchObject({
+      requiredActor: { roles: ["EMERGENCY_ADMIN_ROLE"] },
+      emittedEvents: { mode: "none", events: [] },
+      indexerExpectations: { mode: "none", events: [], projections: [] },
+    });
+
+    expect(recovery.requiredActor.roles).toEqual(["TIMELOCK_ROLE"]);
+    expect(recovery.postStateReadbacks.checks).toEqual(expect.arrayContaining([
+      expect.objectContaining({ method: "AccessControlFacet.getRoleConfig" }),
+    ]));
+    expect(recovery.emittedEvents).toMatchObject({ mode: "none", events: [] });
+    expect(recovery.indexerExpectations).toMatchObject({ mode: "none", events: [], projections: [] });
+    expect(currentReviewed.methods[recoveryKey]).toMatchObject({
+      requiredActor: { roles: ["TIMELOCK_ROLE"] },
+      postStateReadbacks: { checks: [expect.objectContaining({ method: "AccessControlFacet.getRoleConfig" })] },
+      emittedEvents: { mode: "none", events: [] },
+      indexerExpectations: { mode: "none", events: [], projections: [] },
+    });
+  });
 });
