@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-17",
+  "repository": "chefbc2k/CONTRACTS",
+  "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+  "sourceCommit": "efadd0c2982ed2660b3fceafdf3cb06da3324706",
+  "tool": "forge 1.5.1-stable",
+  "command": "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol --match-test 'test_TreasuryWithdrawal_(MultisigApproval|InvalidMultisigApproval|InsufficientApprovals|RejectsWeakRequiredApprovals|MultisigApprovalsResetAfterExecution)'",
+  "result": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+  },
+  "verifiedAssertions": [
+    "approval event carries the expected approval tuple and incremented count",
+    "approval status getter reports each signer approval",
+    "execution uses configured TREASURY_SIGNER_ROLE quorum",
+    "weak approval count is rejected",
+    "approval records clear after execution"
+  ],
+  "scopeLimit": "Local Foundry source-level verification only. No deployed role grant, deployed approval transaction, or live treasury withdrawal was inspected or performed."
+}
