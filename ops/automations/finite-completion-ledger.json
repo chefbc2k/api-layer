@@ -9503,14 +9503,54 @@
           "result": "The candidate\u2019s sandbox order design and schema are superseded by the current documented Headless funding lifecycle; its separate history endpoint is not required by the current C19 acceptance contract. All candidate durable method keys are present in the newer default cumulative report, while old receipts are not fresh API-05 evidence. No unique in-scope source passenger needs porting. C19 provider/deployed acceptance and API-05 exact-source evidence remain open.",
           "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
           "ciStatus": "pending exact-head CI"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "candidateRecord": 65,
+          "branch": "codex/autosave-20261105-production-indexer-write-coverage",
+          "sourceCommit": "17d2cb851433b43f8f3d7cf387dbfd4f63d02a72",
+          "reviewedAgainstDefaultCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+          "disposition": "superseded",
+          "reviewKind": "new_disposition",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/17d2cb851433b43f8f3d7cf387dbfd4f63d02a72",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/verify-local-fork-indexer-output.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-write-invariants.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-method-policy.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-api-surface.json"
+          ],
+          "result": "Candidate report is 107/260 and all candidate report keys are present in current default 136/260. Candidate reviewed-write-invariants, reviewed-method-policy, and reviewed-api-surface registries add no keys absent from default; no candidate-only source paths exist relative to default. The historical artifact is superseded and not fresh API-05 evidence. No unique source passenger requires porting; API-05 remains open.",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
+          "ciStatus": "pending exact-head CI"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "candidateRecord": 75,
+          "branch": "codex/autosave-20261022-api-assurance-event-indexer-proof",
+          "sourceCommit": "3f0e1a224746700045502e04055e20257ef03e74",
+          "reviewedAgainstDefaultCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+          "disposition": "superseded",
+          "reviewKind": "new_disposition",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/3f0e1a224746700045502e04055e20257ef03e74",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/verify-local-fork-indexer-output.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-write-invariants.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-method-policy.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-api-surface.json"
+          ],
+          "result": "Candidate report is 108/260 and all candidate method keys are present in current default 136/260. Invariant, method-policy, and API-surface registries add no keys absent from default. The remaining candidate-only paths are dated readiness inventory/review documentation from October 2026 and are superseded by later default release evidence; old receipts do not count as fresh API-05 proof. No unique source passenger requires porting; API-05 remains open.",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
+          "ciStatus": "pending exact-head CI"
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
       "blocker": {
         "owner": "API release coordinator",
-        "action": "Review and deliver the two remaining clean in-scope candidate passengers among the 83 frozen worktree records, plus review and disposition all 11 retained dirty/unavailable records. This audit verified rows 28, 31, 33, 34, 38, 62, 76, and 83 as superseded; the historical 31 candidate-pending branches reconciled to 34 and all 34 were delivered by PR #16. Preserve unrelated user work and out-of-scope candidates."
+        "action": "Review and disposition the 11 retained dirty/unavailable records among the 83 frozen worktrees. All clean in-scope candidate records have now been semantically reviewed against current default; the historical 31 candidate-pending branches reconciled to 34 and all 34 were delivered by PR #16. Preserve unrelated user work and out-of-scope candidates. Three missing or unreadable dirty worktrees need their contents restored/exported before their uncommitted passengers can be evaluated; other retained dirty worktrees still require evidence-based review."
       },
-      "completionNote": "The user expanded DELIVERY-01 to require default delivery or verified default equivalence for every in-scope passenger among 83 frozen worktree records. Baseline: 21 delivered, 51 superseded, 11 retained. Historical candidate-pending branches reconciled to 34 and were delivered by PR #16. Eight clean candidates are verified as superseded including rows 28, 31, 33, 34, 38, 62, 76, and 83; two clean candidates and 11 retained dirty/unavailable records still need disposition."
+      "completionNote": "The user expanded DELIVERY-01 to require default delivery or verified default equivalence for every in-scope passenger among 83 frozen worktree records. Baseline: 21 delivered, 51 superseded, 11 retained. Historical candidate-pending branches reconciled to 34 and were delivered by PR #16. All clean in-scope candidates have now been semantically reviewed and superseded or delivered; all 11 retained dirty/unavailable rows still need explicit disposition and dirty contents review."
     },
     {
       "id": "TEST-01",

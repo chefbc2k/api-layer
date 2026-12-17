@@ -149,7 +149,7 @@
     "Recorded new superseded disposition for frozen row 34; no candidate branch or worktree was modified.",
     "Recorded new superseded disposition for frozen row 76; no candidate branch or worktree was modified."
   ],
-  "result": "Current-host recheck reconciles exactly 83 rows. Rows 28, 31, 33, 34, 38, 62, 76, and 83 are newly reviewed as superseded; five prior PR #40 dispositions were revalidated. Two clean in-scope candidates remain for semantic review. The baseline remains 21 delivered, 51 superseded, and 11 retained dirty/unavailable records; these retained records still need explicit disposition.",
+  "result": "Current-host recheck reconciles exactly 83 rows. Rows 28, 31, 33, 34, 38, 62, 65, 75, 76, and 83 are newly reviewed as superseded; five prior PR #40 dispositions were revalidated. No clean in-scope candidates remain for semantic review. Eleven retained dirty/unavailable records remain for explicit disposition; baseline remains 21 delivered, 51 superseded, and 11 retained.",
   "retainedWorktreeBranches": [
     {
       "branch": "refs/heads/codex/autosave-20261114-root-assurance",
@@ -1440,6 +1440,44 @@
         "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/verify-local-fork-indexer-output.json"
       ],
       "result": "The candidate\u2019s sandbox order design and schema are superseded by the current documented Headless funding lifecycle; its separate history endpoint is not required by the current C19 acceptance contract. All candidate durable method keys are present in the newer default cumulative report, while old receipts are not fresh API-05 evidence. No unique in-scope source passenger needs porting. C19 provider/deployed acceptance and API-05 exact-source evidence remain open.",
+      "disposition": "superseded",
+      "reviewKind": "new_disposition",
+      "countsAsNewDisposition": true
+    },
+    {
+      "record": 65,
+      "branch": "codex/autosave-20261105-production-indexer-write-coverage",
+      "candidateCommit": "17d2cb851433b43f8f3d7cf387dbfd4f63d02a72",
+      "summary": "Candidate report is 107/260 and all candidate report keys are present in current default 136/260. Candidate reviewed-write-invariants, reviewed-method-policy, and reviewed-api-surface registries add no keys absent from default; no candidate-only source paths exist relative to default. The historical artifact is superseded and not fresh API-05 evidence.",
+      "reviewedAgainstDefaultCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+      "reviewedOn": "2026-12-17",
+      "references": [
+        "https://github.com/chefbc2k/api-layer/commit/17d2cb851433b43f8f3d7cf387dbfd4f63d02a72",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/verify-local-fork-indexer-output.json",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-write-invariants.json",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-method-policy.json",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-api-surface.json"
+      ],
+      "result": "Candidate report is 107/260 and all candidate report keys are present in current default 136/260. Candidate reviewed-write-invariants, reviewed-method-policy, and reviewed-api-surface registries add no keys absent from default; no candidate-only source paths exist relative to default. The historical artifact is superseded and not fresh API-05 evidence. No unique source passenger requires porting; API-05 remains open.",
+      "disposition": "superseded",
+      "reviewKind": "new_disposition",
+      "countsAsNewDisposition": true
+    },
+    {
+      "record": 75,
+      "branch": "codex/autosave-20261022-api-assurance-event-indexer-proof",
+      "candidateCommit": "3f0e1a224746700045502e04055e20257ef03e74",
+      "summary": "Candidate report is 108/260 and all candidate method keys are present in current default 136/260. Invariant, method-policy, and API-surface registries add no keys absent from default. The remaining candidate-only paths are dated readiness inventory/review documentation from October 2026 and are superseded by later default release evidence; old receipts do not count as fresh API-05 proof.",
+      "reviewedAgainstDefaultCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+      "reviewedOn": "2026-12-17",
+      "references": [
+        "https://github.com/chefbc2k/api-layer/commit/3f0e1a224746700045502e04055e20257ef03e74",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/verify-local-fork-indexer-output.json",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-write-invariants.json",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-method-policy.json",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-api-surface.json"
+      ],
+      "result": "Candidate report is 108/260 and all candidate method keys are present in current default 136/260. Invariant, method-policy, and API-surface registries add no keys absent from default. The remaining candidate-only paths are dated readiness inventory/review documentation from October 2026 and are superseded by later default release evidence; old receipts do not count as fresh API-05 proof. No unique source passenger requires porting; API-05 remains open.",
       "disposition": "superseded",
       "reviewKind": "new_disposition",
       "countsAsNewDisposition": true

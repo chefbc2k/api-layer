@@ -1,3 +1,7 @@
+## 2026-12-17 — DELIVERY-01 rows 65 and 75 review
+
+Reviewed frozen production-indexer rows 65 and 75. Their historical 107/260 and 108/260 method sets are subsets of the current default 136/260 evidence; registries add no unique keys. Row 75’s remaining additions are dated readiness documents superseded by current release evidence. No fresh API-05 acceptance is claimed. All clean candidates are now reviewed; 11 retained dirty/unavailable records remain.
+
 ## 2026-12-17 — DELIVERY-01 row 62 review
 
 Reviewed frozen production-indexer candidate `65dfa22`. Its 109 durable method keys are included in the current default 136-key report. The candidate’s Coinbase sandbox order schema is superseded by the current documented Headless quote/order lifecycle; its history endpoint is not part of the current C19 acceptance contract. Historical receipts do not add API-05 acceptance. C19 provider/deployed acceptance remains open. Two clean candidates and 11 retained dirty/unavailable records remain.
