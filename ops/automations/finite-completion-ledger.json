@@ -9380,14 +9380,33 @@
             "red team",
             "indexer assurance"
           ]
+        },
+        {
+          "sourceCommit": "68abf8abfc814431c3f3544185e06b814a1d9af3",
+          "branchCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "result": "Row 33's 28 candidate method keys are all represented in current default mounted-route safety suites: 3 VestingFacet, 12 VoiceAssetFacet, 1 VoiceLicenseTemplateFacet, 7 VotingPowerFacet, and 5 WhisperBlockFacet. Reviewed scenario titles/assertion paths cover mounted-route preflight before mutation, unauthorized rejection, and stale/replayed rejection. No unique behavior requires porting. This is source/test equivalence, not fresh API-05 method receipt evidence.",
+          "checks": [
+            "Compared candidate commit 68abf8a against default source at db1c5fd.",
+            "Verified key coverage in token-supply/vesting, voice-asset, dataset/license, voting-power, and whisperblock mounted-route command-safety suites.",
+            "Exact candidate and default test sources were inspected; no tests were run for this documentation-only disposition."
+          ],
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/68abf8abfc814431c3f3544185e06b814a1d9af3",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/token-supply-vesting-command-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e/packages/api/src/workflows/voice-asset-command-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e/packages/api/src/workflows/dataset-license-command-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e/packages/api/src/workflows/voting-power-command-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e/packages/api/src/workflows/whisperblock-command-safety.integration.test.ts"
+          ]
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
       "blocker": {
         "owner": "API release coordinator",
-        "action": "Review and deliver the eight remaining clean in-scope candidate passengers among the 83 frozen worktree records, plus review and disposition all 11 retained dirty/unavailable records. This audit verified five clean candidates as superseded and PR #40 is merged. The baseline remains 21 already-delivered, 51 superseded, 11 retained; the historical 31 candidate-pending branches reconciled to 34 and all 34 were delivered by PR #16. Keep unrelated user work and out-of-scope candidates intact."
+        "action": "Review and deliver the seven remaining clean in-scope candidate passengers among the 83 frozen worktree records, plus review and disposition all 11 retained dirty/unavailable records. Eight clean candidates are now verified as superseded (five previously dispositioned and rows 33, 34, and 76 newly reviewed); the baseline remains 21 already delivered, 51 superseded, 11 retained. The historical 31 candidate-pending branches reconciled to 34 and all 34 were delivered by PR #16. Preserve unrelated user work and out-of-scope candidates."
       },
-      "completionNote": "The prior disposition-only DELIVERY-01 acceptance was marked accepted after PR #16. The user then expanded the requested end state to require actual default delivery or verified default equivalence for each in-scope unique passenger among the 83 frozen worktree records. Row-level audit at output/delivery-01-user-expanded-recheck-2026-12-17.json resolves the baseline as 21 delivered, 51 superseded, and 11 retained (9 plus 2 label variants); a later note's 53 superseded count was an arithmetic error. The 31 earlier pending branches expanded to 34 and were delivered in PR #16. DELIVERY-01 is reopened until 15 clean in-scope candidates and 11 retained worktree rows are reviewed and unique in-scope passengers are delivered."
+      "completionNote": "The prior disposition-only DELIVERY-01 acceptance was marked accepted after PR #16. The user expanded the end state to require actual default delivery or verified default equivalence for every in-scope passenger among the 83 frozen worktree records. The baseline is 21 delivered, 51 superseded, and 11 retained (9 plus 2 label variants); 34 historical candidate-pending branches were delivered by PR #16. Eight clean candidates have now been verified as superseded, including rows 33, 34, and 76. Seven clean candidates and all 11 retained dirty/unavailable rows remain for review and explicit disposition."
     },
     {
       "id": "TEST-01",
