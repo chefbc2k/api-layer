@@ -1,3 +1,7 @@
+## 2026-12-17 — DELIVERY-01 row 83 review
+
+Reviewed frozen candidate `codex/autosave-20261104-event-indexer-proof` (commit `867131e`). Its positive AccessControl receipt scenario and guarded runner stage are present in current default. Its four historical receipt keys are absent from the latest accepted cumulative report and do not count as current-source API-05 proof; the current scenario still needs execution. Row 83 is superseded without changing API-05 acceptance. Three clean candidates and 11 retained dirty/unavailable records remain.
+
 ## 2026-12-17 — DELIVERY-01 rows 31 and 38 review
 
 Reviewed frozen event-indexer row 31 and API-assurance row 38. The named staking receipt artifact is superseded by the generic current receipt artifact, and all four focused read-test files from row 38 are byte-identical to current default. No unique passenger needs porting; API-04/API-05 acceptance is unchanged.

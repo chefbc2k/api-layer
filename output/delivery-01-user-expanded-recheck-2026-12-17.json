@@ -149,7 +149,7 @@
     "Recorded new superseded disposition for frozen row 34; no candidate branch or worktree was modified.",
     "Recorded new superseded disposition for frozen row 76; no candidate branch or worktree was modified."
   ],
-  "result": "Current-host recheck reconciles the prior disposition arithmetic to exactly 83 rows. Prior PR #40 dispositions for rows 22, 71, 72, 77, and 80 were revalidated without incrementing closure counts; rows 28, 31, 33, 34, 38, and 76 were newly superseded against current default. Four clean in-scope candidates remain for semantic review. No candidate branches or worktrees were modified.",
+  "result": "Current-host recheck reconciles exactly 83 rows. Rows 28, 31, 33, 34, 38, 76, and 83 are newly reviewed as superseded; five prior PR #40 dispositions were revalidated. Three clean in-scope candidates remain for semantic review. The baseline remains 21 delivered, 51 superseded, and 11 retained dirty/unavailable records; these retained records still need explicit disposition.",
   "retainedWorktreeBranches": [
     {
       "branch": "refs/heads/codex/autosave-20261114-root-assurance",
@@ -1402,6 +1402,26 @@
         "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/output/api-test-gap-report.json",
         "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/output/gap-builder-plan.json"
       ]
+    },
+    {
+      "record": 83,
+      "reviewedAgainstDefaultCommit": "e87e9997abba4e16eaab07c2f39d4426e684950b",
+      "reviewedOn": "2026-12-17",
+      "candidateCommit": "867131ed53871658890a686c5fb78c145fdbcd64",
+      "paths": {
+        "packages/api/src/app.contract-integration.test.ts": "The candidate adds the guarded positive AccessControl receipt scenario. The current default has the same named guarded scenario, plus runner registration in scripts/verify-local-fork-lib.ts; this source/test passenger is delivered.",
+        "verify-local-fork-indexer-output.json": "Candidate snapshot is 113/260 with 567 receipts. Its four candidate-only report keys are emergencyForceAdd, executeFounderSunset, scheduleFounderSunset, and setRecoveryActive. The current default cumulative report is newer at 136/260 and 4,018 receipts but does not include these four keys. Historical receipt records are not treated as current exact-source API-05 acceptance; the current-source integration scenario exists but still needs execution to count."
+      },
+      "references": [
+        "https://github.com/chefbc2k/api-layer/commit/867131ed53871658890a686c5fb78c145fdbcd64",
+        "https://github.com/chefbc2k/api-layer/blob/e87e9997abba4e16eaab07c2f39d4426e684950b/packages/api/src/app.contract-integration.test.ts",
+        "https://github.com/chefbc2k/api-layer/blob/e87e9997abba4e16eaab07c2f39d4426e684950b/scripts/verify-local-fork-lib.ts",
+        "https://github.com/chefbc2k/api-layer/blob/e87e9997abba4e16eaab07c2f39d4426e684950b/verify-local-fork-indexer-output.json"
+      ],
+      "result": "The unique positive AccessControl test/runner stage is already present on default, so no source passenger needs porting. The candidate\u2019s four historical method receipt records are not fresh exact-source evidence and are absent from the current cumulative accepted artifact; do not increase API-05 counts. DELIVERY-01 row 83 is superseded by current default source behavior while API-05 remains open until the scenario is executed and its full proof bundle appears in the current artifact.",
+      "disposition": "superseded",
+      "reviewKind": "new_disposition",
+      "countsAsNewDisposition": true
     }
   ],
   "cleanNondefaultInScopeCandidateCount": 4
