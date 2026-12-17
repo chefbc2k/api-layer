@@ -9364,7 +9364,22 @@
             "https://github.com/chefbc2k/api-layer/blob/e87e9997abba4e16eaab07c2f39d4426e684950b/packages/api/src/workflows/rights-staking-token-command-safety.integration.test.ts",
             "https://github.com/chefbc2k/api-layer/blob/e87e9997abba4e16eaab07c2f39d4426e684950b/verify-local-fork-indexer-output.json"
           ],
-          "result": "The October candidate fork artifact is stale: it records 107 proven methods, 153 remaining, and 530 receipts; current default fork evidence records 136 proven methods, 124 remaining, and 4,018 receipts. Its selected-gap safety suite has 16 method keys, all present across current default's selected-gap and rights/staking/token safety suites (35 distinct keys total); no candidate-only method key remains. Generated report/plan snapshots are older and superseded. This disposition does not count historical fork receipts as fresh API-05 acceptance."
+          "result": "The October candidate fork artifact is stale: it records 107 proven methods, 153 remaining, and 530 receipts; current default fork evidence records 136 proven methods, 124 remaining, and 4,018 receipts. Its selected-gap safety suite has 16 method keys, all present across current default's selected-gap and rights/staking/token safety suites (35 distinct keys total); no candidate-only method key remains. Generated report/plan snapshots are older and superseded. This disposition does not count historical fork receipts as fresh API-05 acceptance.",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/50",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50077870497",
+          "ciConclusion": "success",
+          "checkedSteps": [
+            "TypeScript",
+            "lint",
+            "build",
+            "disposable PostgreSQL/native-USDC fork",
+            "regression",
+            "coverage",
+            "API surface",
+            "actor boundaries",
+            "red team",
+            "indexer assurance"
+          ]
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
