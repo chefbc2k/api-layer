@@ -1,3 +1,8 @@
+## 2026-12-17 — Deliver AccessControl receipt proof stage
+
+- Merged PR #44 with the guarded loopback fork test, receipt artifact mapping, and PostgreSQL/indexer/replay stage ordering. Exact-head API Quality CI [50044865250](https://github.com/chefbc2k/api-layer/actions/runs/50044865250) passed all 26 gates.
+- The hosted workflow did not enable the gated contract integration suite, so this is source delivery and runner validation only; API-05 method-proof counts remain unchanged pending an executed aggregate.
+
 ## 2026-12-17 — Add AccessControl fork receipt proof
 
 - Added a loopback-only AccessControl integration stage for eventless recovery activation and emergency role grant, plus founder-sunset scheduling/execution. The runner sends the captured receipts through PostgreSQL indexing and replay after safe-read stages.
