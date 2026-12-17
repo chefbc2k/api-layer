@@ -3612,12 +3612,25 @@
             "explicit-live-opt-in, direct-live-rpc, and direct-diagnostics-rpc failed"
           ],
           "limitation": "API-07 remains waiting_dependency on API-04 acceptance plus approved direct non-loopback RPC configuration and explicit opt-in."
+        },
+        {
+          "sourceCommit": "f166c1e67aa188024ec7d063bb8ac5cefe41fc9c",
+          "artifact": "output/api07-preflight-2026-12-17.json",
+          "result": "Read-only preflight against the current secure .env reports Base Sepolia chain/diamond settings and distinct founder/seller/buyer identities, but remains blocked: live opt-in is unset and RPC plus diagnostics RPC both resolve to loopback 127.0.0.1:8548. It exited before a live-target query; no scenario setup or transaction occurred.",
+          "checks": [
+            "readiness.status=blocked",
+            "liveTarget.checked=false",
+            "txHashes=[]",
+            "network, chain ID, diamond address, actor validity/distinctness, and founder/SENDER match passed",
+            "explicit-live-opt-in, direct-live-rpc, and direct-diagnostics-rpc failed"
+          ],
+          "limitation": "API-07 still waits for API-04 and an approved direct non-loopback RPC with explicit secure-profile opt-in; the marketplace and governance fixture workflows remain unexecuted."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "API release operator",
-        "action": "Resolve API-04 first. Then provide an approved direct non-loopback Base Sepolia RPC configuration and explicitly enable API_LAYER_BASE_SEPOLIA_PROMOTION_READY in the approved secure profile. The founder/seller/buyer identities are distinct and each has approximately 0.0001 ETH native gas funding, but fresh preflight on 2026-12-15 still fails the explicit opt-in and both direct RPC checks; it exits before querying the live target. Scenario readiness still requires buyer USDC balance/allowance, an aged listing, governance proposer role/voting power, and execution/evidence for both authorized workflows. No workflow transaction was sent."
+        "action": "Resolve API-04 first. The current secure .env has valid distinct founder/seller/buyer identities and founder/SENDER match, but API_LAYER_BASE_SEPOLIA_PROMOTION_READY is unset and both RPC URLs resolve to loopback 127.0.0.1:8548. Configure approved direct non-loopback Base Sepolia RPCs and explicit opt-in in the approved secure profile. Then confirm buyer USDC/allowance, aged listing, governance proposer role/voting power, and run both authorized fixture-backed workflows. The fresh read-only preflight exited before the live target query; no workflow transactions were sent."
       },
       "handoffNote": "Do not change local .env or send testnet transactions until API-04 is accepted, the approved secure profile explicitly opts in, and fixture funding is verified. The two fixture-backed workflows have already been authorized by the user."
     },
