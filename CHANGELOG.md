@@ -1,3 +1,31 @@
+## 2026-12-17 — DELIVERY-01 retained worktree review
+
+Reviewed eight accessible retained worktrees: the root metadata patch and local-fork nonce fix are represented on current default; older automation notes/preflight/indexer outputs are superseded; two dirty method-policy copies contain 20 unmounted stale keys rejected by the current manifest generator and remain preserved. Three retained dirty/unreadable worktrees still require restoration/export before their uncommitted contents can be reviewed. API-04 through API-07 acceptance remains unchanged.
+
+## 2026-12-17 — DELIVERY-01 rows 65 and 75 review
+
+Reviewed frozen production-indexer rows 65 and 75. Their historical 107/260 and 108/260 method sets are subsets of the current default 136/260 evidence; registries add no unique keys. Row 75’s remaining additions are dated readiness documents superseded by current release evidence. No fresh API-05 acceptance is claimed. All clean candidates are now reviewed; 11 retained dirty/unavailable records remain.
+
+## 2026-12-17 — DELIVERY-01 row 62 review
+
+Reviewed frozen production-indexer candidate `65dfa22`. Its 109 durable method keys are included in the current default 136-key report. The candidate’s Coinbase sandbox order schema is superseded by the current documented Headless quote/order lifecycle; its history endpoint is not part of the current C19 acceptance contract. Historical receipts do not add API-05 acceptance. C19 provider/deployed acceptance remains open. Two clean candidates and 11 retained dirty/unavailable records remain.
+
+## 2026-12-17 — DELIVERY-01 row 83 review
+
+Reviewed frozen candidate `codex/autosave-20261104-event-indexer-proof` (commit `867131e`). Its positive AccessControl receipt scenario and guarded runner stage are present in current default. Its four historical receipt keys are absent from the latest accepted cumulative report and do not count as current-source API-05 proof; the current scenario still needs execution. Row 83 is superseded without changing API-05 acceptance. Three clean candidates and 11 retained dirty/unavailable records remain.
+
+## 2026-12-17 — DELIVERY-01 rows 31 and 38 review
+
+Reviewed frozen event-indexer row 31 and API-assurance row 38. The named staking receipt artifact is superseded by the generic current receipt artifact, and all four focused read-test files from row 38 are byte-identical to current default. No unique passenger needs porting; API-04/API-05 acceptance is unchanged.
+
+## 2026-12-17 — DELIVERY-01 row 28 review
+
+Reviewed frozen candidate `codex/abi-gap-report-20261025` (commit `3012c10`) across its 53 changed paths. Current default contains the route and integration behavior in evolved suites; its only candidate-only methods are the intentionally excluded `AccessControlFacet.setPaused` and legacy `ProposalFacet.propose` overload. No unique passenger needs porting.
+
+## 2026-12-17 — DELIVERY-01 row 33 review
+
+Reviewed frozen candidate `codex/autosave-20261024-api-assurance-gap-generated-reports` (commit `68abf8a`). Its 28 method keys and route-safety scenarios are covered by five current default mounted-route command-safety suites. No unique implementation or test behavior needs porting; this disposition does not add API-05 method receipt evidence. Seven clean in-scope candidates and 11 retained dirty/unavailable records remain.
+
 ## 2026-12-17 — Deliver AccessControl receipt proof stage
 
 - Merged PR #44 with the guarded loopback fork test, receipt artifact mapping, and PostgreSQL/indexer/replay stage ordering. Exact-head API Quality CI [50044865250](https://github.com/chefbc2k/api-layer/actions/runs/50044865250) passed all 26 gates.
@@ -6178,3 +6206,11 @@
 - Add an optional server-provisioned stable requestOwnerId for deliberate key rotation, preserve ownerless legacy rows without exposing them, and block browser database roles from private request storage.
 - Return non-disclosing unauthorized responses, redact storage failures, disable private-response caching and preserve public chain receipt lookup.
 - Add HTTP and real PostgreSQL ownership, restart, key-rotation, signer-isolation, legacy-record and browser-role regression checks; document migration-first rollout and secure rollback.
+
+## 2026-12-17 — Local fork release recheck
+
+Recorded a fresh disposable-fork assurance run in `output/api-release-local-fork-recheck-2026-12-17.json`. The safe-read sweep passed 443/446; the expired proposal queue and two slow governance reads remain open. API-05 stayed at 136/260 local and 108/260 accepted on default because staking configuration and burn-role setup failed before a retained cumulative receipt artifact could be produced. Corrected the excluded `setPaused` integration expectation to HTTP 404, matching the deny-by-absence safety test. No production or live testnet transaction was sent.
+
+## 2026-12-17 — Refresh contract release checks
+
+Recorded current CONTRACTS PR #189/#190/#191 heads and their latest failed hosted Foundry/Security runs in `output/contracts-api-release-status-2026-12-17.json`. All remain open drafts without merge or deployed acceptance evidence. API Quality CI passed on API commit `20f7d98` (run 50113285102); DELIVERY-01 still has three retained records awaiting restoration/export.

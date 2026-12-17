@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-17T17:33:14Z",
+  "apiLayerSourceCommit": "20f7d98abed21c7334681254683f6325436d9351",
+  "apiLayerCi": {
+    "runId": 50113285102,
+    "url": "https://github.com/chefbc2k/api-layer/actions/runs/50113285102",
+    "conclusion": "success"
+  },
+  "contractsPullRequests": [
+    {
+      "number": 189,
+      "url": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+      "state": "open",
+      "draft": true,
+      "head": "5daf06f11937c516d0b85c18f5d34404fd9c8b72",
+      "checks": [
+        {
+          "name": "Foundry Tests",
+          "runId": 49935428834,
+          "conclusion": "failure"
+        },
+        {
+          "name": "Security",
+          "runId": 49935428661,
+          "conclusion": "failure"
+        }
+      ]
+    },
+    {
+      "number": 190,
+      "url": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+      "state": "open",
+      "draft": true,
+      "head": "efadd0c2982ed2660b3fceafdf3cb06da3324706",
+      "checks": [
+        {
+          "name": "Foundry Tests",
+          "runId": 49938167568,
+          "conclusion": "failure"
+        },
+        {
+          "name": "Security",
+          "runId": 49938167517,
+          "conclusion": "failure"
+        }
+      ]
+    },
+    {
+      "number": 191,
+      "url": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+      "state": "open",
+      "draft": true,
+      "head": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
+      "checks": [
+        {
+          "name": "Foundry Tests",
+          "runId": 49689287740,
+          "conclusion": "failure"
+        },
+        {
+          "name": "Security",
+          "runId": 49689287775,
+          "conclusion": "failure"
+        }
+      ]
+    }
+  ],
+  "observation": "The current PR snapshots and head workflow runs show all three contract PRs remain open and draft; each latest Foundry and Security workflow concluded failure. Job details exposed no step list. No contract merge, deployment, or deployed proof was present in the refreshed snapshots."
+}

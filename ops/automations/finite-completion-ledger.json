@@ -1104,6 +1104,20 @@
           "apiFixturePostMergeCi": "https://github.com/chefbc2k/api-layer/actions/runs/49975884889",
           "apiFixturePostMergeCiConclusion": "success",
           "apiFixtureDeliveryResult": "Proposal 43/state 1 at block 72704241 was recorded before the safe-read sweep, confirming that the run had a governance fixture. PR #37 delivered that evidence to default; exact-head and post-merge API Quality CI passed. API-04 remains waiting on the corrected contract deployment and a 446/446 aggregate."
+        },
+        {
+          "sourceCommit": "201e5acef92d2aae204b47ab41eb15b765c04c8b",
+          "artifact": "output/api-release-local-fork-recheck-2026-12-17.json",
+          "reportSha256": "8b2a27c117caab96f69a50cf0370ec730a4852b914e49b925aeebfc75d23551e",
+          "runMode": "disposable Base Sepolia fork on loopback; live flags disabled",
+          "result": "Fresh safe-read sweep passed 443/446. ProposalFacet.queue still returns HTTP 500 ProposalExpired; ProposalFacet.getActiveProposals and getProposalTypeConfig each timed out at 20 seconds. API-04 remains open.",
+          "limitation": "The run used the committed source head plus the documented test-only route-exclusion correction. No deployed contract change or live transaction."
+        },
+        {
+          "sourceCommit": "20f7d98abed21c7334681254683f6325436d9351",
+          "artifact": "output/contracts-api-release-status-2026-12-17.json",
+          "result": "Refreshed CONTRACTS PR #189: still open/draft at 5daf06f; latest Foundry run 49935428834 and Security run 49935428661 both failed. No merge or deployed ProposalFacet.queue proof is present.",
+          "limitation": "The status snapshot does not substitute for successful hosted validation, contract merge/deployment, and a clean 446/446 API fork aggregate."
         }
       ],
       "deliveredCommit": null,
@@ -2604,6 +2618,14 @@
             "The proof planner runs this destructive test only on its loopback disposable fork, after safe reads; event-indexer proof follows it.",
             "The merge did not change API-05 from 136/260 local and 108/260 default method proofs."
           ]
+        },
+        {
+          "sourceCommit": "201e5acef92d2aae204b47ab41eb15b765c04c8b",
+          "artifact": "output/api-release-local-fork-recheck-2026-12-17.json",
+          "reportSha256": "8b2a27c117caab96f69a50cf0370ec730a4852b914e49b925aeebfc75d23551e",
+          "runMode": "disposable Base Sepolia fork on loopback; live flags disabled",
+          "result": "The aggregate indexer remained at 136/260 local durable methods (124 remaining), with 108/260 accepted on default. Cumulative indexer totals were 4,090 receipts, 6,203 raw events, and 4,154 projections. No method count increase is claimed. HTTP integration could not retain a cumulative receipt artifact because the staking pause setup reverted InvalidTierConfig and thresholdSetBurnLimit reverted InvalidRole when the limit was zero. API-05 remains open.",
+          "limitation": "No thresholdBurnExcess receipt/PostgreSQL/replay proof was accepted from this aggregate."
         }
       ],
       "deliveredCommit": null,
@@ -3287,6 +3309,12 @@
           "billingAnnotation": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49938167568/job/153918964483",
           "hostedResult": "GitHub did not start Foundry or security jobs because recent account payments failed or the spending limit must be increased.",
           "limitation": "No deployed facet, treasury signer role, approval event/status read, or deployed vesting beneficiary credit evidence exists. PR #191 still contains the recorded local 1/1 beneficiary-credit regression and requires hosted validation/deployment."
+        },
+        {
+          "sourceCommit": "20f7d98abed21c7334681254683f6325436d9351",
+          "artifact": "output/contracts-api-release-status-2026-12-17.json",
+          "result": "Refreshed CONTRACTS PR #190 at efadd0c and PR #191 at 97ac45b: both remain open/draft. Their latest Foundry/Security workflows failed (runs 49938167568/49938167517 and 49689287740/49689287775 respectively). No deployed treasury-role, approval-observability, or beneficiary-credit/supply-conservation proof is present.",
+          "limitation": "Hosted validation, merge/deployment, supported role grant, and deployed economic evidence remain required."
         }
       ],
       "deliveredCommit": null,
@@ -9380,14 +9408,369 @@
             "red team",
             "indexer assurance"
           ]
+        },
+        {
+          "sourceCommit": "68abf8abfc814431c3f3544185e06b814a1d9af3",
+          "branchCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "result": "Row 33's 28 candidate method keys are all represented in current default mounted-route safety suites: 3 VestingFacet, 12 VoiceAssetFacet, 1 VoiceLicenseTemplateFacet, 7 VotingPowerFacet, and 5 WhisperBlockFacet. Reviewed scenario titles/assertion paths cover mounted-route preflight before mutation, unauthorized rejection, and stale/replayed rejection. No unique behavior requires porting. This is source/test equivalence, not fresh API-05 method receipt evidence. Exact-head API Quality CI passed all configured steps on PR #51.",
+          "checks": [
+            "Compared candidate commit 68abf8a against default source at db1c5fd.",
+            "Verified key coverage in token-supply/vesting, voice-asset, dataset/license, voting-power, and whisperblock mounted-route command-safety suites.",
+            "Exact candidate and default test sources were inspected; no tests were run for this documentation-only disposition."
+          ],
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/68abf8abfc814431c3f3544185e06b814a1d9af3",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/token-supply-vesting-command-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e/packages/api/src/workflows/voice-asset-command-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e/packages/api/src/workflows/dataset-license-command-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e/packages/api/src/workflows/voting-power-command-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e/packages/api/src/workflows/whisperblock-command-safety.integration.test.ts"
+          ],
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50089103382",
+          "ciRunId": 50089103382,
+          "ciConclusion": "success"
+        },
+        {
+          "sourceCommit": "3012c100463875a728f3fa4793388e39e0bcdd14",
+          "branchCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
+          "result": "The 53-path candidate delta was reviewed against current default. Its four candidate-only methods are AccessControlFacet.setPaused and the legacy ProposalFacet.propose overload plus the same overload detected through the generated surface; current default intentionally excludes these unsupported controls and has dedicated deny-by-absence safety tests. The candidate's route-safety cases are represented in current default split suites; its voting-power, access-control, emergency, and funded staking-reward fork cases also have matching current default HTTP integration scenarios. Current default's Regression step runs pnpm test across the suite. Historical reports and plans are superseded by newer default artifacts and evolved verification tests. No unique API behavior or test passenger needs porting; historic fork output is not fresh API-05 receipt evidence.",
+          "checks": [
+            "Compared all 53 changed paths against current default; method keys, route-safety suites and fork integration scenarios are represented in current default replacements.",
+            "Only candidate-only method keys are intentionally excluded setPaused and the legacy ProposalFacet.propose overload; current default has dedicated exclusion-safety tests.",
+            "API Quality Regression runs pnpm test, including the current replacement suites."
+          ],
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/3012c100463875a728f3fa4793388e39e0bcdd14",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/app.contract-integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/legacy-proposal-exclusion-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/access-emergency-governance-command-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/voice-asset-transfer-command-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e/packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/voting-power-command-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/whisperblock-command-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/.github/workflows/api-quality.yml"
+          ]
+        },
+        {
+          "sourceCommit": "dcbba7320b839a5e90b1f2df3dd2fbc9c2b21492",
+          "branchCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
+          "result": "The frozen event-indexer candidate's only distinct source addition beyond the already-reviewed older assurance tree is a named staking-indexer-receipts.json artifact mapping and its consistency test. Current default captures every confirmed transaction from the app contract integration producer in the generic http-contract-receipts.json artifact, and the current proof runner consumes that artifact; the extra named output is unnecessary. The rest of the branch's route tests are present in current default split suites, while reports and plans are older. Historical branch receipts are not credited as fresh API-05 method proof.",
+          "checks": [
+            "Current default uses the generic http-contract-receipts.json artifact for all confirmed app integration receipts; the branch's additional named staking artifact is unnecessary.",
+            "Branch-generated method report and output are historical; current API-05 acceptance remains governed by fresh exact-method evidence."
+          ],
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/dcbba7320b839a5e90b1f2df3dd2fbc9c2b21492",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/scripts/indexer-receipt-proof-lib.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/scripts/run-local-fork-assurance.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/scripts/verify-local-fork-lib.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/output/api-release-local-fork-assurance-2026-12-16-run8.json"
+          ]
+        },
+        {
+          "sourceCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+          "branchCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
+          "result": "The frozen candidate's four focused read-test files (ProposalFacet, RightsFacet, VestingFacet, and VoiceAssetFacet) are byte-identical to current default. Other route-safety cases are present in current default suites; generated gap reports and plans are older than current default outputs. This branch contains no smart-contract source or deployment evidence. The existing ProposalFacet.queue read test does not resolve the aggregate's deployed queue HTTP 500 or satisfy API-04.",
+          "checks": [
+            "Four read-test files in the candidate are byte-identical to current default.",
+            "The candidate has no contract-source changes; current API-04 remains blocked on the deployed ProposalFacet.queue correction and 446/446 aggregate."
+          ],
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/modules/governance/primitives/proposal-reads.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/modules/licensing/primitives/rights-reads.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/output/api-test-gap-report.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/output/gap-builder-plan.json"
+          ]
+        },
+        {
+          "observedOn": "2026-12-17",
+          "candidateRecord": 83,
+          "branch": "codex/autosave-20261104-event-indexer-proof",
+          "sourceCommit": "867131ed53871658890a686c5fb78c145fdbcd64",
+          "reviewedAgainstDefaultCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+          "disposition": "superseded",
+          "reviewKind": "new_disposition",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/867131ed53871658890a686c5fb78c145fdbcd64",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/app.contract-integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/scripts/verify-local-fork-lib.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/verify-local-fork-indexer-output.json"
+          ],
+          "result": "The unique positive AccessControl test/runner stage is already present on default, so no source passenger needs porting. The candidate’s four historical method receipt records are not fresh exact-source evidence and are absent from the current cumulative accepted artifact; do not increase API-05 counts. DELIVERY-01 row 83 is superseded by current default source behavior while API-05 remains open until the scenario is executed and its full proof bundle appears in the current artifact.",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
+          "ciStatus": "pending exact-head CI"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "candidateRecord": 62,
+          "branch": "codex/autosave-20261028-production-indexer-write-coverage",
+          "sourceCommit": "65dfa22091fb98be2600e256a50d29590b70904a",
+          "reviewedAgainstDefaultCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+          "disposition": "superseded",
+          "reviewKind": "new_disposition",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/65dfa22091fb98be2600e256a50d29590b70904a",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/docs/COINBASE_FUNDING_API.md",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/funding/checkout.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/verify-local-fork-indexer-output.json"
+          ],
+          "result": "The candidate’s sandbox order design and schema are superseded by the current documented Headless funding lifecycle; its separate history endpoint is not required by the current C19 acceptance contract. All candidate durable method keys are present in the newer default cumulative report, while old receipts are not fresh API-05 evidence. No unique in-scope source passenger needs porting. C19 provider/deployed acceptance and API-05 exact-source evidence remain open.",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
+          "ciStatus": "pending exact-head CI"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "candidateRecord": 65,
+          "branch": "codex/autosave-20261105-production-indexer-write-coverage",
+          "sourceCommit": "17d2cb851433b43f8f3d7cf387dbfd4f63d02a72",
+          "reviewedAgainstDefaultCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+          "disposition": "superseded",
+          "reviewKind": "new_disposition",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/17d2cb851433b43f8f3d7cf387dbfd4f63d02a72",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/verify-local-fork-indexer-output.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-write-invariants.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-method-policy.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-api-surface.json"
+          ],
+          "result": "Candidate report is 107/260 and all candidate report keys are present in current default 136/260. Candidate reviewed-write-invariants, reviewed-method-policy, and reviewed-api-surface registries add no keys absent from default; no candidate-only source paths exist relative to default. The historical artifact is superseded and not fresh API-05 evidence. No unique source passenger requires porting; API-05 remains open.",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
+          "ciStatus": "pending exact-head CI"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "candidateRecord": 75,
+          "branch": "codex/autosave-20261022-api-assurance-event-indexer-proof",
+          "sourceCommit": "3f0e1a224746700045502e04055e20257ef03e74",
+          "reviewedAgainstDefaultCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+          "disposition": "superseded",
+          "reviewKind": "new_disposition",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/3f0e1a224746700045502e04055e20257ef03e74",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/verify-local-fork-indexer-output.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-write-invariants.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-method-policy.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-api-surface.json"
+          ],
+          "result": "Candidate report is 108/260 and all candidate method keys are present in current default 136/260. Invariant, method-policy, and API-surface registries add no keys absent from default. The remaining candidate-only paths are dated readiness inventory/review documentation from October 2026 and are superseded by later default release evidence; old receipts do not count as fresh API-05 proof. No unique source passenger requires porting; API-05 remains open.",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
+          "ciStatus": "pending exact-head CI"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/autosave-20261114-root-assurance",
+          "sourceCommit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+          "worktreePath": "/Users/chef/Public/api-layer",
+          "dirtyEntries": 1,
+          "disposition": "default_equivalent",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-write-invariants.json"
+          ],
+          "result": "The one dirty two-entry PaymentFacet buyback invariant patch is already represented by current default: GOVERNANCE_ROLE, the exact buyback argument constraints, and no asset balance effects. No unique passenger remains; root worktree was left untouched.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/api-assurance-gap-completion-20261115",
+          "sourceCommit": "99f61893231b07fcdfa2d3582fbf43e6ca122984",
+          "worktreePath": "/private/tmp/api-assurance-gap-20261115",
+          "dirtyEntries": 790,
+          "disposition": "unavailable_restore_required",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/db1c5fd961eeefeef66e7e89fb095ee54477937e"
+          ],
+          "result": "Frozen commit is in default, but the worktree currently contains only empty directories/node_modules and no Git metadata or source files. The 790 uncommitted entries cannot be reviewed; restore/export before closure.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/contracts-api-20261115",
+          "sourceCommit": "c6a5334b88ad5dcd07508d15769879f5adef14b0",
+          "worktreePath": "/private/tmp/contracts-api-20261115",
+          "dirtyEntries": null,
+          "disposition": "unreadable_restore_required",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/CONTRACTS"
+          ],
+          "result": "The recorded worktree has no source files or Git metadata; the frozen commit is unavailable in the API-layer and current CONTRACTS repositories. Restore/export the checkout to review its contract passenger.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/red-team-harness-20261115",
+          "sourceCommit": "1b1e0700edcd53d0ed9d51aa383d2ce47d57a9ca",
+          "worktreePath": "/private/tmp/red-team-harness-20261115",
+          "dirtyEntries": 791,
+          "disposition": "unavailable_restore_required",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/db1c5fd961eeefeef66e7e89fb095ee54477937e"
+          ],
+          "result": "Frozen commit is in default, but the worktree currently contains only empty directories/node_modules and no Git metadata or source files. The 791 uncommitted entries cannot be reviewed; restore/export before closure.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/api-assurance-gap-completion-20261110",
+          "sourceCommit": "178e465a4132d6087c0c0ec0d5ac591f753ada61",
+          "worktreePath": "/Users/chef/.codex/worktrees/api-assurance-20261110",
+          "dirtyEntries": 2,
+          "disposition": "superseded_documentation",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/ops/automations/finite-completion-ledger.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/output/api07-preflight-2026-12-16.json"
+          ],
+          "result": "Dirty notes only record the 2026-11-10 blocked promotion preflight with no isolated .env and no live writes. Current default API-07 ledger and 2026-12-16 preflight are newer and still explicitly blocked; no new source passenger.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/api-assurance-gap-completion-20261113",
+          "sourceCommit": "bfb0bfa981bba6582bdc478ed6b9dbb225f1764f",
+          "worktreePath": "/Users/chef/.codex/worktrees/api-assurance-20261113",
+          "dirtyEntries": 1,
+          "disposition": "retain_stale_unmounted_policy",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-method-policy.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/scripts/generate-manifest.ts"
+          ],
+          "result": "The dirty policy adds 20 keys absent from the current mounted surface/policy (492 current policy keys); the current manifest generator rejects every reviewed policy key absent from the mounted manifest. These are not mounted API passengers and must not be merged as current release policy. Preserve the worktree.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/actor-negative-paths-20261111",
+          "sourceCommit": "86f58fab72a93abe524dfbc7810c75ec06e51238",
+          "worktreePath": "/Users/chef/.codex/worktrees/api-assurance-actor-negative-paths-20261111",
+          "dirtyEntries": 1,
+          "disposition": "superseded_documentation",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/ops/automations/finite-completion-ledger.json"
+          ],
+          "result": "The dirty note records a historical run blocked by absent node_modules and says no new actor changes were available. Current API-02 is accepted and current API Quality actor-boundary gates pass; no source passenger is present.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/production-indexer-write-coverage-20261105",
+          "sourceCommit": "a9657c39a4c824789d02ba2706a9c1d6155d043b",
+          "worktreePath": "/Users/chef/.codex/worktrees/production-indexer-write-coverage-20261105/api-layer",
+          "dirtyEntries": 5,
+          "disposition": "superseded_historical_artifacts_and_stale_policy",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/reviewed/reviewed-method-policy.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/verify-control-plane-admin-output.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/scripts/generate-manifest.ts"
+          ],
+          "result": "The dirty method policy repeats the 20 unmounted stale keys; its historical control-plane receipt artifact from 2026-11-05 is superseded by the current 2026-12-16 default artifact; the run ledger is historical and generated.local is a local generator note. No current API passenger requires porting.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/red-team-harness-20261113",
+          "sourceCommit": "86f58fab72a93abe524dfbc7810c75ec06e51238",
+          "worktreePath": "/Users/chef/.codex/worktrees/red-team-harness-20261113",
+          "dirtyEntries": 2,
+          "disposition": "superseded_documentation",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/actions/runs/50095829855"
+          ],
+          "result": "Dirty notes state the old baseline was not rerun and no implementation changed. Current default API Quality red-team gate passed on the reviewed exact head; no unique test/source passenger.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/base-sepolia-promotion-20261029",
+          "sourceCommit": "712aa3467f5169b0f2ae777943012486d500576a",
+          "worktreePath": "/Users/chef/Public/api-layer-base-sepolia-promotion-20261015",
+          "dirtyEntries": 3,
+          "disposition": "superseded_preflight_evidence",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/output/api07-preflight-2026-12-16.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/ops/automations/finite-completion-ledger.json"
+          ],
+          "result": "Dirty artifact is a 2026-11-11 blocked preflight with no live target check or transactions. Current default API-07 preflight is dated 2026-12-16 and confirms the same prerequisites remain unmet; no live workflow was run.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "recordType": "retained_worktree_review",
+          "branch": "codex/local-fork-automation-20261105",
+          "sourceCommit": "90a62e2ab8d401eddd9f2e015b542881ce22377d",
+          "worktreePath": "/Users/chef/Public/api-layer-local-fork-automation",
+          "dirtyEntries": 5,
+          "disposition": "default_equivalent_or_superseded",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/shared/execution-context.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/shared/execution-context.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e/verify-control-plane-admin-output.json"
+          ],
+          "result": "The raw loopback eth_getTransactionCount nonce reconciliation helper and regression are present in current default. The remaining test-key aliases use the same founder signer as current fixtures; the one restore alias already exists in default. reviewed-api-surface differs only by a generated timestamp, and the Nov 5 receipt artifact is superseded by the Dec 16 default artifact. No unique passenger remains.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
+          "ciConclusion": "success"
+        },
+        {
+          "sourceCommit": "20f7d98abed21c7334681254683f6325436d9351",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
+          "artifact": "output/api-release-local-fork-recheck-2026-12-17.json",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50113285102",
+          "ciRunId": 50113285102,
+          "ciConclusion": "success",
+          "result": "Exact-head API Quality CI passed on 20f7d98. The test expectation correction and evidence/ledger update are validated. Eight retained worktree reviews are recorded; three unavailable/dirty records remain open."
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
       "blocker": {
         "owner": "API release coordinator",
-        "action": "Review and deliver the eight remaining clean in-scope candidate passengers among the 83 frozen worktree records, plus review and disposition all 11 retained dirty/unavailable records. This audit verified five clean candidates as superseded and PR #40 is merged. The baseline remains 21 already-delivered, 51 superseded, 11 retained; the historical 31 candidate-pending branches reconciled to 34 and all 34 were delivered by PR #16. Keep unrelated user work and out-of-scope candidates intact."
+        "action": "Restore/export the uncommitted contents for three retained records so they can be reviewed: /private/tmp/api-assurance-gap-20261115 (790 dirty entries), /private/tmp/red-team-harness-20261115 (791), and /private/tmp/contracts-api-20261115 (unreadable Git checkout, frozen commit c6a5334b88ad5dcd07508d15769879f5adef14b0). Their frozen committed trees do not expose the missing dirty passenger contents. Eight other retained worktrees have evidence-backed default-equivalent, superseded, or stale-unmounted-policy dispositions; no unrelated local work was modified."
       },
-      "completionNote": "The prior disposition-only DELIVERY-01 acceptance was marked accepted after PR #16. The user then expanded the requested end state to require actual default delivery or verified default equivalence for each in-scope unique passenger among the 83 frozen worktree records. Row-level audit at output/delivery-01-user-expanded-recheck-2026-12-17.json resolves the baseline as 21 delivered, 51 superseded, and 11 retained (9 plus 2 label variants); a later note's 53 superseded count was an arithmetic error. The 31 earlier pending branches expanded to 34 and were delivered in PR #16. DELIVERY-01 is reopened until 15 clean in-scope candidates and 11 retained worktree rows are reviewed and unique in-scope passengers are delivered."
+      "completionNote": "All clean in-scope candidate rows are now reviewed, and eight of 11 retained worktrees have evidence-backed dispositions. Three retained dirty/unreadable worktrees remain open pending restoration/export of their uncommitted contents. The 31 historical candidate-pending branches reconciled to 34 and were delivered by PR #16."
     },
     {
       "id": "TEST-01",

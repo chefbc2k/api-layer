@@ -7248,7 +7248,7 @@ describeLive("HTTP API contract integration", () => {
     })).toBe(true);
   }, 120_000);
 
-  it("proves four reachable AccessControl writes and isolates the setPaused contract blocker", async (ctx) => {
+  it("proves four reachable AccessControl writes and rejects excluded setPaused", async (ctx) => {
     if (!isLoopbackRpcUrl(activeRpcUrl)) {
       ctx.skip();
       return;
@@ -7314,7 +7314,7 @@ describeLive("HTTP API contract integration", () => {
       apiKey: "founder-key",
       body: { paused: true },
     });
-    expect(pausedResponse.status).toBe(500);
+    expect(pausedResponse.status).toBe(404);
     expect(await provider.getTransactionCount(founderAddress)).toBe(founderNonceBeforePausedAttempt);
     expect(await emergencyFacet.getEmergencyState()).toBe(emergencyStateBefore);
 

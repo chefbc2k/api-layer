@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17T17:16:30.365Z",
+  "sourceBaseCommit": "201e5acef92d2aae204b47ab41eb15b765c04c8b",
+  "workingTreeDelta": [
+    "packages/api/src/app.contract-integration.test.ts: excluded setPaused route now expects HTTP 404, consistent with its deny-by-absence policy test"
+  ],
+  "runnerCommand": "pnpm run verify:local-fork --output /tmp/api05-threshold-excess-201e5ac-rerun.json --continue-on-gap",
+  "runMode": "Disposable Base Sepolia fork served on loopback; live promotion flags disabled; no live or production transactions sent.",
+  "runnerResult": "failed",
+  "reportSha256": "8b2a27c117caab96f69a50cf0370ec730a4852b914e49b925aeebfc75d23551e",
+  "stageResults": [
+    {
+      "id": "generate-inventory",
+      "status": "passed",
+      "attemptCount": 1
+    },
+    {
+      "id": "provision-fixtures",
+      "status": "passed",
+      "attemptCount": 1
+    },
+    {
+      "id": "http-contract-proof",
+      "status": "failed",
+      "attemptCount": 2
+    },
+    {
+      "id": "control-plane-admin-proof",
+      "status": "passed",
+      "attemptCount": 1
+    },
+    {
+      "id": "layer1-core-proof",
+      "status": "passed",
+      "attemptCount": 1
+    },
+    {
+      "id": "layer1-completion-proof",
+      "status": "passed",
+      "attemptCount": 1
+    },
+    {
+      "id": "layer1-remaining-proof",
+      "status": "passed",
+      "attemptCount": 1
+    },
+    {
+      "id": "marketplace-purchase-proof",
+      "status": "passed",
+      "attemptCount": 1
+    },
+    {
+      "id": "governance-proof",
+      "status": "passed",
+      "attemptCount": 1
+    },
+    {
+      "id": "provision-read-fixtures",
+      "status": "passed",
+      "attemptCount": 1
+    },
+    {
+      "id": "probe-safe-reads",
+      "status": "passed",
+      "attemptCount": 1
+    },
+    {
+      "id": "access-control-indexer-proof",
+      "status": "passed",
+      "attemptCount": 1
+    },
+    {
+      "id": "event-indexer-proof",
+      "status": "passed",
+      "attemptCount": 1
+    }
+  ],
+  "api04": {
+    "safeReadTotals": {
+      "reviewedReadCount": 232,
+      "reviewedEventCount": 214,
+      "attempted": 446,
+      "passed": 443,
+      "gaps": 3
+    },
+    "gaps": [
+      {
+        "methodKey": "ProposalFacet.getActiveProposals",
+        "kind": "20-second HTTP request timeout"
+      },
+      {
+        "methodKey": "ProposalFacet.getProposalTypeConfig",
+        "kind": "20-second HTTP request timeout"
+      },
+      {
+        "methodKey": "ProposalFacet.queue",
+        "kind": "HTTP 500; ProposalExpired(uint256)"
+      }
+    ],
+    "acceptance": "Not accepted; no deployed queue correction and clean 446/446 aggregate."
+  },
+  "api05": {
+    "localDurableMethods": 136,
+    "catalogWriteMethods": 260,
+    "localMethodsRemaining": 124,
+    "defaultAcceptedMethods": 108,
+    "methodCountChange": 0,
+    "httpContractStageIssues": [
+      {
+        "test": "funded staking reward, claim, and unstake receipt lifecycle",
+        "failure": "setStakingPaused returned 400 InvalidTierConfig(string) on the configured fork deployment"
+      },
+      {
+        "test": "token supply receipts for durable indexer proof",
+        "failure": "thresholdSetBurnLimit returned 400 InvalidRole() when the burn limit was zero"
+      }
+    ],
+    "limitation": "No cumulative thresholdBurnExcess receipt/PostgreSQL/replay proof was accepted; the HTTP contract stage failed and the runner discarded its per-stage receipt artifact. These results do not increase API-05.",
+    "cumulativeIndexerTotals": {
+      "artifactTransactionHashes": 4090,
+      "indexedReceipts": 4090,
+      "provenWriteMethods": 136,
+      "catalogWriteMethods": 260,
+      "remainingWriteMethods": 124,
+      "rawEvents": 6203,
+      "projectionRows": 4154
+    }
+  },
+  "testCorrection": {
+    "result": "The excluded setPaused integration scenario now passes with HTTP 404 and confirms no signer nonce change or emergency-state mutation.",
+    "otherFailures": "The staking-state and burn-role setup failures remain outside this route-exclusion correction."
+  },
+  "ciOnBaseHead": {
+    "runId": 50098632088,
+    "url": "https://github.com/chefbc2k/api-layer/actions/runs/50098632088",
+    "conclusion": "success",
+    "head": "201e5acef92d2aae204b47ab41eb15b765c04c8b"
+  },
+  "limitation": "This aggregate ran with the one-file working-tree correction above; exact-head hosted CI for the corrected source is pending."
+}
