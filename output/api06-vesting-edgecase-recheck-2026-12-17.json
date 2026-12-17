@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-17",
+  "repository": "chefbc2k/CONTRACTS",
+  "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+  "sourceCommit": "97ac45bbfd1d802a34dbb20c83f7fac88e7f86bd",
+  "tool": "forge 1.5.1-stable",
+  "results": [
+    {
+      "command": "forge test --match-path test/foundry/token/vesting/VestingEdgeCaseTest.t.sol --match-test test_StandardRelease_CreditsBeneficiaryAndConservesSupply",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "forge test --match-path test/foundry/token/vesting/VestingEdgeCaseTest.t.sol",
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "verifiedAssertions": [
+    "released amount equals computed releasable amount",
+    "beneficiary liquid balance increases by released amount",
+    "total token supply remains unchanged",
+    "standard vested released amount matches the credited amount"
+  ],
+  "scopeLimit": "Local Foundry source-level verification only. No deployed facet, deployment transaction/block, deployed API proof, or production/testnet execution was inspected or performed."
+}
