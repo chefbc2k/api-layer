@@ -1080,7 +1080,15 @@
           "regressionCommand": "forge test --match-path test/foundry/governance/ProposalFacet.t.sol --match-test test_QueueViewFunction_UsesBlockBasedExpiryWindow -vv",
           "regressionResult": "1 passed, 0 failed on the exact CONTRACTS PR head.",
           "hostedChecks": "Foundry and security jobs for the current PR head did not start; the recorded GitHub Actions annotation cites failed account payments or a spending-limit gate.",
-          "limitation": "The candidate fix remains open and undeployed. No deployed selector/revision evidence or post-upgrade 446/446 API aggregate exists; API-04 remains waiting_dependency."
+          "limitation": "The candidate fix remains open and undeployed. No deployed selector/revision evidence or post-upgrade 446/446 API aggregate exists; API-04 remains waiting_dependency.",
+          "apiPullRequest": "https://github.com/chefbc2k/api-layer/pull/35",
+          "apiChangeCommit": "d740eec7f40605f9e3e6df2c8a20ac910e52b756",
+          "apiExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/49958821457",
+          "apiExactHeadCiConclusion": "success",
+          "apiMergeCommit": "7547a69f4ff8390146d6adfae881529430fce295",
+          "apiPostMergeCi": "https://github.com/chefbc2k/api-layer/actions/runs/49960730662",
+          "apiPostMergeCiConclusion": "success",
+          "apiDeliveryResult": "Root-cause evidence is delivered on the API default branch. This ledger delivery does not change API-04 acceptance: the contract candidate remains undeployed and the 446/446 post-upgrade aggregate is still missing."
         }
       ],
       "deliveredCommit": null,
