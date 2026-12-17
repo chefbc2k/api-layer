@@ -142,9 +142,10 @@ describe("local-fork proof planning and reporting", () => {
       "layer1-remaining-proof",
       "marketplace-purchase-proof",
       "governance-proof",
-      "event-indexer-proof",
       "provision-read-fixtures",
       "probe-safe-reads",
+      "access-control-indexer-proof",
+      "event-indexer-proof",
     ]);
     expect(plan.filter((stage) => stage.destructive).length).toBeGreaterThan(0);
     expect(plan.find((stage) => stage.id === "http-contract-proof")?.artifactPath).toContain("http-contract-receipts.json");

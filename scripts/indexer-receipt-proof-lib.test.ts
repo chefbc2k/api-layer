@@ -15,6 +15,11 @@ import {
 } from "./indexer-receipt-proof-lib.js";
 
 describe("local-fork receipt-to-indexer proof", () => {
+  it("includes the AccessControl receipt batch in durable proof inputs", () => {
+    expect(defaultReceiptProofArtifactProducers["access-control-indexer-receipts.json"])
+      .toBe("packages/api/src/app.contract-integration.test.ts");
+  });
+
   it("includes the control-plane admin receipt batch in durable proof inputs", () => {
     expect(defaultReceiptProofArtifactProducers["control-plane-admin-receipts.json"])
       .toBe("packages/api/src/app.contract-integration.test.ts");
