@@ -1057,6 +1057,30 @@
           "billingAnnotation": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49935428834/job/153909558472",
           "hostedResult": "No checks ran. GitHub annotation says recent account payments failed or the spending limit must be increased.",
           "limitation": "No deployment transaction or post-deployment 446/446 API aggregate exists. The old deployed ProposalFacet still causes the queue read gap."
+        },
+        {
+          "observedOn": "2026-12-17",
+          "sourceCommit": "1ccf0a8e29b3efd5ffba67c92b9e370b8a13501d",
+          "aggregateArtifact": "output/api-release-local-fork-assurance-2026-12-16-burn-threshold-retry.json",
+          "aggregateArtifactSha256": "c6cdf6677b8869b5d91c474305846df07ed796bef7e3dcd7fac334e79add7c90",
+          "safeReadStage": {
+            "attempted": 446,
+            "passed": 445,
+            "gap": {
+              "methodKey": "ProposalFacet.queue",
+              "signature": "queue(uint256)",
+              "route": "GET /v1/governance/queries/queue",
+              "httpStatus": 500,
+              "revert": "ProposalExpired(uint256)"
+            }
+          },
+          "rootCauseReconciliation": "The aggregate labels the gap “needs fixture,” but the recorded ProposalExpired(uint256) revert shows the request reached the deployed queue method with a proposal ID and was rejected by deployed expiry logic. CONTRACTS PR #189 changes _validateProposalExpiry from comparing proposal.endBlock against block.timestamp to calculating an expiry block from endBlock plus the delay converted to blocks. This identifies a deployed contract logic/revision gap, not evidence that the API route is missing or that a fixture was absent.",
+          "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "contractHeadCommit": "5daf06f11937c516d0b85c18f5d34404fd9c8b72",
+          "regressionCommand": "forge test --match-path test/foundry/governance/ProposalFacet.t.sol --match-test test_QueueViewFunction_UsesBlockBasedExpiryWindow -vv",
+          "regressionResult": "1 passed, 0 failed on the exact CONTRACTS PR head.",
+          "hostedChecks": "Foundry and security jobs for the current PR head did not start; the recorded GitHub Actions annotation cites failed account payments or a spending-limit gate.",
+          "limitation": "The candidate fix remains open and undeployed. No deployed selector/revision evidence or post-upgrade 446/446 API aggregate exists; API-04 remains waiting_dependency."
         }
       ],
       "deliveredCommit": null,
