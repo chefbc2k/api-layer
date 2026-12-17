@@ -199,16 +199,6 @@
           "differentPaths": 10
         },
         {
-          "record": 80,
-          "branch": "codex/autosave-20261021-event-indexer-proof",
-          "frozenCommit": "34a75fa1b9ce5b72501102e26fb41b82d5a358e9",
-          "currentPathState": "repo",
-          "dirtyEntries": 0,
-          "outOfScope": false,
-          "contentState": "needs_review",
-          "differentPaths": 4
-        },
-        {
           "record": 83,
           "branch": "codex/autosave-20261104-event-indexer-proof",
           "frozenCommit": "867131ed53871658890a686c5fb78c145fdbcd64",
@@ -220,8 +210,8 @@
         }
       ]
     },
-    "cleanNondefaultInScopeCandidateCount": 14,
-    "limitation": "Mechanical triage identified 14 clean in-scope candidates that still require semantic review; row 77 was reviewed and superseded on 2026-12-17."
+    "cleanNondefaultInScopeCandidateCount": 13,
+    "limitation": "Mechanical triage identified 13 clean in-scope candidates still requiring semantic review; rows 77 and 80 were reviewed and superseded on 2026-12-17."
   },
   "candidateDelivery": {
     "earlierPendingCount": 31,
@@ -242,9 +232,10 @@
     "historicalSummaryError": "A later completion note reported 53 superseded worktrees; the exact 83-row baseline has 51 superseded rows, 21 already-delivered rows, 9 retained user work rows and 2 retained_user_work rows. The 53 figure double-counted two retained rows."
   },
   "changesMadeByAudit": [
-    "Semantic review and superseded disposition recorded for frozen row 77; no frozen candidate branch or worktree was modified."
+    "Semantic review and superseded disposition recorded for frozen row 77; no frozen candidate branch or worktree was modified.",
+    "Semantic review and superseded disposition recorded for frozen row 80; no frozen candidate branch or worktree was modified."
   ],
-  "result": "Current-host recheck reconciles the prior disposition arithmetic to exactly 83 rows. Frozen row 77 was semantically reviewed against default commit 654db69 and superseded; 14 clean in-scope candidates remain for semantic review. No candidate branches or worktrees were modified.",
+  "result": "Current-host recheck reconciles the prior disposition arithmetic to exactly 83 rows. Frozen rows 77 and 80 were semantically reviewed and superseded against current default; 13 clean in-scope candidates remain for semantic review. No candidate branches or worktrees were modified.",
   "retainedWorktreeBranches": [
     {
       "branch": "refs/heads/codex/autosave-20261114-root-assurance",
@@ -1119,7 +1110,23 @@
       "dirtyEntries": 0,
       "outOfScope": false,
       "contentState": "needs_review",
-      "differentPaths": 4
+      "differentPaths": 4,
+      "disposition": "superseded",
+      "semanticReview": {
+        "reviewedAgainstDefaultCommit": "81428cf146ea6304dbcff9541424ab38df118be2",
+        "reviewedOn": "2026-12-17",
+        "changedPaths": {
+          "reviewed/reviewed-api-surface.json": "The only semantic JSON diff is generatedAt; methods and events are byte-equivalent between frozen candidate tree and current default tree.",
+          "packages/api/node_modules": "A node_modules symlink entry from the autosave worktree; dependency installation artifact, not source to deliver.",
+          "packages/client/node_modules": "A node_modules symlink entry from the autosave worktree; dependency installation artifact, not source to deliver.",
+          "packages/indexer/node_modules": "A node_modules symlink entry from the autosave worktree; dependency installation artifact, not source to deliver."
+        },
+        "references": [
+          "https://github.com/chefbc2k/api-layer/commit/34a75fa1b9ce5b72501102e26fb41b82d5a358e9",
+          "https://github.com/chefbc2k/api-layer/commit/81428cf146ea6304dbcff9541424ab38df118be2"
+        ],
+        "result": "No API behavior, test, or proof delta requires porting from this clean frozen candidate. Its only reviewed-api-surface change is a generated timestamp; remaining differences are node_modules symlink artifacts."
+      }
     },
     {
       "record": 81,
@@ -1152,7 +1159,7 @@
       "differentPaths": 15
     }
   ],
-  "reviewedAgainstDefaultCommit": "654db69bbf90490f15330f03823ce1bde3ded07d",
+  "reviewedAgainstDefaultCommit": "81428cf146ea6304dbcff9541424ab38df118be2",
   "semanticReviews": [
     {
       "record": 77,
@@ -1171,6 +1178,23 @@
         "https://github.com/chefbc2k/api-layer/blob/654db69bbf90490f15330f03823ce1bde3ded07d/scripts/verify-local-fork-lib.ts"
       ],
       "result": "No unique API implementation or runtime proof needs porting from row 77. The current default explicitly excludes the stale setPaused surface exposure and records a newer fail-closed promotion preflight. This disposition does not satisfy API-07 or authorize live transactions.",
+      "disposition": "superseded"
+    },
+    {
+      "record": 80,
+      "reviewedAgainstDefaultCommit": "81428cf146ea6304dbcff9541424ab38df118be2",
+      "reviewedOn": "2026-12-17",
+      "changedPaths": {
+        "reviewed/reviewed-api-surface.json": "The only semantic JSON diff is generatedAt; methods and events are byte-equivalent between frozen candidate tree and current default tree.",
+        "packages/api/node_modules": "A node_modules symlink entry from the autosave worktree; dependency installation artifact, not source to deliver.",
+        "packages/client/node_modules": "A node_modules symlink entry from the autosave worktree; dependency installation artifact, not source to deliver.",
+        "packages/indexer/node_modules": "A node_modules symlink entry from the autosave worktree; dependency installation artifact, not source to deliver."
+      },
+      "references": [
+        "https://github.com/chefbc2k/api-layer/commit/34a75fa1b9ce5b72501102e26fb41b82d5a358e9",
+        "https://github.com/chefbc2k/api-layer/commit/81428cf146ea6304dbcff9541424ab38df118be2"
+      ],
+      "result": "No API behavior, test, or proof delta requires porting from this clean frozen candidate. Its only reviewed-api-surface change is a generated timestamp; remaining differences are node_modules symlink artifacts.",
       "disposition": "superseded"
     }
   ]
