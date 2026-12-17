@@ -9199,7 +9199,22 @@
             "https://github.com/chefbc2k/api-layer/blob/654db69bbf90490f15330f03823ce1bde3ded07d/scripts/seed-api-surface.ts",
             "https://github.com/chefbc2k/api-layer/blob/654db69bbf90490f15330f03823ce1bde3ded07d/scripts/check-http-api-coverage.ts"
           ],
-          "result": "Semantic review found no unique implementation or runtime proof to port. The candidate's extra setPaused API surface is explicitly excluded by current default code because it fails on the current contract target; its October preflight is superseded by a newer December fail-closed preflight. API-07 remains blocked and no live transaction is authorized by this disposition."
+          "result": "Semantic review found no unique implementation or runtime proof to port. The candidate's extra setPaused API surface is explicitly excluded by current default code because it fails on the current contract target; its October preflight is superseded by a newer December fail-closed preflight. API-07 remains blocked and no live transaction is authorized by this disposition.",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/46",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50056649500",
+          "ciConclusion": "success",
+          "checkedSteps": [
+            "TypeScript",
+            "lint",
+            "build",
+            "disposable PostgreSQL/native-USDC fork",
+            "regression",
+            "coverage",
+            "API surface",
+            "actor boundaries",
+            "red team",
+            "indexer assurance"
+          ]
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
