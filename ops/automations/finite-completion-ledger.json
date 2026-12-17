@@ -9185,12 +9185,27 @@
             "Frozen baseline arithmetic remains 21 previously delivered, 51 superseded, 11 retained. The 10-clean-candidate count is not reduced until all remaining unique candidate paths are reviewed.",
             "Local exact-source fork execution was not run in this checkout because the host filesystem ran out of space creating the isolated worktree; the failed partial checkout was removed, the primary dirty file and existing worktrees were preserved."
           ]
+        },
+        {
+          "observedOn": "2026-12-17",
+          "candidateRecord": 77,
+          "branch": "codex/autosave-20261013-base-sepolia-promotion",
+          "sourceCommit": "c88bfcf109e6575c17ff007b73b4f75dabe23430",
+          "reviewedAgainstDefaultCommit": "654db69bbf90490f15330f03823ce1bde3ded07d",
+          "disposition": "superseded",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/c88bfcf109e6575c17ff007b73b4f75dabe23430",
+            "https://github.com/chefbc2k/api-layer/blob/654db69bbf90490f15330f03823ce1bde3ded07d/scripts/seed-api-surface.ts",
+            "https://github.com/chefbc2k/api-layer/blob/654db69bbf90490f15330f03823ce1bde3ded07d/scripts/check-http-api-coverage.ts"
+          ],
+          "result": "Semantic review found no unique implementation or runtime proof to port. The candidate's extra setPaused API surface is explicitly excluded by current default code because it fails on the current contract target; its October preflight is superseded by a newer December fail-closed preflight. API-07 remains blocked and no live transaction is authorized by this disposition."
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
       "blocker": {
         "owner": "API release coordinator",
-        "action": "Review and deliver the ten remaining clean in-scope candidate passengers among the 83 frozen worktree records, plus review and disposition all 11 retained dirty/unavailable records. This audit verified five clean candidates as superseded and PR #40 is merged. The baseline remains 21 already-delivered, 51 superseded, 11 retained; the historical 31 candidate-pending branches reconciled to 34 and all 34 were delivered by PR #16. Keep unrelated user work and out-of-scope candidates intact."
+        "action": "Review and deliver the nine remaining clean in-scope candidate passengers among the 83 frozen worktree records, plus review and disposition all 11 retained dirty/unavailable records. This audit verified five clean candidates as superseded and PR #40 is merged. The baseline remains 21 already-delivered, 51 superseded, 11 retained; the historical 31 candidate-pending branches reconciled to 34 and all 34 were delivered by PR #16. Keep unrelated user work and out-of-scope candidates intact."
       },
       "completionNote": "The prior disposition-only DELIVERY-01 acceptance was marked accepted after PR #16. The user then expanded the requested end state to require actual default delivery or verified default equivalence for each in-scope unique passenger among the 83 frozen worktree records. Row-level audit at output/delivery-01-user-expanded-recheck-2026-12-17.json resolves the baseline as 21 delivered, 51 superseded, and 11 retained (9 plus 2 label variants); a later note's 53 superseded count was an arithmetic error. The 31 earlier pending branches expanded to 34 and were delivered in PR #16. DELIVERY-01 is reopened until 15 clean in-scope candidates and 11 retained worktree rows are reviewed and unique in-scope passengers are delivered."
     },
