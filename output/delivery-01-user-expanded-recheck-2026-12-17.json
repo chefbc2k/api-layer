@@ -149,7 +149,7 @@
     "Recorded new superseded disposition for frozen row 34; no candidate branch or worktree was modified.",
     "Recorded new superseded disposition for frozen row 76; no candidate branch or worktree was modified."
   ],
-  "result": "Current-host recheck reconciles exactly 83 rows. Rows 28, 31, 33, 34, 38, 76, and 83 are newly reviewed as superseded; five prior PR #40 dispositions were revalidated. Three clean in-scope candidates remain for semantic review. The baseline remains 21 delivered, 51 superseded, and 11 retained dirty/unavailable records; these retained records still need explicit disposition.",
+  "result": "Current-host recheck reconciles exactly 83 rows. Rows 28, 31, 33, 34, 38, 62, 76, and 83 are newly reviewed as superseded; five prior PR #40 dispositions were revalidated. Two clean in-scope candidates remain for semantic review. The baseline remains 21 delivered, 51 superseded, and 11 retained dirty/unavailable records; these retained records still need explicit disposition.",
   "retainedWorktreeBranches": [
     {
       "branch": "refs/heads/codex/autosave-20261114-root-assurance",
@@ -1419,6 +1419,27 @@
         "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/verify-local-fork-indexer-output.json"
       ],
       "result": "The unique positive AccessControl test/runner stage is already present on default, so no source passenger needs porting. The candidate\u2019s four historical method receipt records are not fresh exact-source evidence and are absent from the current cumulative accepted artifact; do not increase API-05 counts. DELIVERY-01 row 83 is superseded by current default source behavior while API-05 remains open until the scenario is executed and its full proof bundle appears in the current artifact.",
+      "disposition": "superseded",
+      "reviewKind": "new_disposition",
+      "countsAsNewDisposition": true
+    },
+    {
+      "record": 62,
+      "reviewedAgainstDefaultCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+      "reviewedOn": "2026-12-17",
+      "candidateCommit": "65dfa22091fb98be2600e256a50d29590b70904a",
+      "paths": {
+        "packages/api/src/funding/order-routes.ts": "Candidate provides the earlier sandbox Apple/Google order model and GET /v1/funding/history. Current default documents and implements the later Headless quote/order lifecycle in docs/COINBASE_FUNDING_API.md and packages/api/src/funding/checkout.ts. The history endpoint is not part of the current C19 acceptance contract.",
+        "db/migrations/0006_funding_orders.sql": "Candidate-specific funding_orders state model is replaced by the current funding-attempt/quote lifecycle and migration set; it is not a compatible schema delta to apply.",
+        "verify-local-fork-indexer-output.json": "Candidate snapshot is 109/260 methods and 560 receipts; all 109 candidate method report keys occur in the current default 136/260 report. Candidate evidence is older and does not count as fresh exact-source API-05 proof."
+      },
+      "references": [
+        "https://github.com/chefbc2k/api-layer/commit/65dfa22091fb98be2600e256a50d29590b70904a",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/docs/COINBASE_FUNDING_API.md",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/funding/checkout.ts",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/verify-local-fork-indexer-output.json"
+      ],
+      "result": "The candidate\u2019s sandbox order design and schema are superseded by the current documented Headless funding lifecycle; its separate history endpoint is not required by the current C19 acceptance contract. All candidate durable method keys are present in the newer default cumulative report, while old receipts are not fresh API-05 evidence. No unique in-scope source passenger needs porting. C19 provider/deployed acceptance and API-05 exact-source evidence remain open.",
       "disposition": "superseded",
       "reviewKind": "new_disposition",
       "countsAsNewDisposition": true

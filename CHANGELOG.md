@@ -1,3 +1,7 @@
+## 2026-12-17 — DELIVERY-01 row 62 review
+
+Reviewed frozen production-indexer candidate `65dfa22`. Its 109 durable method keys are included in the current default 136-key report. The candidate’s Coinbase sandbox order schema is superseded by the current documented Headless quote/order lifecycle; its history endpoint is not part of the current C19 acceptance contract. Historical receipts do not add API-05 acceptance. C19 provider/deployed acceptance remains open. Two clean candidates and 11 retained dirty/unavailable records remain.
+
 ## 2026-12-17 — DELIVERY-01 row 83 review
 
 Reviewed frozen candidate `codex/autosave-20261104-event-indexer-proof` (commit `867131e`). Its positive AccessControl receipt scenario and guarded runner stage are present in current default. Its four historical receipt keys are absent from the latest accepted cumulative report and do not count as current-source API-05 proof; the current scenario still needs execution. Row 83 is superseded without changing API-05 acceptance. Three clean candidates and 11 retained dirty/unavailable records remain.

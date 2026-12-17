@@ -9484,14 +9484,33 @@
           "result": "The unique positive AccessControl test/runner stage is already present on default, so no source passenger needs porting. The candidate\u2019s four historical method receipt records are not fresh exact-source evidence and are absent from the current cumulative accepted artifact; do not increase API-05 counts. DELIVERY-01 row 83 is superseded by current default source behavior while API-05 remains open until the scenario is executed and its full proof bundle appears in the current artifact.",
           "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
           "ciStatus": "pending exact-head CI"
+        },
+        {
+          "observedOn": "2026-12-17",
+          "candidateRecord": 62,
+          "branch": "codex/autosave-20261028-production-indexer-write-coverage",
+          "sourceCommit": "65dfa22091fb98be2600e256a50d29590b70904a",
+          "reviewedAgainstDefaultCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+          "disposition": "superseded",
+          "reviewKind": "new_disposition",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/65dfa22091fb98be2600e256a50d29590b70904a",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/docs/COINBASE_FUNDING_API.md",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/funding/checkout.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/verify-local-fork-indexer-output.json"
+          ],
+          "result": "The candidate\u2019s sandbox order design and schema are superseded by the current documented Headless funding lifecycle; its separate history endpoint is not required by the current C19 acceptance contract. All candidate durable method keys are present in the newer default cumulative report, while old receipts are not fresh API-05 evidence. No unique in-scope source passenger needs porting. C19 provider/deployed acceptance and API-05 exact-source evidence remain open.",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
+          "ciStatus": "pending exact-head CI"
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
       "blocker": {
         "owner": "API release coordinator",
-        "action": "Review and deliver the three remaining clean in-scope candidate passengers among the 83 frozen worktree records, plus review and disposition all 11 retained dirty/unavailable records. This audit verified rows 28, 31, 33, 34, 38, 76, and 83 as superseded; the historical 31 candidate-pending branches reconciled to 34 and all 34 were delivered by PR #16. Preserve unrelated user work and out-of-scope candidates."
+        "action": "Review and deliver the two remaining clean in-scope candidate passengers among the 83 frozen worktree records, plus review and disposition all 11 retained dirty/unavailable records. This audit verified rows 28, 31, 33, 34, 38, 62, 76, and 83 as superseded; the historical 31 candidate-pending branches reconciled to 34 and all 34 were delivered by PR #16. Preserve unrelated user work and out-of-scope candidates."
       },
-      "completionNote": "The user expanded DELIVERY-01 to require default delivery or verified default equivalence for every in-scope passenger among 83 frozen worktree records. Baseline: 21 delivered, 51 superseded, 11 retained. Historical candidate-pending branches reconciled to 34 and were delivered by PR #16. Seven clean candidates are verified as superseded including rows 28, 31, 33, 34, 38, 76, and 83; three clean candidates and 11 retained dirty/unavailable records still need disposition."
+      "completionNote": "The user expanded DELIVERY-01 to require default delivery or verified default equivalence for every in-scope passenger among 83 frozen worktree records. Baseline: 21 delivered, 51 superseded, 11 retained. Historical candidate-pending branches reconciled to 34 and were delivered by PR #16. Eight clean candidates are verified as superseded including rows 28, 31, 33, 34, 38, 62, 76, and 83; two clean candidates and 11 retained dirty/unavailable records still need disposition."
     },
     {
       "id": "TEST-01",
