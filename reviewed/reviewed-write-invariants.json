@@ -71,24 +71,22 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "ADMIN_ROLE_FOR_TARGET_ROLE",
-          "TIMELOCK_ROLE",
-          "FOUNDER_ROLE"
+          "EMERGENCY_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable ADMIN_ROLE_FOR_TARGET_ROLE or TIMELOCK_ROLE or FOUNDER_ROLE privilege for AccessControlFacet."
+        "description": "The signer must hold EMERGENCY_ADMIN_ROLE to invoke the emergency recovery grant."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable ADMIN_ROLE_FOR_TARGET_ROLE or TIMELOCK_ROLE or FOUNDER_ROLE privilege for AccessControlFacet."
+          "description": "The signer must hold EMERGENCY_ADMIN_ROLE."
         },
         {
           "kind": "argument",
-          "description": "All required address inputs are non-zero, distinct where required, and authorized for their declared relationship."
+          "description": "The account must differ from msg.sender, and role must be BOARD_MEMBER_ROLE, FOUNDER_ROLE, or TREASURY_ROLE."
         },
         {
           "kind": "protocol-state",
-          "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
+          "description": "Recovery is allowed only when role membership is at or below minMemberLimit or recoveryActive is true; membership must remain below memberLimit plus one."
         }
       ],
       "postStateReadbacks": {
@@ -102,12 +100,9 @@
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
       },
       "emittedEvents": {
-        "mode": "all",
-        "events": [
-          "AccessControlFacet.RoleGranted",
-          "AccessControlFacet.SecurityAction"
-        ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
+        "mode": "none",
+        "events": [],
+        "rationale": "The deployed implementation calls LibAccessControl._emergencyForceAdd and _grantRole without emitting an ABI event; receipt status and hasRole readback are authoritative."
       },
       "balanceEffects": {
         "mode": "none",
@@ -128,13 +123,10 @@
         "rationale": "This write can irreversibly upgrade, mint, transfer control, withdraw emergency funds, or change global emergency posture; automated proofs must stay on an isolated fork."
       },
       "indexerExpectations": {
-        "mode": "raw-event-only",
-        "events": [
-          "AccessControlFacet.RoleGranted",
-          "AccessControlFacet.SecurityAction"
-        ],
+        "mode": "none",
+        "events": [],
         "projections": [],
-        "assertion": "The raw log is decoded, deduplicated by chain/log identity, and remains replay-safe."
+        "assertion": "No raw event or projection is declared for this eventless contract write; retain the transaction receipt, hasRole readback, and replay result as its proof."
       }
     },
     "AccessControlFacet.executeFounderSunset": {
@@ -656,38 +648,30 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "ADMIN_ROLE_FOR_TARGET_ROLE",
-          "TIMELOCK_ROLE",
-          "FOUNDER_ROLE"
+          "TIMELOCK_ROLE"
         ],
-        "description": "The signer must hold the applicable ADMIN_ROLE_FOR_TARGET_ROLE or TIMELOCK_ROLE or FOUNDER_ROLE privilege for AccessControlFacet."
+        "description": "The signer must hold TIMELOCK_ROLE to update role recovery configuration."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable ADMIN_ROLE_FOR_TARGET_ROLE or TIMELOCK_ROLE or FOUNDER_ROLE privilege for AccessControlFacet."
-        },
-        {
-          "kind": "protocol-state",
-          "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
+          "description": "The signer must hold TIMELOCK_ROLE."
         }
       ],
       "postStateReadbacks": {
         "mode": "required",
         "checks": [
           {
-            "method": "AccessControlFacet.isRoleActive",
-            "assertion": "AccessControlFacet.isRoleActive reflects the receipt-confirmed AccessControlFacet.setRecoveryActive transition for the affected identifiers and actor."
+            "method": "AccessControlFacet.getRoleConfig",
+            "assertion": "getRoleConfig(role).recoveryActive reflects the receipt-confirmed setRecoveryActive update."
           }
         ],
-        "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
+        "rationale": "This method changes the recoveryActive field; role membership status is not an equivalent readback."
       },
       "emittedEvents": {
-        "mode": "all",
-        "events": [
-          "AccessControlFacet.SecurityAction"
-        ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
+        "mode": "none",
+        "events": [],
+        "rationale": "The contract directly updates roleConfigs[role].recoveryActive and emits no method-specific event; receipt status and getRoleConfig readback are authoritative."
       },
       "balanceEffects": {
         "mode": "none",
@@ -708,12 +692,10 @@
         "rationale": "This privileged or protocol-wide mutation is destructive to shared state and is permitted only on an isolated fork by default."
       },
       "indexerExpectations": {
-        "mode": "raw-event-only",
-        "events": [
-          "AccessControlFacet.SecurityAction"
-        ],
+        "mode": "none",
+        "events": [],
         "projections": [],
-        "assertion": "The raw log is decoded, deduplicated by chain/log identity, and remains replay-safe."
+        "assertion": "No raw event or projection is declared for this eventless contract write; retain the transaction receipt, getRoleConfig readback, and replay result as its proof."
       }
     },
     "AccessControlFacet.setRoleAdmin": {
