@@ -2529,8 +2529,11 @@
             "pnpm exec eslint packages/api/src/app.contract-integration.test.ts passed.",
             "The new test asserts thresholdBurnExcess receipt status, ThresholdBurn event account/amount, founder balance and total-supply deltas, and indexed event query."
           ],
-          "result": "A test-only integration case for BurnThresholdFacet.thresholdBurnExcess was added in PR #31; exact-head hosted CI is pending. The method remains open. The latest default ledger snapshot records 108/260 durable methods delivered on default and 136/260 in the local cumulative candidate (124 candidate keys open); static 260/260 invariant coverage is a separate measure.",
-          "limitation": "No fork transaction, PostgreSQL projection, or replay evidence was generated for thresholdBurnExcess. No API-05 count changes until that full evidence is executed and delivered."
+          "result": "Merged to master as 0b02b1de073d3747fc31459a183013d721354326. Exact-head API quality CI run 49944365510 passed on PR #31. The test-only thresholdBurnExcess integration case and expanded release authorization are delivered; the gated integration itself remained skipped for missing approved RPC/diamond configuration, so API-05 remains open and the proof count does not change: 136 local and 108 delivered on default.",
+          "limitation": "No fork transaction, PostgreSQL projection, or replay evidence was generated for thresholdBurnExcess. The method remains open, and no API-05 count changes until the full proof bundle is executed and delivered.",
+          "mergeCommit": "0b02b1de073d3747fc31459a183013d721354326",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49944365510",
+          "ciConclusion": "success"
         }
       ],
       "deliveredCommit": null,
@@ -2550,7 +2553,7 @@
             "status": "provisional_fail_closed_exclusion"
           }
         ],
-        "countInterpretation": "The indexer artifact has 126/260 exact-receipt methods and 134 receipt-unproven keys. Two are reviewed or provisional HTTP exclusions; 132 mounted contract-backed writes remain without exact receipt proof. The 260-key denominator is unchanged."
+        "countInterpretation": "Reconciled snapshot (2026-12-17): the local cumulative candidate has durable exact-method receipt/indexer evidence for 136/260 frozen keys, leaving 124 candidate keys open; only 108/260 have been delivered with durable proof to the default branch, leaving 152 frozen keys not yet accepted on default. The 124 local open keys include the legacy ProposalFacet overload and provisional AccessControlFacet.setPaused route exclusion, so 122 mounted HTTP writes still lack exact-method proof in the local candidate. Separately, 260/260 is static write-invariant registry coverage, not runtime method proof. The frozen 260-key denominator is unchanged."
       }
     },
     {
