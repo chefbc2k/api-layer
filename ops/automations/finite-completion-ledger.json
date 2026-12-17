@@ -3315,6 +3315,18 @@
           "artifact": "output/contracts-api-release-status-2026-12-17.json",
           "result": "Refreshed CONTRACTS PR #190 at efadd0c and PR #191 at 97ac45b: both remain open/draft. Their latest Foundry/Security workflows failed (runs 49938167568/49938167517 and 49689287740/49689287775 respectively). No deployed treasury-role, approval-observability, or beneficiary-credit/supply-conservation proof is present.",
           "limitation": "Hosted validation, merge/deployment, supported role grant, and deployed economic evidence remain required."
+        },
+        {
+          "sourceCommit": "97ac45bbfd1d802a34dbb20c83f7fac88e7f86bd",
+          "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "artifact": "output/api06-vesting-edgecase-recheck-2026-12-17.json",
+          "result": "Re-ran the exact PR #191 beneficiary-credit fix locally: the focused standard-release credit/supply-conservation test passed 1/1 and the complete VestingEdgeCaseTest file passed 36/36.",
+          "checks": [
+            "Beneficiary liquid balance increases by the released amount.",
+            "Total supply remains unchanged.",
+            "Vested-release accounting equals the credited amount."
+          ],
+          "limitation": "Local Foundry proof only. Hosted contract checks, merge/deployment, deployed role setup, and deployed beneficiary payout evidence remain open."
         }
       ],
       "deliveredCommit": null,
