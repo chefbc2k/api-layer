@@ -1095,7 +1095,15 @@
             "currentBlock": "72704241",
             "evidenceLocation": "governance-proof stage stdoutTail in the referenced aggregate artifact",
             "interpretation": "The governance lifecycle recorded a created proposal and non-expired state before the safe-read sweep; this run had a proposal fixture."
-          }
+          },
+          "apiFixtureEvidencePullRequest": "https://github.com/chefbc2k/api-layer/pull/37",
+          "apiFixtureEvidenceCommit": "74ca7dc765a520dfacba7b91011bba5f1a5f06d6",
+          "apiFixtureExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/49965528737",
+          "apiFixtureExactHeadCiConclusion": "success",
+          "apiFixtureMergeCommit": "2ed387db4b41c144faf5d8627077afe0f76168de",
+          "apiFixturePostMergeCi": "https://github.com/chefbc2k/api-layer/actions/runs/49975884889",
+          "apiFixturePostMergeCiConclusion": "success",
+          "apiFixtureDeliveryResult": "Proposal 43/state 1 at block 72704241 was recorded before the safe-read sweep, confirming that the run had a governance fixture. PR #37 delivered that evidence to default; exact-head and post-merge API Quality CI passed. API-04 remains waiting on the corrected contract deployment and a 446/446 aggregate."
         }
       ],
       "deliveredCommit": null,
@@ -6526,9 +6534,9 @@
     {
       "id": "DELIVERY-01",
       "ownerAutomationId": "api-assurance-daily-branch-consolidation",
-      "status": "accepted",
+      "status": "in_progress",
       "dependsOn": [],
-      "acceptance": "Every frozen branch/worktree candidate disposition recorded and all approved passengers verified/delivered, with unrelated dirty user work preserved.",
+      "acceptance": "All frozen branch/worktree records have evidence-backed dispositions. Under the user's expanded request, every API-scope unique passenger represented by the 83 frozen worktree records must be verified on remote default or have a verified default-equivalent, and each record must be explicitly closed as delivered, superseded, or retained with its evidence. The 31 historical candidate-pending branches (later reconciled as 34) must have verified default delivery. Preserve unrelated dirty user work and do not integrate out-of-scope candidates.",
       "baseline": {
         "branches": [
           {
@@ -9104,11 +9112,28 @@
             "No branch or worktree record was deleted by this reconciliation."
           ],
           "limitation": "This closes only DELIVERY-01. The retained worktrees are intentionally preserved; unrelated release acceptance items remain open."
+        },
+        {
+          "sourceCommit": "2ed387db4b41c144faf5d8627077afe0f76168de",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "url": "https://github.com/chefbc2k/api-layer/pull/16",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48706116549",
+          "result": "The 83-row baseline reconciles to 21 already-delivered, 51 superseded and 11 retained rows. Current host triage identifies 15 clean in-scope non-default candidate worktrees for semantic review; the 11 retained entries include dirty or unavailable work and remain unmerged. The 31 historical pending branch count later became 34 and all 34 were delivered via PR #16.",
+          "checks": [
+            "PR #16 merge commit 87fd9c949078f1b3efaaa7a1e98353466bed726e and default CI 48706116549 are recorded.",
+            "21 clean office-gap candidates are outside this API-only release scope.",
+            "PR #37 fixture evidence merged as 2ed387db4b41c144faf5d8627077afe0f76168de and post-merge CI 49975884889 passed.",
+            "User worktrees and local files were preserved.",
+            "Exact row-level frozen-commit audit is stored in the linked JSON artifact; mechanical tree differences are not treated as proof of semantic necessity."
+          ]
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
-      "blocker": null,
-      "completionNote": "All 134 frozen branch records and 83 frozen worktree records have explicit dispositions. The 34 candidate-pending branch dispositions were reconciled as superseded by the default-delivered API candidate in PR #16; all 11 retained user-work records remain preserved and untouched. Default merge 87fd9c949078f1b3efaaa7a1e98353466bed726e passed API quality CI 48706116549. Current worktree inventory has 66 existing worktrees; frozen worktree records are historical inventory entries and are not equivalent to 83 currently present worktrees."
+      "blocker": {
+        "owner": "API release coordinator",
+        "action": "Review and deliver all unique in-scope passengers among the 83 frozen worktree records. The exact baseline counts reconcile to 21 already-delivered, 51 superseded, and 11 retained (9 retained user work plus 2 retained_user_work); the later summary's 53 superseded count double-counted two rows. The 31 historical candidate-pending branch count later became 34 and was delivered by PR #16. Current host audit finds 15 clean in-scope non-default candidates requiring semantic review and 11 retained rows requiring review of their dirty/unavailable content. Merge only verified unique in-scope passengers; keep unrelated user work and out-of-scope records intact."
+      },
+      "completionNote": "The prior disposition-only DELIVERY-01 acceptance was marked accepted after PR #16. The user then expanded the requested end state to require actual default delivery or verified default equivalence for each in-scope unique passenger among the 83 frozen worktree records. Row-level audit at output/delivery-01-user-expanded-recheck-2026-12-17.json resolves the baseline as 21 delivered, 51 superseded, and 11 retained (9 plus 2 label variants); a later note's 53 superseded count was an arithmetic error. The 31 earlier pending branches expanded to 34 and were delivered in PR #16. DELIVERY-01 is reopened until 15 clean in-scope candidates and 11 retained worktree rows are reviewed and unique in-scope passengers are delivered."
     },
     {
       "id": "TEST-01",

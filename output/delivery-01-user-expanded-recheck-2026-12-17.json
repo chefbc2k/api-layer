@@ -1,0 +1,1145 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-17",
+  "sourceDefaultCommit": "2ed387db4b41c144faf5d8627077afe0f76168de",
+  "frozenInventoryArtifact": "output/delivery-01-current-state-2026-12-06.json",
+  "frozenWorktreeRecords": 83,
+  "currentHostRecheck": {
+    "validGitCheckouts": 63,
+    "presentNonGitDirectories": 5,
+    "missingPaths": 15,
+    "dirtyCheckouts": 10,
+    "cleanCheckoutsAheadOfCurrentDefault": 35,
+    "cleanCheckoutsNotAheadOfCurrentDefault": 18,
+    "scopeNote": "The ahead-checkout set includes 21 office-gap branches/worktrees and is not eligible for this API-only release. The remaining API candidates still require content-level equivalence review before any separate merge.",
+    "rowLevelFrozenCommitAudit": {
+      "frozenRecords": 83,
+      "classificationCounts": [
+        {
+          "contentState": "needs_review",
+          "pathState": "repo",
+          "outOfScope": false,
+          "count": 17
+        },
+        {
+          "contentState": "ancestor_default",
+          "pathState": "not_git",
+          "outOfScope": false,
+          "count": 2
+        },
+        {
+          "contentState": "ancestor_default",
+          "pathState": "missing",
+          "outOfScope": false,
+          "count": 4
+        },
+        {
+          "contentState": "needs_review",
+          "pathState": "missing",
+          "outOfScope": false,
+          "count": 2
+        },
+        {
+          "contentState": "needs_review",
+          "pathState": "missing",
+          "outOfScope": true,
+          "count": 9
+        },
+        {
+          "contentState": "needs_review",
+          "pathState": "not_git",
+          "outOfScope": false,
+          "count": 1
+        },
+        {
+          "contentState": "needs_review",
+          "pathState": "not_git",
+          "outOfScope": true,
+          "count": 2
+        },
+        {
+          "contentState": "ancestor_default",
+          "pathState": "repo",
+          "outOfScope": false,
+          "count": 23
+        },
+        {
+          "contentState": "needs_review",
+          "pathState": "repo",
+          "outOfScope": true,
+          "count": 22
+        },
+        {
+          "contentState": "ancestor_default",
+          "pathState": "repo",
+          "outOfScope": true,
+          "count": 1
+        }
+      ],
+      "dirtyCheckouts": 10,
+      "cleanNondefaultCandidates": [
+        {
+          "record": 22,
+          "branch": "codex/autosave-20261029-abi-gap-report-revalidation",
+          "frozenCommit": "7b777570e9e592c2b05e850c45015fca2b773271",
+          "currentPathState": "repo",
+          "dirtyEntries": 0,
+          "outOfScope": false,
+          "contentState": "needs_review",
+          "differentPaths": 5
+        },
+        {
+          "record": 28,
+          "branch": "codex/abi-gap-report-20261025",
+          "frozenCommit": "3012c100463875a728f3fa4793388e39e0bcdd14",
+          "currentPathState": "repo",
+          "dirtyEntries": 0,
+          "outOfScope": false,
+          "contentState": "needs_review",
+          "differentPaths": 53
+        },
+        {
+          "record": 31,
+          "branch": "codex/api-assurance-event-indexer-proof-20261026",
+          "frozenCommit": "dcbba7320b839a5e90b1f2df3dd2fbc9c2b21492",
+          "currentPathState": "repo",
+          "dirtyEntries": 0,
+          "outOfScope": false,
+          "contentState": "needs_review",
+          "differentPaths": 61
+        },
+        {
+          "record": 33,
+          "branch": "codex/autosave-20261024-api-assurance-gap-generated-reports",
+          "frozenCommit": "68abf8abfc814431c3f3544185e06b814a1d9af3",
+          "currentPathState": "repo",
+          "dirtyEntries": 0,
+          "outOfScope": false,
+          "contentState": "needs_review",
+          "differentPaths": 51
+        },
+        {
+          "record": 34,
+          "branch": "codex/autosave-20261027-gap-completion-daily",
+          "frozenCommit": "b4cf76b7ff6bffeca21dab0459b6377af9a369d2",
+          "currentPathState": "repo",
+          "dirtyEntries": 0,
+          "outOfScope": false,
+          "contentState": "needs_review",
+          "differentPaths": 9
+        },
+        {
+          "record": 38,
+          "branch": "codex/contracts-api-20261110",
+          "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+          "currentPathState": "repo",
+          "dirtyEntries": 0,
+          "outOfScope": false,
+          "contentState": "needs_review",
+          "differentPaths": 12
+        },
+        {
+          "record": 62,
+          "branch": "codex/autosave-20261028-production-indexer-write-coverage",
+          "frozenCommit": "65dfa22091fb98be2600e256a50d29590b70904a",
+          "currentPathState": "repo",
+          "dirtyEntries": 0,
+          "outOfScope": false,
+          "contentState": "needs_review",
+          "differentPaths": 79
+        },
+        {
+          "record": 65,
+          "branch": "codex/autosave-20261105-production-indexer-write-coverage",
+          "frozenCommit": "17d2cb851433b43f8f3d7cf387dbfd4f63d02a72",
+          "currentPathState": "repo",
+          "dirtyEntries": 0,
+          "outOfScope": false,
+          "contentState": "needs_review",
+          "differentPaths": 62
+        },
+        {
+          "record": 71,
+          "branch": "codex/autosave-20261014-abi-gap-report",
+          "frozenCommit": "872dd3e305a893583d7a0ccf34b81f60d763da05",
+          "currentPathState": "repo",
+          "dirtyEntries": 0,
+          "outOfScope": false,
+          "contentState": "needs_review",
+          "differentPaths": 5
+        },
+        {
+          "record": 72,
+          "branch": "codex/autosave-20261022-abi-gap-report",
+          "frozenCommit": "d82bb03918908d40db215857a9e0566e5a8733c2",
+          "currentPathState": "repo",
+          "dirtyEntries": 0,
+          "outOfScope": false,
+          "contentState": "needs_review",
+          "differentPaths": 5
+        },
+        {
+          "record": 75,
+          "branch": "codex/autosave-20261022-api-assurance-event-indexer-proof",
+          "frozenCommit": "3f0e1a224746700045502e04055e20257ef03e74",
+          "currentPathState": "repo",
+          "dirtyEntries": 0,
+          "outOfScope": false,
+          "contentState": "needs_review",
+          "differentPaths": 69
+        },
+        {
+          "record": 76,
+          "branch": "codex/autosave-20261022-api-assurance-gap-completion",
+          "frozenCommit": "23d204bc11e936d8355ee507f7ab10611e59d265",
+          "currentPathState": "repo",
+          "dirtyEntries": 0,
+          "outOfScope": false,
+          "contentState": "needs_review",
+          "differentPaths": 10
+        },
+        {
+          "record": 77,
+          "branch": "codex/autosave-20261013-base-sepolia-promotion",
+          "frozenCommit": "c88bfcf109e6575c17ff007b73b4f75dabe23430",
+          "currentPathState": "repo",
+          "dirtyEntries": 0,
+          "outOfScope": false,
+          "contentState": "needs_review",
+          "differentPaths": 4
+        },
+        {
+          "record": 80,
+          "branch": "codex/autosave-20261021-event-indexer-proof",
+          "frozenCommit": "34a75fa1b9ce5b72501102e26fb41b82d5a358e9",
+          "currentPathState": "repo",
+          "dirtyEntries": 0,
+          "outOfScope": false,
+          "contentState": "needs_review",
+          "differentPaths": 4
+        },
+        {
+          "record": 83,
+          "branch": "codex/autosave-20261104-event-indexer-proof",
+          "frozenCommit": "867131ed53871658890a686c5fb78c145fdbcd64",
+          "currentPathState": "repo",
+          "dirtyEntries": 0,
+          "outOfScope": false,
+          "contentState": "needs_review",
+          "differentPaths": 15
+        }
+      ]
+    },
+    "cleanNondefaultInScopeCandidateCount": 15,
+    "limitation": "Frozen-commit ancestry and changed-path blob comparisons are mechanical triage only; 15 clean in-scope candidates with non-default tree differences still need semantic review before merge."
+  },
+  "candidateDelivery": {
+    "earlierPendingCount": 31,
+    "laterReconciledCount": 34,
+    "deliveredByPullRequest": 16,
+    "mergeCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
+    "postMergeCiRun": 48706116549,
+    "postMergeCiConclusion": "success"
+  },
+  "priorWorktreeDispositions": {
+    "exactBaselineRowCounts": {
+      "retained_user_work": 2,
+      "already-delivered": 21,
+      "superseded": 51,
+      "retained user work": 9
+    },
+    "arithmeticCheck": 83,
+    "historicalSummaryError": "A later completion note reported 53 superseded worktrees; the exact 83-row baseline has 51 superseded rows, 21 already-delivered rows, 9 retained user work rows and 2 retained_user_work rows. The 53 figure double-counted two retained rows."
+  },
+  "changesMadeByAudit": [],
+  "result": "Current-host recheck reconciles the prior disposition arithmetic to exactly 83 rows. 30 frozen commits are ancestors of current default; 53 are not, and changed paths require semantic review unless superseded by prior candidate review. Fifteen clean in-scope checkout records remain current content-review candidates. No branches or worktrees were modified.",
+  "retainedWorktreeBranches": [
+    {
+      "branch": "refs/heads/codex/autosave-20261114-root-assurance",
+      "commit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "disposition": "retained_user_work"
+    },
+    {
+      "branch": "refs/heads/codex/api-assurance-gap-completion-20261115",
+      "commit": "99f61893231b07fcdfa2d3582fbf43e6ca122984",
+      "disposition": "retained_user_work"
+    },
+    {
+      "branch": "refs/heads/codex/contracts-api-20261115",
+      "commit": "c6a5334b88ad5dcd07508d15769879f5adef14b0",
+      "disposition": "retained user work"
+    },
+    {
+      "branch": "refs/heads/codex/red-team-harness-20261115",
+      "commit": "1b1e0700edcd53d0ed9d51aa383d2ce47d57a9ca",
+      "disposition": "retained user work"
+    },
+    {
+      "branch": "refs/heads/codex/api-assurance-gap-completion-20261110",
+      "commit": "178e465a4132d6087c0c0ec0d5ac591f753ada61",
+      "disposition": "retained user work"
+    },
+    {
+      "branch": "refs/heads/codex/api-assurance-gap-completion-20261113",
+      "commit": "bfb0bfa981bba6582bdc478ed6b9dbb225f1764f",
+      "disposition": "retained user work"
+    },
+    {
+      "branch": "refs/heads/codex/actor-negative-paths-20261111",
+      "commit": "86f58fab72a93abe524dfbc7810c75ec06e51238",
+      "disposition": "retained user work"
+    },
+    {
+      "branch": "refs/heads/codex/production-indexer-write-coverage-20261105",
+      "commit": "a9657c39a4c824789d02ba2706a9c1d6155d043b",
+      "disposition": "retained user work"
+    },
+    {
+      "branch": "refs/heads/codex/red-team-harness-20261113",
+      "commit": "86f58fab72a93abe524dfbc7810c75ec06e51238",
+      "disposition": "retained user work"
+    },
+    {
+      "branch": "refs/heads/codex/base-sepolia-promotion-20261029",
+      "commit": "712aa3467f5169b0f2ae777943012486d500576a",
+      "disposition": "retained user work"
+    },
+    {
+      "branch": "refs/heads/codex/local-fork-automation-20261105",
+      "commit": "90a62e2ab8d401eddd9f2e015b542881ce22377d",
+      "disposition": "retained user work"
+    }
+  ],
+  "rowLevelRecords": [
+    {
+      "record": 1,
+      "branch": "codex/autosave-20261114-root-assurance",
+      "frozenCommit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "currentPathState": "repo",
+      "dirtyEntries": 1,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 2,
+      "branch": "codex/api-assurance-gap-completion-20261115",
+      "frozenCommit": "99f61893231b07fcdfa2d3582fbf43e6ca122984",
+      "currentPathState": "not_git",
+      "dirtyEntries": null,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 3,
+      "branch": null,
+      "frozenCommit": "86f58fab72a93abe524dfbc7810c75ec06e51238",
+      "currentPathState": "missing",
+      "dirtyEntries": null,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 4,
+      "branch": null,
+      "frozenCommit": "86f58fab72a93abe524dfbc7810c75ec06e51238",
+      "currentPathState": "missing",
+      "dirtyEntries": null,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 5,
+      "branch": null,
+      "frozenCommit": "86f58fab72a93abe524dfbc7810c75ec06e51238",
+      "currentPathState": "missing",
+      "dirtyEntries": null,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 6,
+      "branch": null,
+      "frozenCommit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "currentPathState": "missing",
+      "dirtyEntries": null,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 7,
+      "branch": null,
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "missing",
+      "dirtyEntries": null,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 8,
+      "branch": null,
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "missing",
+      "dirtyEntries": null,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 9,
+      "branch": null,
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "missing",
+      "dirtyEntries": null,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 10,
+      "branch": null,
+      "frozenCommit": "86f58fab72a93abe524dfbc7810c75ec06e51238",
+      "currentPathState": "missing",
+      "dirtyEntries": null,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 11,
+      "branch": null,
+      "frozenCommit": "c6a5334b88ad5dcd07508d15769879f5adef14b0",
+      "currentPathState": "not_git",
+      "dirtyEntries": null,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 12,
+      "branch": null,
+      "frozenCommit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "currentPathState": "missing",
+      "dirtyEntries": null,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 13,
+      "branch": "codex/office-gap-builder-20261114-fresh",
+      "frozenCommit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "currentPathState": "not_git",
+      "dirtyEntries": null,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 14,
+      "branch": "codex/office-gap-builder-20261115",
+      "frozenCommit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "currentPathState": "not_git",
+      "dirtyEntries": null,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 15,
+      "branch": null,
+      "frozenCommit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "currentPathState": "missing",
+      "dirtyEntries": null,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 16,
+      "branch": null,
+      "frozenCommit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "currentPathState": "missing",
+      "dirtyEntries": null,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 17,
+      "branch": null,
+      "frozenCommit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "currentPathState": "missing",
+      "dirtyEntries": null,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 18,
+      "branch": null,
+      "frozenCommit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "currentPathState": "missing",
+      "dirtyEntries": null,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 19,
+      "branch": null,
+      "frozenCommit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "currentPathState": "missing",
+      "dirtyEntries": null,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 20,
+      "branch": "codex/red-team-harness-20261115",
+      "frozenCommit": "1b1e0700edcd53d0ed9d51aa383d2ce47d57a9ca",
+      "currentPathState": "not_git",
+      "dirtyEntries": null,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 21,
+      "branch": null,
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "missing",
+      "dirtyEntries": null,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 22,
+      "branch": "codex/autosave-20261029-abi-gap-report-revalidation",
+      "frozenCommit": "7b777570e9e592c2b05e850c45015fca2b773271",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 5
+    },
+    {
+      "record": 23,
+      "branch": "codex/api-assurance-20261109",
+      "frozenCommit": "1d0fc512a53c016f49962e87d8b0c58687569d5a",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 24,
+      "branch": "codex/api-assurance-gap-completion-20261110",
+      "frozenCommit": "178e465a4132d6087c0c0ec0d5ac591f753ada61",
+      "currentPathState": "repo",
+      "dirtyEntries": 2,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 25,
+      "branch": "codex/api-assurance-gap-completion-20261111",
+      "frozenCommit": "e07408f28af4fa60ee42de8dbd553ea2f43df0ef",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 26,
+      "branch": "codex/api-assurance-gap-completion-20261113",
+      "frozenCommit": "bfb0bfa981bba6582bdc478ed6b9dbb225f1764f",
+      "currentPathState": "repo",
+      "dirtyEntries": 1,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 27,
+      "branch": "codex/api-assurance-20261114",
+      "frozenCommit": "7b2afeaa40cdb619df7e221b4e86c737c2b141a4",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 28,
+      "branch": "codex/abi-gap-report-20261025",
+      "frozenCommit": "3012c100463875a728f3fa4793388e39e0bcdd14",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 53
+    },
+    {
+      "record": 29,
+      "branch": "codex/autosave-20261028-abi-gap-report",
+      "frozenCommit": "0b0ae9cebb057aa5246b542d63ce4d5ae1425020",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 30,
+      "branch": "codex/actor-negative-paths-20261111",
+      "frozenCommit": "86f58fab72a93abe524dfbc7810c75ec06e51238",
+      "currentPathState": "repo",
+      "dirtyEntries": 1,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 31,
+      "branch": "codex/api-assurance-event-indexer-proof-20261026",
+      "frozenCommit": "dcbba7320b839a5e90b1f2df3dd2fbc9c2b21492",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 61
+    },
+    {
+      "record": 32,
+      "branch": "codex/autosave-20261023-api-assurance-gap",
+      "frozenCommit": "43c0bfbb420e9b5355bbd13daae7541cd7873834",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 33,
+      "branch": "codex/autosave-20261024-api-assurance-gap-generated-reports",
+      "frozenCommit": "68abf8abfc814431c3f3544185e06b814a1d9af3",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 51
+    },
+    {
+      "record": 34,
+      "branch": "codex/autosave-20261027-gap-completion-daily",
+      "frozenCommit": "b4cf76b7ff6bffeca21dab0459b6377af9a369d2",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 9
+    },
+    {
+      "record": 35,
+      "branch": "codex/consolidation-20261108",
+      "frozenCommit": "8fc8f66abfadaf1d744cbad68b1996bf5d03114e",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 36,
+      "branch": "codex/write-invariant-metadata-20261113",
+      "frozenCommit": "86f58fab72a93abe524dfbc7810c75ec06e51238",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 37,
+      "branch": "codex/coinbase-usdc-20261115",
+      "frozenCommit": "e7dab3b4639ea971a6d7c5d42cc205f31ebc3b65",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 38,
+      "branch": "codex/contracts-api-20261110",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 39,
+      "branch": "codex/office-gap-build-20261109",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 40,
+      "branch": "codex/office-gap-build-20261110",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 41,
+      "branch": "codex/office-gap-build-20261110-run",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 42,
+      "branch": "codex/office-gap-build-20261110-run2",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 43,
+      "branch": "codex/office-gap-build-20261110-run3",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 44,
+      "branch": "codex/office-gap-build-20261111-run",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 45,
+      "branch": "codex/office-gap-build-20261111-run2",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 46,
+      "branch": "codex/office-gap-build-20261111-run3",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 47,
+      "branch": "codex/office-gap-build-20261112",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 48,
+      "branch": "codex/office-gap-build-20261112-next",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 49,
+      "branch": "codex/office-gap-build-20261112-run",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 1,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 50,
+      "branch": "codex/office-gap-builder-20261113",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 51,
+      "branch": "codex/office-gap-builder-20261113-run",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 52,
+      "branch": "codex/office-gap-builder-20261115-run",
+      "frozenCommit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 53,
+      "branch": null,
+      "frozenCommit": "86f58fab72a93abe524dfbc7810c75ec06e51238",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 54,
+      "branch": "codex/office-gap-check-20261109",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 55,
+      "branch": "codex/office-gap-check-20261110",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 56,
+      "branch": null,
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 57,
+      "branch": "codex/office-gap-check-rerun-20261110",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 58,
+      "branch": "codex/office-gap-check-20261111",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 59,
+      "branch": "codex/office-gap-check-20261112",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 60,
+      "branch": "codex/office-gap-check-20261113",
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 61,
+      "branch": null,
+      "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": true,
+      "contentState": "needs_review",
+      "differentPaths": 12
+    },
+    {
+      "record": 62,
+      "branch": "codex/autosave-20261028-production-indexer-write-coverage",
+      "frozenCommit": "65dfa22091fb98be2600e256a50d29590b70904a",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 79
+    },
+    {
+      "record": 63,
+      "branch": "codex/production-indexer-write-coverage-20261027",
+      "frozenCommit": "3abb8ba274e4c87881d63eb1c0c59fea373627df",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 64,
+      "branch": "codex/production-indexer-write-coverage-20261029",
+      "frozenCommit": "a74e0b4b38805c1a4e04bbee2642b4144369e02a",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 65,
+      "branch": "codex/autosave-20261105-production-indexer-write-coverage",
+      "frozenCommit": "17d2cb851433b43f8f3d7cf387dbfd4f63d02a72",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 62
+    },
+    {
+      "record": 66,
+      "branch": "codex/production-indexer-write-coverage-20261105",
+      "frozenCommit": "a9657c39a4c824789d02ba2706a9c1d6155d043b",
+      "currentPathState": "repo",
+      "dirtyEntries": 5,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 67,
+      "branch": "codex/red-team-harness-20261105",
+      "frozenCommit": "403a3de6688e877be7a2a5148eb2eb73f3c52acd",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 68,
+      "branch": "codex/red-team-harness-20261113",
+      "frozenCommit": "86f58fab72a93abe524dfbc7810c75ec06e51238",
+      "currentPathState": "repo",
+      "dirtyEntries": 2,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 69,
+      "branch": "codex/transaction-request-privacy-20261028",
+      "frozenCommit": "a74e0b4b38805c1a4e04bbee2642b4144369e02a",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 70,
+      "branch": "codex/abi-gap-report-20261011",
+      "frozenCommit": "78735038ba782d93ecaf46142e829e57c8ddd361",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 71,
+      "branch": "codex/autosave-20261014-abi-gap-report",
+      "frozenCommit": "872dd3e305a893583d7a0ccf34b81f60d763da05",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 5
+    },
+    {
+      "record": 72,
+      "branch": "codex/autosave-20261022-abi-gap-report",
+      "frozenCommit": "d82bb03918908d40db215857a9e0566e5a8733c2",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 5
+    },
+    {
+      "record": 73,
+      "branch": "codex/abi-gap-report-20261023",
+      "frozenCommit": "3a1ddc850322854e69a71d507616d5748130a983",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 74,
+      "branch": "codex/actor-negative-paths-20261105",
+      "frozenCommit": "ed299668015aed41d7517c3a7f9e4b58a200fa47",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 75,
+      "branch": "codex/autosave-20261022-api-assurance-event-indexer-proof",
+      "frozenCommit": "3f0e1a224746700045502e04055e20257ef03e74",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 69
+    },
+    {
+      "record": 76,
+      "branch": "codex/autosave-20261022-api-assurance-gap-completion",
+      "frozenCommit": "23d204bc11e936d8355ee507f7ab10611e59d265",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 10
+    },
+    {
+      "record": 77,
+      "branch": "codex/autosave-20261013-base-sepolia-promotion",
+      "frozenCommit": "c88bfcf109e6575c17ff007b73b4f75dabe23430",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 4
+    },
+    {
+      "record": 78,
+      "branch": "codex/base-sepolia-promotion-20261029",
+      "frozenCommit": "712aa3467f5169b0f2ae777943012486d500576a",
+      "currentPathState": "repo",
+      "dirtyEntries": 3,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 79,
+      "branch": "codex/economic-invariants-20261012",
+      "frozenCommit": "754ade06a27fb58c4211f181fb8e9b5e8003eff2",
+      "currentPathState": "repo",
+      "dirtyEntries": 2,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 2
+    },
+    {
+      "record": 80,
+      "branch": "codex/autosave-20261021-event-indexer-proof",
+      "frozenCommit": "34a75fa1b9ce5b72501102e26fb41b82d5a358e9",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 4
+    },
+    {
+      "record": 81,
+      "branch": "codex/local-fork-automation-20261105",
+      "frozenCommit": "90a62e2ab8d401eddd9f2e015b542881ce22377d",
+      "currentPathState": "repo",
+      "dirtyEntries": 5,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 82,
+      "branch": "codex/red-team-harness-20261025",
+      "frozenCommit": "c40cc2fcdd2e3fa74eb56d84795e00564dcc4f81",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "ancestor_default",
+      "differentPaths": 0
+    },
+    {
+      "record": 83,
+      "branch": "codex/autosave-20261104-event-indexer-proof",
+      "frozenCommit": "867131ed53871658890a686c5fb78c145fdbcd64",
+      "currentPathState": "repo",
+      "dirtyEntries": 0,
+      "outOfScope": false,
+      "contentState": "needs_review",
+      "differentPaths": 15
+    }
+  ]
+}
