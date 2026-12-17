@@ -7755,6 +7755,47 @@ describeLive("HTTP API contract integration", () => {
       * await burnThresholdFacet.thresholdGetBurnLimit() / 10_000n;
     expect(burnable).toBeGreaterThan(0n);
 
+    const thresholdExcessAmount = await burnThresholdFacet.thresholdCalculateExcess(founderAddress);
+    expect(thresholdExcessAmount).toBeGreaterThan(0n);
+    const founderBalanceBeforeThresholdExcess = await tokenSupplyFacet.tokenBalanceOf(founderAddress);
+    const supplyBeforeThresholdExcess = await tokenSupplyFacet.totalSupply();
+    const thresholdExcessResponse = await apiCall(port, "POST", "/v1/tokenomics/commands/threshold-burn-excess", {
+      body: { account: founderAddress },
+    });
+    expect(thresholdExcessResponse.status, JSON.stringify(thresholdExcessResponse.payload)).toBe(202);
+    const thresholdExcessTxHash = extractTxHash(thresholdExcessResponse.payload);
+    await expectReceipt(thresholdExcessTxHash);
+    const thresholdExcessReceipt = await provider.getTransactionReceipt(thresholdExcessTxHash);
+    expect(thresholdExcessReceipt?.status).toBe(1);
+    const thresholdExcessEvent = thresholdExcessReceipt!.logs.flatMap((log) => {
+      try {
+        return [burnThresholdFacet.interface.parseLog(log)].filter((event) => event?.name === "ThresholdBurn");
+      } catch {
+        return [];
+      }
+    });
+    expect(thresholdExcessEvent).toHaveLength(1);
+    expect(thresholdExcessEvent[0]?.args[0]).toBe(founderAddress);
+    expect(thresholdExcessEvent[0]?.args[1]).toBe(thresholdExcessAmount);
+    expect(await tokenSupplyFacet.tokenBalanceOf(founderAddress)).toBe(
+      founderBalanceBeforeThresholdExcess - thresholdExcessAmount,
+    );
+    expect(await tokenSupplyFacet.totalSupply()).toBe(supplyBeforeThresholdExcess - thresholdExcessAmount);
+    const indexedThresholdExcess = await waitFor(
+      () => apiCall(port, "POST", "/v1/tokenomics/events/threshold-burn/query", {
+        apiKey: "read-key",
+        body: {
+          fromBlock: String(thresholdExcessReceipt!.blockNumber),
+          toBlock: String(thresholdExcessReceipt!.blockNumber),
+        },
+      }),
+      (response) => response.status === 200 && Array.isArray(response.payload) && response.payload.some(
+        (log) => (log as Record<string, unknown>).transactionHash === thresholdExcessTxHash,
+      ),
+      "tokenomics threshold-excess event query",
+    );
+    expect(indexedThresholdExcess.status).toBe(200);
+
     const thresholdBurnAmount = 1n;
     const founderBalanceBeforeThresholdBurn = await tokenSupplyFacet.tokenBalanceOf(founderAddress);
     const supplyBeforeThresholdBurn = await tokenSupplyFacet.totalSupply();
