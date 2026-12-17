@@ -9385,7 +9385,7 @@
           "sourceCommit": "68abf8abfc814431c3f3544185e06b814a1d9af3",
           "branchCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
           "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
-          "result": "Row 33's 28 candidate method keys are all represented in current default mounted-route safety suites: 3 VestingFacet, 12 VoiceAssetFacet, 1 VoiceLicenseTemplateFacet, 7 VotingPowerFacet, and 5 WhisperBlockFacet. Reviewed scenario titles/assertion paths cover mounted-route preflight before mutation, unauthorized rejection, and stale/replayed rejection. No unique behavior requires porting. This is source/test equivalence, not fresh API-05 method receipt evidence.",
+          "result": "Row 33's 28 candidate method keys are all represented in current default mounted-route safety suites: 3 VestingFacet, 12 VoiceAssetFacet, 1 VoiceLicenseTemplateFacet, 7 VotingPowerFacet, and 5 WhisperBlockFacet. Reviewed scenario titles/assertion paths cover mounted-route preflight before mutation, unauthorized rejection, and stale/replayed rejection. No unique behavior requires porting. This is source/test equivalence, not fresh API-05 method receipt evidence. Exact-head API Quality CI passed all configured steps on PR #51.",
           "checks": [
             "Compared candidate commit 68abf8a against default source at db1c5fd.",
             "Verified key coverage in token-supply/vesting, voice-asset, dataset/license, voting-power, and whisperblock mounted-route command-safety suites.",
@@ -9398,15 +9398,43 @@
             "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e/packages/api/src/workflows/dataset-license-command-safety.integration.test.ts",
             "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e/packages/api/src/workflows/voting-power-command-safety.integration.test.ts",
             "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e/packages/api/src/workflows/whisperblock-command-safety.integration.test.ts"
+          ],
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50089103382",
+          "ciRunId": 50089103382,
+          "ciConclusion": "success"
+        },
+        {
+          "sourceCommit": "3012c100463875a728f3fa4793388e39e0bcdd14",
+          "branchCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
+          "result": "The 53-path candidate delta was reviewed against current default. Its four candidate-only methods are AccessControlFacet.setPaused and the legacy ProposalFacet.propose overload plus the same overload detected through the generated surface; current default intentionally excludes these unsupported controls and has dedicated deny-by-absence safety tests. The candidate's route-safety cases are represented in current default split suites; its voting-power, access-control, emergency, and funded staking-reward fork cases also have matching current default HTTP integration scenarios. Current default's Regression step runs pnpm test across the suite. Historical reports and plans are superseded by newer default artifacts and evolved verification tests. No unique API behavior or test passenger needs porting; historic fork output is not fresh API-05 receipt evidence.",
+          "checks": [
+            "Compared all 53 changed paths against current default; method keys, route-safety suites and fork integration scenarios are represented in current default replacements.",
+            "Only candidate-only method keys are intentionally excluded setPaused and the legacy ProposalFacet.propose overload; current default has dedicated exclusion-safety tests.",
+            "API Quality Regression runs pnpm test, including the current replacement suites."
+          ],
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/3012c100463875a728f3fa4793388e39e0bcdd14",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/app.contract-integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/legacy-proposal-exclusion-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/access-emergency-governance-command-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/voice-asset-transfer-command-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e/packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/voting-power-command-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/whisperblock-command-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/.github/workflows/api-quality.yml"
           ]
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
       "blocker": {
         "owner": "API release coordinator",
-        "action": "Review and deliver the seven remaining clean in-scope candidate passengers among the 83 frozen worktree records, plus review and disposition all 11 retained dirty/unavailable records. Eight clean candidates are now verified as superseded (five previously dispositioned and rows 33, 34, and 76 newly reviewed); the baseline remains 21 already delivered, 51 superseded, 11 retained. The historical 31 candidate-pending branches reconciled to 34 and all 34 were delivered by PR #16. Preserve unrelated user work and out-of-scope candidates."
+        "action": "Review and deliver the six remaining clean in-scope candidate passengers among the 83 frozen worktree records, plus review and disposition all 11 retained dirty/unavailable records. Nine clean candidates are now verified as superseded (five prior dispositions and rows 28, 33, 34, and 76 newly reviewed); the baseline remains 21 already delivered, 51 superseded, 11 retained. The historical 31 candidate-pending branches reconciled to 34 and all 34 were delivered by PR #16. Preserve unrelated user work and out-of-scope candidates."
       },
-      "completionNote": "The prior disposition-only DELIVERY-01 acceptance was marked accepted after PR #16. The user expanded the end state to require actual default delivery or verified default equivalence for every in-scope passenger among the 83 frozen worktree records. The baseline is 21 delivered, 51 superseded, and 11 retained (9 plus 2 label variants); 34 historical candidate-pending branches were delivered by PR #16. Eight clean candidates have now been verified as superseded, including rows 33, 34, and 76. Seven clean candidates and all 11 retained dirty/unavailable rows remain for review and explicit disposition."
+      "completionNote": "The user expanded DELIVERY-01 to require default delivery or verified default equivalence for every in-scope passenger among 83 frozen worktree records. Baseline: 21 delivered, 51 superseded, 11 retained (9 plus 2 label variants); all 34 historical candidate-pending branches were delivered by PR #16. Nine clean candidates are now verified as superseded, including rows 28, 33, 34, and 76; six clean candidates and all 11 retained dirty/unavailable rows remain for review and explicit disposition."
     },
     {
       "id": "TEST-01",
