@@ -1095,7 +1095,15 @@
             "currentBlock": "72704241",
             "evidenceLocation": "governance-proof stage stdoutTail in the referenced aggregate artifact",
             "interpretation": "The governance lifecycle recorded a created proposal and non-expired state before the safe-read sweep; this run had a proposal fixture."
-          }
+          },
+          "apiFixtureEvidencePullRequest": "https://github.com/chefbc2k/api-layer/pull/37",
+          "apiFixtureEvidenceCommit": "74ca7dc765a520dfacba7b91011bba5f1a5f06d6",
+          "apiFixtureExactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/49965528737",
+          "apiFixtureExactHeadCiConclusion": "success",
+          "apiFixtureMergeCommit": "2ed387db4b41c144faf5d8627077afe0f76168de",
+          "apiFixturePostMergeCi": "https://github.com/chefbc2k/api-layer/actions/runs/49975884889",
+          "apiFixturePostMergeCiConclusion": "success",
+          "apiFixtureDeliveryResult": "Proposal 43/state 1 at block 72704241 was recorded before the safe-read sweep, confirming that the run had a governance fixture. PR #37 delivered that evidence to default; exact-head and post-merge API Quality CI passed. API-04 remains waiting on the corrected contract deployment and a 446/446 aggregate."
         }
       ],
       "deliveredCommit": null,
@@ -6526,9 +6534,9 @@
     {
       "id": "DELIVERY-01",
       "ownerAutomationId": "api-assurance-daily-branch-consolidation",
-      "status": "accepted",
+      "status": "in_progress",
       "dependsOn": [],
-      "acceptance": "Every frozen branch/worktree candidate disposition recorded and all approved passengers verified/delivered, with unrelated dirty user work preserved.",
+      "acceptance": "All frozen branch/worktree records have evidence-backed dispositions. Under the user's expanded request, every API-scope unique passenger represented by the 83 frozen worktree records must be verified on remote default or have a verified default-equivalent, and each record must be explicitly closed as delivered, superseded, or retained with its evidence. The 31 historical candidate-pending branches (later reconciled as 34) must have verified default delivery. Preserve unrelated dirty user work and do not integrate out-of-scope candidates.",
       "baseline": {
         "branches": [
           {
@@ -9104,11 +9112,27 @@
             "No branch or worktree record was deleted by this reconciliation."
           ],
           "limitation": "This closes only DELIVERY-01. The retained worktrees are intentionally preserved; unrelated release acceptance items remain open."
+        },
+        {
+          "sourceCommit": "2ed387db4b41c144faf5d8627077afe0f76168de",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "url": "https://github.com/chefbc2k/api-layer/pull/16",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48706116549",
+          "result": "Read-only current-host review found 63 valid Git checkouts, 5 present non-Git directories, 15 missing paths, 10 dirty checkouts, and 35 clean checkout heads ahead of current default. The 31 historical candidate-pending count later reconciled as 34 and those branch dispositions were delivered by PR #16. The prior reported worktree disposition totals 21 delivered + 53 superseded + 11 retained equal 85, not 83, so row identity reconciliation is required. No checkout content was changed in this audit.",
+          "checks": [
+            "PR #16 merge commit 87fd9c949078f1b3efaaa7a1e98353466bed726e and default CI 48706116549 are recorded.",
+            "21 clean office-gap candidates are outside this API-only release scope.",
+            "PR #37 fixture evidence merged as 2ed387db4b41c144faf5d8627077afe0f76168de and post-merge CI 49975884889 passed.",
+            "User worktrees and local files were preserved."
+          ]
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
-      "blocker": null,
-      "completionNote": "All 134 frozen branch records and 83 frozen worktree records have explicit dispositions. The 34 candidate-pending branch dispositions were reconciled as superseded by the default-delivered API candidate in PR #16; all 11 retained user-work records remain preserved and untouched. Default merge 87fd9c949078f1b3efaaa7a1e98353466bed726e passed API quality CI 48706116549. Current worktree inventory has 66 existing worktrees; frozen worktree records are historical inventory entries and are not equivalent to 83 currently present worktrees."
+      "blocker": {
+        "owner": "API release coordinator",
+        "action": "Complete content-level review and default-equivalence checks for the frozen worktree set under the expanded user instruction. The earlier 31 candidate-pending branch count later became 34 and was delivered by PR #16 with passing post-merge CI. The latest ledger reported 83 frozen worktree dispositions as 21 delivered, 53 superseded, and 11 retained, but those counts sum to 85 and must be reconciled by row identity. A current host recheck found 63 valid Git checkouts (10 dirty), 5 present non-Git directories, 15 missing paths, and 35 clean checkout heads ahead of current default, including 21 office-gap candidates outside this API release. Review the remaining API-scope passengers; merge only unique in-scope changes after verifying them, and leave unavailable, non-Git, dirty, or out-of-scope records unresolved until their contents are recoverable or a valid disposition is recorded."
+      },
+      "completionNote": "The prior disposition-only DELIVERY-01 acceptance was marked accepted after PR #16. On 2026-12-17 the user expanded the requested end state to require content-level reconciliation and default delivery for all in-scope unique passengers represented by the frozen worktree set. The current recheck is recorded in output/delivery-01-user-expanded-recheck-2026-12-17.json. It found that the prior 21/53/11 worktree disposition totals sum to 85 rather than 83. DELIVERY-01 is reopened until the row-level discrepancy and all in-scope passenger deliveries are resolved."
     },
     {
       "id": "TEST-01",
