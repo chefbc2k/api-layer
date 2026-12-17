@@ -9427,14 +9427,52 @@
             "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/whisperblock-command-safety.integration.test.ts",
             "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/.github/workflows/api-quality.yml"
           ]
+        },
+        {
+          "sourceCommit": "dcbba7320b839a5e90b1f2df3dd2fbc9c2b21492",
+          "branchCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
+          "result": "The frozen event-indexer candidate's only distinct source addition beyond the already-reviewed older assurance tree is a named staking-indexer-receipts.json artifact mapping and its consistency test. Current default captures every confirmed transaction from the app contract integration producer in the generic http-contract-receipts.json artifact, and the current proof runner consumes that artifact; the extra named output is unnecessary. The rest of the branch's route tests are present in current default split suites, while reports and plans are older. Historical branch receipts are not credited as fresh API-05 method proof.",
+          "checks": [
+            "Current default uses the generic http-contract-receipts.json artifact for all confirmed app integration receipts; the branch's additional named staking artifact is unnecessary.",
+            "Branch-generated method report and output are historical; current API-05 acceptance remains governed by fresh exact-method evidence."
+          ],
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/dcbba7320b839a5e90b1f2df3dd2fbc9c2b21492",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/scripts/indexer-receipt-proof-lib.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/scripts/run-local-fork-assurance.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/scripts/verify-local-fork-lib.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/output/api-release-local-fork-assurance-2026-12-16-run8.json"
+          ]
+        },
+        {
+          "sourceCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+          "branchCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
+          "result": "The frozen candidate's four focused read-test files (ProposalFacet, RightsFacet, VestingFacet, and VoiceAssetFacet) are byte-identical to current default. Other route-safety cases are present in current default suites; generated gap reports and plans are older than current default outputs. This branch contains no smart-contract source or deployment evidence. The existing ProposalFacet.queue read test does not resolve the aggregate's deployed queue HTTP 500 or satisfy API-04.",
+          "checks": [
+            "Four read-test files in the candidate are byte-identical to current default.",
+            "The candidate has no contract-source changes; current API-04 remains blocked on the deployed ProposalFacet.queue correction and 446/446 aggregate."
+          ],
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/modules/governance/primitives/proposal-reads.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/modules/licensing/primitives/rights-reads.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/output/api-test-gap-report.json",
+            "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/output/gap-builder-plan.json"
+          ]
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
       "blocker": {
         "owner": "API release coordinator",
-        "action": "Review and deliver the six remaining clean in-scope candidate passengers among the 83 frozen worktree records, plus review and disposition all 11 retained dirty/unavailable records. Nine clean candidates are now verified as superseded (five prior dispositions and rows 28, 33, 34, and 76 newly reviewed); the baseline remains 21 already delivered, 51 superseded, 11 retained. The historical 31 candidate-pending branches reconciled to 34 and all 34 were delivered by PR #16. Preserve unrelated user work and out-of-scope candidates."
+        "action": "Review and deliver the four remaining clean in-scope candidate passengers among the 83 frozen worktree records, plus review and disposition all 11 retained dirty/unavailable records. Eleven clean candidates are now verified as superseded (five prior dispositions and rows 28, 31, 33, 34, 38, and 76 newly reviewed); the baseline remains 21 already delivered, 51 superseded, 11 retained. The historical 31 candidate-pending branches reconciled to 34 and all 34 were delivered by PR #16. Preserve unrelated user work and out-of-scope candidates."
       },
-      "completionNote": "The user expanded DELIVERY-01 to require default delivery or verified default equivalence for every in-scope passenger among 83 frozen worktree records. Baseline: 21 delivered, 51 superseded, 11 retained (9 plus 2 label variants); all 34 historical candidate-pending branches were delivered by PR #16. Nine clean candidates are now verified as superseded, including rows 28, 33, 34, and 76; six clean candidates and all 11 retained dirty/unavailable rows remain for review and explicit disposition."
+      "completionNote": "The user expanded DELIVERY-01 to require default delivery or verified default equivalence for every in-scope passenger among 83 frozen worktree records. Baseline: 21 delivered, 51 superseded, 11 retained; all 34 historical candidate-pending branches were delivered by PR #16. Eleven clean candidates are verified as superseded, including rows 28, 31, 33, 34, 38, and 76; four clean candidates and all 11 retained dirty/unavailable rows remain for review and explicit disposition."
     },
     {
       "id": "TEST-01",
