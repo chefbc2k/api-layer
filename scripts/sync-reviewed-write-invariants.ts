@@ -56,14 +56,12 @@ const neverAutomateMethod = /^(diamondCut|emergencyForceAdd|executeMultisigWithd
 const configMethod = /^(addOperationType|addOperator|configure|init|pause|removeOperator|set|unpause|update.*Config|update.*Address|updateFee|updateMinDelay|updateProposalThreshold|updateQuorum|updateVotingDelay|updateVotingPeriod)/u;
 
 const eventNamesByMethodKey: Record<string, string[]> = {
-  "AccessControlFacet.emergencyForceAdd": ["RoleGranted", "SecurityAction"],
   "AccessControlFacet.grantRole": ["RoleGranted"],
   "AccessControlFacet.renounceRole": ["RoleRenounced"],
   "AccessControlFacet.revokeRole": ["RoleRevoked", "ParticipantRoleRevoked"],
   "AccessControlFacet.setDefaultValidityPeriod": ["SecurityAction"],
   "AccessControlFacet.setMinValidations": ["SecurityAction"],
   "AccessControlFacet.setPaused": ["EmergencyFacet.EmergencyStateChanged"],
-  "AccessControlFacet.setRecoveryActive": ["SecurityAction"],
   "CommunityRewardsFacet.claim": ["Claimed"],
   "CommunityRewardsFacet.createCampaign": ["CampaignCreated", "CampaignVestingConfig", "CampaignCapConfig"],
   "CommunityRewardsFacet.unpauseCampaign": ["CampaignUnpaused"],
@@ -153,7 +151,6 @@ const eventNamesByMethodKey: Record<string, string[]> = {
 };
 
 const allEventsRequiredMethods = new Set([
-  "AccessControlFacet.emergencyForceAdd",
   "CommunityRewardsFacet.createCampaign",
   "DelegationFacet.delegate",
   "DelegationFacet.delegateBySig",
@@ -170,7 +167,9 @@ const allEventsRequiredMethods = new Set([
 ]);
 
 const readbackOverrides: Record<string, string[]> = {
+  "AccessControlFacet.emergencyForceAdd": ["AccessControlFacet.hasRole"],
   "AccessControlFacet.setPaused": ["EmergencyFacet.getEmergencyState"],
+  "AccessControlFacet.setRecoveryActive": ["AccessControlFacet.getRoleConfig"],
   "AccessControlFacet.grantRole": ["AccessControlFacet.hasRole", "AccessControlFacet.getRoleMember"],
   "AccessControlFacet.revokeRole": ["AccessControlFacet.hasRole", "AccessControlFacet.getRoleMember"],
   "DiamondCutFacet.diamondCut": ["DiamondLoupeFacet.facets", "DiamondLoupeFacet.facetFunctionSelectors"],
@@ -223,6 +222,20 @@ function similarity(left: string, right: string): number {
 }
 
 function actorFor(method: AbiMethod): WriteInvariant["requiredActor"] {
+  if (method.facetName === "AccessControlFacet" && method.methodName === "emergencyForceAdd") {
+    return {
+      kind: "role",
+      roles: ["EMERGENCY_ADMIN_ROLE"],
+      description: "The signer must hold EMERGENCY_ADMIN_ROLE to invoke the emergency recovery grant.",
+    };
+  }
+  if (method.facetName === "AccessControlFacet" && method.methodName === "setRecoveryActive") {
+    return {
+      kind: "role",
+      roles: ["TIMELOCK_ROLE"],
+      description: "The signer must hold TIMELOCK_ROLE to update role recovery configuration.",
+    };
+  }
   if (method.facetName === "AccessControlFacet" && method.methodName === "setPaused") {
     return {
       kind: "role",
@@ -250,6 +263,16 @@ function actorFor(method: AbiMethod): WriteInvariant["requiredActor"] {
 }
 
 function preconditionsFor(method: AbiMethod, actor: WriteInvariant["requiredActor"]): WriteInvariant["preconditions"] {
+  if (method.facetName === "AccessControlFacet" && method.methodName === "emergencyForceAdd") {
+    return [
+      { kind: "authorization", description: actor.description },
+      { kind: "argument", description: "The account must differ from msg.sender, and role must be BOARD_MEMBER_ROLE, FOUNDER_ROLE, or TREASURY_ROLE." },
+      { kind: "protocol-state", description: "Recovery is allowed only when role membership is at or below minMemberLimit or recoveryActive is true; membership must remain below memberLimit plus one." },
+    ];
+  }
+  if (method.facetName === "AccessControlFacet" && method.methodName === "setRecoveryActive") {
+    return [{ kind: "authorization", description: actor.description }];
+  }
   const result: WriteInvariant["preconditions"] = [{
     kind: "authorization",
     description: actor.kind === "permissionless" ? "The caller may be arbitrary, but the transition must satisfy all on-chain guards." : actor.description,
