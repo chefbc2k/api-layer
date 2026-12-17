@@ -381,6 +381,7 @@
 - Revalidated row 80's existing PR #40 superseded disposition; its API-surface change is only a generated timestamp and remaining differences are node_modules symlink artifacts.
 - Revalidated rows 71 and 72's existing PR #40 superseded dispositions against newer default-branch generated outputs; no new candidate closures were counted.
 - Revalidated row 22's prior PR #40 timestamp-only disposition; newly dispositioned row 34 after confirming its 27-method safety test is identical on default and its extra routes are intentionally excluded with dedicated guards.
+- Reviewed frozen DELIVERY-01 row 76: its historical 107-method fork snapshot is superseded by current 136-method evidence, and all 16 candidate route keys are covered by current default safety suites.
 
 ## [0.1.406] - 2026-10-27
 
