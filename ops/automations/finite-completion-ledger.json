@@ -2517,6 +2517,22 @@
           "ciConclusion": "success",
           "artifactSha256": "c7bca27fcb5fededa4f45d1333546141359813ff10dcbfc479be3dd327dbda93",
           "result": "Merged to master. Exact-head API quality CI passed; durable threshold-burn method receipt, event, PostgreSQL ingestion and idempotent replay evidence is now delivered on default. Default accepted method count advances from 107/260 to 108/260; local aggregate remains 136/260."
+        },
+        {
+          "sourceCommit": "97f42a94a2d7ffbc20de2dd2a5a2ed0a7fd2bbf1",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/31",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49942834650",
+          "ciConclusion": "in_progress",
+          "testCommand": "pnpm exec vitest run packages/api/src/app.contract-integration.test.ts -t 'preserves token supply receipts for durable indexer proof on a disposable fork' --maxWorkers 1",
+          "testResult": "The file collected 38 integration cases and skipped all 38 because the approved RPC/diamond configuration and API_LAYER_RUN_CONTRACT_INTEGRATION opt-in are absent. This did not execute thresholdBurnExcess.",
+          "checks": [
+            "API_LAYER_DEPLOYMENT_MANIFEST=reviewed/ci-deployment-selectors.json pnpm run codegen passed, including the 260/260 write-invariant gate.",
+            "pnpm exec tsc -b passed.",
+            "pnpm exec eslint packages/api/src/app.contract-integration.test.ts passed.",
+            "The new test asserts thresholdBurnExcess receipt status, ThresholdBurn event account/amount, founder balance and total-supply deltas, and indexed event query."
+          ],
+          "result": "A test-only integration case for BurnThresholdFacet.thresholdBurnExcess was added in PR #31. The method remains open. The latest default ledger snapshot records 108/260 durable methods delivered on default and 136/260 in the local cumulative candidate (124 candidate keys open); static 260/260 invariant coverage is a separate measure.",
+          "limitation": "No fork transaction, PostgreSQL projection, or replay evidence was generated for thresholdBurnExcess. No API-05 count changes until that full evidence is executed and delivered."
         }
       ],
       "deliveredCommit": null,
@@ -6369,6 +6385,24 @@
           "rawSummarySha256": "22ef5c30aa218f8887511da55700e88dd8adb42680975af172a4553ad9fa19ef",
           "result": "Post-merge default API quality CI passed. Downloaded hosted coverage reports 100% in all frozen dimensions; raw summary SHA-256 is recorded and matches the expected canonical summary.",
           "limitation": "API-08 remains open on runtime, deployment, external security/privacy and release acceptance criteria despite full coverage."
+        },
+        {
+          "observedOn": "2026-12-17",
+          "source": "User release-scope instruction in this chat",
+          "userRequestedSequence": [
+            "Review the current proposal packet and contract artifacts for required changes before the API release; make and deploy the corrected proposal contract through the currently used contract only after its review and release prerequisites are satisfied.",
+            "Deploy treasury rules needed for capability evidence, assign supported treasury roles to authorized test actors, and produce beneficiary payout/supply-conservation proof; prepare any required funding accounts through the authorized test workflow.",
+            "After the preceding contract/API prerequisites pass, configure the explicit Base Sepolia live-promotion opt-in and execute the two previously authorized fixture-backed workflows with approved RPC and actor configuration.",
+            "After acceptance of those items, deploy the API to the user-authorized API origin/home scope using a test identity, with migration/grants evidence, an approved rollback target, and security-advisory disposition recorded."
+          ],
+          "authorization": "The user explicitly authorized the API deployment after the preceding acceptance items. This supplements the earlier conditional authorization for the two fixture-backed Base Sepolia workflows; it does not waive release gates or authorize unrelated deployments.",
+          "unresolvedInputs": [
+            "GitHub Actions billing/spending limit must permit hosted CONTRACTS Foundry/security checks.",
+            "Contract PRs #189/#190/#191 require review, hosted validation, and approved deployment evidence before API-04/API-06 can close.",
+            "Approved direct Base Sepolia RPC endpoints, explicit promotion opt-in, and funded isolated test actors must be available after API-04 passes.",
+            "Exact deployed API origin/revision, owner-scoped test identities, current read-only migration/grants attestation, rollback target, and security-advisory disposition are still required."
+          ],
+          "limitation": "No contract or API deployment, grant, public testnet transaction, migration write, or production privacy check is claimed by this authorization record. API-08 remains open."
         }
       ],
       "deliveredCommit": null,
