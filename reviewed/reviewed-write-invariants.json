@@ -8325,11 +8325,7 @@
         },
         {
           "kind": "argument",
-          "description": "All required address inputs are non-zero, distinct where required, and authorized for their declared relationship."
-        },
-        {
-          "kind": "protocol-state",
-          "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
+          "description": "buybackBps must be at most 4000; cadence and requiredMonths must be non-zero; minMonthlyRevenue must be non-zero when buybackBps is non-zero; and the buyback share must fit within the platform-fee allocation."
         }
       ],
       "postStateReadbacks": {
@@ -8350,20 +8346,9 @@
         "rationale": "Every listed canonical transition event must be present in the successful receipt."
       },
       "balanceEffects": {
-        "mode": "tracked",
-        "effects": [
-          {
-            "asset": "erc20",
-            "direction": "burn",
-            "accounts": [
-              "caller",
-              "affected owner or beneficiary",
-              "protocol custody/treasury when applicable"
-            ],
-            "assertion": "Pre/post balances and allowances reconcile exactly with receipt amounts, fees, burns, mints, custody, and protocol-accounting deltas; failed or replayed calls move no value."
-          }
-        ],
-        "rationale": "This method can change ownership, custody, allowance, entitlement, supply, or a withdrawable balance."
+        "mode": "none",
+        "effects": [],
+        "rationale": "This method updates buyback configuration storage and emits BuybackConfigUpdated; it does not transfer, mint, burn, or approve tokens."
       },
       "replayConstraints": {
         "mode": "idempotent",
@@ -8409,8 +8394,8 @@
           "description": "The signer must hold GOVERNANCE_ROLE for PaymentFacet.setBuybackConfigStruct."
         },
         {
-          "kind": "protocol-state",
-          "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
+          "kind": "argument",
+          "description": "buybackBps must be at most 4000; cadence and requiredMonths must be non-zero; minMonthlyRevenue must be non-zero when buybackBps is non-zero; and the buyback share must fit within the platform-fee allocation."
         }
       ],
       "postStateReadbacks": {
@@ -8431,20 +8416,9 @@
         "rationale": "Every listed canonical transition event must be present in the successful receipt."
       },
       "balanceEffects": {
-        "mode": "tracked",
-        "effects": [
-          {
-            "asset": "erc20",
-            "direction": "burn",
-            "accounts": [
-              "caller",
-              "affected owner or beneficiary",
-              "protocol custody/treasury when applicable"
-            ],
-            "assertion": "Pre/post balances and allowances reconcile exactly with receipt amounts, fees, burns, mints, custody, and protocol-accounting deltas; failed or replayed calls move no value."
-          }
-        ],
-        "rationale": "This method can change ownership, custody, allowance, entitlement, supply, or a withdrawable balance."
+        "mode": "none",
+        "effects": [],
+        "rationale": "This method updates buyback configuration storage and emits BuybackConfigUpdated; it does not transfer, mint, burn, or approve tokens."
       },
       "replayConstraints": {
         "mode": "idempotent",
