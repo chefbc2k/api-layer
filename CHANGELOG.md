@@ -1,3 +1,8 @@
+## 2026-12-17 — Add AccessControl fork receipt proof
+
+- Added a loopback-only AccessControl integration stage for eventless recovery activation and emergency role grant, plus founder-sunset scheduling/execution. The runner sends the captured receipts through PostgreSQL indexing and replay after safe-read stages.
+- The suite records the known `setPaused` failure as a no-transaction blocker. No runtime method proof count is claimed until the exact-source aggregate executes and passes.
+
 ## 2026-12-17 — Add threshold excess receipt integration coverage
 
 - Added a disposable-fork API integration case for `BurnThresholdFacet.thresholdBurnExcess`, checking the transaction receipt, `ThresholdBurn` event, founder balance and total-supply deltas, and indexed event query.
