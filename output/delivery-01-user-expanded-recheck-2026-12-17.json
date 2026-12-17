@@ -171,7 +171,7 @@
       ]
     },
     "cleanNondefaultInScopeCandidateCount": 9,
-    "limitation": "Mechanical triage identified 9 clean in-scope candidates still requiring semantic review; rows 22, 34, 71, 72, 77, and 80 were reviewed and superseded on 2026-12-17."
+    "limitation": "Mechanical triage identified 9 clean in-scope candidates still requiring semantic review; rows 22, 71, 72, 77, and 80 had prior PR #40 dispositions revalidated, and row 34 was newly dispositioned on 2026-12-17."
   },
   "candidateDelivery": {
     "earlierPendingCount": 31,
@@ -192,12 +192,13 @@
     "historicalSummaryError": "A later completion note reported 53 superseded worktrees; the exact 83-row baseline has 51 superseded rows, 21 already-delivered rows, 9 retained user work rows and 2 retained_user_work rows. The 53 figure double-counted two retained rows."
   },
   "changesMadeByAudit": [
-    "Semantic review and superseded disposition recorded for frozen row 77; no frozen candidate branch or worktree was modified.",
-    "Semantic review and superseded disposition recorded for frozen row 80; no frozen candidate branch or worktree was modified.",
-    "Semantic reviews and superseded dispositions recorded for frozen rows 71 and 72; no frozen candidate branch or worktree was modified.",
-    "Semantic reviews and superseded dispositions recorded for frozen rows 22 and 34; no frozen candidate branch or worktree was modified."
+    "Revalidated frozen row 77's PR #40 superseded disposition; no frozen candidate branch or worktree was modified.",
+    "Revalidated frozen row 80's PR #40 superseded disposition; no frozen candidate branch or worktree was modified.",
+    "Revalidated frozen rows 71 and 72's PR #40 superseded dispositions; no frozen candidate branch or worktree was modified.",
+    "Semantic reviews and superseded dispositions recorded for frozen rows 22 and 34; no frozen candidate branch or worktree was modified.",
+    "Recorded new superseded disposition for frozen row 34; no candidate branch or worktree was modified."
   ],
-  "result": "Current-host recheck reconciles the prior disposition arithmetic to exactly 83 rows. Frozen rows 22, 34, 71, 72, 77, and 80 were semantically reviewed and superseded against current default; 9 clean in-scope candidates remain for semantic review. No candidate branches or worktrees were modified.",
+  "result": "Current-host recheck reconciles the prior disposition arithmetic to exactly 83 rows. Prior PR #40 dispositions for frozen rows 22, 71, 72, 77, and 80 were revalidated without incrementing closure counts; row 34 was newly superseded against current default. Nine clean in-scope candidates remain for semantic review. No candidate branches or worktrees were modified.",
   "retainedWorktreeBranches": [
     {
       "branch": "refs/heads/codex/autosave-20261114-root-assurance",
@@ -484,8 +485,12 @@
           "https://github.com/chefbc2k/api-layer/commit/7b777570e9e592c2b05e850c45015fca2b773271",
           "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/output/api-test-gap-report.json",
           "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/output/gap-builder-plan.json"
-        ]
-      }
+        ],
+        "reviewKind": "revalidation",
+        "priorDispositionPullRequest": "https://github.com/chefbc2k/api-layer/pull/40",
+        "countsAsNewDisposition": false
+      },
+      "priorDispositionPullRequest": "https://github.com/chefbc2k/api-layer/pull/40"
     },
     {
       "record": 23,
@@ -617,7 +622,8 @@
           "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts",
           "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/packages/api/src/workflows/legacy-proposal-exclusion-safety.integration.test.ts",
           "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/scripts/seed-api-surface.ts"
-        ]
+        ],
+        "reviewKind": "new_disposition"
       }
     },
     {
@@ -997,8 +1003,12 @@
         "references": [
           "https://github.com/chefbc2k/api-layer/commit/872dd3e305a893583d7a0ccf34b81f60d763da05",
           "https://github.com/chefbc2k/api-layer/commit/b6bd53a58848f73ed76510af2d2c909b80aecc42"
-        ]
-      }
+        ],
+        "reviewKind": "revalidation",
+        "priorDispositionPullRequest": "https://github.com/chefbc2k/api-layer/pull/40",
+        "countsAsNewDisposition": false
+      },
+      "priorDispositionPullRequest": "https://github.com/chefbc2k/api-layer/pull/40"
     },
     {
       "record": 72,
@@ -1018,8 +1028,12 @@
           "https://github.com/chefbc2k/api-layer/commit/d82bb03918908d40db215857a9e0566e5a8733c2",
           "https://github.com/chefbc2k/api-layer/blob/b6bd53a58848f73ed76510af2d2c909b80aecc42/output/api-test-gap-report.json",
           "https://github.com/chefbc2k/api-layer/blob/b6bd53a58848f73ed76510af2d2c909b80aecc42/output/gap-builder-plan.json"
-        ]
-      }
+        ],
+        "reviewKind": "revalidation",
+        "priorDispositionPullRequest": "https://github.com/chefbc2k/api-layer/pull/40",
+        "countsAsNewDisposition": false
+      },
+      "priorDispositionPullRequest": "https://github.com/chefbc2k/api-layer/pull/40"
     },
     {
       "record": 73,
@@ -1086,8 +1100,12 @@
           "https://github.com/chefbc2k/api-layer/blob/654db69bbf90490f15330f03823ce1bde3ded07d/scripts/check-http-api-coverage.ts",
           "https://github.com/chefbc2k/api-layer/blob/654db69bbf90490f15330f03823ce1bde3ded07d/scripts/verify-local-fork-lib.ts"
         ],
-        "result": "No unique API implementation or runtime proof needs porting from row 77. The current default explicitly excludes the stale setPaused surface exposure and records a newer fail-closed promotion preflight. This disposition does not satisfy API-07 or authorize live transactions."
-      }
+        "result": "No unique API implementation or runtime proof needs porting from row 77. The current default explicitly excludes the stale setPaused surface exposure and records a newer fail-closed promotion preflight. This disposition does not satisfy API-07 or authorize live transactions.",
+        "reviewKind": "revalidation",
+        "priorDispositionPullRequest": "https://github.com/chefbc2k/api-layer/pull/40",
+        "countsAsNewDisposition": false
+      },
+      "priorDispositionPullRequest": "https://github.com/chefbc2k/api-layer/pull/40"
     },
     {
       "record": 78,
@@ -1132,8 +1150,12 @@
           "https://github.com/chefbc2k/api-layer/commit/34a75fa1b9ce5b72501102e26fb41b82d5a358e9",
           "https://github.com/chefbc2k/api-layer/commit/81428cf146ea6304dbcff9541424ab38df118be2"
         ],
-        "result": "No API behavior, test, or proof delta requires porting from this clean frozen candidate. Its only reviewed-api-surface change is a generated timestamp; remaining differences are node_modules symlink artifacts."
-      }
+        "result": "No API behavior, test, or proof delta requires porting from this clean frozen candidate. Its only reviewed-api-surface change is a generated timestamp; remaining differences are node_modules symlink artifacts.",
+        "reviewKind": "revalidation",
+        "priorDispositionPullRequest": "https://github.com/chefbc2k/api-layer/pull/40",
+        "countsAsNewDisposition": false
+      },
+      "priorDispositionPullRequest": "https://github.com/chefbc2k/api-layer/pull/40"
     },
     {
       "record": 81,
@@ -1185,7 +1207,10 @@
         "https://github.com/chefbc2k/api-layer/blob/654db69bbf90490f15330f03823ce1bde3ded07d/scripts/verify-local-fork-lib.ts"
       ],
       "result": "No unique API implementation or runtime proof needs porting from row 77. The current default explicitly excludes the stale setPaused surface exposure and records a newer fail-closed promotion preflight. This disposition does not satisfy API-07 or authorize live transactions.",
-      "disposition": "superseded"
+      "disposition": "superseded",
+      "reviewKind": "revalidation",
+      "priorDispositionPullRequest": "https://github.com/chefbc2k/api-layer/pull/40",
+      "countsAsNewDisposition": false
     },
     {
       "record": 80,
@@ -1202,7 +1227,10 @@
         "https://github.com/chefbc2k/api-layer/commit/81428cf146ea6304dbcff9541424ab38df118be2"
       ],
       "result": "No API behavior, test, or proof delta requires porting from this clean frozen candidate. Its only reviewed-api-surface change is a generated timestamp; remaining differences are node_modules symlink artifacts.",
-      "disposition": "superseded"
+      "disposition": "superseded",
+      "reviewKind": "revalidation",
+      "priorDispositionPullRequest": "https://github.com/chefbc2k/api-layer/pull/40",
+      "countsAsNewDisposition": false
     },
     {
       "record": 71,
@@ -1213,7 +1241,10 @@
       "references": [
         "https://github.com/chefbc2k/api-layer/commit/872dd3e305a893583d7a0ccf34b81f60d763da05",
         "https://github.com/chefbc2k/api-layer/commit/b6bd53a58848f73ed76510af2d2c909b80aecc42"
-      ]
+      ],
+      "reviewKind": "revalidation",
+      "priorDispositionPullRequest": "https://github.com/chefbc2k/api-layer/pull/40",
+      "countsAsNewDisposition": false
     },
     {
       "record": 72,
@@ -1225,7 +1256,10 @@
         "https://github.com/chefbc2k/api-layer/commit/d82bb03918908d40db215857a9e0566e5a8733c2",
         "https://github.com/chefbc2k/api-layer/blob/b6bd53a58848f73ed76510af2d2c909b80aecc42/output/api-test-gap-report.json",
         "https://github.com/chefbc2k/api-layer/blob/b6bd53a58848f73ed76510af2d2c909b80aecc42/output/gap-builder-plan.json"
-      ]
+      ],
+      "reviewKind": "revalidation",
+      "priorDispositionPullRequest": "https://github.com/chefbc2k/api-layer/pull/40",
+      "countsAsNewDisposition": false
     },
     {
       "record": 22,
@@ -1237,7 +1271,10 @@
         "https://github.com/chefbc2k/api-layer/commit/7b777570e9e592c2b05e850c45015fca2b773271",
         "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/output/api-test-gap-report.json",
         "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/output/gap-builder-plan.json"
-      ]
+      ],
+      "reviewKind": "revalidation",
+      "priorDispositionPullRequest": "https://github.com/chefbc2k/api-layer/pull/40",
+      "countsAsNewDisposition": false
     },
     {
       "record": 34,
