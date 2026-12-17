@@ -1112,6 +1112,12 @@
           "runMode": "disposable Base Sepolia fork on loopback; live flags disabled",
           "result": "Fresh safe-read sweep passed 443/446. ProposalFacet.queue still returns HTTP 500 ProposalExpired; ProposalFacet.getActiveProposals and getProposalTypeConfig each timed out at 20 seconds. API-04 remains open.",
           "limitation": "The run used the committed source head plus the documented test-only route-exclusion correction. No deployed contract change or live transaction."
+        },
+        {
+          "sourceCommit": "20f7d98abed21c7334681254683f6325436d9351",
+          "artifact": "output/contracts-api-release-status-2026-12-17.json",
+          "result": "Refreshed CONTRACTS PR #189: still open/draft at 5daf06f; latest Foundry run 49935428834 and Security run 49935428661 both failed. No merge or deployed ProposalFacet.queue proof is present.",
+          "limitation": "The status snapshot does not substitute for successful hosted validation, contract merge/deployment, and a clean 446/446 API fork aggregate."
         }
       ],
       "deliveredCommit": null,
@@ -3303,6 +3309,12 @@
           "billingAnnotation": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49938167568/job/153918964483",
           "hostedResult": "GitHub did not start Foundry or security jobs because recent account payments failed or the spending limit must be increased.",
           "limitation": "No deployed facet, treasury signer role, approval event/status read, or deployed vesting beneficiary credit evidence exists. PR #191 still contains the recorded local 1/1 beneficiary-credit regression and requires hosted validation/deployment."
+        },
+        {
+          "sourceCommit": "20f7d98abed21c7334681254683f6325436d9351",
+          "artifact": "output/contracts-api-release-status-2026-12-17.json",
+          "result": "Refreshed CONTRACTS PR #190 at efadd0c and PR #191 at 97ac45b: both remain open/draft. Their latest Foundry/Security workflows failed (runs 49938167568/49938167517 and 49689287740/49689287775 respectively). No deployed treasury-role, approval-observability, or beneficiary-credit/supply-conservation proof is present.",
+          "limitation": "Hosted validation, merge/deployment, supported role grant, and deployed economic evidence remain required."
         }
       ],
       "deliveredCommit": null,
@@ -9742,6 +9754,15 @@
           "result": "The raw loopback eth_getTransactionCount nonce reconciliation helper and regression are present in current default. The remaining test-key aliases use the same founder signer as current fixtures; the one restore alias already exists in default. reviewed-api-surface differs only by a generated timestamp, and the Nov 5 receipt artifact is superseded by the Dec 16 default artifact. No unique passenger remains.",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50095829855",
           "ciConclusion": "success"
+        },
+        {
+          "sourceCommit": "20f7d98abed21c7334681254683f6325436d9351",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
+          "artifact": "output/api-release-local-fork-recheck-2026-12-17.json",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50113285102",
+          "ciRunId": 50113285102,
+          "ciConclusion": "success",
+          "result": "Exact-head API Quality CI passed on 20f7d98. The test expectation correction and evidence/ledger update are validated. Eight retained worktree reviews are recorded; three unavailable/dirty records remain open."
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",

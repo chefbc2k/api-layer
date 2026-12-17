@@ -6210,3 +6210,7 @@ Reviewed frozen candidate `codex/autosave-20261024-api-assurance-gap-generated-r
 ## 2026-12-17 — Local fork release recheck
 
 Recorded a fresh disposable-fork assurance run in `output/api-release-local-fork-recheck-2026-12-17.json`. The safe-read sweep passed 443/446; the expired proposal queue and two slow governance reads remain open. API-05 stayed at 136/260 local and 108/260 accepted on default because staking configuration and burn-role setup failed before a retained cumulative receipt artifact could be produced. Corrected the excluded `setPaused` integration expectation to HTTP 404, matching the deny-by-absence safety test. No production or live testnet transaction was sent.
+
+## 2026-12-17 — Refresh contract release checks
+
+Recorded current CONTRACTS PR #189/#190/#191 heads and their latest failed hosted Foundry/Security runs in `output/contracts-api-release-status-2026-12-17.json`. All remain open drafts without merge or deployed acceptance evidence. API Quality CI passed on API commit `20f7d98` (run 50113285102); DELIVERY-01 still has three retained records awaiting restoration/export.
