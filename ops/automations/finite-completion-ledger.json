@@ -9228,7 +9228,22 @@
             "https://github.com/chefbc2k/api-layer/commit/34a75fa1b9ce5b72501102e26fb41b82d5a358e9",
             "https://github.com/chefbc2k/api-layer/commit/81428cf146ea6304dbcff9541424ab38df118be2"
           ],
-          "result": "The clean frozen candidate contains only a generated API-surface timestamp difference and node_modules symlink artifacts; no API behavior, test, or runtime proof needs porting."
+          "result": "The clean frozen candidate contains only a generated API-surface timestamp difference and node_modules symlink artifacts; no API behavior, test, or runtime proof needs porting.",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/47",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50060741828",
+          "ciConclusion": "success",
+          "checkedSteps": [
+            "TypeScript",
+            "lint",
+            "build",
+            "disposable PostgreSQL/native-USDC fork",
+            "regression",
+            "coverage",
+            "API surface",
+            "actor boundaries",
+            "red team",
+            "indexer assurance"
+          ]
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
