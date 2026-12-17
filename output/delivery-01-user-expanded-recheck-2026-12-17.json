@@ -99,16 +99,6 @@
           "differentPaths": 61
         },
         {
-          "record": 33,
-          "branch": "codex/autosave-20261024-api-assurance-gap-generated-reports",
-          "frozenCommit": "68abf8abfc814431c3f3544185e06b814a1d9af3",
-          "currentPathState": "repo",
-          "dirtyEntries": 0,
-          "outOfScope": false,
-          "contentState": "needs_review",
-          "differentPaths": 51
-        },
-        {
           "record": 38,
           "branch": "codex/contracts-api-20261110",
           "frozenCommit": "66bf0e188ca505aa1dc157c063ba72b2ae2f6d85",
@@ -189,7 +179,7 @@
     "Recorded new superseded disposition for frozen row 34; no candidate branch or worktree was modified.",
     "Recorded new superseded disposition for frozen row 76; no candidate branch or worktree was modified."
   ],
-  "result": "Current-host recheck reconciles the prior disposition arithmetic to exactly 83 rows. Prior PR #40 dispositions for rows 22, 71, 72, 77, and 80 were revalidated without incrementing closure counts; rows 34 and 76 were newly superseded against current default. Eight clean in-scope candidates remain for semantic review. No candidate branches or worktrees were modified.",
+  "result": "Current-host recheck reconciles the prior disposition arithmetic to exactly 83 rows. Prior PR #40 dispositions for rows 22, 71, 72, 77, and 80 were revalidated without incrementing closure counts; rows 33, 34, and 76 were newly superseded against current default. Seven clean in-scope candidates remain for semantic review. No candidate branches or worktrees were modified.",
   "retainedWorktreeBranches": [
     {
       "branch": "refs/heads/codex/autosave-20261114-root-assurance",
@@ -591,7 +581,22 @@
       "dirtyEntries": 0,
       "outOfScope": false,
       "contentState": "needs_review",
-      "differentPaths": 51
+      "differentPaths": 51,
+      "disposition": "superseded",
+      "semanticReview": {
+        "reviewKind": "new_disposition",
+        "reviewedAgainstDefaultCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+        "reviewedOn": "2026-12-17",
+        "result": "The frozen row-33 candidate adds two workflow-safety test files with 28 selected method keys: 3 VestingFacet, 12 VoiceAssetFacet, 1 VoiceLicenseTemplateFacet, 7 VotingPowerFacet, and 5 WhisperBlockFacet. All 28 keys are covered by current default mounted-route command-safety suites: token-supply/vesting, voice-asset, dataset/license, voting-power, and whisperblock. The current suites exercise mounted-route preflight before mutation, unauthorized rejection, and stale/replayed rejection; the whisperblock suite also covers an additional fingerprint-registration key. Candidate generated reports are older snapshots. No unique API implementation, test behavior, or current runtime receipt proof needs porting. Historical candidate evidence is not counted as fresh API-05 method proof.",
+        "references": [
+          "https://github.com/chefbc2k/api-layer/commit/68abf8abfc814431c3f3544185e06b814a1d9af3",
+          "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/token-supply-vesting-command-safety.integration.test.ts",
+          "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/voice-asset-command-safety.integration.test.ts",
+          "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/dataset-license-command-safety.integration.test.ts",
+          "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/voting-power-command-safety.integration.test.ts",
+          "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/whisperblock-command-safety.integration.test.ts"
+        ]
+      }
     },
     {
       "record": 34,
@@ -1307,6 +1312,23 @@
         "https://github.com/chefbc2k/api-layer/blob/e87e9997abba4e16eaab07c2f39d4426e684950b/packages/api/src/workflows/rights-staking-token-command-safety.integration.test.ts",
         "https://github.com/chefbc2k/api-layer/blob/e87e9997abba4e16eaab07c2f39d4426e684950b/verify-local-fork-indexer-output.json"
       ]
+    },
+    {
+      "record": 33,
+      "disposition": "superseded",
+      "reviewKind": "new_disposition",
+      "reviewedAgainstDefaultCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+      "reviewedOn": "2026-12-17",
+      "result": "The frozen row-33 candidate adds two workflow-safety test files with 28 selected method keys: 3 VestingFacet, 12 VoiceAssetFacet, 1 VoiceLicenseTemplateFacet, 7 VotingPowerFacet, and 5 WhisperBlockFacet. All 28 keys are covered by current default mounted-route command-safety suites: token-supply/vesting, voice-asset, dataset/license, voting-power, and whisperblock. The current suites exercise mounted-route preflight before mutation, unauthorized rejection, and stale/replayed rejection; the whisperblock suite also covers an additional fingerprint-registration key. Candidate generated reports are older snapshots. No unique API implementation, test behavior, or current runtime receipt proof needs porting. Historical candidate evidence is not counted as fresh API-05 method proof.",
+      "references": [
+        "https://github.com/chefbc2k/api-layer/commit/68abf8abfc814431c3f3544185e06b814a1d9af3",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/token-supply-vesting-command-safety.integration.test.ts",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/voice-asset-command-safety.integration.test.ts",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/dataset-license-command-safety.integration.test.ts",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/voting-power-command-safety.integration.test.ts",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/whisperblock-command-safety.integration.test.ts"
+      ]
     }
-  ]
+  ],
+  "cleanNondefaultInScopeCandidateCount": 7
 }
