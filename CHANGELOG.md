@@ -1,3 +1,7 @@
+## 2026-12-17 — DELIVERY-01 rows 31 and 38 review
+
+Reviewed frozen event-indexer row 31 and API-assurance row 38. The named staking receipt artifact is superseded by the generic current receipt artifact, and all four focused read-test files from row 38 are byte-identical to current default. No unique passenger needs porting; API-04/API-05 acceptance is unchanged.
+
 ## 2026-12-17 — DELIVERY-01 row 28 review
 
 Reviewed frozen candidate `codex/abi-gap-report-20261025` (commit `3012c10`) across its 53 changed paths. Current default contains the route and integration behavior in evolved suites; its only candidate-only methods are the intentionally excluded `AccessControlFacet.setPaused` and legacy `ProposalFacet.propose` overload. No unique passenger needs porting.
