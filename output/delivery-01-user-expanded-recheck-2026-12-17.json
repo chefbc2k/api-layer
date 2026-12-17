@@ -79,16 +79,6 @@
       "dirtyCheckouts": 10,
       "cleanNondefaultCandidates": [
         {
-          "record": 22,
-          "branch": "codex/autosave-20261029-abi-gap-report-revalidation",
-          "frozenCommit": "7b777570e9e592c2b05e850c45015fca2b773271",
-          "currentPathState": "repo",
-          "dirtyEntries": 0,
-          "outOfScope": false,
-          "contentState": "needs_review",
-          "differentPaths": 5
-        },
-        {
           "record": 28,
           "branch": "codex/abi-gap-report-20261025",
           "frozenCommit": "3012c100463875a728f3fa4793388e39e0bcdd14",
@@ -117,16 +107,6 @@
           "outOfScope": false,
           "contentState": "needs_review",
           "differentPaths": 51
-        },
-        {
-          "record": 34,
-          "branch": "codex/autosave-20261027-gap-completion-daily",
-          "frozenCommit": "b4cf76b7ff6bffeca21dab0459b6377af9a369d2",
-          "currentPathState": "repo",
-          "dirtyEntries": 0,
-          "outOfScope": false,
-          "contentState": "needs_review",
-          "differentPaths": 9
         },
         {
           "record": 38,
@@ -190,8 +170,8 @@
         }
       ]
     },
-    "cleanNondefaultInScopeCandidateCount": 11,
-    "limitation": "Mechanical triage identified 11 clean in-scope candidates still requiring semantic review; rows 71, 72, 77, and 80 were reviewed and superseded on 2026-12-17."
+    "cleanNondefaultInScopeCandidateCount": 9,
+    "limitation": "Mechanical triage identified 9 clean in-scope candidates still requiring semantic review; rows 22, 34, 71, 72, 77, and 80 were reviewed and superseded on 2026-12-17."
   },
   "candidateDelivery": {
     "earlierPendingCount": 31,
@@ -214,9 +194,10 @@
   "changesMadeByAudit": [
     "Semantic review and superseded disposition recorded for frozen row 77; no frozen candidate branch or worktree was modified.",
     "Semantic review and superseded disposition recorded for frozen row 80; no frozen candidate branch or worktree was modified.",
-    "Semantic reviews and superseded dispositions recorded for frozen rows 71 and 72; no frozen candidate branch or worktree was modified."
+    "Semantic reviews and superseded dispositions recorded for frozen rows 71 and 72; no frozen candidate branch or worktree was modified.",
+    "Semantic reviews and superseded dispositions recorded for frozen rows 22 and 34; no frozen candidate branch or worktree was modified."
   ],
-  "result": "Current-host recheck reconciles the prior disposition arithmetic to exactly 83 rows. Frozen rows 71, 72, 77, and 80 were semantically reviewed and superseded against current default; 11 clean in-scope candidates remain for semantic review. No candidate branches or worktrees were modified.",
+  "result": "Current-host recheck reconciles the prior disposition arithmetic to exactly 83 rows. Frozen rows 22, 34, 71, 72, 77, and 80 were semantically reviewed and superseded against current default; 9 clean in-scope candidates remain for semantic review. No candidate branches or worktrees were modified.",
   "retainedWorktreeBranches": [
     {
       "branch": "refs/heads/codex/autosave-20261114-root-assurance",
@@ -493,7 +474,18 @@
       "dirtyEntries": 0,
       "outOfScope": false,
       "contentState": "needs_review",
-      "differentPaths": 5
+      "differentPaths": 5,
+      "disposition": "superseded",
+      "semanticReview": {
+        "reviewedAgainstDefaultCommit": "3d0baa60dd378cc359650e1aa294b9e43e211e48",
+        "reviewedOn": "2026-12-17",
+        "result": "Five changed files are generated reports/plans and reviewed API surface; the tree diff changes only generatedAt/sourceGeneratedAt timestamps. Current default report and plan were generated later (2026-12-06 and 2026-11-15) and supersede these October snapshots.",
+        "references": [
+          "https://github.com/chefbc2k/api-layer/commit/7b777570e9e592c2b05e850c45015fca2b773271",
+          "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/output/api-test-gap-report.json",
+          "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/output/gap-builder-plan.json"
+        ]
+      }
     },
     {
       "record": 23,
@@ -613,7 +605,20 @@
       "dirtyEntries": 0,
       "outOfScope": false,
       "contentState": "needs_review",
-      "differentPaths": 9
+      "differentPaths": 9,
+      "disposition": "superseded",
+      "semanticReview": {
+        "reviewedAgainstDefaultCommit": "3d0baa60dd378cc359650e1aa294b9e43e211e48",
+        "reviewedOn": "2026-12-17",
+        "result": "The candidate's 27-method rights/staking/token safety test is identical to current default (blob 53657805f77fd004a54e39acec094b2b22e8e97b). Its only unique control-plane test cases expose AccessControlFacet.setPaused and the legacy ProposalFacet.propose overload, both intentionally excluded from current HTTP surface and covered by dedicated exclusion-safety tests. Candidate generated reports are superseded by newer default outputs; no unique passenger requires porting.",
+        "references": [
+          "https://github.com/chefbc2k/api-layer/commit/b4cf76b7ff6bffeca21dab0459b6377af9a369d2",
+          "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/packages/api/src/workflows/rights-staking-token-command-safety.integration.test.ts",
+          "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts",
+          "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/packages/api/src/workflows/legacy-proposal-exclusion-safety.integration.test.ts",
+          "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/scripts/seed-api-surface.ts"
+        ]
+      }
     },
     {
       "record": 35,
@@ -1161,7 +1166,7 @@
       "differentPaths": 15
     }
   ],
-  "reviewedAgainstDefaultCommit": "b6bd53a58848f73ed76510af2d2c909b80aecc42",
+  "reviewedAgainstDefaultCommit": "3d0baa60dd378cc359650e1aa294b9e43e211e48",
   "semanticReviews": [
     {
       "record": 77,
@@ -1220,6 +1225,32 @@
         "https://github.com/chefbc2k/api-layer/commit/d82bb03918908d40db215857a9e0566e5a8733c2",
         "https://github.com/chefbc2k/api-layer/blob/b6bd53a58848f73ed76510af2d2c909b80aecc42/output/api-test-gap-report.json",
         "https://github.com/chefbc2k/api-layer/blob/b6bd53a58848f73ed76510af2d2c909b80aecc42/output/gap-builder-plan.json"
+      ]
+    },
+    {
+      "record": 22,
+      "disposition": "superseded",
+      "reviewedAgainstDefaultCommit": "3d0baa60dd378cc359650e1aa294b9e43e211e48",
+      "reviewedOn": "2026-12-17",
+      "result": "Five changed files are generated reports/plans and reviewed API surface; the tree diff changes only generatedAt/sourceGeneratedAt timestamps. Current default report and plan were generated later (2026-12-06 and 2026-11-15) and supersede these October snapshots.",
+      "references": [
+        "https://github.com/chefbc2k/api-layer/commit/7b777570e9e592c2b05e850c45015fca2b773271",
+        "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/output/api-test-gap-report.json",
+        "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/output/gap-builder-plan.json"
+      ]
+    },
+    {
+      "record": 34,
+      "disposition": "superseded",
+      "reviewedAgainstDefaultCommit": "3d0baa60dd378cc359650e1aa294b9e43e211e48",
+      "reviewedOn": "2026-12-17",
+      "result": "The candidate's 27-method rights/staking/token safety test is identical to current default (blob 53657805f77fd004a54e39acec094b2b22e8e97b). Its only unique control-plane test cases expose AccessControlFacet.setPaused and the legacy ProposalFacet.propose overload, both intentionally excluded from current HTTP surface and covered by dedicated exclusion-safety tests. Candidate generated reports are superseded by newer default outputs; no unique passenger requires porting.",
+      "references": [
+        "https://github.com/chefbc2k/api-layer/commit/b4cf76b7ff6bffeca21dab0459b6377af9a369d2",
+        "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/packages/api/src/workflows/rights-staking-token-command-safety.integration.test.ts",
+        "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts",
+        "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/packages/api/src/workflows/legacy-proposal-exclusion-safety.integration.test.ts",
+        "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/scripts/seed-api-surface.ts"
       ]
     }
   ]
