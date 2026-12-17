@@ -9332,7 +9332,22 @@
             "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/scripts/seed-api-surface.ts"
           ],
           "result": "The candidate's 27-method rights/staking/token safety test is identical to current default (blob 53657805f77fd004a54e39acec094b2b22e8e97b). Its only unique control-plane test cases expose AccessControlFacet.setPaused and the legacy ProposalFacet.propose overload, both intentionally excluded from current HTTP surface and covered by dedicated exclusion-safety tests. Candidate generated reports are superseded by newer default outputs; no unique passenger requires porting.",
-          "reviewKind": "new_disposition"
+          "reviewKind": "new_disposition",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/49",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50073462687",
+          "ciConclusion": "success",
+          "checkedSteps": [
+            "TypeScript",
+            "lint",
+            "build",
+            "disposable PostgreSQL/native-USDC fork",
+            "regression",
+            "coverage",
+            "API surface",
+            "actor boundaries",
+            "red team",
+            "indexer assurance"
+          ]
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
