@@ -9199,7 +9199,7 @@
             "https://github.com/chefbc2k/api-layer/blob/654db69bbf90490f15330f03823ce1bde3ded07d/scripts/seed-api-surface.ts",
             "https://github.com/chefbc2k/api-layer/blob/654db69bbf90490f15330f03823ce1bde3ded07d/scripts/check-http-api-coverage.ts"
           ],
-          "result": "Semantic review found no unique implementation or runtime proof to port. The candidate's extra setPaused API surface is explicitly excluded by current default code because it fails on the current contract target; its October preflight is superseded by a newer December fail-closed preflight. API-07 remains blocked and no live transaction is authorized by this disposition.",
+          "result": "Revalidated the prior PR #40 superseded disposition. Semantic review found no unique implementation or runtime proof to port. The candidate's extra setPaused API surface is explicitly excluded by current default code because it fails on the current contract target; its October preflight is superseded by a newer December fail-closed preflight. API-07 remains blocked and no live transaction is authorized by this disposition.",
           "pullRequest": "https://github.com/chefbc2k/api-layer/pull/46",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50056649500",
           "ciConclusion": "success",
@@ -9214,7 +9214,10 @@
             "actor boundaries",
             "red team",
             "indexer assurance"
-          ]
+          ],
+          "reviewKind": "revalidation",
+          "priorDispositionPullRequest": "https://github.com/chefbc2k/api-layer/pull/40",
+          "countsAsNewDisposition": false
         },
         {
           "observedOn": "2026-12-17",
@@ -9228,7 +9231,7 @@
             "https://github.com/chefbc2k/api-layer/commit/34a75fa1b9ce5b72501102e26fb41b82d5a358e9",
             "https://github.com/chefbc2k/api-layer/commit/81428cf146ea6304dbcff9541424ab38df118be2"
           ],
-          "result": "The clean frozen candidate contains only a generated API-surface timestamp difference and node_modules symlink artifacts; no API behavior, test, or runtime proof needs porting.",
+          "result": "Revalidated the prior PR #40 superseded disposition. The clean frozen candidate contains only a generated API-surface timestamp difference and node_modules symlink artifacts; no API behavior, test, or runtime proof needs porting.",
           "pullRequest": "https://github.com/chefbc2k/api-layer/pull/47",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50060741828",
           "ciConclusion": "success",
@@ -9243,7 +9246,10 @@
             "actor boundaries",
             "red team",
             "indexer assurance"
-          ]
+          ],
+          "reviewKind": "revalidation",
+          "priorDispositionPullRequest": "https://github.com/chefbc2k/api-layer/pull/40",
+          "countsAsNewDisposition": false
         },
         {
           "observedOn": "2026-12-17",
@@ -9257,7 +9263,7 @@
             "https://github.com/chefbc2k/api-layer/commit/872dd3e305a893583d7a0ccf34b81f60d763da05",
             "https://github.com/chefbc2k/api-layer/commit/b6bd53a58848f73ed76510af2d2c909b80aecc42"
           ],
-          "result": "The frozen candidate changes only generatedAt/sourceGeneratedAt metadata across reviewed API surface, test-gap report, and gap-builder plan outputs. Current default outputs have later generation dates and current verification state; no source/test passenger is present.",
+          "result": "Revalidated the prior PR #40 superseded disposition. The frozen candidate changes only generatedAt/sourceGeneratedAt metadata across reviewed API surface, test-gap report, and gap-builder plan outputs. Current default outputs have later generation dates and current verification state; no source/test passenger is present.",
           "pullRequest": "https://github.com/chefbc2k/api-layer/pull/48",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50064723739",
           "ciConclusion": "success",
@@ -9272,7 +9278,10 @@
             "actor boundaries",
             "red team",
             "indexer assurance"
-          ]
+          ],
+          "reviewKind": "revalidation",
+          "priorDispositionPullRequest": "https://github.com/chefbc2k/api-layer/pull/40",
+          "countsAsNewDisposition": false
         },
         {
           "observedOn": "2026-12-17",
@@ -9287,9 +9296,45 @@
             "https://github.com/chefbc2k/api-layer/blob/b6bd53a58848f73ed76510af2d2c909b80aecc42/output/api-test-gap-report.json",
             "https://github.com/chefbc2k/api-layer/blob/b6bd53a58848f73ed76510af2d2c909b80aecc42/output/gap-builder-plan.json"
           ],
-          "result": "Candidate changes are limited to generated API-surface and gap report/plan artifacts. Its October 21 report says 99 non-ready; current default report from 2026-12-06 records all 710 inventory items ready and current plan reports 0 non-ready. No source/test passenger is present; older generated evidence is superseded.",
+          "result": "Revalidated the prior PR #40 superseded disposition. Candidate changes are limited to generated API-surface and gap report/plan artifacts. Its October 21 report says 99 non-ready; current default report from 2026-12-06 records all 710 inventory items ready and current plan reports 0 non-ready. No source/test passenger is present; older generated evidence is superseded.",
           "pullRequest": "https://github.com/chefbc2k/api-layer/pull/48",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50064723739",
+          "ciConclusion": "success",
+          "checkedSteps": [
+            "TypeScript",
+            "lint",
+            "build",
+            "disposable PostgreSQL/native-USDC fork",
+            "regression",
+            "coverage",
+            "API surface",
+            "actor boundaries",
+            "red team",
+            "indexer assurance"
+          ],
+          "reviewKind": "revalidation",
+          "priorDispositionPullRequest": "https://github.com/chefbc2k/api-layer/pull/40",
+          "countsAsNewDisposition": false
+        },
+        {
+          "observedOn": "2026-12-17",
+          "candidateRecord": 34,
+          "branch": "codex/autosave-20261027-gap-completion-daily",
+          "sourceCommit": "b4cf76b7ff6bffeca21dab0459b6377af9a369d2",
+          "reviewedAgainstDefaultCommit": "3d0baa60dd378cc359650e1aa294b9e43e211e48",
+          "disposition": "superseded",
+          "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/b4cf76b7ff6bffeca21dab0459b6377af9a369d2",
+            "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/packages/api/src/workflows/rights-staking-token-command-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/packages/api/src/workflows/legacy-proposal-exclusion-safety.integration.test.ts",
+            "https://github.com/chefbc2k/api-layer/blob/3d0baa60dd378cc359650e1aa294b9e43e211e48/scripts/seed-api-surface.ts"
+          ],
+          "result": "The candidate's 27-method rights/staking/token safety test is identical to current default (blob 53657805f77fd004a54e39acec094b2b22e8e97b). Its only unique control-plane test cases expose AccessControlFacet.setPaused and the legacy ProposalFacet.propose overload, both intentionally excluded from current HTTP surface and covered by dedicated exclusion-safety tests. Candidate generated reports are superseded by newer default outputs; no unique passenger requires porting.",
+          "reviewKind": "new_disposition",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/49",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50073462687",
           "ciConclusion": "success",
           "checkedSteps": [
             "TypeScript",
@@ -9308,7 +9353,7 @@
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
       "blocker": {
         "owner": "API release coordinator",
-        "action": "Review and deliver the six remaining clean in-scope candidate passengers among the 83 frozen worktree records, plus review and disposition all 11 retained dirty/unavailable records. This audit verified five clean candidates as superseded and PR #40 is merged. The baseline remains 21 already-delivered, 51 superseded, 11 retained; the historical 31 candidate-pending branches reconciled to 34 and all 34 were delivered by PR #16. Keep unrelated user work and out-of-scope candidates intact."
+        "action": "Review and deliver the nine remaining clean in-scope candidate passengers among the 83 frozen worktree records, plus review and disposition all 11 retained dirty/unavailable records. This audit verified five clean candidates as superseded and PR #40 is merged. The baseline remains 21 already-delivered, 51 superseded, 11 retained; the historical 31 candidate-pending branches reconciled to 34 and all 34 were delivered by PR #16. Keep unrelated user work and out-of-scope candidates intact."
       },
       "completionNote": "The prior disposition-only DELIVERY-01 acceptance was marked accepted after PR #16. The user then expanded the requested end state to require actual default delivery or verified default equivalence for each in-scope unique passenger among the 83 frozen worktree records. Row-level audit at output/delivery-01-user-expanded-recheck-2026-12-17.json resolves the baseline as 21 delivered, 51 superseded, and 11 retained (9 plus 2 label variants); a later note's 53 superseded count was an arithmetic error. The 31 earlier pending branches expanded to 34 and were delivered in PR #16. DELIVERY-01 is reopened until 15 clean in-scope candidates and 11 retained worktree rows are reviewed and unique in-scope passengers are delivered."
     },
