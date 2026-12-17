@@ -6206,3 +6206,7 @@ Reviewed frozen candidate `codex/autosave-20261024-api-assurance-gap-generated-r
 - Add an optional server-provisioned stable requestOwnerId for deliberate key rotation, preserve ownerless legacy rows without exposing them, and block browser database roles from private request storage.
 - Return non-disclosing unauthorized responses, redact storage failures, disable private-response caching and preserve public chain receipt lookup.
 - Add HTTP and real PostgreSQL ownership, restart, key-rotation, signer-isolation, legacy-record and browser-role regression checks; document migration-first rollout and secure rollback.
+
+## 2026-12-17 — Local fork release recheck
+
+Recorded a fresh disposable-fork assurance run in `output/api-release-local-fork-recheck-2026-12-17.json`. The safe-read sweep passed 443/446; the expired proposal queue and two slow governance reads remain open. API-05 stayed at 136/260 local and 108/260 accepted on default because staking configuration and burn-role setup failed before a retained cumulative receipt artifact could be produced. Corrected the excluded `setPaused` integration expectation to HTTP 404, matching the deny-by-absence safety test. No production or live testnet transaction was sent.

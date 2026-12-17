@@ -1104,6 +1104,14 @@
           "apiFixturePostMergeCi": "https://github.com/chefbc2k/api-layer/actions/runs/49975884889",
           "apiFixturePostMergeCiConclusion": "success",
           "apiFixtureDeliveryResult": "Proposal 43/state 1 at block 72704241 was recorded before the safe-read sweep, confirming that the run had a governance fixture. PR #37 delivered that evidence to default; exact-head and post-merge API Quality CI passed. API-04 remains waiting on the corrected contract deployment and a 446/446 aggregate."
+        },
+        {
+          "sourceCommit": "201e5acef92d2aae204b47ab41eb15b765c04c8b",
+          "artifact": "output/api-release-local-fork-recheck-2026-12-17.json",
+          "reportSha256": "8b2a27c117caab96f69a50cf0370ec730a4852b914e49b925aeebfc75d23551e",
+          "runMode": "disposable Base Sepolia fork on loopback; live flags disabled",
+          "result": "Fresh safe-read sweep passed 443/446. ProposalFacet.queue still returns HTTP 500 ProposalExpired; ProposalFacet.getActiveProposals and getProposalTypeConfig each timed out at 20 seconds. API-04 remains open.",
+          "limitation": "The run used the committed source head plus the documented test-only route-exclusion correction. No deployed contract change or live transaction."
         }
       ],
       "deliveredCommit": null,
@@ -2604,6 +2612,14 @@
             "The proof planner runs this destructive test only on its loopback disposable fork, after safe reads; event-indexer proof follows it.",
             "The merge did not change API-05 from 136/260 local and 108/260 default method proofs."
           ]
+        },
+        {
+          "sourceCommit": "201e5acef92d2aae204b47ab41eb15b765c04c8b",
+          "artifact": "output/api-release-local-fork-recheck-2026-12-17.json",
+          "reportSha256": "8b2a27c117caab96f69a50cf0370ec730a4852b914e49b925aeebfc75d23551e",
+          "runMode": "disposable Base Sepolia fork on loopback; live flags disabled",
+          "result": "The aggregate indexer remained at 136/260 local durable methods (124 remaining), with 108/260 accepted on default. Cumulative indexer totals were 4,090 receipts, 6,203 raw events, and 4,154 projections. No method count increase is claimed. HTTP integration could not retain a cumulative receipt artifact because the staking pause setup reverted InvalidTierConfig and thresholdSetBurnLimit reverted InvalidRole when the limit was zero. API-05 remains open.",
+          "limitation": "No thresholdBurnExcess receipt/PostgreSQL/replay proof was accepted from this aggregate."
         }
       ],
       "deliveredCommit": null,
