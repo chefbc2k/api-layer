@@ -22,10 +22,13 @@
     "postMergeCiConclusion": "success"
   },
   "priorWorktreeDispositions": {
-    "alreadyDelivered": 21,
-    "superseded": 53,
-    "retainedUserWork": 11,
-    "userExtension": "The prior disposition-only status is insufficient for the newly requested merge/closure end state. Reconcile the retained and currently clean non-default API worktrees to default or verified default-equivalent before accepting DELIVERY-01."
+    "reportedInPriorLedger": {
+      "alreadyDelivered": 21,
+      "superseded": 53,
+      "retainedUserWork": 11
+    },
+    "reconciliation": "These three reported totals sum to 85, not 83, so they are preserved here as reported figures, not treated as a mutually exclusive partition. Reconcile row identities before using them as closure counts.",
+    "userExtension": "The prior disposition-only status is insufficient for the newly requested merge/closure end state. Reconcile retained and currently clean non-default API worktrees to default or verified default-equivalent before accepting DELIVERY-01."
   },
   "changesMadeByAudit": [],
   "result": "Read-only current-host recheck; no worktree, branch, or user file was modified. DELIVERY-01 remains open under the user's expanded request until all in-scope unique passengers are proven delivered and retained/missing records are resolved."
