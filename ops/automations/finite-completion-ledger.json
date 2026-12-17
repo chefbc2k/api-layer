@@ -6459,6 +6459,23 @@
             }
           ],
           "limitation": "No contract validation passed in these runs, and no contract deployment, treasury-role grant, deployed approval observability, or beneficiary payout evidence is established. API-04/API-06/API-08 remain open."
+        },
+        {
+          "sourceCommit": "58d7c171eb9026ad09b1a0f03d39615109c183fc",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/33",
+          "url": "https://github.com/chefbc2k/api-layer/commit/bc1e5a1f8e99ede29d35f74ab3521df14741e597",
+          "deliveredCommit": "bc1e5a1f8e99ede29d35f74ab3521df14741e597",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49949155918",
+          "ciConclusion": "success",
+          "postMergeCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/49950737814",
+          "postMergeCiConclusion": "success",
+          "result": "The current contract CI billing-gate evidence was delivered to default on PR #33. Exact-head API Quality CI passed all configured gates on 58d7c17; post-merge default API Quality CI passed on bc1e5a1. The release ledger acceptance count and API-05 proof count are unchanged.",
+          "checks": [
+            "PR #33 records current CONTRACTS PR #189/#190/#191 heads and their hosted Foundry/security job annotations.",
+            "Exact-head API Quality CI 49949155918 succeeded.",
+            "Post-merge default API Quality CI 49950737814 succeeded."
+          ],
+          "limitation": "This is ledger and API repository CI delivery only. Contract hosted validation/deployment, local-fork runtime prerequisites, testnet workflows, treasury-role and beneficiary proof, and deployment/privacy acceptance remain open."
         }
       ],
       "deliveredCommit": null,
