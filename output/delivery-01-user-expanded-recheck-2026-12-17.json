@@ -79,16 +79,6 @@
       "dirtyCheckouts": 10,
       "cleanNondefaultCandidates": [
         {
-          "record": 28,
-          "branch": "codex/abi-gap-report-20261025",
-          "frozenCommit": "3012c100463875a728f3fa4793388e39e0bcdd14",
-          "currentPathState": "repo",
-          "dirtyEntries": 0,
-          "outOfScope": false,
-          "contentState": "needs_review",
-          "differentPaths": 53
-        },
-        {
           "record": 31,
           "branch": "codex/api-assurance-event-indexer-proof-20261026",
           "frozenCommit": "dcbba7320b839a5e90b1f2df3dd2fbc9c2b21492",
@@ -179,7 +169,7 @@
     "Recorded new superseded disposition for frozen row 34; no candidate branch or worktree was modified.",
     "Recorded new superseded disposition for frozen row 76; no candidate branch or worktree was modified."
   ],
-  "result": "Current-host recheck reconciles the prior disposition arithmetic to exactly 83 rows. Prior PR #40 dispositions for rows 22, 71, 72, 77, and 80 were revalidated without incrementing closure counts; rows 33, 34, and 76 were newly superseded against current default. Seven clean in-scope candidates remain for semantic review. No candidate branches or worktrees were modified.",
+  "result": "Current-host recheck reconciles the prior disposition arithmetic to exactly 83 rows. Prior PR #40 dispositions for rows 22, 71, 72, 77, and 80 were revalidated without incrementing closure counts; rows 28, 33, 34, and 76 were newly superseded against current default. Six clean in-scope candidates remain for semantic review. No candidate branches or worktrees were modified.",
   "retainedWorktreeBranches": [
     {
       "branch": "refs/heads/codex/autosave-20261114-root-assurance",
@@ -531,7 +521,26 @@
       "dirtyEntries": 0,
       "outOfScope": false,
       "contentState": "needs_review",
-      "differentPaths": 53
+      "differentPaths": 53,
+      "disposition": "superseded",
+      "semanticReview": {
+        "reviewKind": "new_disposition",
+        "reviewedAgainstDefaultCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+        "reviewedOn": "2026-12-17",
+        "result": "The 53-path candidate delta was reviewed against current default. Its four candidate-only methods are AccessControlFacet.setPaused and the legacy ProposalFacet.propose overload plus the same overload detected through the generated surface; current default intentionally excludes these unsupported controls and has dedicated deny-by-absence safety tests. The candidate's route-safety cases are represented in current default split suites; its voting-power, access-control, emergency, and funded staking-reward fork cases also have matching current default HTTP integration scenarios. Current default's Regression step runs pnpm test across the suite. Historical reports and plans are superseded by newer default artifacts and evolved verification tests. No unique API behavior or test passenger needs porting; historic fork output is not fresh API-05 receipt evidence.",
+        "references": [
+          "https://github.com/chefbc2k/api-layer/commit/3012c100463875a728f3fa4793388e39e0bcdd14",
+          "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/app.contract-integration.test.ts",
+          "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts",
+          "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/legacy-proposal-exclusion-safety.integration.test.ts",
+          "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/access-emergency-governance-command-safety.integration.test.ts",
+          "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/voice-asset-transfer-command-safety.integration.test.ts",
+          "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e/packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts",
+          "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/voting-power-command-safety.integration.test.ts",
+          "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/whisperblock-command-safety.integration.test.ts",
+          "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/.github/workflows/api-quality.yml"
+        ]
+      }
     },
     {
       "record": 29,
@@ -1327,8 +1336,31 @@
         "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/dataset-license-command-safety.integration.test.ts",
         "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/voting-power-command-safety.integration.test.ts",
         "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/whisperblock-command-safety.integration.test.ts"
+      ],
+      "pullRequest": "https://github.com/chefbc2k/api-layer/pull/51",
+      "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50089103382",
+      "ciConclusion": "success"
+    },
+    {
+      "record": 28,
+      "disposition": "superseded",
+      "reviewKind": "new_disposition",
+      "reviewedAgainstDefaultCommit": "db1c5fd961eeefeef66e7e89fb095ee54477937e",
+      "reviewedOn": "2026-12-17",
+      "result": "The 53-path candidate delta was reviewed against current default. Its four candidate-only methods are AccessControlFacet.setPaused and the legacy ProposalFacet.propose overload plus the same overload detected through the generated surface; current default intentionally excludes these unsupported controls and has dedicated deny-by-absence safety tests. The candidate's route-safety cases are represented in current default split suites; its voting-power, access-control, emergency, and funded staking-reward fork cases also have matching current default HTTP integration scenarios. Current default's Regression step runs pnpm test across the suite. Historical reports and plans are superseded by newer default artifacts and evolved verification tests. No unique API behavior or test passenger needs porting; historic fork output is not fresh API-05 receipt evidence.",
+      "references": [
+        "https://github.com/chefbc2k/api-layer/commit/3012c100463875a728f3fa4793388e39e0bcdd14",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/app.contract-integration.test.ts",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/access-control-set-paused-exclusion-safety.integration.test.ts",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/legacy-proposal-exclusion-safety.integration.test.ts",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/access-emergency-governance-command-safety.integration.test.ts",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/voice-asset-transfer-command-safety.integration.test.ts",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e/packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/voting-power-command-safety.integration.test.ts",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/packages/api/src/workflows/whisperblock-command-safety.integration.test.ts",
+        "https://github.com/chefbc2k/api-layer/blob/db1c5fd961eeefeef66e7e89fb095ee54477937e/.github/workflows/api-quality.yml"
       ]
     }
   ],
-  "cleanNondefaultInScopeCandidateCount": 7
+  "cleanNondefaultInScopeCandidateCount": 6
 }
