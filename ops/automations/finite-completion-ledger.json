@@ -2581,6 +2581,17 @@
           "mergeCommit": "0b02b1de073d3747fc31459a183013d721354326",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/49944365510",
           "ciConclusion": "success"
+        },
+        {
+          "sourceCommit": "52cb49b6522be1cd960fb06e6be9e233fe849ccb",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/42",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50034594627",
+          "ciConclusion": "success",
+          "result": "Merged to master. Corrected two AccessControl invariant entries to match the contract source: emergencyForceAdd is Emergency Admin-only, eventless, with hasRole readback; setRecoveryActive is TimeLock-only, eventless, with getRoleConfig readback. The 260 static invariant count is unchanged. This metadata/source correction adds no durable runtime method proof; API-05 remains at 136/260 local and 108/260 default.",
+          "checks": [
+            "PR #42 exact-head API Quality CI run 50034594627 passed all configured gates.",
+            "Post-merge default CI is recorded separately when complete."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -9143,7 +9154,8 @@
             "The 2026-12-06 default API Test Gap Report is newer than candidate report artifacts and contains 710 inventory items, 492 functions, and 140 local-fork attribution counts.",
             "The 2026-12-16 default Base Sepolia preflight supersedes record 77 and still shows explicit opt-in/direct-RPC prerequisites absent; no live transaction was sent.",
             "Five read-fixture test blobs in record 38 are identical to the current default blobs; record 38 remains open because other integration and proof-planner changes have not been fully reconciled.",
-            "Record 83 contains a unique AccessControl fork receipt proof and runner stage absent from default; it remains open pending contract-state/event/indexer review and exact-head validation."
+            "Record 83 contains a unique AccessControl fork receipt proof and runner stage absent from default; it remains open pending contract-state/event/indexer review and exact-head validation.",
+            "PR #42 merged AccessControl policy corrections derived from record 83's contract source review; the unique record-83 fork proof stage is still not delivered, so record 83 remains unresolved."
           ],
           "limitation": "DELIVERY-01 remains in_progress. Ten clean in-scope candidates and 11 retained dirty/unavailable rows still require review and explicit disposition. This audit does not change API-04/API-05/API-06/API-07/API-08 acceptance."
         }
