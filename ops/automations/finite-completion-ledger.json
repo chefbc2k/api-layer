@@ -9257,7 +9257,22 @@
             "https://github.com/chefbc2k/api-layer/commit/872dd3e305a893583d7a0ccf34b81f60d763da05",
             "https://github.com/chefbc2k/api-layer/commit/b6bd53a58848f73ed76510af2d2c909b80aecc42"
           ],
-          "result": "The frozen candidate changes only generatedAt/sourceGeneratedAt metadata across reviewed API surface, test-gap report, and gap-builder plan outputs. Current default outputs have later generation dates and current verification state; no source/test passenger is present."
+          "result": "The frozen candidate changes only generatedAt/sourceGeneratedAt metadata across reviewed API surface, test-gap report, and gap-builder plan outputs. Current default outputs have later generation dates and current verification state; no source/test passenger is present.",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/48",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50064723739",
+          "ciConclusion": "success",
+          "checkedSteps": [
+            "TypeScript",
+            "lint",
+            "build",
+            "disposable PostgreSQL/native-USDC fork",
+            "regression",
+            "coverage",
+            "API surface",
+            "actor boundaries",
+            "red team",
+            "indexer assurance"
+          ]
         },
         {
           "observedOn": "2026-12-17",
@@ -9272,7 +9287,22 @@
             "https://github.com/chefbc2k/api-layer/blob/b6bd53a58848f73ed76510af2d2c909b80aecc42/output/api-test-gap-report.json",
             "https://github.com/chefbc2k/api-layer/blob/b6bd53a58848f73ed76510af2d2c909b80aecc42/output/gap-builder-plan.json"
           ],
-          "result": "Candidate changes are limited to generated API-surface and gap report/plan artifacts. Its October 21 report says 99 non-ready; current default report from 2026-12-06 records all 710 inventory items ready and current plan reports 0 non-ready. No source/test passenger is present; older generated evidence is superseded."
+          "result": "Candidate changes are limited to generated API-surface and gap report/plan artifacts. Its October 21 report says 99 non-ready; current default report from 2026-12-06 records all 710 inventory items ready and current plan reports 0 non-ready. No source/test passenger is present; older generated evidence is superseded.",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/48",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50064723739",
+          "ciConclusion": "success",
+          "checkedSteps": [
+            "TypeScript",
+            "lint",
+            "build",
+            "disposable PostgreSQL/native-USDC fork",
+            "regression",
+            "coverage",
+            "API surface",
+            "actor boundaries",
+            "red team",
+            "indexer assurance"
+          ]
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
