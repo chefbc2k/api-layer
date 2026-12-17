@@ -1074,7 +1074,7 @@
               "revert": "ProposalExpired(uint256)"
             }
           },
-          "rootCauseReconciliation": "The aggregate labels the gap “needs fixture,” but the recorded ProposalExpired(uint256) revert shows the request reached the deployed queue method with a proposal ID and was rejected by deployed expiry logic. CONTRACTS PR #189 changes _validateProposalExpiry from comparing proposal.endBlock against block.timestamp to calculating an expiry block from endBlock plus the delay converted to blocks. This identifies a deployed contract logic/revision gap, not evidence that the API route is missing or that a fixture was absent.",
+          "rootCauseReconciliation": "The aggregate labels the gap “needs fixture,” but its governance-proof output records proposalId 43 in state 1 at block 72704241 before the safe-read sweep. The queue request therefore used a created proposal fixture, and the recorded ProposalExpired(uint256) revert is evidence of the deployed ProposalFacet expiry logic rejecting that proposal, not a missing fixture. CONTRACTS PR #189 changes _validateProposalExpiry from comparing proposal.endBlock against block.timestamp to calculating an expiry block from endBlock plus the delay converted to blocks. This identifies a deployed contract logic/revision gap, not an API route defect.",
           "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
           "contractHeadCommit": "5daf06f11937c516d0b85c18f5d34404fd9c8b72",
           "regressionCommand": "forge test --match-path test/foundry/governance/ProposalFacet.t.sol --match-test test_QueueViewFunction_UsesBlockBasedExpiryWindow -vv",
@@ -1088,7 +1088,14 @@
           "apiMergeCommit": "7547a69f4ff8390146d6adfae881529430fce295",
           "apiPostMergeCi": "https://github.com/chefbc2k/api-layer/actions/runs/49960730662",
           "apiPostMergeCiConclusion": "success",
-          "apiDeliveryResult": "Root-cause evidence is delivered on the API default branch. This ledger delivery does not change API-04 acceptance: the contract candidate remains undeployed and the 446/446 post-upgrade aggregate is still missing."
+          "apiDeliveryResult": "Root-cause evidence is delivered on the API default branch. This ledger delivery does not change API-04 acceptance: the contract candidate remains undeployed and the 446/446 post-upgrade aggregate is still missing.",
+          "governanceFixture": {
+            "proposalId": "43",
+            "proposalState": "1",
+            "currentBlock": "72704241",
+            "evidenceLocation": "governance-proof stage stdoutTail in the referenced aggregate artifact",
+            "interpretation": "The governance lifecycle recorded a created proposal and non-expired state before the safe-read sweep; this run had a proposal fixture."
+          }
         }
       ],
       "deliveredCommit": null,
