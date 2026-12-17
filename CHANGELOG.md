@@ -1,3 +1,8 @@
+## 2026-12-17 — Add threshold excess receipt integration coverage
+
+- Added a disposable-fork API integration case for `BurnThresholdFacet.thresholdBurnExcess`, checking the transaction receipt, `ThresholdBurn` event, founder balance and total-supply deltas, and indexed event query.
+- Pinned code generation and the 260/260 write-invariant gate passed, as did `pnpm exec tsc -b` and ESLint for the changed test file. The gated contract integration file was skipped because no approved RPC/diamond configuration is present; this adds no accepted method-level proof until executed on the disposable fork and indexed into PostgreSQL/replay evidence.
+
 ## 2026-11-24 — Prove payer-specific payment distribution deadlines
 
 - Added loopback fork evidence for `PaymentFacet.distributePaymentFrom` and `PaymentFacet.distributePaymentFromWithDeadline` through their mounted API command routes, using separate aged seller assets and checking payer/custody balances, seller proceeds, revenue readbacks, event arguments, PostgreSQL projections, and idempotent replay. Both receipts emitted duplicate `PaymentDistributed` events, preserved in the proof artifact as observed contract behavior.
