@@ -9118,21 +9118,22 @@
           "artifact": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
           "url": "https://github.com/chefbc2k/api-layer/pull/16",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/48706116549",
-          "result": "Read-only current-host review found 63 valid Git checkouts, 5 present non-Git directories, 15 missing paths, 10 dirty checkouts, and 35 clean checkout heads ahead of current default. The 31 historical candidate-pending count later reconciled as 34 and those branch dispositions were delivered by PR #16. The prior reported worktree disposition totals 21 delivered + 53 superseded + 11 retained equal 85, not 83, so row identity reconciliation is required. No checkout content was changed in this audit.",
+          "result": "The 83-row baseline reconciles to 21 already-delivered, 51 superseded and 11 retained rows. Current host triage identifies 15 clean in-scope non-default candidate worktrees for semantic review; the 11 retained entries include dirty or unavailable work and remain unmerged. The 31 historical pending branch count later became 34 and all 34 were delivered via PR #16.",
           "checks": [
             "PR #16 merge commit 87fd9c949078f1b3efaaa7a1e98353466bed726e and default CI 48706116549 are recorded.",
             "21 clean office-gap candidates are outside this API-only release scope.",
             "PR #37 fixture evidence merged as 2ed387db4b41c144faf5d8627077afe0f76168de and post-merge CI 49975884889 passed.",
-            "User worktrees and local files were preserved."
+            "User worktrees and local files were preserved.",
+            "Exact row-level frozen-commit audit is stored in the linked JSON artifact; mechanical tree differences are not treated as proof of semantic necessity."
           ]
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
       "blocker": {
         "owner": "API release coordinator",
-        "action": "Complete content-level review and default-equivalence checks for the frozen worktree set under the expanded user instruction. The earlier 31 candidate-pending branch count later became 34 and was delivered by PR #16 with passing post-merge CI. The latest ledger reported 83 frozen worktree dispositions as 21 delivered, 53 superseded, and 11 retained, but those counts sum to 85 and must be reconciled by row identity. A current host recheck found 63 valid Git checkouts (10 dirty), 5 present non-Git directories, 15 missing paths, and 35 clean checkout heads ahead of current default, including 21 office-gap candidates outside this API release. Review the remaining API-scope passengers; merge only unique in-scope changes after verifying them, and leave unavailable, non-Git, dirty, or out-of-scope records unresolved until their contents are recoverable or a valid disposition is recorded."
+        "action": "Review and deliver all unique in-scope passengers among the 83 frozen worktree records. The exact baseline counts reconcile to 21 already-delivered, 51 superseded, and 11 retained (9 retained user work plus 2 retained_user_work); the later summary's 53 superseded count double-counted two rows. The 31 historical candidate-pending branch count later became 34 and was delivered by PR #16. Current host audit finds 15 clean in-scope non-default candidates requiring semantic review and 11 retained rows requiring review of their dirty/unavailable content. Merge only verified unique in-scope passengers; keep unrelated user work and out-of-scope records intact."
       },
-      "completionNote": "The prior disposition-only DELIVERY-01 acceptance was marked accepted after PR #16. On 2026-12-17 the user expanded the requested end state to require content-level reconciliation and default delivery for all in-scope unique passengers represented by the frozen worktree set. The current recheck is recorded in output/delivery-01-user-expanded-recheck-2026-12-17.json. It found that the prior 21/53/11 worktree disposition totals sum to 85 rather than 83. DELIVERY-01 is reopened until the row-level discrepancy and all in-scope passenger deliveries are resolved."
+      "completionNote": "The prior disposition-only DELIVERY-01 acceptance was marked accepted after PR #16. The user then expanded the requested end state to require actual default delivery or verified default equivalence for each in-scope unique passenger among the 83 frozen worktree records. Row-level audit at output/delivery-01-user-expanded-recheck-2026-12-17.json resolves the baseline as 21 delivered, 51 superseded, and 11 retained (9 plus 2 label variants); a later note's 53 superseded count was an arithmetic error. The 31 earlier pending branches expanded to 34 and were delivered in PR #16. DELIVERY-01 is reopened until 15 clean in-scope candidates and 11 retained worktree rows are reviewed and unique in-scope passengers are delivered."
     },
     {
       "id": "TEST-01",
