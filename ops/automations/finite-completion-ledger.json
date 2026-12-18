@@ -168,12 +168,13 @@
               "detail": "Security workflow failed; not a passing contract security gate."
             }
           ],
-          "result": "The exact PR head passes the focused ProposalFacet Foundry suite including the block-based queue expiry regression. PR #189 remains open/draft with failing hosted lint/security checks and has no review, deployment, ABI/revision, or transaction evidence; API-04 remains waiting_dependency.",
+          "result": "The exact PR head passes the focused ProposalFacet Foundry suite including the block-based queue expiry regression. PR #189 remains open/draft with failing hosted lint/security checks and has no review, deployment, ABI/revision, or transaction evidence; API-04 remains waiting_dependency. A follow-up connected Google Drive search for “APLA”, “proposal packet”, and “proposal” returned no matching packet. A “ProposalFacet” search returned only blockchaincontract-ARCHITECTURE.md, an architecture overview rather than an APLA/release packet.",
           "checks": [
             "Exact PR head source was tested in /Users/chef/.codex/worktrees/api-release-contracts/CONTRACTS.",
             "The suite includes test_QueueViewFunction_UsesBlockBasedExpiryWindow.",
             "The separate contracts Main checkout was left untouched."
-          ]
+          ],
+          "limitation": "The current APLA/proposal packet remains missing from both the tracked CONTRACTS repository and the searched Drive results. The upgrade runbook is not the proposal packet or owner approval. The approved target, hosted contract checks, owner key, simulation, deployed transaction/block, and API-04 rerun are still required."
         },
         {
           "sourceCommit": "3114992c21bf553e86505c90a1c76e5bdc6816c7",
