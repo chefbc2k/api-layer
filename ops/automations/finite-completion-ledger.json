@@ -7338,6 +7338,26 @@
             "branches": 100
           },
           "limitation": "API-08 remains open pending contract deployment and corrected ProposalFacet.queue, accepted proposal/APLA packet and deployed evidence, treasury/beneficiary deployment proof, Base Sepolia actor workflows, API privacy rollout, and remaining delivery dispositions."
+        },
+        {
+          "sourceCommit": "272955705d7112740fd81ee5085f904d79fc7c5e",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/50354299450",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50354299450",
+          "ciRunId": 50354299450,
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/50354299450/artifacts/17253950884",
+          "coverageRawSummarySha256": "6244fe9b0aee8e508839cd94516816cace92f33e1c48b930c1ceb5d6ba323052",
+          "result": "Post-merge default API Quality CI passed on 2729557. Its retained raw coverage artifact reports lines 6,852/6,853 (99.98%), statements 7,381/7,384 (99.95%), functions 1,649/1,649 (100%), and branches 6,366/6,369 (99.95%). Raw coverage localizes the uncovered failure paths to scripts/local-fork-payment-token-funding.ts: mint receipt failure, transfer receipt failure, and a successful transfer that leaves the recipient underfunded. Added focused regression cases for all three in follow-up commit 9329b8853482db611598126d373fd51949aea4d1; the targeted suite passed 9/9 locally.",
+          "coverage": {
+            "lines": "6852/6853 (99.98%)",
+            "statements": "7381/7384 (99.95%)",
+            "functions": "1649/1649 (100%)",
+            "branches": "6366/6369 (99.95%)"
+          },
+          "checks": [
+            "Post-merge exact-default API Quality workflow 50354299450 succeeded.",
+            "Focused local suite: NODE_PATH=/Users/chef/Public/api-layer/node_modules /Users/chef/Public/api-layer/node_modules/.bin/vitest run scripts/local-fork-payment-token-funding.test.ts --maxWorkers 1; 9/9 passed."
+          ],
+          "limitation": "The earlier 100% coverage checkpoint on e588c13 is not representative of post-merge 2729557. The newly added failure-path tests need exact-head CI coverage verification before claiming the counters recovered to 100%; API-08 remains open for that and all contract/deployment/privacy/workflow acceptance."
         }
       ],
       "deliveredCommit": null,
