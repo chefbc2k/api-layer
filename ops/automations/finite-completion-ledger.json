@@ -3,7 +3,7 @@
   "createdOn": "2026-11-15",
   "timezone": "America/Chicago",
   "releaseBaselineCommit": "e7dab3b4639ea971a6d7c5d42cc205f31ebc3b65",
-  "releaseCandidateCommit": "2e199f368af6b8c2df73aa9b0cdadc20af6d323c",
+  "releaseCandidateCommit": "affa6c7716618360c1cb111bd4c6fe8508c796de",
   "percentagePolicy": "Only evidence-accepted items count; nested fixed method/project criteria retain their original denominators. Ticket closure is not product acceptance. Do not average heterogeneous criteria into production readiness.",
   "allowedItemStatuses": [
     "open",
@@ -2956,6 +2956,42 @@
             "Exact post-merge API Quality CI 50297841395 passed on default d218925."
           ],
           "limitation": "Do not add receipt credit for these exclusions. API-05 acceptance requires the release reviewer to confirm this tested exclusion policy satisfies the ledger exception clause; 115 mounted methods still require full receipt, post-state, PostgreSQL, and replay evidence."
+        },
+        {
+          "sourceCommit": "affa6c7716618360c1cb111bd4c6fe8508c796de",
+          "url": "https://github.com/chefbc2k/api-layer/commit/affa6c7716618360c1cb111bd4c6fe8508c796de",
+          "artifact": "output/api05-access-control-set-paused-receipt-2026-12-18.json",
+          "artifactSha256": "8fbf862a5dca9bb1fbaf14b2a43f7fb826f2ffcda092e020ebd67a785fab67d9",
+          "runMode": "disposable Base Sepolia local fork, chainId 84532",
+          "result": "The focused AccessControl integration passed (1 passed, 38 skipped). It recorded successful direct setPaused(true/false) receipts, EmergencyStateChanged events and PAUSED-to-NORMAL state after granting EMERGENCY_ADMIN_ROLE to the Diamond only on the local fork. The endpoint remains HTTP 404 by policy. The direct receipt cannot be indexed as a mounted API write: the indexer verifier requires an HTTP endpoint registry entry for every method. It therefore adds no durable mounted-method coverage and is not claimed as accepted method proof.",
+          "checks": [
+            "The test command and result are captured in the artifact.",
+            "No Base Sepolia live transaction or deployed role grant was sent.",
+            "The fork was restored/isolated; the temporary role grant is not a live permission change."
+          ],
+          "limitation": "Proves the direct contract behavior and clarifies the system-role prerequisite only. API-05 remains open pending explicit reviewed policy and mounted-method receipt proof for the other missing entries.",
+          "ciHeadCommit": "b527a140c4a30c62a2dea010d02e3c628426dc29",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50309026097",
+          "ciRunId": 50309026097,
+          "ciConclusion": "success",
+          "ciChecks": [
+            "dependency audit",
+            "generated source checks",
+            "TypeScript",
+            "Vercel entrypoint types",
+            "lint",
+            "build",
+            "disposable PostgreSQL and native USDC fork",
+            "regression",
+            "coverage",
+            "API surface",
+            "actor boundaries",
+            "red team",
+            "indexer assurance",
+            "preserved measured evidence"
+          ],
+          "ciArtifactId": 17233281372,
+          "ciArtifactArchiveSha256": "0a3c1c36ddbf9d66fff973b8bb9375876fad42be098fd53756b7733c16ba9547"
         }
       ],
       "deliveredCommit": null,

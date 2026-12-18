@@ -594,9 +594,11 @@ describeLive("HTTP API contract integration", () => {
   let primaryVoiceHash = "";
   const nativeTransferReserve = ethers.parseEther("0.000001");
   let activeRpcUrl = "";
+  let activeChainId = 0;
   let localForkProcess: ChildProcessWithoutNullStreams | null = null;
   const confirmedTransactionHashes = new Set<string>();
   let rolledBackReceiptObservations = 0;
+  let directSetPausedEvidence: Record<string, unknown> | null = null;
 
   async function captureReceiptSnapshot() {
     return {
@@ -812,6 +814,7 @@ describeLive("HTTP API contract integration", () => {
     }
 
     activeRpcUrl = rpcUrl;
+    activeChainId = runtimeConfig.chainId;
     localForkProcess = forkRuntime.forkProcess;
     process.env.RPC_URL = rpcUrl;
     process.env.ALCHEMY_RPC_URL = runtimeConfig.alchemyRpcUrl;
@@ -1029,8 +1032,13 @@ describeLive("HTTP API contract integration", () => {
         generatedAt: new Date().toISOString(),
         summary: "proven working",
         status: "proven working",
+        network: {
+          chainId: activeChainId,
+          mode: isLoopbackRpcUrl(activeRpcUrl) ? "local-fork" : "configured",
+        },
         rolledBackReceiptObservations,
         transactionHashes: [...confirmedTransactionHashes].sort((left, right) => left.localeCompare(right)),
+        ...(directSetPausedEvidence ? { methodEvidence: [directSetPausedEvidence] } : {}),
       }, null, 2)}\n`);
     }
     server?.close();
@@ -7272,7 +7280,7 @@ describeLive("HTTP API contract integration", () => {
     })).toBe(true);
   }, 120_000);
 
-  it("proves four reachable AccessControl writes and rejects excluded setPaused", async (ctx) => {
+  it("proves reachable AccessControl writes, direct setPaused receipts, and the excluded HTTP route", async (ctx) => {
     if (!isLoopbackRpcUrl(activeRpcUrl)) {
       ctx.skip();
       return;
@@ -7363,6 +7371,101 @@ describeLive("HTTP API contract integration", () => {
     expect(pausedResponse.status).toBe(404);
     expect(await provider.getTransactionCount(founderAddress)).toBe(founderNonceBeforePausedAttempt);
     expect(await emergencyFacet.getEmergencyState()).toBe(emergencyStateBefore);
+
+    // AccessControlFacet.setPaused calls EmergencyFacet through the diamond,
+    // so EmergencyFacet checks the diamond address for EMERGENCY_ADMIN_ROLE.
+    // Provision that required system role only on this local fork.
+    const emergencyAdminRole = id("EMERGENCY_ADMIN_ROLE");
+    const diamondEmergencyRoleBefore = await accessControl.hasRole(emergencyAdminRole, diamondAddress);
+    let emergencyRoleGrantTxHash: string | null = null;
+    let pauseTxHash: string | null = null;
+    let resumeTxHash: string | null = null;
+    let pauseEventObserved = false;
+    let resumeEventObserved = false;
+    const preserveSetPausedReceipts = process.env.API_LAYER_PRESERVE_SET_PAUSED_RECEIPTS === "1";
+    const pauseSnapshot = await captureReceiptSnapshot();
+    try {
+      if (!diamondEmergencyRoleBefore) {
+        const latestBlock = await provider.getBlock("latest");
+        expect(latestBlock).not.toBeNull();
+        const grantDiamondEmergencyRole = await apiCall(port, "POST", "/v1/access-control/admin/grant-role", {
+          apiKey: "founder-key",
+          body: {
+            role: emergencyAdminRole,
+            account: diamondAddress,
+            expiryTime: String(BigInt(latestBlock!.timestamp) + 3_600n),
+          },
+        });
+        expect(grantDiamondEmergencyRole.status).toBe(202);
+        emergencyRoleGrantTxHash = extractTxHash(grantDiamondEmergencyRole.payload);
+        await expectReceipt(emergencyRoleGrantTxHash);
+        expect(await accessControl.hasRole(emergencyAdminRole, diamondAddress)).toBe(true);
+      }
+
+      const pauseTx = await accessControl.connect(founderWallet).setPaused(true);
+      pauseTxHash = pauseTx.hash;
+      const pauseReceipt = await pauseTx.wait();
+      expect(pauseReceipt?.status).toBe(1);
+      await expectReceipt(pauseTx.hash);
+      expect(await emergencyFacet.getEmergencyState()).toBe(1n);
+      pauseEventObserved = pauseReceipt?.logs.some((log) => {
+        try {
+          return emergencyFacet.interface.parseLog(log)?.name === "EmergencyStateChanged";
+        } catch {
+          return false;
+        }
+      }) ?? false;
+      expect(pauseEventObserved).toBe(true);
+
+      const resumeTx = await accessControl.connect(founderWallet).setPaused(false);
+      resumeTxHash = resumeTx.hash;
+      const resumeReceipt = await resumeTx.wait();
+      expect(resumeReceipt?.status).toBe(1);
+      await expectReceipt(resumeTx.hash);
+      expect(await emergencyFacet.getEmergencyState()).toBe(0n);
+      resumeEventObserved = resumeReceipt?.logs.some((log) => {
+        try {
+          return emergencyFacet.interface.parseLog(log)?.name === "EmergencyStateChanged";
+        } catch {
+          return false;
+        }
+      }) ?? false;
+      expect(resumeEventObserved).toBe(true);
+    } catch (error) {
+      const restored = await restoreReceiptSnapshot(pauseSnapshot);
+      if (!restored) {
+        throw new Error("failed to restore local fork after direct setPaused proof attempt", { cause: error });
+      }
+      throw error;
+    }
+
+    directSetPausedEvidence = {
+      methodKey: "AccessControlFacet.setPaused",
+      httpRoute: "POST /v1/access-control/admin/set-paused",
+      httpStatus: pausedResponse.status,
+      policy: "intentionally excluded from HTTP; direct contract calls only",
+      diamondEmergencyAdminRolePresentBefore: diamondEmergencyRoleBefore,
+      emergencyAdminRoleGrantedOnlyOnLocalFork: !diamondEmergencyRoleBefore,
+      emergencyRoleGrantTxHash: preserveSetPausedReceipts ? emergencyRoleGrantTxHash : null,
+      pauseTxHash: preserveSetPausedReceipts ? pauseTxHash : null,
+      pauseReceiptStatus: 1,
+      pauseEventObserved,
+      pausedState: "PAUSED",
+      resumeTxHash: preserveSetPausedReceipts ? resumeTxHash : null,
+      resumeReceiptStatus: 1,
+      resumeEventObserved,
+      finalState: "NORMAL",
+      receiptsPreservedForIndexer: preserveSetPausedReceipts,
+    };
+
+    if (!preserveSetPausedReceipts) {
+      const restored = await restoreReceiptSnapshot(pauseSnapshot);
+      if (!restored) {
+        throw new Error("failed to restore local fork after direct setPaused proof");
+      }
+      expect(await accessControl.hasRole(emergencyAdminRole, diamondAddress)).toBe(diamondEmergencyRoleBefore);
+      expect(await emergencyFacet.getEmergencyState()).toBe(emergencyStateBefore);
+    }
 
     // Keep the eventless recovery writes and their receipts durable for the
     // indexer proof. By default, roll back the irreversible founder-sunset
