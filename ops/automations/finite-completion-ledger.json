@@ -5,6 +5,18 @@
   "releaseBaselineCommit": "e7dab3b4639ea971a6d7c5d42cc205f31ebc3b65",
   "releaseCandidateCommit": "8d821fc4a152f8109afdfd25157c9fd12c9c30e2",
   "percentagePolicy": "Only evidence-accepted items count; nested fixed method/project criteria retain their original denominators. Ticket closure is not product acceptance. Do not average heterogeneous criteria into production readiness.",
+  "currentProgressSnapshot": {
+    "observedOn": "2026-12-18",
+    "acceptedTopLevelItems": 4,
+    "totalTopLevelItems": 14,
+    "acceptanceCompletionPercent": 28.6,
+    "metricsAreDistinct": {
+      "writeInvariantInventory": "260/260 methods have generated/reviewed static write invariants; this verifies inventory/policy coverage, not that every method executed with a durable successful receipt.",
+      "durableMethodReceipts": "143/260 distinct write methods have receipt-backed runtime evidence; 117 lack it, including 2 intentional HTTP exclusions pending explicit policy acceptance.",
+      "codeCoverage": "Latest exact-head default CI evidence reports 100% line, statement, function, and branch coverage. These aggregate code execution measures do not prove one durable receipt per ABI method or deployed contract behavior."
+    },
+    "scopeNote": "Top-level acceptance completion is a checklist progress measure, not a production readiness claim."
+  },
   "allowedItemStatuses": [
     "open",
     "in_progress",
