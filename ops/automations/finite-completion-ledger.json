@@ -1255,12 +1255,22 @@
             "Live opt-in false; local fork only; no live transaction submitted."
           ],
           "limitation": "Corrected runner has unit coverage but has not yet been delivered to default or exercised in another full assurance run."
+        },
+        {
+          "sourceCommit": "5daf06f11937c516d0b85c18f5d34404fd9c8b72",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "artifact": "docs/UPGRADE_PROPOSAL_FACET.md",
+          "result": "Read the PR #189 upgrade runbook. It documents chain-ID preconditions, authorized owner key, simulate-before-broadcast, selector replacement without initializer, post-cut verification, acceptance evidence and rollback. It is an operational runbook, not the populated/approved APLA proposal packet; no contract deployment or deployed queue proof is present. PR #189 remains draft with failing/skipped hosted checks.",
+          "checks": [
+            "Runbook path: https://github.com/chefbc2k/CONTRACTS/blob/codex/fix-proposal-queue-window/docs/UPGRADE_PROPOSAL_FACET.md",
+            "Required APLA fields/owner approval, selected target, simulation output, deployed transaction/block and corrected deployed ProposalFacet.queue evidence remain outstanding."
+          ]
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "CONTRACTS release owner",
-        "action": "Review and merge CONTRACTS PR #189, restore the GitHub Actions account billing/spending-limit capacity and rerun hosted Foundry/security checks, and provide the current APLA/proposal packet (none was found in tracked CONTRACTS documentation). Then deploy the corrected facet through the approved Base Sepolia upgrade process using the authorized owner key, record deployed ABI/revision and transaction/block evidence, and rerun the API-04 aggregate. The block-based fix, selector replacement script, rollback runbook, and local regressions are present; deployed ProposalFacet.queue behavior remains unfixed and unverified."
+        "action": "Review and merge CONTRACTS PR #189, restore the GitHub Actions account billing/spending-limit capacity and rerun hosted Foundry/security checks, and provide the completed, owner-approved APLA/proposal packet. PR #189 does contain docs/UPGRADE_PROPOSAL_FACET.md, a Base Sepolia upgrade runbook with simulation, selector replacement, verification and rollback steps; this is not a populated APLA packet or deployment approval/evidence.. Then deploy the corrected facet through the approved Base Sepolia upgrade process using the authorized owner key, record deployed ABI/revision and transaction/block evidence, and rerun the API-04 aggregate. The block-based fix, selector replacement script, rollback runbook, and local regressions are present; deployed ProposalFacet.queue behavior remains unfixed and unverified."
       },
       "handoffNote": "Standalone tooling buildout job paused as consolidated. Required actual guarded-fork/full-runner release evidence remains OPEN here; deterministic CI does not claim that evidence."
     },
