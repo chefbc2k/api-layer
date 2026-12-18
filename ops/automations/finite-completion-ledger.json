@@ -3,7 +3,7 @@
   "createdOn": "2026-11-15",
   "timezone": "America/Chicago",
   "releaseBaselineCommit": "e7dab3b4639ea971a6d7c5d42cc205f31ebc3b65",
-  "releaseCandidateCommit": "affa6c7716618360c1cb111bd4c6fe8508c796de",
+  "releaseCandidateCommit": "c62ca9e0364302cf9dbb820efe0402e79315f85d",
   "percentagePolicy": "Only evidence-accepted items count; nested fixed method/project criteria retain their original denominators. Ticket closure is not product acceptance. Do not average heterogeneous criteria into production readiness.",
   "allowedItemStatuses": [
     "open",
@@ -2992,6 +2992,21 @@
           ],
           "ciArtifactId": 17233281372,
           "ciArtifactArchiveSha256": "0a3c1c36ddbf9d66fff973b8bb9375876fad42be098fd53756b7733c16ba9547"
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "c62ca9e0364302cf9dbb820efe0402e79315f85d",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/65",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50313627661",
+          "ciConclusion": "success",
+          "result": "PR #65 merged to default. The focused disposable-fork AccessControlFacet.setPaused proof verified pause/resume receipts, EmergencyStateChanged events, and PAUSED-to-NORMAL state after granting EMERGENCY_ADMIN_ROLE to the Diamond on the fork. The method remains intentionally unmounted over HTTP, so this direct receipt does not add durable mounted-method evidence. Default remains at 143/260 receipt-proven methods; 115 mounted-method gaps and 2 intentional HTTP exclusions remain.",
+          "checks": [
+            "Post-merge default API Quality CI 50313627661 completed successfully on c62ca9e0364302cf9dbb820efe0402e79315f85d.",
+            "Focused test: 1 passed, 38 unrelated cases skipped, on a disposable Base Sepolia fork (chain ID 84532).",
+            "No public Base Sepolia transaction was sent.",
+            "The dedicated setPaused receipt is safety evidence for an excluded HTTP method and does not change the 143/260 mounted-method receipt count."
+          ],
+          "limitation": "API-05 remains in progress. This merge adds no receipt-backed mounted API method; 115 mounted methods still lack durable receipt/post-state/PostgreSQL/replay evidence, and the two excluded methods require explicit policy-exception acceptance."
         }
       ],
       "deliveredCommit": null,
