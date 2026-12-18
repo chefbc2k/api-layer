@@ -125,6 +125,15 @@ describe("verify marketplace purchase live target selection", () => {
       status: "partial",
       purchaseReadiness: "unverified",
     })).toBe(false);
+
+    expect(shouldAttemptMarketplaceRefresh({
+      tokenId: "15",
+      voiceHash: "0xexpired",
+      activeListing: true,
+      status: "blocked",
+      purchaseReadiness: "unverified",
+      reason: "listing remains active in readback, but its expiration time has already passed",
+    })).toBe(true);
   });
 
   it("renders a structured blocked report for known gas-funding limits", () => {

@@ -7323,7 +7323,9 @@ describeLive("HTTP API contract integration", () => {
     expect(await emergencyFacet.getEmergencyState()).toBe(emergencyStateBefore);
 
     const latestBlock = await provider.getBlock("latest");
-    const executeAt = BigInt(latestBlock!.timestamp + 5);
+    // Keep enough headroom for the API preflight and signer queue before mining
+    // the scheduled execution on a busy or remotely backed local fork.
+    const executeAt = BigInt(latestBlock!.timestamp + 3_600);
     await submitAccessControlWrite(
       "/v1/access-control/admin/schedule-founder-sunset",
       { executeAt: executeAt.toString() },

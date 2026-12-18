@@ -6766,6 +6766,18 @@
             "User-expanded deployment gates remain open: contract/APLA review and deployment; treasury roles/approval and beneficiary payout; authorized marketplace/governance testnet workflows; C19/C20 and owner-scoped privacy rollout."
           ],
           "limitation": "No contract or API production changes deployed and no Base Sepolia live workflows performed. Exact CI is needed after the snapshot-isolation patch."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "30e691acdb693d4ee7f5f6779797427d5e87ef15",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/62",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50258931309",
+          "ciConclusion": "success",
+          "result": "Exact-head API Quality CI passed on commit 30e691a, including regression, coverage, API surface, actor-boundary, red-team, indexer assurance, and evidence-preservation gates. The local-fork aggregate remains failed as recorded; CI success does not close API-04 or the external release prerequisites.",
+          "checks": [
+            "TypeScript, Vercel entrypoint types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
+          ],
+          "limitation": "Subsequent marketplace deadline/expired-fixture and read-fixture decoupling edits are not covered by this run and require a new exact-head CI result."
         }
       ],
       "deliveredCommit": null,

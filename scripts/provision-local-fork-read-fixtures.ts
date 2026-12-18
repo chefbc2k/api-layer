@@ -29,12 +29,14 @@ async function main(): Promise<void> {
   const fixture = JSON.parse(await readFile(fixturePath, "utf8")) as {
     network?: { chainId?: number; diamondAddress?: string };
     actors?: { buyer?: { address?: string } };
-    marketplace?: { agedListingFixture?: { voiceHash?: string; status?: string } };
+    marketplace?: { agedListingFixture?: { voiceHash?: string } };
   };
   const voiceHash = fixture.marketplace?.agedListingFixture?.voiceHash;
   const diamondAddress = fixture.network?.diamondAddress ?? config.diamondAddress;
   const member = fixture.actors?.buyer?.address;
-  if (!voiceHash || !member || fixture.marketplace?.agedListingFixture?.status !== "ready") {
+  // Read fixtures are independent of marketplace listing readiness. A listing can
+  // expire during earlier fork stages while its existing voice asset remains valid.
+  if (!voiceHash || !member) {
     throw new Error("missing_ready_local_marketplace_asset_fixture");
   }
 

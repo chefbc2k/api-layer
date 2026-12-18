@@ -27,6 +27,7 @@ type FixtureReport = {
       activeListing?: boolean;
       status?: "ready" | "partial" | "blocked";
       purchaseReadiness?: "unverified" | "listed-not-yet-purchase-proven" | "purchase-ready";
+      reason?: string;
       listing?: unknown;
     };
   };
@@ -731,6 +732,10 @@ export function shouldAttemptMarketplaceRefresh(
   }
 
   if (agedListing.activeListing === true || agedListing.purchaseReadiness === "purchase-ready") {
+    return true;
+  }
+
+  if (/expired/u.test(agedListing.reason ?? "")) {
     return true;
   }
 
@@ -1622,7 +1627,10 @@ async function main() {
       };
       const fromAssetTokenId = await pickSeparateSellerAsset();
       const fromDeadlineAssetTokenId = await pickSeparateSellerAsset();
-      const validDeadline = String(latestTimestamp + 3_600n);
+      // Earlier stages can advance the local fork by hours while exercising time-based
+      // workflows. Read the chain timestamp immediately before preparing this request.
+      const deadlineBase = BigInt((await provider.getBlock("latest"))?.timestamp ?? Math.floor(Date.now() / 1_000));
+      const validDeadline = String(deadlineBase + 3_600n);
       distributePaymentFromUpdates = [
         await runPayerDistribution(
           "PaymentFacet.distributePaymentFrom",
