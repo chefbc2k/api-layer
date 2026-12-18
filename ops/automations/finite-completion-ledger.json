@@ -11,11 +11,11 @@
     "totalTopLevelItems": 14,
     "acceptanceCompletionPercent": 28.6,
     "metricsAreDistinct": {
-      "writeInvariantInventory": "260/260 methods have generated/reviewed static write invariants; this is inventory/policy coverage, not 260 fixes or 260 successful runtime method proofs.",
-      "durableMethodReceipts": "143/260 distinct write methods have durable receipt-backed runtime evidence in the latest ledgered default evidence; 117 lack receipts, including 2 intended HTTP exclusions still needing explicit policy acceptance. Recheck after the current 216b001 local-fork assurance run.",
-      "codeCoverage": "Current default-branch exact-head CI evidence reports 100% lines, statements, functions, and branches. The active PR #75 exact-head CI for 216b001 is running; aggregate code coverage is distinct from per-method receipts and deployed contract behavior."
+      "writeInvariantInventory": "260/260 methods have static write invariants inventoried/reviewed; this does not mean 260 methods were fixed or have runtime proof.",
+      "durableMethodReceipts": "143/260 distinct write methods have durable receipt-backed runtime evidence in default-branch evidence (55.0%); 117 lack receipts, including 2 intended HTTP exclusions awaiting explicit policy disposition. The latest local-fork run indexed 244 receipts and proved 138 distinct write methods in that run; that non-default run does not increase the durable default count.",
+      "codeCoverage": "Default-branch exact-head CI reports 100% lines, statements, functions, and branches. PR #75 exact-head CI passed at 5b9a11e (run 50396177533); code coverage is distinct from per-method receipt proof, static invariants, and deployed contract behavior."
     },
-    "scopeNote": "Top-level acceptance completion is a checklist progress measure, not a production readiness claim.",
+    "scopeNote": "Top-level acceptance completion is a checklist progress measure, not production readiness. Expanded user criteria are tracked under existing top-level items; they remain additional acceptance conditions within those items.",
     "expandedScope": {
       "recordedOn": "2026-12-18",
       "userRequested": "Review all 83 frozen records; prioritize delivery/disposition of the originally cited 31 candidate dispositions; review proposal/APLA packet and deployed interface; deploy required contract changes and prove treasury roles, approvals and beneficiary payout; provision/fund test actors and run approved live workflows; then complete authorized API privacy rollout with migration/grants, rollback and security disposition.",
@@ -1293,6 +1293,28 @@
             "Runbook docs/UPGRADE_PROPOSAL_FACET.md is present on the PR branch, but does not substitute for a populated owner-approved APLA packet or deployment evidence.",
             "No contract deployment or Base Sepolia transaction was performed."
           ]
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "6ad8fe63a0e9e608a0a05aac463965fef9cb24bc",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/75",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-18-run6.json",
+          "artifactSha256": "94c1088efd76a89676f7a958faf8052f73df8bed36b1fcacddf29cd028665af8",
+          "runMode": "local-fork",
+          "result": "Exact-source local-fork aggregate failed: 11/13 stages passed. Safe-read sweep still has ProposalFacet.queue returning HTTP 500. Governance workflow submitted proposal 43 but immediate queue read failed with ProposalExpired(uint256); current evidence points to a governance proof/queue timing or contract behavior gap, not a passing queue proof. No live testnet transaction was sent.",
+          "checks": [
+            "Run started at source commit 6ad8fe63a0e9e608a0a05aac463965fef9cb24bc; local-fork safety flags show liveRunExplicitlyAllowed=false and liveDestructiveRunExplicitlyAllowed=false.",
+            "Local event-indexer stage indexed 244 receipts and proved 138/260 write methods in this run; these are not added to the default durable count of 143/260.",
+            "Latest exact-head API Quality CI on PR #75 passed at commit 5b9a11e806c90fbb7661ac7a0668f273154f0879: https://github.com/chefbc2k/api-layer/actions/runs/50396177533."
+          ],
+          "limitation": "The queue contract fix/deployment and a clean exact-source aggregate are still required for API-04."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "recordType": "local_apla_draft_review_status",
+          "artifact": "proposal-review/USPEAKS_LITE_PAPER_APLA_REVIEW_DRAFT_2026-12-18.md",
+          "result": "A user-owned local Lite Paper APLA review draft exists and includes caveats that economics and capability claims are design targets pending approved deployment evidence. It is not an approved/distributed packet, not updated in Google Drive, and not deployed to a contract. The Drive update failed with ACCESS_TOKEN_SCOPE_INSUFFICIENT; the PPTX pitch deck was not readable. The prior status note has an outdated VestingEdgeCase test count; current focused local suite evidence is 36/36, not 59/59.",
+          "limitation": "Need authorized Drive update scope, readable source deck, required owners/approvers, and actual deployment evidence before calling packet final or deployed."
         }
       ],
       "deliveredCommit": null,
@@ -7617,6 +7639,20 @@
             "Focused runner tests pass 19/19."
           ],
           "limitation": "No production/testnet transactions were submitted. API-08 remains open for deployed contract, runtime, privacy, and external owner inputs."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "5b9a11e806c90fbb7661ac7a0668f273154f0879",
+          "url": "https://github.com/chefbc2k/api-layer/pull/75",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50396177533",
+          "ciRunId": 50396177533,
+          "ciConclusion": "success",
+          "result": "Exact-head API Quality CI passed on PR #75 head 5b9a11e. The current ledger progress remains 4/14 top-level items accepted (28.6%). This CI pass does not accept the release because contract deployment, API method receipts, privacy rollout, and expanded delivery criteria remain open.",
+          "checks": [
+            "260/260 refers to reviewed static write-invariant inventory, not 260 fixed methods.",
+            "143/260 is the default durable receipt-backed method evidence count; latest local-fork run proves 138/260 in its own snapshot and is not additive.",
+            "Code coverage counters do not establish method receipts or deployed contract behavior."
+          ]
         }
       ],
       "deliveredCommit": null,
