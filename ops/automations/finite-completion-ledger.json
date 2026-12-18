@@ -2625,6 +2625,13 @@
           "reportSha256": "8b2a27c117caab96f69a50cf0370ec730a4852b914e49b925aeebfc75d23551e",
           "runMode": "disposable Base Sepolia fork on loopback; live flags disabled",
           "result": "The aggregate indexer remained at 136/260 local durable methods (124 remaining), with 108/260 accepted on default. Cumulative indexer totals were 4,090 receipts, 6,203 raw events, and 4,154 projections. No method count increase is claimed. HTTP integration could not retain a cumulative receipt artifact because the staking pause setup reverted InvalidTierConfig and thresholdSetBurnLimit reverted InvalidRole when the limit was zero. API-05 remains open.",
+          "sourceReview": {
+            "apiArtifact": "reviewed/reviewed-write-invariants.json#BurnThresholdFacet.thresholdSetBurnLimit",
+            "contractSource": "/Users/chef/Public/CONTRACTS/contracts/token/core/BurnThresholdFacet.sol#thresholdSetBurnLimit",
+            "sourceRule": "The Solidity setter checks PLATFORM_ADMIN_ROLE or FOUNDER_ROLE and reverts TokenErrors.InvalidRole otherwise; it does not check GOVERNANCE_ROLE or BURNER_ROLE.",
+            "correction": "The API reviewed invariant now names FOUNDER_ROLE and PLATFORM_ADMIN_ROLE. No runtime proof is credited by this metadata correction.",
+            "nextAction": "Contract/API integration owner must verify the Base Sepolia deployed facet revision and fork fixture role state. Only then rerun the setter and dependent thresholdBurnExcess lifecycle through HTTP with receipt, event, state, PostgreSQL, and replay evidence."
+          },
           "limitation": "No thresholdBurnExcess receipt/PostgreSQL/replay proof was accepted from this aggregate."
         }
       ],
