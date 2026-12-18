@@ -1265,6 +1265,22 @@
             "Runbook path: https://github.com/chefbc2k/CONTRACTS/blob/codex/fix-proposal-queue-window/docs/UPGRADE_PROPOSAL_FACET.md",
             "Required APLA fields/owner approval, selected target, simulation output, deployed transaction/block and corrected deployed ProposalFacet.queue evidence remain outstanding."
           ]
+        },
+        {
+          "sourceCommit": "98ba8449affa4ecd0270ff4c5df0a0958479ab73",
+          "url": "https://github.com/chefbc2k/api-layer/pull/75",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-18-98ba844.json",
+          "artifactSha256": "97361ad2f85191d593cbaffda2d57e42cbec8b7b7c3283262a9478b5dee679e2",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50390726860",
+          "runMode": "local-fork",
+          "result": "Exact-source aggregate failed acceptance, but gives updated scoped evidence. Ten of 13 stages passed. Safe reads/events passed 441/446; five gaps remain: ProposalFacet.queue, VoiceLicenseFacet.getLicense/getLicenseTerms/getUsageCount, and WhisperBlockFacet.verifyVoiceAuthenticity. RightsFacet.getRightsGroup now passes. Marketplace purchase/withdrawal and the 4,849-receipt local event-indexer proof passed with idempotent replay. Fixture provisioning remained blocked because the accepted cancel-listing request reverted; this exposed a missing loopback fallback path, now being fixed separately.",
+          "checks": [
+            "Source 98ba8449affa4ecd0270ff4c5df0a0958479ab73; report SHA-256 97361ad2f85191d593cbaffda2d57e42cbec8b7b7c3283262a9478b5dee679e2.",
+            "Chain 84532, RPC http://127.0.0.1:18545, runnerStartedFork=true, liveRunExplicitlyAllowed=false, liveDestructiveRunExplicitlyAllowed=false.",
+            "Safe reads/events: 441/446 passed, 5 gaps; queue remains the only contract-level gap, four others are fixture gaps.",
+            "Event indexer: 4,849 receipts indexed, 138 distinct write methods proved in this local run, replay idempotent. This run does not increase the separately ledgered 143/260 default evidence count.",
+            "Exact-head API Quality CI 50390726860 passed on 98ba8449affa4ecd0270ff4c5df0a0958479ab73. Aggregate status remains failed due fixture/setup and the listed read gaps."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -3184,6 +3200,18 @@
             "Focused: pnpm exec vitest run scripts/local-fork-read-fixture.test.ts scripts/verify-local-fork-lib.test.ts scripts/base-sepolia-operator-setup.test.ts --maxWorkers 1 (132 passed).",
             "PR head: 216b001475c22a2f1cd6b08b649676cba9644658; API Quality run 50389187111 pending at ledger edit time.",
             "A new disposable Base Sepolia loopback-only aggregate is running against this head; result not yet accepted."
+          ]
+        },
+        {
+          "sourceCommit": "98ba8449affa4ecd0270ff4c5df0a0958479ab73",
+          "url": "https://github.com/chefbc2k/api-layer/pull/75",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-18-98ba844.json",
+          "artifactSha256": "97361ad2f85191d593cbaffda2d57e42cbec8b7b7c3283262a9478b5dee679e2",
+          "result": "The same-source local-fork event-indexer stage indexed 4,849 receipts across 11 included artifacts, proved 138 distinct write method keys, and replayed idempotently. It is supplementary local-fork evidence only; default-delivered durable method receipts remain 143/260, and API-05 stays in progress pending remaining methods and delivery.",
+          "checks": [
+            "Local-fork indexer artifact reports 138/260 method keys proved, 122 remaining in this run, and idempotent replay.",
+            "No new method count is credited to the default-branch 143/260 durable-receipt measure from this local-only run.",
+            "Exact-head API Quality CI 50390726860 passed; overall local aggregate still failed its other acceptance stages."
           ]
         }
       ],

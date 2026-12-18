@@ -948,36 +948,49 @@ export async function prepareAgedListingFixture(args: {
       apiKey: "seller-key",
       body: { tokenId: preferredCandidate.tokenId },
     });
+    const findLoopbackFallback = () => isLoopbackRpcUrl(args.rpcUrl ?? "")
+      ? marketplaceCandidates.find((candidate) =>
+          candidate.tokenId !== preferredCandidate.tokenId &&
+          !(candidate.listingReadback.status === 200 && candidate.listingReadback.payload?.isActive === true),
+        )
+      : null;
     if (cancel.status === 202) {
       try {
         await waitReceipt(args.port, extractTxHash(cancel.payload));
-      } catch {
-        Object.assign(agedFixture, createPreferredMarketplaceFixture(preferredCandidate, args.latestTimestamp));
-        return agedFixture;
-      }
-      await retryRead(
-        () => readMarketplaceListing({
-          marketplace: args.marketplace,
-          port: args.port,
+        await retryRead(
+          () => readMarketplaceListing({
+            marketplace: args.marketplace,
+            port: args.port,
+            tokenId: preferredCandidate.tokenId,
+            apiCallFn: callApi,
+          }),
+          (response) => {
+            const payload = response.payload as Record<string, unknown> | null;
+            return response.status !== 200 || payload?.isActive === false;
+          },
+        );
+        fallbackAsset = {
+          voiceHash: preferredCandidate.voiceHash,
           tokenId: preferredCandidate.tokenId,
-          apiCallFn: callApi,
-        }),
-        (response) => {
-          const payload = response.payload as Record<string, unknown> | null;
-          return response.status !== 200 || payload?.isActive === false;
-        },
-      );
-      fallbackAsset = {
-        voiceHash: preferredCandidate.voiceHash,
-        tokenId: preferredCandidate.tokenId,
-      };
+        };
+      } catch (error) {
+        const loopbackFallback = findLoopbackFallback();
+        if (loopbackFallback) {
+          fallbackAsset = { voiceHash: loopbackFallback.voiceHash, tokenId: loopbackFallback.tokenId };
+        } else {
+          const blockedFixture = createPreferredMarketplaceFixture(preferredCandidate, args.latestTimestamp);
+          const message = error instanceof Error ? error.message : String(error);
+          blockedFixture.reason = `${blockedFixture.reason}; accepted cancel-listing did not clear the expired listing: ${message}`;
+          blockedFixture.listing = {
+            submission: cancel,
+            readback: preferredCandidate.listingReadback,
+          };
+          Object.assign(agedFixture, blockedFixture);
+          return agedFixture;
+        }
+      }
     } else {
-      const loopbackFallback = isLoopbackRpcUrl(args.rpcUrl ?? "")
-        ? marketplaceCandidates.find((candidate) =>
-            candidate.tokenId !== preferredCandidate.tokenId &&
-            !(candidate.listingReadback.status === 200 && candidate.listingReadback.payload?.isActive === true),
-          )
-        : null;
+      const loopbackFallback = findLoopbackFallback();
       if (loopbackFallback) {
         fallbackAsset = { voiceHash: loopbackFallback.voiceHash, tokenId: loopbackFallback.tokenId };
       } else {
