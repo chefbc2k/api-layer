@@ -7358,6 +7358,26 @@
             "Focused local suite: NODE_PATH=/Users/chef/Public/api-layer/node_modules /Users/chef/Public/api-layer/node_modules/.bin/vitest run scripts/local-fork-payment-token-funding.test.ts --maxWorkers 1; 9/9 passed."
           ],
           "limitation": "The earlier 100% coverage checkpoint on e588c13 is not representative of post-merge 2729557. The newly added failure-path tests need exact-head CI coverage verification before claiming the counters recovered to 100%; API-08 remains open for that and all contract/deployment/privacy/workflow acceptance."
+        },
+        {
+          "sourceCommit": "8fc0f41d9cceeb0d37684a77f1fb972d3fa02a1e",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/50357248836",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50357248836",
+          "ciRunId": 50357248836,
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/50357248836/artifacts/17255340448",
+          "coverageRawSummarySha256": "d4e92b610c912aa2e353f09c09780bf00bc2d8226e456da3c91512774690fd40",
+          "result": "Exact-head API Quality CI passed on PR #72 head 8fc0f41. Coverage returned to 100% on all four raw counters: lines 6,853/6,853, statements 7,384/7,384, functions 1,649/1,649, and branches 6,369/6,369. The new regression cases covered all three previously uncovered helper failures: mint receipt failure, transfer receipt failure, and a successful transfer receipt without sufficient recipient balance.",
+          "coverage": {
+            "lines": "6853/6853 (100%)",
+            "statements": "7384/7384 (100%)",
+            "functions": "1649/1649 (100%)",
+            "branches": "6369/6369 (100%)"
+          },
+          "checks": [
+            "All configured API Quality steps passed: dependency audit, generated-source bootstrap, TypeScript, Vercel entrypoint types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Focused local suite passed 9/9 on the three failure paths."
+          ],
+          "limitation": "The 100% result is verified on this exact PR head; it must remain green on default after merge. API-08 remains open for contract deployment, runtime method receipts, Base Sepolia workflows, privacy rollout, provider acceptance, and retained worktree passenger disposition."
         }
       ],
       "deliveredCommit": null,
