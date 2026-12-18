@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T06:07:30.380Z",
+  "generatedAt": "2026-12-18T07:44:14.009Z",
   "summary": "proven working",
   "totals": {
-    "artifactTransactionHashes": 4021,
-    "includedArtifacts": 7,
+    "artifactTransactionHashes": 4067,
+    "includedArtifacts": 9,
     "skippedArtifacts": 0,
-    "indexedReceipts": 4021,
-    "provenWriteMethods": 137,
+    "indexedReceipts": 4067,
+    "provenWriteMethods": 138,
     "catalogWriteMethods": 260,
-    "remainingWriteMethods": 123,
-    "rawEvents": 6092,
-    "projectionRows": 4064
+    "remainingWriteMethods": 122,
+    "rawEvents": 6162,
+    "projectionRows": 4108
   },
   "reports": {
     "AccessControlFacet.configureRole": {
@@ -17836,6 +17836,132 @@
       "classification": "proven working",
       "result": "proven working"
     },
+    "BurnThresholdFacet.thresholdBurnExcess": {
+      "routes": [
+        "POST /v1/tokenomics/commands/threshold-burn-excess"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "BurnThresholdFacet.thresholdBurnExcess",
+          "affectedFacet": "BurnThresholdFacet",
+          "methodSignature": "thresholdBurnExcess(address)",
+          "txHash": "0x387885bcc11a64b24022c3e4ac2fc6e7228ca3106b051f08fcd722e689922f56",
+          "blockNumber": 73260582,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "5",
+              "logIndex": 0,
+              "eventKey": "null.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "6",
+              "logIndex": 1,
+              "eventKey": "BurnThresholdFacet.ThresholdBurn(address,uint256,uint256,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "5",
+                "6"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73260582",
+                  "block_hash": "0x369c185b6911e47c1f522fee6cdc964bf165a2a190e427d576ff2b96fbcda4a5"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/http-contract-receipts-threshold-2026-12-18.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "BurnThresholdFacet.thresholdBurnExcess",
+          "affectedFacet": "BurnThresholdFacet",
+          "methodSignature": "thresholdBurnExcess(address)",
+          "txHash": "0x9879386f25603646b1f8e6fa20fdc4a1c75107dadc829035fb41c2a1ca989af4",
+          "blockNumber": 73287333,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "5",
+              "logIndex": 0,
+              "eventKey": "null.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "6",
+              "logIndex": 1,
+              "eventKey": "BurnThresholdFacet.ThresholdBurn(address,uint256,uint256,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "5",
+                "6"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73287333",
+                  "block_hash": "0x8e6a54e35b1da98d14934e020409bcfb6d5e86c1cee93cb04cc70af8831d7ee4"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/threshold-burn-tokens-from-2026-12-18.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
     "BurnThresholdFacet.thresholdBurnTokens": {
       "routes": [
         "POST /v1/tokenomics/commands/threshold-burn-tokens"
@@ -17845,6 +17971,62 @@
       ],
       "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
       "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "BurnThresholdFacet.thresholdBurnTokens",
+          "affectedFacet": "BurnThresholdFacet",
+          "methodSignature": "thresholdBurnTokens(uint256)",
+          "txHash": "0x096b6d46b7c383b1bd80a0375a9e50776acf16991572c3bbdf0d6c4c2c4464fc",
+          "blockNumber": 73287334,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "7",
+              "logIndex": 0,
+              "eventKey": "null.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "8",
+              "logIndex": 1,
+              "eventKey": "BurnThresholdFacet.ThresholdBurn(address,uint256,uint256,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "7",
+                "8"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73287334",
+                  "block_hash": "0xa5e51db59e79929ae738a4889bd5e30acd8d38ae1c4e95b9d58f4486250c3a6f"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/threshold-burn-tokens-from-2026-12-18.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
         {
           "localFork": true,
           "methodKey": "BurnThresholdFacet.thresholdBurnTokens",
@@ -17956,6 +18138,132 @@
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
             ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "BurnThresholdFacet.thresholdBurnTokensFrom": {
+      "routes": [
+        "POST /v1/tokenomics/commands/threshold-burn-tokens-from"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "BurnThresholdFacet.thresholdBurnTokensFrom",
+          "affectedFacet": "BurnThresholdFacet",
+          "methodSignature": "thresholdBurnTokensFrom(address,uint256)",
+          "txHash": "0x63876565ade47a054587a97c09f2fdd4676d89164c26d4b8e755a9db4d9eb6b9",
+          "blockNumber": 73287336,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "10",
+              "logIndex": 0,
+              "eventKey": "null.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "11",
+              "logIndex": 1,
+              "eventKey": "BurnThresholdFacet.ThresholdBurn(address,uint256,uint256,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "10",
+                "11"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73287336",
+                  "block_hash": "0xd0060609b2cfedd3f4867a6220d3b371108b5d8cbc59056fb759f8d6581bbbb1"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/threshold-burn-tokens-from-2026-12-18.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "BurnThresholdFacet.thresholdBurnTokensFrom",
+          "affectedFacet": "BurnThresholdFacet",
+          "methodSignature": "thresholdBurnTokensFrom(address,uint256)",
+          "txHash": "0xe23289254a1f199574582401fa0808ea00d1e187a3b83202cd7b6f7bccd6cad6",
+          "blockNumber": 73289635,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "1",
+              "logIndex": 0,
+              "eventKey": "null.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "2",
+              "logIndex": 1,
+              "eventKey": "BurnThresholdFacet.ThresholdBurn(address,uint256,uint256,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "1",
+                "2"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73289635",
+                  "block_hash": "0x5d7b480516469fb0c3e1f93058b7375dc26c5ca852888c89d64bd33ac25cd2ca"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/api05-threshold-burn-from-proof-2026-12-18.json"
+            ],
+            "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
         }
@@ -18698,6 +19006,56 @@
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
             ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "BurnThresholdFacet.thresholdSetBurnLimit",
+          "affectedFacet": "BurnThresholdFacet",
+          "methodSignature": "thresholdSetBurnLimit(uint256)",
+          "txHash": "0x9b7df7277550e105901ef9d93ffaadae6595fc729670df453a5211e44f78f81b",
+          "blockNumber": 73287332,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "4",
+              "logIndex": 0,
+              "eventKey": "BurnThresholdFacet.BurnThresholdUpdated(uint256,uint256,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "4"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73287332",
+                  "block_hash": "0xfbedc2522ccfaf320c39a029fbf740e370f6f74fe111cd97d657b6c13d74fcf9"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/threshold-burn-tokens-from-2026-12-18.json"
+            ],
+            "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
         },
@@ -30729,6 +31087,58 @@
           "methodKey": "DiamondCutFacet.setTrustedInitCodehash",
           "affectedFacet": "DiamondCutFacet",
           "methodSignature": "setTrustedInitCodehash(address,bytes32)",
+          "txHash": "0xd2f832a761d9d784d2f4a754d176c9bb793e28f86d1f1bd2589e696b2bbbc891",
+          "blockNumber": 73281357,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "3",
+              "logIndex": 0,
+              "eventKey": "DiamondCutFacet.TrustedInitCodehashSet(address,bytes32)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "3"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281357",
+                  "block_hash": "0x7770d57f911d166594007d14b57d4f37864f40129bc8cc8fb0b480910b63a9bb"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/control-plane-admin-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "DiamondCutFacet.setTrustedInitCodehash",
+          "affectedFacet": "DiamondCutFacet",
+          "methodSignature": "setTrustedInitCodehash(address,bytes32)",
           "txHash": "0xd897229a7a92c42cc5665d96e80003829bf3409cab0756f8464215a7b3800894",
           "blockNumber": 63103922,
           "receipt": {
@@ -32875,6 +33285,58 @@
           "methodKey": "DiamondCutFacet.setTrustedInitContract",
           "affectedFacet": "DiamondCutFacet",
           "methodSignature": "setTrustedInitContract(address,bool)",
+          "txHash": "0xa823726ae3f0babbf80b03414b9c21960de00f742f3af0f9c85e7ce10b795611",
+          "blockNumber": 73281355,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "1",
+              "logIndex": 0,
+              "eventKey": "DiamondCutFacet.TrustedInitContractSet(address,bool)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "1"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281355",
+                  "block_hash": "0xfc35eb8ca561c6803c37c190754c991b08dbf168242ea085670a074cbd5313b6"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/control-plane-admin-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "DiamondCutFacet.setTrustedInitContract",
+          "affectedFacet": "DiamondCutFacet",
+          "methodSignature": "setTrustedInitContract(address,bool)",
           "txHash": "0xa8f71e467d8b84cd00d428f75125653d97b42c918404828a9e650413c1f0c011",
           "blockNumber": 63024167,
           "receipt": {
@@ -34593,6 +35055,58 @@
           "source": {
             "workflowArtifacts": [
               ".runtime/local-fork-proofs/http-contract-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "DiamondCutFacet.setTrustedInitSelector",
+          "affectedFacet": "DiamondCutFacet",
+          "methodSignature": "setTrustedInitSelector(address,bytes4,bool)",
+          "txHash": "0x5bf5fcda53c57a438aaf7f9a009acf24687b77e6d67500b22c9bdfdb103a5be1",
+          "blockNumber": 73281356,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "2",
+              "logIndex": 0,
+              "eventKey": "DiamondCutFacet.TrustedInitSelectorSet(address,bytes4,bool)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "2"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281356",
+                  "block_hash": "0xadf47429a13e74d359d7db38dc49636ccca959a1c7f6cc59b4a3ff99bd9e1715"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/control-plane-admin-receipts.json"
             ],
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
@@ -42665,7 +43179,7 @@
           "affectedFacet": "EmergencyFacet",
           "methodSignature": "setEmergencyTimeout(uint256)",
           "txHash": "0x11abf66395363f98d17538211b6d9e3c1ce5a462fce729ded615fc1866ba9741",
-          "blockNumber": 72365974,
+          "blockNumber": 73281359,
           "receipt": {
             "status": 1,
             "logCount": 0
@@ -42683,8 +43197,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72365974",
-                  "block_hash": "0x5d99d5f818ec8eba4652a7fe73146be78e03eb32112958595724837c92b2aa74"
+                  "block_number": "73281359",
+                  "block_hash": "0x8379462f60b2e2b2ea70d02a3aa11cf10eeadab4671e40db48e8f3789d99d95f"
                 }
               ]
             }
@@ -43031,7 +43545,7 @@
           "affectedFacet": "EmergencyFacet",
           "methodSignature": "setResumeDelay(uint256)",
           "txHash": "0x16534c2855912571b4c0d7dcd587197292df9fb059071cd6b12539e3eb1e528d",
-          "blockNumber": 72365973,
+          "blockNumber": 73281358,
           "receipt": {
             "status": 1,
             "logCount": 0
@@ -43049,8 +43563,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72365973",
-                  "block_hash": "0x4f64837a46e741d05e1f5dd525a4f64e9875fb3c7500d3c3728ef12dd1f40154"
+                  "block_number": "73281358",
+                  "block_hash": "0xf9c5f575243c8e6369a877c96003574d33ae41bc3deb8a2fcef8a0f46709102b"
                 }
               ]
             }
@@ -46351,6 +46865,69 @@
           "methodKey": "EmergencyWithdrawalFacet.setRecipientWhitelist",
           "affectedFacet": "EmergencyWithdrawalFacet",
           "methodSignature": "setRecipientWhitelist(address,bool)",
+          "txHash": "0x6f01a70e521993f94c63c19eba2caf343854cfcefc49c46e7f649a500ab82ff3",
+          "blockNumber": 73281360,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "4",
+              "logIndex": 0,
+              "eventKey": "EmergencyWithdrawalFacet.RecipientWhitelisted(address,bool)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "4"
+              ]
+            },
+            "projections": [
+              {
+                "table": "emergency_withdrawals",
+                "rowCount": 1,
+                "rowIds": [
+                  "1"
+                ],
+                "sourceRawEventIds": [
+                  "4"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281360",
+                  "block_hash": "0x0dd130eebc1772e85aba94ef1b012052f307f4dbb03b79def2bf9442a905d072"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/control-plane-admin-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "EmergencyWithdrawalFacet.setRecipientWhitelist",
+          "affectedFacet": "EmergencyWithdrawalFacet",
+          "methodSignature": "setRecipientWhitelist(address,bool)",
           "txHash": "0x77073d1d95f1337b10032cfee38b9d51dda256d9c07eba5ce3ddfc68b73133c9",
           "blockNumber": 68174241,
           "receipt": {
@@ -47941,7 +48518,7 @@
           "affectedFacet": "EmergencyWithdrawalFacet",
           "methodSignature": "updateWithdrawalConfig(uint256,uint256,uint256,bool,uint256)",
           "txHash": "0x2a96c71bbf1f9f3ed303fa086bf65af443418e7123ba1f2eb63d3f9f9f43b65c",
-          "blockNumber": 72365976,
+          "blockNumber": 73281361,
           "receipt": {
             "status": 1,
             "logCount": 1
@@ -47978,8 +48555,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72365976",
-                  "block_hash": "0xa9c63643e0c08237d77a446e0ea2678661ff1e61c4fa42f9e79d2ea6156e30bc"
+                  "block_number": "73281361",
+                  "block_hash": "0x93d7309c3e157e7df16b358602776622c26e4a606679f54b6c9ca563b3245d10"
                 }
               ]
             }
@@ -50510,7 +51087,7 @@
           "affectedFacet": "MarketplaceFacet",
           "methodSignature": "listAsset(uint256,uint256,uint256)",
           "txHash": "0x4b8fa98fa15377f7e7469a595a165e64c6b2acc7d7736ce668c9a9207be6f86d",
-          "blockNumber": 72365981,
+          "blockNumber": 73281366,
           "receipt": {
             "status": 1,
             "logCount": 3
@@ -50519,7 +51096,7 @@
             {
               "rawEventId": "11",
               "logIndex": 0,
-              "eventKey": "null.Transfer(address,address,uint256)"
+              "eventKey": "VoiceAssetFacet.Transfer(address,address,uint256)"
             },
             {
               "rawEventId": "12",
@@ -50559,8 +51136,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72365981",
-                  "block_hash": "0x2ae61d312dc99013886a8f109c7850d9fd1d51073354e66c24954c30681fe3b0"
+                  "block_number": "73281366",
+                  "block_hash": "0xada607ba9fa92d4610064969be96e29fb5eda9d64b4b370affecf9c46ac14937"
                 }
               ]
             }
@@ -52767,49 +53344,49 @@
           "affectedFacet": "MarketplaceFacet",
           "methodSignature": "purchaseAsset(uint256)",
           "txHash": "0x85a0a18153f01f1b9fcb1b785fd822c7b96bf0a8d4027f16ef4cb6017f1e6e89",
-          "blockNumber": 72690818,
+          "blockNumber": 73281417,
           "receipt": {
             "status": 1,
             "logCount": 8
           },
           "decodedEvents": [
             {
-              "rawEventId": "339",
+              "rawEventId": "86",
               "logIndex": 0,
               "eventKey": "PaymentFacet.MetadataAccessed(uint256,address,string)"
             },
             {
-              "rawEventId": "340",
+              "rawEventId": "87",
               "logIndex": 1,
-              "eventKey": "null.VoiceAssetUsed(bytes32,bytes32,address)"
+              "eventKey": "VoiceAssetFacet.VoiceAssetUsed(bytes32,bytes32,address)"
             },
             {
-              "rawEventId": "341",
+              "rawEventId": "88",
               "logIndex": 2,
               "eventKey": "VoiceAssetFacet.RoyaltyPaid(bytes32,address,uint256,bytes32)"
             },
             {
-              "rawEventId": "342",
+              "rawEventId": "89",
               "logIndex": 3,
               "eventKey": "PaymentFacet.PaymentDistributed(uint256,address,address,uint256)"
             },
             {
-              "rawEventId": "343",
+              "rawEventId": "90",
               "logIndex": 4,
               "eventKey": "PaymentFacet.PaymentDistributed(uint256,address,address,uint256)"
             },
             {
-              "rawEventId": "344",
+              "rawEventId": "91",
               "logIndex": 5,
-              "eventKey": "null.Transfer(address,address,uint256)"
+              "eventKey": "TokenSupplyFacet.Transfer(address,address,uint256)"
             },
             {
-              "rawEventId": "345",
+              "rawEventId": "92",
               "logIndex": 6,
               "eventKey": "EscrowFacet.AssetReleased(uint256,address)"
             },
             {
-              "rawEventId": "346",
+              "rawEventId": "93",
               "logIndex": 7,
               "eventKey": "MarketplaceFacet.AssetPurchased(uint256,address,address,uint256)"
             }
@@ -52819,14 +53396,14 @@
               "table": "raw_events",
               "rowCount": 8,
               "rowIds": [
-                "339",
-                "340",
-                "341",
-                "342",
-                "343",
-                "344",
-                "345",
-                "346"
+                "86",
+                "87",
+                "88",
+                "89",
+                "90",
+                "91",
+                "92",
+                "93"
               ]
             },
             "projections": [
@@ -52837,7 +53414,7 @@
                   "1"
                 ],
                 "sourceRawEventIds": [
-                  "346"
+                  "93"
                 ]
               }
             ],
@@ -52846,8 +53423,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72690818",
-                  "block_hash": "0x4b0aec216bc3098dc9c0eaa92f1f29b182bc13448e3bfaefe5d7c42c4e2587da"
+                  "block_number": "73281417",
+                  "block_hash": "0xb71a300d23ff05a538527d0962e9eba6ae0c241adc2ee14979b5584a7750e44e"
                 }
               ]
             }
@@ -55433,6 +56010,69 @@
           "methodKey": "PaymentFacet.commitDistribution",
           "affectedFacet": "PaymentFacet",
           "methodSignature": "commitDistribution(bytes32)",
+          "txHash": "0xe982796c2bb234584c68c996039dcf12ce68428608d48f1c0f773b43b2191196",
+          "blockNumber": 73281411,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "68",
+              "logIndex": 0,
+              "eventKey": "PaymentFacet.ClaimCommitted(address,bytes32,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "68"
+              ]
+            },
+            "projections": [
+              {
+                "table": "payment_flows",
+                "rowCount": 1,
+                "rowIds": [
+                  "4"
+                ],
+                "sourceRawEventIds": [
+                  "68"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281411",
+                  "block_hash": "0xf823166830d0f354b8e5d2d897b895eb7ab2d7a6da209a7f0771b1375aed92d1"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/marketplace-purchase.json"
+            ],
+            "producers": [
+              "scripts/verify-marketplace-purchase-live.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "PaymentFacet.commitDistribution",
+          "affectedFacet": "PaymentFacet",
+          "methodSignature": "commitDistribution(bytes32)",
           "txHash": "0xf7a7b96063d4480bd0d98fb154b39c2e752032a59857268f43377c5402a50366",
           "blockNumber": 68300942,
           "receipt": {
@@ -56701,6 +57341,69 @@
             ],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
+        },
+        {
+          "localFork": true,
+          "methodKey": "PaymentFacet.commitWithdraw",
+          "affectedFacet": "PaymentFacet",
+          "methodSignature": "commitWithdraw(bytes32)",
+          "txHash": "0xf494c974268aa7e9c33f44f8b87e32fd66c7618332bfb36cc4837bded12c7ea4",
+          "blockNumber": 73281412,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "69",
+              "logIndex": 0,
+              "eventKey": "PaymentFacet.ClaimCommitted(address,bytes32,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "69"
+              ]
+            },
+            "projections": [
+              {
+                "table": "payment_flows",
+                "rowCount": 1,
+                "rowIds": [
+                  "5"
+                ],
+                "sourceRawEventIds": [
+                  "69"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281412",
+                  "block_hash": "0xa208e57ed2e460991430752585a3b367cddd93637f748c6b0a14fa500288cbdb"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/marketplace-purchase.json"
+            ],
+            "producers": [
+              "scripts/verify-marketplace-purchase-live.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
         }
       ],
       "finalClassification": "proven working",
@@ -56722,34 +57425,34 @@
           "affectedFacet": "PaymentFacet",
           "methodSignature": "distributePayment(uint256,uint256,address,address,bool)",
           "txHash": "0xe9cb785a2675ae47318666b64f988b8658bf92811dc9f8a3cf6eba0822f6886a",
-          "blockNumber": 72690815,
+          "blockNumber": 73281414,
           "receipt": {
             "status": 1,
             "logCount": 5
           },
           "decodedEvents": [
             {
-              "rawEventId": "324",
+              "rawEventId": "71",
               "logIndex": 0,
               "eventKey": "PaymentFacet.MetadataAccessed(uint256,address,string)"
             },
             {
-              "rawEventId": "325",
+              "rawEventId": "72",
               "logIndex": 1,
-              "eventKey": "null.VoiceAssetUsed(bytes32,bytes32,address)"
+              "eventKey": "VoiceAssetFacet.VoiceAssetUsed(bytes32,bytes32,address)"
             },
             {
-              "rawEventId": "326",
+              "rawEventId": "73",
               "logIndex": 2,
               "eventKey": "VoiceAssetFacet.RoyaltyPaid(bytes32,address,uint256,bytes32)"
             },
             {
-              "rawEventId": "327",
+              "rawEventId": "74",
               "logIndex": 3,
               "eventKey": "PaymentFacet.PaymentDistributed(uint256,address,address,uint256)"
             },
             {
-              "rawEventId": "328",
+              "rawEventId": "75",
               "logIndex": 4,
               "eventKey": "PaymentFacet.PaymentDistributed(uint256,address,address,uint256)"
             }
@@ -56759,11 +57462,11 @@
               "table": "raw_events",
               "rowCount": 5,
               "rowIds": [
-                "324",
-                "325",
-                "326",
-                "327",
-                "328"
+                "71",
+                "72",
+                "73",
+                "74",
+                "75"
               ]
             },
             "projections": [
@@ -56771,14 +57474,14 @@
                 "table": "payment_flows",
                 "rowCount": 3,
                 "rowIds": [
-                  "21",
-                  "22",
-                  "23"
+                  "7",
+                  "8",
+                  "9"
                 ],
                 "sourceRawEventIds": [
-                  "324",
-                  "327",
-                  "328"
+                  "71",
+                  "74",
+                  "75"
                 ]
               }
             ],
@@ -56787,8 +57490,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72690815",
-                  "block_hash": "0xfb36e17b0b36c9f48367b60a35e976d73ca99b5983504db695481a27215f73d4"
+                  "block_number": "73281414",
+                  "block_hash": "0xbf1f1d86ad7cf161b5ac1c0cd13a6ecc5ca879d0943ac9918e4d146e5de3b69e"
                 }
               ]
             }
@@ -56827,34 +57530,34 @@
           "affectedFacet": "PaymentFacet",
           "methodSignature": "distributePaymentFrom(uint256,uint256,address,address,bool,address)",
           "txHash": "0x43e3bf32a8e3a6a0093154b45b06489e95dc6b2ed8b367b00ae2f02bc99a96cf",
-          "blockNumber": 72690816,
+          "blockNumber": 73281415,
           "receipt": {
             "status": 1,
             "logCount": 5
           },
           "decodedEvents": [
             {
-              "rawEventId": "329",
+              "rawEventId": "76",
               "logIndex": 0,
               "eventKey": "PaymentFacet.MetadataAccessed(uint256,address,string)"
             },
             {
-              "rawEventId": "330",
+              "rawEventId": "77",
               "logIndex": 1,
-              "eventKey": "null.VoiceAssetUsed(bytes32,bytes32,address)"
+              "eventKey": "VoiceAssetFacet.VoiceAssetUsed(bytes32,bytes32,address)"
             },
             {
-              "rawEventId": "331",
+              "rawEventId": "78",
               "logIndex": 2,
               "eventKey": "VoiceAssetFacet.RoyaltyPaid(bytes32,address,uint256,bytes32)"
             },
             {
-              "rawEventId": "332",
+              "rawEventId": "79",
               "logIndex": 3,
               "eventKey": "PaymentFacet.PaymentDistributed(uint256,address,address,uint256)"
             },
             {
-              "rawEventId": "333",
+              "rawEventId": "80",
               "logIndex": 4,
               "eventKey": "PaymentFacet.PaymentDistributed(uint256,address,address,uint256)"
             }
@@ -56864,11 +57567,11 @@
               "table": "raw_events",
               "rowCount": 5,
               "rowIds": [
-                "329",
-                "330",
-                "331",
-                "332",
-                "333"
+                "76",
+                "77",
+                "78",
+                "79",
+                "80"
               ]
             },
             "projections": [
@@ -56876,14 +57579,14 @@
                 "table": "payment_flows",
                 "rowCount": 3,
                 "rowIds": [
-                  "24",
-                  "25",
-                  "26"
+                  "10",
+                  "11",
+                  "12"
                 ],
                 "sourceRawEventIds": [
-                  "329",
-                  "332",
-                  "333"
+                  "76",
+                  "79",
+                  "80"
                 ]
               }
             ],
@@ -56892,8 +57595,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72690816",
-                  "block_hash": "0xfb5ece3802bd396529cbd7ee4c5bc90c0efdad20379eef8e7d00508c07bb86b7"
+                  "block_number": "73281415",
+                  "block_hash": "0xa64302d7b19d3d3af62e22ff82a64afe14144be1f2d8bdf312b9a5d1d7672559"
                 }
               ]
             }
@@ -57181,6 +57884,97 @@
                 {
                   "block_number": "68300947",
                   "block_hash": "0x59775f1f4e82a0e5d962b780e804af26363027b665de767771060bc60e34713d"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/marketplace-purchase.json"
+            ],
+            "producers": [
+              "scripts/verify-marketplace-purchase-live.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "PaymentFacet.distributePaymentFromWithDeadline",
+          "affectedFacet": "PaymentFacet",
+          "methodSignature": "distributePaymentFromWithDeadline(uint256,uint256,address,address,bool,address,uint256)",
+          "txHash": "0x265ce7f15c6794851e8931822010524899e61b4fcf3e923ff918491f23444fc9",
+          "blockNumber": 73281416,
+          "receipt": {
+            "status": 1,
+            "logCount": 5
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "81",
+              "logIndex": 0,
+              "eventKey": "PaymentFacet.MetadataAccessed(uint256,address,string)"
+            },
+            {
+              "rawEventId": "82",
+              "logIndex": 1,
+              "eventKey": "VoiceAssetFacet.VoiceAssetUsed(bytes32,bytes32,address)"
+            },
+            {
+              "rawEventId": "83",
+              "logIndex": 2,
+              "eventKey": "VoiceAssetFacet.RoyaltyPaid(bytes32,address,uint256,bytes32)"
+            },
+            {
+              "rawEventId": "84",
+              "logIndex": 3,
+              "eventKey": "PaymentFacet.PaymentDistributed(uint256,address,address,uint256)"
+            },
+            {
+              "rawEventId": "85",
+              "logIndex": 4,
+              "eventKey": "PaymentFacet.PaymentDistributed(uint256,address,address,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 5,
+              "rowIds": [
+                "81",
+                "82",
+                "83",
+                "84",
+                "85"
+              ]
+            },
+            "projections": [
+              {
+                "table": "payment_flows",
+                "rowCount": 3,
+                "rowIds": [
+                  "13",
+                  "14",
+                  "15"
+                ],
+                "sourceRawEventIds": [
+                  "81",
+                  "84",
+                  "85"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281416",
+                  "block_hash": "0x2e120416a0297ee3274512d0e6f254ec9bb8f6015e498e33725358f11a10bc29"
                 }
               ]
             }
@@ -59067,7 +59861,7 @@
           "affectedFacet": "PaymentFacet",
           "methodSignature": "pauseBuybacks(bool)",
           "txHash": "0xd5a6a55f7538147846081ac37392f7652ca4bd99c871219d96fb5f8440abce8b",
-          "blockNumber": 72356514,
+          "blockNumber": 73281413,
           "receipt": {
             "status": 1,
             "logCount": 1
@@ -59104,8 +59898,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72356514",
-                  "block_hash": "0xd24eb5176f251434b4133942f480c51a1d4837c751733746f7cc78e57360d102"
+                  "block_number": "73281413",
+                  "block_hash": "0x9f681da12299dc36a8196dc3cd368cdf573ab30fd60bca199f7a7959e229d17b"
                 }
               ]
             }
@@ -59648,7 +60442,7 @@
           "affectedFacet": "PaymentFacet",
           "methodSignature": "setBuybackConfig(uint256,uint256,uint256,uint256,address,address,address)",
           "txHash": "0xc3a11aa5175fecc038ed3259f1a75858c05e02ba675b98bbc1e78f80ac5ed291",
-          "blockNumber": 72356510,
+          "blockNumber": 73281409,
           "receipt": {
             "status": 1,
             "logCount": 1
@@ -59685,8 +60479,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72356510",
-                  "block_hash": "0x75715d88e248ec6039f6e7f52a14d93339e8527765eec11ad64e910090ccfb49"
+                  "block_number": "73281409",
+                  "block_hash": "0x96e3386fa25afd00fdc596d539ea93b0cc2a5c44a4e1a9a5843ea7739b44055d"
                 }
               ]
             }
@@ -59977,7 +60771,7 @@
           "affectedFacet": "PaymentFacet",
           "methodSignature": "setBuybackConfigStruct((uint256,uint256,uint256,uint256,address,address,address))",
           "txHash": "0x6e2796f77c4b2150022d77e48feeef3a7ee90610991779a3d80ba7fd826093ec",
-          "blockNumber": 72356511,
+          "blockNumber": 73281410,
           "receipt": {
             "status": 1,
             "logCount": 1
@@ -60014,8 +60808,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72356511",
-                  "block_hash": "0x52f4eec0d9f8b46b58ceff705ec6cc38d63c058037ab7652ea93c384c4ff7025"
+                  "block_number": "73281410",
+                  "block_hash": "0xbbe207a26e412c50d89e9c7809539c7429e7c8fdd8a701ed8ddb050bd8c9e3c1"
                 }
               ]
             }
@@ -60507,7 +61301,7 @@
           "affectedFacet": "PaymentFacet",
           "methodSignature": "setMevProtectionConfig(bool,address,uint256,uint256,uint256)",
           "txHash": "0x9e0b52b7ee79196af7dd30dc53b35fcc5f22619d4e5db85bd471b0627625f577",
-          "blockNumber": 72356509,
+          "blockNumber": 73281408,
           "receipt": {
             "status": 1,
             "logCount": 0
@@ -60525,8 +61319,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72356509",
-                  "block_hash": "0x1d687e290acca62b8c0be546af8d827408c1e99e88c850e5c66912b91b496364"
+                  "block_number": "73281408",
+                  "block_hash": "0x7468c21a39c1f01143d4a4c7bf67078d12f785b31e4dab3ac508d8dd7595d654"
                 }
               ]
             }
@@ -61221,7 +62015,7 @@
           "affectedFacet": "PaymentFacet",
           "methodSignature": "setStakingConfig(address,uint256)",
           "txHash": "0xfdc0f53f87871a8bf5ccc8dbc634eef70e0841b00572e8cccda0921dd83d759d",
-          "blockNumber": 72356520,
+          "blockNumber": 73281419,
           "receipt": {
             "status": 1,
             "logCount": 0
@@ -61239,8 +62033,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72356520",
-                  "block_hash": "0x386ed4d05ec3205d04d5145d1cbdd631bd55ad6e88567a9fe1842f0974a4ec69"
+                  "block_number": "73281419",
+                  "block_hash": "0x6b473374212cb73e75b4094667890795f8422a55107d322a12c986c9261beb5b"
                 }
               ]
             }
@@ -61993,7 +62787,7 @@
           "affectedFacet": "PaymentFacet",
           "methodSignature": "setUsdcToken(address)",
           "txHash": "0x8a260a0a28d7e1c4b82000189b6653ccfddfe31da300f458d0d64813a7e24488",
-          "blockNumber": 72356508,
+          "blockNumber": 73281407,
           "receipt": {
             "status": 1,
             "logCount": 1
@@ -62030,8 +62824,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72356508",
-                  "block_hash": "0x3e1fedfe4bf530f4b906e9a8353b1817b79d49bca9eef81877f126e73c6b44bc"
+                  "block_number": "73281407",
+                  "block_hash": "0x224536ab96030fc8c980ecf1e1306bac09bdd93314bc3bb8535f0e5fb0a9217b"
                 }
               ]
             }
@@ -69312,6 +70106,79 @@
           "methodKey": "PaymentFacet.withdrawPaymentsWithDeadline",
           "affectedFacet": "PaymentFacet",
           "methodSignature": "withdrawPaymentsWithDeadline(uint256)",
+          "txHash": "0xc32abd406805b5781f70de604c6541eeb373d2f359c480afd2e0b9a03e73dcdf",
+          "blockNumber": 73281418,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "94",
+              "logIndex": 0,
+              "eventKey": "PaymentFacet.USDCPaymentWithdrawn(address,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "94"
+              ]
+            },
+            "projections": [
+              {
+                "table": "payment_flows",
+                "rowCount": 1,
+                "rowIds": [
+                  "19"
+                ],
+                "sourceRawEventIds": [
+                  "94"
+                ]
+              },
+              {
+                "table": "payment_withdrawals",
+                "rowCount": 1,
+                "rowIds": [
+                  "1"
+                ],
+                "sourceRawEventIds": [
+                  "94"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281418",
+                  "block_hash": "0x90b0cf598bd36abb60e4ef771fb87cdc58ff05564ccc1f1780182a55ddcdd8fa"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/marketplace-purchase.json"
+            ],
+            "producers": [
+              "scripts/verify-marketplace-purchase-live.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "PaymentFacet.withdrawPaymentsWithDeadline",
+          "affectedFacet": "PaymentFacet",
+          "methodSignature": "withdrawPaymentsWithDeadline(uint256)",
           "txHash": "0xc9f144c6875922ae7cb4945289c5288a3796a22b370ca5384885322ceb372fd4",
           "blockNumber": 72690819,
           "receipt": {
@@ -74408,6 +75275,69 @@
                 {
                   "block_number": "63024275",
                   "block_hash": "0xad2e4ec598205bc825b106720adbced352c10ac9d5330f9a0fe20ed51ebcfdc5"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-core.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-live.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "ProposalFacet.propose(address[],uint256[],bytes[],string,uint8)",
+          "affectedFacet": "ProposalFacet",
+          "methodSignature": "propose(address[],uint256[],bytes[],string,uint8)",
+          "txHash": "0xec5419528509894f654fe294bce0cd544524f71e6640c391e2ffe7e0a1a07806",
+          "blockNumber": 73281363,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "7",
+              "logIndex": 0,
+              "eventKey": "ProposalFacet.ProposalCreated(uint256,address,address[],uint256[],bytes[],string,uint256,uint256,uint8)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "7"
+              ]
+            },
+            "projections": [
+              {
+                "table": "governance_proposals",
+                "rowCount": 1,
+                "rowIds": [
+                  "1"
+                ],
+                "sourceRawEventIds": [
+                  "7"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281363",
+                  "block_hash": "0xee0e54e8ae88c54918b1b02decd14f8743108017c5be50bc1f23c5992283fb42"
                 }
               ]
             }
@@ -88796,6 +89726,56 @@
             ],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
+        },
+        {
+          "localFork": true,
+          "methodKey": "TokenSupplyFacet.burn",
+          "affectedFacet": "TokenSupplyFacet",
+          "methodSignature": "burn(uint256)",
+          "txHash": "0xdcf5641f96c82b9f3abc11106b6cf31400da8e26d57b23c63a3f3590d2f2b428",
+          "blockNumber": 73287329,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "1",
+              "logIndex": 0,
+              "eventKey": "TokenSupplyFacet.Transfer(address,address,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "1"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73287329",
+                  "block_hash": "0xda8c1aea455e80dd3f36f0b9d9ac442ab084d2c0126171c70e8544efc5de249f"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/threshold-burn-tokens-from-2026-12-18.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
         }
       ],
       "finalClassification": "proven working",
@@ -88862,6 +89842,56 @@
             ],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
+        },
+        {
+          "localFork": true,
+          "methodKey": "TokenSupplyFacet.supplyFinishMinting",
+          "affectedFacet": "TokenSupplyFacet",
+          "methodSignature": "supplyFinishMinting()",
+          "txHash": "0xbcd3be5e688ab45265543965cc763f3d63aa2edfef49762aaa386f88b9c80031",
+          "blockNumber": 73287331,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "3",
+              "logIndex": 0,
+              "eventKey": "TokenSupplyFacet.MintingFinished()"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "3"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73287331",
+                  "block_hash": "0xc2f129cd11ae0f37d35209329aee0c17ec0423db1c2b9c91519f9e8786400f05"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/threshold-burn-tokens-from-2026-12-18.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
         }
       ],
       "finalClassification": "proven working",
@@ -88877,6 +89907,56 @@
       ],
       "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
       "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "TokenSupplyFacet.supplyMintTokens",
+          "affectedFacet": "TokenSupplyFacet",
+          "methodSignature": "supplyMintTokens(address,uint256)",
+          "txHash": "0x00753037c473ca9d6711a4cbec283f800f5aabb48431d24dd8dc3b2afd354ac9",
+          "blockNumber": 73287330,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "2",
+              "logIndex": 0,
+              "eventKey": "TokenSupplyFacet.Transfer(address,address,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "2"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73287330",
+                  "block_hash": "0x58923dc6febc9b9623249f5e010732b1d419eb7ff7d1a06e16ce057c1060e61e"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/threshold-burn-tokens-from-2026-12-18.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
         {
           "localFork": true,
           "methodKey": "TokenSupplyFacet.supplyMintTokens",
@@ -89000,6 +90080,48 @@
           "methodKey": "TokenSupplyFacet.supplySetMaximum",
           "affectedFacet": "TokenSupplyFacet",
           "methodSignature": "supplySetMaximum(uint256)",
+          "txHash": "0x11ea6592a3a960de966a15cb6d4bfe84fec7385cca004e633d8bd41477a64297",
+          "blockNumber": 73287328,
+          "receipt": {
+            "status": 1,
+            "logCount": 0
+          },
+          "decodedEvents": [],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 0,
+              "rowIds": []
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73287328",
+                  "block_hash": "0xaaa19b18341f91ce549f94d312aa1a97712951a3689e5194151bc97a37583fc4"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/threshold-burn-tokens-from-2026-12-18.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "TokenSupplyFacet.supplySetMaximum",
+          "affectedFacet": "TokenSupplyFacet",
+          "methodSignature": "supplySetMaximum(uint256)",
           "txHash": "0x323d1a6a752526c5241cf09adddee65aa0f15750c5e176c0ca8d3ad444069ecb",
           "blockNumber": 72690749,
           "receipt": {
@@ -89036,6 +90158,48 @@
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
             ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "TokenSupplyFacet.supplySetMaximum",
+          "affectedFacet": "TokenSupplyFacet",
+          "methodSignature": "supplySetMaximum(uint256)",
+          "txHash": "0x45ad7912b6aaad5a195a9d7c2a67a5adf697c914901fc0b188cd0d45ede5fcb9",
+          "blockNumber": 73287327,
+          "receipt": {
+            "status": 1,
+            "logCount": 0
+          },
+          "decodedEvents": [],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 0,
+              "rowIds": []
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73287327",
+                  "block_hash": "0x187e27e971fa48566343cbd250981efa03dd431c49591a398f6d46dd3de5f9d2"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/threshold-burn-tokens-from-2026-12-18.json"
+            ],
+            "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
         },
@@ -90914,6 +92078,56 @@
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
             ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "TokenSupplyFacet.tokenApprove",
+          "affectedFacet": "TokenSupplyFacet",
+          "methodSignature": "tokenApprove(address,uint256)",
+          "txHash": "0xf4a85000ef2de207008cc79418347e87c531c966f85cdcbfb4dd3ae1c3f15a5d",
+          "blockNumber": 73287335,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "9",
+              "logIndex": 0,
+              "eventKey": "TokenSupplyFacet.Approval(address,address,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "9"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73287335",
+                  "block_hash": "0x7e9be272720cffc8c62a13cfba4feca6f3c1a4bcf96ca3c553415a64dec12119"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/threshold-burn-tokens-from-2026-12-18.json"
+            ],
+            "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
         },
@@ -98625,7 +99839,7 @@
           "affectedFacet": "UpgradeControllerFacet",
           "methodSignature": "setUpgradeControlEnforced(bool)",
           "txHash": "0xdd1095b5ee79e7dd4f1b55de0354e2a0b765f1d576f9c004f04527685d1bdd6f",
-          "blockNumber": 72365977,
+          "blockNumber": 73281362,
           "receipt": {
             "status": 1,
             "logCount": 1
@@ -98662,8 +99876,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72365977",
-                  "block_hash": "0x9b6e4309a8e4f9f1fac50e108c2a4d698dff3a4273f1601f26f059e32d1a24ee"
+                  "block_number": "73281362",
+                  "block_hash": "0xdbdef28788fc60f49963b519f908dddb09ab7aaecaf5a52a608b7b1e9e02355f"
                 }
               ]
             }
@@ -110463,6 +111677,77 @@
             ],
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceAssetFacet.registerVoiceAsset",
+          "affectedFacet": "VoiceAssetFacet",
+          "methodSignature": "registerVoiceAsset(string,uint256)",
+          "txHash": "0x09ac4978bbdeb14fa0aa38a93ece8a02e48ee8374654e8656caf455666eb09d9",
+          "blockNumber": 73281370,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "21",
+              "logIndex": 0,
+              "eventKey": "VoiceAssetFacet.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "22",
+              "logIndex": 1,
+              "eventKey": "VoiceAssetFacet.VoiceAssetRegistered(bytes32,address,string,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "21",
+                "22"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_assets",
+                "rowCount": 2,
+                "rowIds": [
+                  "9",
+                  "10"
+                ],
+                "sourceRawEventIds": [
+                  "21",
+                  "22"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281370",
+                  "block_hash": "0x7c726885e8a9ea264a09b5de705b4228332805f3ee45d01cf139849799e9e5b1"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-core.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-live.ts"
             ],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
@@ -131701,6 +132986,77 @@
           "methodKey": "VoiceAssetFacet.registerVoiceAsset",
           "affectedFacet": "VoiceAssetFacet",
           "methodSignature": "registerVoiceAsset(string,uint256)",
+          "txHash": "0x778922d6e2109346b0724377be6ce15bea20f4faef17ad673cdc320d18c3f54f",
+          "blockNumber": 73281376,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "30",
+              "logIndex": 0,
+              "eventKey": "VoiceAssetFacet.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "31",
+              "logIndex": 1,
+              "eventKey": "VoiceAssetFacet.VoiceAssetRegistered(bytes32,address,string,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "30",
+                "31"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_assets",
+                "rowCount": 2,
+                "rowIds": [
+                  "18",
+                  "19"
+                ],
+                "sourceRawEventIds": [
+                  "30",
+                  "31"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281376",
+                  "block_hash": "0x0c744911a1141ba25f555660191952cdc6939308f47f6d5ec3cd402c32d3ff30"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceAssetFacet.registerVoiceAsset",
+          "affectedFacet": "VoiceAssetFacet",
+          "methodSignature": "registerVoiceAsset(string,uint256)",
           "txHash": "0x77e2b45ce6bc0f2e40921ad329e309abdfc681f923df44c4aaf8b14843809079",
           "blockNumber": 72488768,
           "receipt": {
@@ -136458,6 +137814,77 @@
           "methodKey": "VoiceAssetFacet.registerVoiceAsset",
           "affectedFacet": "VoiceAssetFacet",
           "methodSignature": "registerVoiceAsset(string,uint256)",
+          "txHash": "0x8f88ba1b89631ba542c351f8ffd53d8a14d09d1d9247e5da218769976ab972d6",
+          "blockNumber": 73281364,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "8",
+              "logIndex": 0,
+              "eventKey": "VoiceAssetFacet.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "9",
+              "logIndex": 1,
+              "eventKey": "VoiceAssetFacet.VoiceAssetRegistered(bytes32,address,string,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "8",
+                "9"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_assets",
+                "rowCount": 2,
+                "rowIds": [
+                  "1",
+                  "2"
+                ],
+                "sourceRawEventIds": [
+                  "8",
+                  "9"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281364",
+                  "block_hash": "0x15bd67cbcbbe9a84ab404a18a52c88376fa858266f5f19f20ab007f6c2258ade"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-core.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-live.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceAssetFacet.registerVoiceAsset",
+          "affectedFacet": "VoiceAssetFacet",
+          "methodSignature": "registerVoiceAsset(string,uint256)",
           "txHash": "0x90700dda70ea22f81ba31219a877e4e3cc7d078f972764415f475cff6e1682fc",
           "blockNumber": 65839464,
           "receipt": {
@@ -139582,6 +141009,77 @@
           "methodKey": "VoiceAssetFacet.registerVoiceAsset",
           "affectedFacet": "VoiceAssetFacet",
           "methodSignature": "registerVoiceAsset(string,uint256)",
+          "txHash": "0xa2a87788d284983913d797d6c856ffdba8688d081b9ba19c02a1322d6d92bb86",
+          "blockNumber": 73281371,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "23",
+              "logIndex": 0,
+              "eventKey": "VoiceAssetFacet.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "24",
+              "logIndex": 1,
+              "eventKey": "VoiceAssetFacet.VoiceAssetRegistered(bytes32,address,string,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "23",
+                "24"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_assets",
+                "rowCount": 2,
+                "rowIds": [
+                  "11",
+                  "12"
+                ],
+                "sourceRawEventIds": [
+                  "23",
+                  "24"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281371",
+                  "block_hash": "0xcf7940968b032ee43fe456ae611692fb108cf7ecb8374141afd8bddd548835d1"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-core.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-live.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceAssetFacet.registerVoiceAsset",
+          "affectedFacet": "VoiceAssetFacet",
+          "methodSignature": "registerVoiceAsset(string,uint256)",
           "txHash": "0xa2e8cca959efef6b42fe2d554b0918eb8af43977d21d8f5356ef292a7adb6181",
           "blockNumber": 63014349,
           "receipt": {
@@ -142067,6 +143565,77 @@
           "methodKey": "VoiceAssetFacet.registerVoiceAsset",
           "affectedFacet": "VoiceAssetFacet",
           "methodSignature": "registerVoiceAsset(string,uint256)",
+          "txHash": "0xae20594c1a5c46b52ad9e8514bcd78fcdc5aa4e3f9ddfa2da4eaaf8126d7aa46",
+          "blockNumber": 73281374,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "26",
+              "logIndex": 0,
+              "eventKey": "VoiceAssetFacet.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "27",
+              "logIndex": 1,
+              "eventKey": "VoiceAssetFacet.VoiceAssetRegistered(bytes32,address,string,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "26",
+                "27"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_assets",
+                "rowCount": 2,
+                "rowIds": [
+                  "14",
+                  "15"
+                ],
+                "sourceRawEventIds": [
+                  "26",
+                  "27"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281374",
+                  "block_hash": "0x495d04f12736c5ec5f5727dac34a023e4a5220e34bc97ead907dc35f9ad0dd40"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceAssetFacet.registerVoiceAsset",
+          "affectedFacet": "VoiceAssetFacet",
+          "methodSignature": "registerVoiceAsset(string,uint256)",
           "txHash": "0xae66845ad5cc91d4b9fbecd2f6f1ab697e3452a8f53620ee4f27666abf62c63f",
           "blockNumber": 68246875,
           "receipt": {
@@ -142839,6 +144408,77 @@
             ],
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceAssetFacet.registerVoiceAsset",
+          "affectedFacet": "VoiceAssetFacet",
+          "methodSignature": "registerVoiceAsset(string,uint256)",
+          "txHash": "0xb27adcae013b8a3747c7b343491b0d5ba7389392b3b50d2ab953075df2124f27",
+          "blockNumber": 73281375,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "28",
+              "logIndex": 0,
+              "eventKey": "VoiceAssetFacet.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "29",
+              "logIndex": 1,
+              "eventKey": "VoiceAssetFacet.VoiceAssetRegistered(bytes32,address,string,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "28",
+                "29"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_assets",
+                "rowCount": 2,
+                "rowIds": [
+                  "16",
+                  "17"
+                ],
+                "sourceRawEventIds": [
+                  "28",
+                  "29"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281375",
+                  "block_hash": "0xc008c54b7c8798ef2b0cad01e6b0e07c5d321cee037ba9acde9f9f24339ee993"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
             ],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
@@ -144032,6 +145672,77 @@
                 {
                   "block_number": "63046731",
                   "block_hash": "0x508f7d2821ca424ae35319eafe21a4eb9cfe02d3c1942ed196497943d87e5b55"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceAssetFacet.registerVoiceAsset",
+          "affectedFacet": "VoiceAssetFacet",
+          "methodSignature": "registerVoiceAsset(string,uint256)",
+          "txHash": "0xb9c9c7bc6f67eb0ef179b15eba3a7e5184457c378d99b904251311c67fbcb953",
+          "blockNumber": 73281377,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "32",
+              "logIndex": 0,
+              "eventKey": "VoiceAssetFacet.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "33",
+              "logIndex": 1,
+              "eventKey": "VoiceAssetFacet.VoiceAssetRegistered(bytes32,address,string,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "32",
+                "33"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_assets",
+                "rowCount": 2,
+                "rowIds": [
+                  "20",
+                  "21"
+                ],
+                "sourceRawEventIds": [
+                  "32",
+                  "33"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281377",
+                  "block_hash": "0x823836489e487a44e6a34e0fa5691ab64f8dfd565d014f7dac88cb91f3d41944"
                 }
               ]
             }
@@ -152859,6 +154570,77 @@
           "methodKey": "VoiceAssetFacet.registerVoiceAsset",
           "affectedFacet": "VoiceAssetFacet",
           "methodSignature": "registerVoiceAsset(string,uint256)",
+          "txHash": "0xeaf999d68c5d88a44b6b33266789e77632461639549e2d01c6976c76fac37e41",
+          "blockNumber": 73281367,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "14",
+              "logIndex": 0,
+              "eventKey": "VoiceAssetFacet.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "15",
+              "logIndex": 1,
+              "eventKey": "VoiceAssetFacet.VoiceAssetRegistered(bytes32,address,string,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "14",
+                "15"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_assets",
+                "rowCount": 2,
+                "rowIds": [
+                  "5",
+                  "6"
+                ],
+                "sourceRawEventIds": [
+                  "14",
+                  "15"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281367",
+                  "block_hash": "0xb7fa698b7c9345951e27f416ee36fe3981dc344ed7e09cc7c02c579ff62a5342"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-core.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-live.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceAssetFacet.registerVoiceAsset",
+          "affectedFacet": "VoiceAssetFacet",
+          "methodSignature": "registerVoiceAsset(string,uint256)",
           "txHash": "0xeb3fc8367d798e7dc3f43653cda284061605c6fc7f1f8eb0687004510d257229",
           "blockNumber": 63059579,
           "receipt": {
@@ -155321,6 +157103,77 @@
                 {
                   "block_number": "62422418",
                   "block_hash": "0xb1eb25c3c52db14ffda3aaf0ef2da8ba154e9490ab768a74c8f4977b90f63d1f"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-core.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-live.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceAssetFacet.registerVoiceAsset",
+          "affectedFacet": "VoiceAssetFacet",
+          "methodSignature": "registerVoiceAsset(string,uint256)",
+          "txHash": "0xf5eb201136b2ad8b467af3ee26c0c8016a15cd90668c012c721f3e334b5ad04a",
+          "blockNumber": 73281368,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "16",
+              "logIndex": 0,
+              "eventKey": "VoiceAssetFacet.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "17",
+              "logIndex": 1,
+              "eventKey": "VoiceAssetFacet.VoiceAssetRegistered(bytes32,address,string,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "16",
+                "17"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_assets",
+                "rowCount": 2,
+                "rowIds": [
+                  "7",
+                  "8"
+                ],
+                "sourceRawEventIds": [
+                  "16",
+                  "17"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281368",
+                  "block_hash": "0xd06e13c9952fe0f49f1ad1371a828e4d6a8a144c029809202aebe6cc0e628636"
                 }
               ]
             }
@@ -163389,7 +165242,7 @@
           "affectedFacet": "VoiceAssetFacet",
           "methodSignature": "setApprovalForAll(address,bool)",
           "txHash": "0x355af1a4864d4f021253074e4538702bc9a3ed32cf34b20d8c7732b29dae3ff8",
-          "blockNumber": 72365980,
+          "blockNumber": 73281365,
           "receipt": {
             "status": 1,
             "logCount": 1
@@ -163426,8 +165279,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72365980",
-                  "block_hash": "0xe92108a0618f74fc3ac23be70530628a07068ef186dcd5f743fe495bc6b285ae"
+                  "block_number": "73281365",
+                  "block_hash": "0x076c09c4b2591fa71aae778ea8668fabb007fe01a6dd4d76ae5681705d0d5f52"
                 }
               ]
             }
@@ -167980,6 +169833,69 @@
           "methodKey": "VoiceAssetFacet.transferFromVoiceAsset",
           "affectedFacet": "VoiceAssetFacet",
           "methodSignature": "transferFromVoiceAsset(address,address,uint256)",
+          "txHash": "0x8cd07e14256f6ae0bdb1e05dae944c2d0f5d49f4b27e7ccfa5e4372b43a85830",
+          "blockNumber": 73281372,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "25",
+              "logIndex": 0,
+              "eventKey": "VoiceAssetFacet.Transfer(address,address,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "25"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_assets",
+                "rowCount": 1,
+                "rowIds": [
+                  "13"
+                ],
+                "sourceRawEventIds": [
+                  "25"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281372",
+                  "block_hash": "0x4c4e9d57186fe6a789bd041586c9f12b6aad734abb933a74cc607e6a6304df44"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-core.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-live.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceAssetFacet.transferFromVoiceAsset",
+          "affectedFacet": "VoiceAssetFacet",
+          "methodSignature": "transferFromVoiceAsset(address,address,uint256)",
           "txHash": "0x8e189e8cd5112ba55948d7ca28dfcd7c54af58cf42bc182959a5c97b43a5b8fd",
           "blockNumber": 63014536,
           "receipt": {
@@ -171965,7 +173881,7 @@
           "affectedFacet": "VoiceDatasetFacet",
           "methodSignature": "appendAssets(uint256,uint256[])",
           "txHash": "0x1ea50c0641afa3a520af84fd1f772881df8155cec378674b8f0758df43326425",
-          "blockNumber": 72356480,
+          "blockNumber": 73281379,
           "receipt": {
             "status": 1,
             "logCount": 1
@@ -172012,8 +173928,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72356480",
-                  "block_hash": "0x4a68f5f39aaa700ff48d8e346faf2fddbccb64e1b3c99e5bf9a1cb1bf89746cc"
+                  "block_number": "73281379",
+                  "block_hash": "0x5381f75ab175f8b4fa3699c426229f102bef72a0fce482ff20203cfb0713eee7"
                 }
               ]
             }
@@ -175714,7 +177630,7 @@
           "affectedFacet": "VoiceDatasetFacet",
           "methodSignature": "burnDataset(uint256)",
           "txHash": "0xfcee3916810142fe67ba38b62c6fdeceafcc9b444068d07f8e821b72e293d6c7",
-          "blockNumber": 72356486,
+          "blockNumber": 73281385,
           "receipt": {
             "status": 1,
             "logCount": 1
@@ -175751,8 +177667,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72356486",
-                  "block_hash": "0x6ced79c259f50dbe5ea4d184f611cb69c4b80f2f460cb8358b5eacd122dd41e7"
+                  "block_number": "73281385",
+                  "block_hash": "0x2274b24990a6716d5fbf1021d74fa40c7bb674eb7cd7566263c18a1a878d715e"
                 }
               ]
             }
@@ -179408,6 +181324,85 @@
           "methodKey": "VoiceDatasetFacet.createDataset",
           "affectedFacet": "VoiceDatasetFacet",
           "methodSignature": "createDataset(string,uint256[],uint256,string,uint96)",
+          "txHash": "0x6bb5e2af674ec35812e525956a58874694ed46e1fab42847fb1d9a959709bc08",
+          "blockNumber": 73281369,
+          "receipt": {
+            "status": 1,
+            "logCount": 3
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "18",
+              "logIndex": 0,
+              "eventKey": "VoiceDatasetFacet.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "19",
+              "logIndex": 1,
+              "eventKey": "VoiceDatasetFacet.DatasetRoyaltyPayeeSet(uint256,address,address)"
+            },
+            {
+              "rawEventId": "20",
+              "logIndex": 2,
+              "eventKey": "VoiceDatasetFacet.DatasetCreated(uint256,address,string,uint256[],uint256,string,uint96)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 3,
+              "rowIds": [
+                "18",
+                "19",
+                "20"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_datasets",
+                "rowCount": 3,
+                "rowIds": [
+                  "1",
+                  "2",
+                  "3"
+                ],
+                "sourceRawEventIds": [
+                  "18",
+                  "19",
+                  "20"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281369",
+                  "block_hash": "0xc7c1ff383074eb26f6648ea228af8d01023503dbeac3440eb1ad36dc42ea9a14"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-core.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-live.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceDatasetFacet.createDataset",
+          "affectedFacet": "VoiceDatasetFacet",
+          "methodSignature": "createDataset(string,uint256[],uint256,string,uint96)",
           "txHash": "0x6fc24b22cc3df6115269d25ec405d43e21f5df1a2feffbb3f71b99d2a9c12405",
           "blockNumber": 72349267,
           "receipt": {
@@ -180347,6 +182342,85 @@
             ],
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceDatasetFacet.createDataset",
+          "affectedFacet": "VoiceDatasetFacet",
+          "methodSignature": "createDataset(string,uint256[],uint256,string,uint96)",
+          "txHash": "0x8f4de0a997b3faa9e963b4248bdea952ebd9ca11d5551490e31056697f9100fb",
+          "blockNumber": 73281378,
+          "receipt": {
+            "status": 1,
+            "logCount": 3
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "34",
+              "logIndex": 0,
+              "eventKey": "VoiceDatasetFacet.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "35",
+              "logIndex": 1,
+              "eventKey": "VoiceDatasetFacet.DatasetRoyaltyPayeeSet(uint256,address,address)"
+            },
+            {
+              "rawEventId": "36",
+              "logIndex": 2,
+              "eventKey": "VoiceDatasetFacet.DatasetCreated(uint256,address,string,uint256[],uint256,string,uint96)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 3,
+              "rowIds": [
+                "34",
+                "35",
+                "36"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_datasets",
+                "rowCount": 3,
+                "rowIds": [
+                  "4",
+                  "5",
+                  "6"
+                ],
+                "sourceRawEventIds": [
+                  "34",
+                  "35",
+                  "36"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281378",
+                  "block_hash": "0x4a7ea28a9a4cbbd38cdfd3de778bcfa3a628c6ecac9989b37ec587cd3e940706"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
             ],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
@@ -185343,7 +187417,7 @@
           "affectedFacet": "VoiceDatasetFacet",
           "methodSignature": "removeAsset(uint256,uint256)",
           "txHash": "0x5c2c49bc8b4aa012abe3e415cd55c5d4e3838745f4f52878f4944d68a3cab93a",
-          "blockNumber": 72356481,
+          "blockNumber": 73281380,
           "receipt": {
             "status": 1,
             "logCount": 1
@@ -185390,8 +187464,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72356481",
-                  "block_hash": "0xff1e1ef7662fadd353075688de7f71acb7f83583cfb14a7fd98f5f41de5dea0e"
+                  "block_number": "73281380",
+                  "block_hash": "0x8df37ba210d0ef54b52dd9fe29ebe15edb7d4f078858416db74460bfdb88e4f7"
                 }
               ]
             }
@@ -188183,7 +190257,7 @@
           "affectedFacet": "VoiceDatasetFacet",
           "methodSignature": "setDatasetStatus(uint256,bool)",
           "txHash": "0xc31c623292de676c5e44fbd2c038c247bd29113d9ebdf963b29ccc4bc67b32c9",
-          "blockNumber": 72356485,
+          "blockNumber": 73281384,
           "receipt": {
             "status": 1,
             "logCount": 1
@@ -188220,8 +190294,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72356485",
-                  "block_hash": "0x79e9c302a43e0f8ec3e7a5bbe178bdab29b05e029ae433620c7bc4a8d2975f3d"
+                  "block_number": "73281384",
+                  "block_hash": "0xed8b3ce3c7d4f807f304968bebdf5b0c45d6eacdbce829fefcfed9ab8df07d36"
                 }
               ]
             }
@@ -189244,6 +191318,69 @@
                 {
                   "block_number": "62422431",
                   "block_hash": "0x8e2cf2a2c270b8b3d1e888d212c2b831fb613c158fffecf0054c4fe6ee3c7a37"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceDatasetFacet.setLicense",
+          "affectedFacet": "VoiceDatasetFacet",
+          "methodSignature": "setLicense(uint256,uint256)",
+          "txHash": "0x2594c57d18033705e812de7ec01c6a4c7d0764586409fa7eaf311a82f86a1162",
+          "blockNumber": 73281381,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "39",
+              "logIndex": 0,
+              "eventKey": "VoiceDatasetFacet.LicenseChanged(uint256,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "39"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_datasets",
+                "rowCount": 1,
+                "rowIds": [
+                  "9"
+                ],
+                "sourceRawEventIds": [
+                  "39"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281381",
+                  "block_hash": "0x771d6707d44978f9762027e33063829aebcde4de42c3fb6bfbaaa88c5f3fb2b1"
                 }
               ]
             }
@@ -194095,6 +196232,69 @@
           "methodKey": "VoiceDatasetFacet.setMetadata",
           "affectedFacet": "VoiceDatasetFacet",
           "methodSignature": "setMetadata(uint256,string)",
+          "txHash": "0x6e1d7b78b5b7d71ff1f14ae2d12ca4d630544834d4d0ad4939abb5f0658e3531",
+          "blockNumber": 73281382,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "40",
+              "logIndex": 0,
+              "eventKey": "VoiceDatasetFacet.MetadataChanged(uint256,string)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "40"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_datasets",
+                "rowCount": 1,
+                "rowIds": [
+                  "10"
+                ],
+                "sourceRawEventIds": [
+                  "40"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281382",
+                  "block_hash": "0xbe18190a024b0719652df8ffd732ca1fad7c04fba0e1639bb178640654bf5225"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceDatasetFacet.setMetadata",
+          "affectedFacet": "VoiceDatasetFacet",
+          "methodSignature": "setMetadata(uint256,string)",
           "txHash": "0x89806c625e6a9519fed8080760122d6735904f3d1c436cb076404aece2e75bdd",
           "blockNumber": 63014358,
           "receipt": {
@@ -196252,7 +198452,7 @@
           "affectedFacet": "VoiceDatasetFacet",
           "methodSignature": "setRoyalty(uint256,uint96)",
           "txHash": "0x46559a4169a13ccea550f7d4c7066831a4fd8f6bd47743512958915347540bcc",
-          "blockNumber": 72356484,
+          "blockNumber": 73281383,
           "receipt": {
             "status": 1,
             "logCount": 1
@@ -196289,8 +198489,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72356484",
-                  "block_hash": "0xad02bbcc0c81ac18ee5e1ecd5a8f801a77695fc4ec5c70bbd4c56fc117f696a0"
+                  "block_number": "73281383",
+                  "block_hash": "0x1fa0b47121d6c67f957245d01d190ad126bc5d8f1251b9d5fb049ab0d18e2f5d"
                 }
               ]
             }
@@ -198209,6 +200409,69 @@
             ],
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceLicenseFacet.createLicense",
+          "affectedFacet": "VoiceLicenseFacet",
+          "methodSignature": "createLicense(address,bytes32,(bytes32,uint256,uint256,uint256,bool,string[],string[]))",
+          "txHash": "0x1cacc4720438e9db52b306b2d74da298f1ee2d541ad43baf4839c6fefcc29982",
+          "blockNumber": 73281392,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "48",
+              "logIndex": 0,
+              "eventKey": "VoiceLicenseFacet.LicenseCreated(bytes32,address,bytes32,uint256,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "48"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_licenses",
+                "rowCount": 1,
+                "rowIds": [
+                  "1"
+                ],
+                "sourceRawEventIds": [
+                  "48"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281392",
+                  "block_hash": "0xbd05b623c0289c81f8bf07f4d4feb4fd87de2f2da154acea0870f7390cde23d3"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
             ],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
@@ -201981,6 +204244,77 @@
             ],
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceLicenseFacet.recordLicensedUsage",
+          "affectedFacet": "VoiceLicenseFacet",
+          "methodSignature": "recordLicensedUsage(bytes32,bytes32)",
+          "txHash": "0x466c1f806ff83fbea3e670305afa11d31f3cd384d52b9bb623617fa0b39ce259",
+          "blockNumber": 73281393,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "49",
+              "logIndex": 0,
+              "eventKey": "VoiceLicenseFacet.VoiceAssetUsed(bytes32,bytes32,address)"
+            },
+            {
+              "rawEventId": "50",
+              "logIndex": 1,
+              "eventKey": "VoiceLicenseFacet.LicenseUsed(bytes32,address,bytes32,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "49",
+                "50"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_licenses",
+                "rowCount": 2,
+                "rowIds": [
+                  "2",
+                  "3"
+                ],
+                "sourceRawEventIds": [
+                  "49",
+                  "50"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281393",
+                  "block_hash": "0x10a20346f3451be988e1b7e8a94519aa62d4402ff50c837a9f4a58d4122ffc2f"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
             ],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
@@ -207427,6 +209761,69 @@
           "methodKey": "VoiceLicenseFacet.revokeLicense",
           "affectedFacet": "VoiceLicenseFacet",
           "methodSignature": "revokeLicense(bytes32,bytes32,address,string)",
+          "txHash": "0xa00ba956f799f2ac203409073d06518d182be5cb525b9e710e8b99caf9dd7cc1",
+          "blockNumber": 73281394,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "51",
+              "logIndex": 0,
+              "eventKey": "VoiceLicenseFacet.LicenseRevoked(bytes32,bytes32,address,string)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "51"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_licenses",
+                "rowCount": 1,
+                "rowIds": [
+                  "4"
+                ],
+                "sourceRawEventIds": [
+                  "51"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281394",
+                  "block_hash": "0xc1aae72b07597975941361f888c02bc2e92fa723e1ea31129ba643657df9964c"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceLicenseFacet.revokeLicense",
+          "affectedFacet": "VoiceLicenseFacet",
+          "methodSignature": "revokeLicense(bytes32,bytes32,address,string)",
           "txHash": "0xa125c672d3767820b85645e415e444b066cb4208368028305c4f082192156620",
           "blockNumber": 63034284,
           "receipt": {
@@ -208251,6 +210648,69 @@
             ],
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceLicenseTemplateFacet.createLicenseFromTemplate",
+          "affectedFacet": "VoiceLicenseTemplateFacet",
+          "methodSignature": "createLicenseFromTemplate(bytes32,bytes32,(bytes32,uint256,uint256,uint256,bool,string[],string[]))",
+          "txHash": "0x008587d96e8f019305a2f8c96f78d654d6193d0f632d562527f1d86ff8b92eb7",
+          "blockNumber": 73281391,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "47",
+              "logIndex": 0,
+              "eventKey": "VoiceLicenseTemplateFacet.LicenseCreated(bytes32,address,bytes32,uint256,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "47"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_license_templates",
+                "rowCount": 1,
+                "rowIds": [
+                  "4"
+                ],
+                "sourceRawEventIds": [
+                  "47"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281391",
+                  "block_hash": "0x4e379d000b9b234f851b5fea6e58702f3a7b4ffd5d2bc4417646c9a91c8127af"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
             ],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
@@ -213116,6 +215576,69 @@
             ],
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceLicenseTemplateFacet.createTemplate",
+          "affectedFacet": "VoiceLicenseTemplateFacet",
+          "methodSignature": "createTemplate((address,bool,bool,uint256,uint256,uint256,uint256,uint256,string,string,string[],string[],(bytes32,uint256,uint256,uint256,bool,string[],string[])))",
+          "txHash": "0x331af930e2a8dff979ab59ff17ea17e7f5ccda4ef8592e08b7b2db9646480a58",
+          "blockNumber": 73281387,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "44",
+              "logIndex": 0,
+              "eventKey": "VoiceLicenseTemplateFacet.TemplateUpdated(bytes32,address,string,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "44"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_license_templates",
+                "rowCount": 1,
+                "rowIds": [
+                  "1"
+                ],
+                "sourceRawEventIds": [
+                  "44"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281387",
+                  "block_hash": "0x2d7a31ba2512b85f12c313b810fd164cbb346c553aa9c26f77672acb28a2bc58"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
             ],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
@@ -220069,6 +222592,69 @@
           "methodKey": "VoiceLicenseTemplateFacet.setTemplateStatus",
           "affectedFacet": "VoiceLicenseTemplateFacet",
           "methodSignature": "setTemplateStatus(bytes32,bool)",
+          "txHash": "0x858de464a1ad4afae04f2b8ab4808f536d63e7f1b1e94b294ec5c01ce9c79ae2",
+          "blockNumber": 73281389,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "46",
+              "logIndex": 0,
+              "eventKey": "VoiceLicenseTemplateFacet.TemplateUpdated(bytes32,address,string,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "46"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_license_templates",
+                "rowCount": 1,
+                "rowIds": [
+                  "3"
+                ],
+                "sourceRawEventIds": [
+                  "46"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281389",
+                  "block_hash": "0x533a05a7ccae9a2eeb1d4db45521e86b8b55afbbb51edd5e11e95172925cb77a"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceLicenseTemplateFacet.setTemplateStatus",
+          "affectedFacet": "VoiceLicenseTemplateFacet",
+          "methodSignature": "setTemplateStatus(bytes32,bool)",
           "txHash": "0x87134c196bcb89b7ed3a8f1c7c56db2ca85b0477164916d9ea7284b300131ec0",
           "blockNumber": 63046745,
           "receipt": {
@@ -222265,6 +224851,69 @@
                 {
                   "block_number": "72332042",
                   "block_hash": "0xad8ac9b56b325e2c35f7e0825dcdeed28794641540dee92c34c6c4ea1bff2d3f"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceLicenseTemplateFacet.updateTemplate",
+          "affectedFacet": "VoiceLicenseTemplateFacet",
+          "methodSignature": "updateTemplate(bytes32,(address,bool,bool,uint256,uint256,uint256,uint256,uint256,string,string,string[],string[],(bytes32,uint256,uint256,uint256,bool,string[],string[])))",
+          "txHash": "0x390b7332e75156288b85280c02771982001d475fc7a0705598d5062b33fbb95e",
+          "blockNumber": 73281388,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "45",
+              "logIndex": 0,
+              "eventKey": "VoiceLicenseTemplateFacet.TemplateUpdated(bytes32,address,string,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "45"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_license_templates",
+                "rowCount": 1,
+                "rowIds": [
+                  "2"
+                ],
+                "sourceRawEventIds": [
+                  "45"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281388",
+                  "block_hash": "0xaf13e8e78f69869ec6a292d3e06fc687fa98303e2f5391a8c01acbf7434c2e49"
                 }
               ]
             }
@@ -236913,6 +239562,64 @@
           "methodKey": "WhisperBlockFacet.generateAndSetEncryptionKey",
           "affectedFacet": "WhisperBlockFacet",
           "methodSignature": "generateAndSetEncryptionKey(bytes32)",
+          "txHash": "0x6ccc354be9ea79029e4b7219cbb2c55b34a3310a1fec2aaa2e06daeceecf9ce4",
+          "blockNumber": 73281398,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "53",
+              "logIndex": 0,
+              "eventKey": "WhisperBlockFacet.KeyRotated(bytes32,uint256,uint256)"
+            },
+            {
+              "rawEventId": "54",
+              "logIndex": 1,
+              "eventKey": "WhisperBlockFacet.AuditEvent(bytes32,string,bytes32)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "53",
+                "54"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281398",
+                  "block_hash": "0xa082a82085c8d1f517973be03368aa0bb96dbca3d71c4b07f2651c1d3de6c7bc"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "WhisperBlockFacet.generateAndSetEncryptionKey",
+          "affectedFacet": "WhisperBlockFacet",
+          "methodSignature": "generateAndSetEncryptionKey(bytes32)",
           "txHash": "0x6db53e957536a5b952be6ef634a92867905efb29d067f6aaf9a91a37baedee33",
           "blockNumber": 68801097,
           "receipt": {
@@ -240755,6 +243462,64 @@
           "methodKey": "WhisperBlockFacet.grantAccess",
           "affectedFacet": "WhisperBlockFacet",
           "methodSignature": "grantAccess(bytes32,address,uint256)",
+          "txHash": "0x7feee8658a364b24431458fe35cf85f777f08b60e659555c78aa9c621436d554",
+          "blockNumber": 73281399,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "55",
+              "logIndex": 0,
+              "eventKey": "WhisperBlockFacet.AccessGranted(bytes32,address,uint256)"
+            },
+            {
+              "rawEventId": "56",
+              "logIndex": 1,
+              "eventKey": "WhisperBlockFacet.AuditEvent(bytes32,string,bytes32)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "55",
+                "56"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281399",
+                  "block_hash": "0x7abaa0991556f225e8f82bc05b212eca91db301d0c2f2bf1d63b955625921163"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "WhisperBlockFacet.grantAccess",
+          "affectedFacet": "WhisperBlockFacet",
+          "methodSignature": "grantAccess(bytes32,address,uint256)",
           "txHash": "0x82dcd1fecadb15ad81c1bc163d787c28e36abf02cfe5156c1c799830de57717d",
           "blockNumber": 47882468,
           "receipt": {
@@ -244557,6 +247322,58 @@
           "methodKey": "WhisperBlockFacet.registerVoiceFingerprint",
           "affectedFacet": "WhisperBlockFacet",
           "methodSignature": "registerVoiceFingerprint(bytes32,bytes)",
+          "txHash": "0x4ef18e4281cb1e26f29d460b4fb0291d1de3a8ddaaadddfee3f9189df8cb9997",
+          "blockNumber": 73281397,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "52",
+              "logIndex": 0,
+              "eventKey": "WhisperBlockFacet.VoiceFingerprintUpdated(bytes32,bytes32)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "52"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281397",
+                  "block_hash": "0x1340566fce5f9c56fac922e60c179fce829b2265c7c710589282523602b3f06c"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "WhisperBlockFacet.registerVoiceFingerprint",
+          "affectedFacet": "WhisperBlockFacet",
+          "methodSignature": "registerVoiceFingerprint(bytes32,bytes)",
           "txHash": "0x5321b15afc18fa10cb4119f835e4a820b85f565dfbc7dcada197789a64ee9c54",
           "blockNumber": 63071288,
           "receipt": {
@@ -248122,6 +250939,64 @@
                 {
                   "block_number": "63059791",
                   "block_hash": "0xccacf69f5b71fccc8bd610e442f5b57398a53942989496bd2253dbb944c0fa4d"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "WhisperBlockFacet.revokeAccess",
+          "affectedFacet": "WhisperBlockFacet",
+          "methodSignature": "revokeAccess(bytes32,address)",
+          "txHash": "0x6b9961ff0345e1594251a0d97ebf69ed695f7bf98b2a06326c2f3180e13a29a8",
+          "blockNumber": 73281400,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "57",
+              "logIndex": 0,
+              "eventKey": "WhisperBlockFacet.AccessRevoked(bytes32,address,uint256)"
+            },
+            {
+              "rawEventId": "58",
+              "logIndex": 1,
+              "eventKey": "WhisperBlockFacet.AuditEvent(bytes32,string,bytes32)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "57",
+                "58"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281400",
+                  "block_hash": "0x6bcd040cf0edbf39208969dce740f4600a63df07f84e06a73040747f51c741fe"
                 }
               ]
             }
@@ -253103,6 +255978,64 @@
           "methodKey": "WhisperBlockFacet.setOffchainEntropy",
           "affectedFacet": "WhisperBlockFacet",
           "methodSignature": "setOffchainEntropy(bytes32,bytes32,address,bytes32,bytes)",
+          "txHash": "0xcaee06e7851da966c6fed7b3b5e96e5940486e5d2c1aa50ed29add8a99647e28",
+          "blockNumber": 73281403,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "63",
+              "logIndex": 0,
+              "eventKey": "WhisperBlockFacet.OffchainKeyGenerated(bytes32,bytes)"
+            },
+            {
+              "rawEventId": "64",
+              "logIndex": 1,
+              "eventKey": "WhisperBlockFacet.AuditEvent(bytes32,string,bytes32)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "63",
+                "64"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73281403",
+                  "block_hash": "0x084100d7d5579494706454cd61e50638f21492b6819e8a05f18fc9b9d2b320fb"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "WhisperBlockFacet.setOffchainEntropy",
+          "affectedFacet": "WhisperBlockFacet",
+          "methodSignature": "setOffchainEntropy(bytes32,bytes32,address,bytes32,bytes)",
           "txHash": "0xcfda9413ef8a76b6aea56ed2843597c59723bb3444a34bb0f1c2e31a2e722969",
           "blockNumber": 72337164,
           "receipt": {
@@ -255284,7 +258217,7 @@
           "affectedFacet": "WhisperBlockFacet",
           "methodSignature": "updateSystemParameters(uint256,uint256,uint256)",
           "txHash": "0x08eeb8721dfe45fe08599914d2d5add485fa1bf8f6266452f370044e890c3ad8",
-          "blockNumber": 72356503,
+          "blockNumber": 73281402,
           "receipt": {
             "status": 1,
             "logCount": 4
@@ -255328,8 +258261,8 @@
               "rowCount": 1,
               "rows": [
                 {
-                  "block_number": "72356503",
-                  "block_hash": "0xe8df4abcc39054eacb4b599ca14f5d37a7247e0746a57bf4123fe6f58a82d93d"
+                  "block_number": "73281402",
+                  "block_hash": "0x537c7f4cdee4768bde8214aa39e9576063f2c9ed2e9974769b8776ef90a67580"
                 }
               ]
             }
@@ -256325,76 +259258,6 @@
             "producers": [
               "scripts/verify-layer1-remaining.ts"
             ],
-            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
-          }
-        }
-      ],
-      "finalClassification": "proven working",
-      "classification": "proven working",
-      "result": "proven working"
-    },
-    "BurnThresholdFacet.thresholdBurnExcess": {
-      "routes": [
-        "POST /v1/tokenomics/commands/threshold-burn-excess"
-      ],
-      "actors": [
-        "local-fork-fixture"
-      ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
-      "evidence": [
-        {
-          "localFork": true,
-          "methodKey": "BurnThresholdFacet.thresholdBurnExcess",
-          "affectedFacet": "BurnThresholdFacet",
-          "methodSignature": "thresholdBurnExcess(address)",
-          "txHash": "0x387885bcc11a64b24022c3e4ac2fc6e7228ca3106b051f08fcd722e689922f56",
-          "blockNumber": 73260582,
-          "receipt": {
-            "status": 1,
-            "logCount": 2
-          },
-          "decodedEvents": [
-            {
-              "rawEventId": "5",
-              "logIndex": 0,
-              "eventKey": "null.Transfer(address,address,uint256)"
-            },
-            {
-              "rawEventId": "6",
-              "logIndex": 1,
-              "eventKey": "BurnThresholdFacet.ThresholdBurn(address,uint256,uint256,uint256)"
-            }
-          ],
-          "postgres": {
-            "rawEvents": {
-              "table": "raw_events",
-              "rowCount": 2,
-              "rowIds": [
-                "5",
-                "6"
-              ]
-            },
-            "projections": [],
-            "blockJournal": {
-              "table": "indexer_blocks",
-              "rowCount": 1,
-              "rows": [
-                {
-                  "block_number": "73260582",
-                  "block_hash": "0x369c185b6911e47c1f522fee6cdc964bf165a2a190e427d576ff2b96fbcda4a5"
-                }
-              ]
-            }
-          },
-          "replay": {
-            "status": "idempotent",
-            "unchanged": true
-          },
-          "source": {
-            "workflowArtifacts": [
-              ".runtime/local-fork-proofs/http-contract-receipts-threshold-2026-12-18.json"
-            ],
-            "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
         }

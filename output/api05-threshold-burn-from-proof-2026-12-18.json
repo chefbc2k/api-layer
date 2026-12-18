@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-18T07:43:43.985Z",
+  "network": {
+    "mode": "local-fork",
+    "chainId": 84532
+  },
+  "methodKey": "BurnThresholdFacet.thresholdBurnTokensFrom",
+  "route": "POST /v1/tokenomics/commands/threshold-burn-tokens-from",
+  "account": "0x3605020bb497c0ad07635E9ca0021Ba60f1244a2",
+  "spender": "0x0ae0d0e74cA56AeCACe224644579A05cE6c4eB4D",
+  "transactionHash": "0xe23289254a1f199574582401fa0808ea00d1e187a3b83202cd7b6f7bccd6cad6",
+  "blockNumber": 73289635,
+  "receipt": {
+    "status": 1,
+    "logCount": 2
+  },
+  "allowance": {
+    "beforeApproval": "0",
+    "afterApproval": "1",
+    "afterBurn": "0",
+    "consumed": "1"
+  },
+  "accountBalance": {
+    "before": "314919749999999993",
+    "after": "314919749999999992",
+    "delta": "-1"
+  },
+  "totalSupply": {
+    "before": "315026750000000013",
+    "after": "315026750000000012",
+    "delta": "-1"
+  },
+  "event": {
+    "name": "ThresholdBurn",
+    "account": "0x3605020bb497c0ad07635E9ca0021Ba60f1244a2",
+    "amount": "1"
+  },
+  "apiEventQuery": {
+    "status": 200,
+    "transactionFound": true
+  }
+}

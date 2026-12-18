@@ -7755,6 +7755,7 @@ describeLive("HTTP API contract integration", () => {
     }
     if (await skipWhenFundingBlocked(ctx, "durable token supply receipt proof", [
       { address: founderAddress, minimumWei: ethers.parseEther("0.00003") },
+      { address: outsiderWallet.address, minimumWei: ethers.parseEther("0.00001") },
     ])) {
       return;
     }
@@ -7926,6 +7927,7 @@ describeLive("HTTP API contract integration", () => {
     expect(indexedThresholdBurn.status).toBe(200);
 
     const delegatedBurnAmount = 1n;
+    const delegatedAllowanceBeforeApproval = await tokenSupplyFacet.tokenAllowance(founderAddress, outsiderWallet.address);
     const delegatedFounderBalanceBefore = await tokenSupplyFacet.tokenBalanceOf(founderAddress);
     const delegatedSupplyBefore = await tokenSupplyFacet.totalSupply();
     const allowanceApprovalResponse = await apiCall(port, "POST", "/v1/tokenomics/commands/token-approve", {
@@ -7958,6 +7960,9 @@ describeLive("HTTP API contract integration", () => {
     expect(await tokenSupplyFacet.tokenAllowance(founderAddress, outsiderWallet.address)).toBe(0n);
     expect(await tokenSupplyFacet.tokenBalanceOf(founderAddress)).toBe(delegatedFounderBalanceBefore - delegatedBurnAmount);
     expect(await tokenSupplyFacet.totalSupply()).toBe(delegatedSupplyBefore - delegatedBurnAmount);
+    const delegatedAllowanceAfterBurn = await tokenSupplyFacet.tokenAllowance(founderAddress, outsiderWallet.address);
+    const delegatedFounderBalanceAfter = await tokenSupplyFacet.tokenBalanceOf(founderAddress);
+    const delegatedSupplyAfter = await tokenSupplyFacet.totalSupply();
     const indexedDelegatedBurn = await waitFor(
       () => apiCall(port, "POST", "/v1/tokenomics/events/threshold-burn/query", {
         apiKey: "read-key",
@@ -7972,5 +7977,45 @@ describeLive("HTTP API contract integration", () => {
       "tokenomics delegated threshold burn event query",
     );
     expect(indexedDelegatedBurn.status).toBe(200);
+
+    const proofArtifactPath = process.env.API_LAYER_THRESHOLD_BURN_FROM_PROOF_ARTIFACT;
+    if (proofArtifactPath) {
+      const resolvedProofArtifactPath = path.resolve(proofArtifactPath);
+      await mkdir(path.dirname(resolvedProofArtifactPath), { recursive: true });
+      await writeFile(resolvedProofArtifactPath, `${JSON.stringify({
+        schemaVersion: 1,
+        generatedAt: new Date().toISOString(),
+        network: { mode: "local-fork", chainId: Number((await provider.getNetwork()).chainId) },
+        methodKey: "BurnThresholdFacet.thresholdBurnTokensFrom",
+        route: "POST /v1/tokenomics/commands/threshold-burn-tokens-from",
+        account: founderAddress,
+        spender: outsiderWallet.address,
+        transactionHash: delegatedBurnTxHash,
+        blockNumber: delegatedBurnReceipt!.blockNumber,
+        receipt: { status: Number(delegatedBurnReceipt!.status), logCount: delegatedBurnReceipt!.logs.length },
+        allowance: {
+          beforeApproval: delegatedAllowanceBeforeApproval.toString(),
+          afterApproval: delegatedBurnAmount.toString(),
+          afterBurn: delegatedAllowanceAfterBurn.toString(),
+          consumed: delegatedBurnAmount.toString(),
+        },
+        accountBalance: {
+          before: delegatedFounderBalanceBefore.toString(),
+          after: delegatedFounderBalanceAfter.toString(),
+          delta: (delegatedFounderBalanceAfter - delegatedFounderBalanceBefore).toString(),
+        },
+        totalSupply: {
+          before: delegatedSupplyBefore.toString(),
+          after: delegatedSupplyAfter.toString(),
+          delta: (delegatedSupplyAfter - delegatedSupplyBefore).toString(),
+        },
+        event: {
+          name: "ThresholdBurn",
+          account: String(delegatedBurnEvents[0]?.args[0]),
+          amount: String(delegatedBurnEvents[0]?.args[1]),
+        },
+        apiEventQuery: { status: indexedDelegatedBurn.status, transactionFound: true },
+      }, null, 2)}\n`);
+    }
   }, 120_000);
 });

@@ -1109,7 +1109,7 @@ describe("executeHttpMethodDefinition", () => {
     ));
     mocked.decodeParamsFromWire.mockReturnValue([]);
 
-    expect(roleGatedDefinitions).toHaveLength(147);
+    expect(roleGatedDefinitions).toHaveLength(146);
     expect(roleGatedDefinitions.filter(({ classification }) => classification === "admin")).toHaveLength(45);
 
     let rejectionCount = 0;
@@ -1148,14 +1148,14 @@ describe("executeHttpMethodDefinition", () => {
           }
         }
       }
-      expect(mocked.contractStaticCall).toHaveBeenCalledTimes(849);
+      expect(mocked.contractStaticCall).toHaveBeenCalledTimes(842);
     }
 
-    expect(rejectionCount).toBe(3_087);
+    expect(rejectionCount).toBe(3_066);
     expect(apiRoleRejectionCount).toBe(540);
-    expect(contractLifecycleRejectionCount).toBe(2_547);
+    expect(contractLifecycleRejectionCount).toBe(2_526);
     expect(context.txStore.insert).not.toHaveBeenCalled();
-    expect(mocked.contractPopulateTransaction).toHaveBeenCalledTimes(2_547);
+    expect(mocked.contractPopulateTransaction).toHaveBeenCalledTimes(2_526);
     expect(mocked.walletSendTransaction).not.toHaveBeenCalled();
   });
 
