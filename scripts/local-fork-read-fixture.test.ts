@@ -47,6 +47,7 @@ describe("local-fork rights read fixture", () => {
     });
     expect(input.fundSigner).toHaveBeenCalledOnce();
     expect(input.createGroup).toHaveBeenCalledWith({
+      voiceHash: input.voiceHash,
       name: input.fixtureName,
       rights: [{
         rightType: "commercial",
@@ -58,7 +59,8 @@ describe("local-fork rights read fixture", () => {
       }],
       members: [input.member],
     });
-    expect(input.verifyGroup).toHaveBeenCalledOnce();
+    expect(input.readExisting).toHaveBeenCalledWith(input.voiceHash);
+    expect(input.verifyGroup).toHaveBeenCalledWith(input.voiceHash);
   });
 
   it("returns the same voice hash used for the created group", async () => {

@@ -972,8 +972,24 @@ export async function prepareAgedListingFixture(args: {
         tokenId: preferredCandidate.tokenId,
       };
     } else {
-      Object.assign(agedFixture, createPreferredMarketplaceFixture(preferredCandidate, args.latestTimestamp));
-      return agedFixture;
+      const loopbackFallback = isLoopbackRpcUrl(args.rpcUrl ?? "")
+        ? marketplaceCandidates.find((candidate) =>
+            candidate.tokenId !== preferredCandidate.tokenId &&
+            !(candidate.listingReadback.status === 200 && candidate.listingReadback.payload?.isActive === true),
+          )
+        : null;
+      if (loopbackFallback) {
+        fallbackAsset = { voiceHash: loopbackFallback.voiceHash, tokenId: loopbackFallback.tokenId };
+      } else {
+        const blockedFixture = createPreferredMarketplaceFixture(preferredCandidate, args.latestTimestamp);
+        blockedFixture.reason = `${blockedFixture.reason}; cancel-listing returned HTTP ${cancel.status}`;
+        blockedFixture.listing = {
+          submission: cancel,
+          readback: preferredCandidate.listingReadback,
+        };
+        Object.assign(agedFixture, blockedFixture);
+        return agedFixture;
+      }
     }
   }
 

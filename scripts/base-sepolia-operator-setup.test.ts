@@ -2536,6 +2536,56 @@ describe("base sepolia operator setup helpers", () => {
     );
   });
 
+  it("uses another unlisted seller asset when an expired listing cannot be canceled on a local fork", async () => {
+    let fallbackListed = false;
+    const apiCallFn = vi.fn()
+      .mockResolvedValueOnce({ status: 200, payload: true })
+      .mockResolvedValueOnce({ status: 500, payload: { error: "expired listing cannot be canceled" } })
+      .mockImplementationOnce(async (_port: number, method: string) => {
+        if (method === "POST") fallbackListed = true;
+        return { status: 202, payload: { txHash: "0xnew-listing" } };
+      });
+    const marketplace = {
+      getListing: vi.fn(async (tokenId: bigint) => {
+        if (tokenId === 11n) return [11n, "0xseller", 1000n, 0n, 10n, 10n, 50n, true] as const;
+        return fallbackListed
+          ? [10n, "0xseller", 1000n, 0n, 11n, 11n, 200_000n, true] as const
+          : [10n, "0xseller", 1000n, 0n, 10n, 10n, 0n, false] as const;
+      }),
+    };
+
+    const result = await prepareAgedListingFixture({
+      candidateVoiceHashes: ["0xexpired-active", "0xunlisted"],
+      voiceAsset: {
+        getVoiceAsset: vi.fn(async (voiceHash: string) => ({
+          createdAt: voiceHash === "0xexpired-active" ? "0" : "1",
+        })),
+        getTokenId: vi.fn(async (voiceHash: string) => (voiceHash === "0xexpired-active" ? 11n : 10n)),
+      },
+      sellerAddress: "0xseller",
+      diamondAddress: "0xdiamond",
+      port: 8787,
+      latestTimestamp: 100_000n,
+      rpcUrl: "http://127.0.0.1:8548",
+      marketplace,
+      apiCallFn: apiCallFn as any,
+      waitForReceiptFn: vi.fn().mockResolvedValue(undefined),
+    });
+
+    expect(result).toMatchObject({
+      voiceHash: "0xunlisted",
+      tokenId: "10",
+      status: "ready",
+      purchaseReadiness: "purchase-ready",
+    });
+    expect(apiCallFn).toHaveBeenLastCalledWith(
+      8787,
+      "POST",
+      "/v1/marketplace/commands/list-asset",
+      expect.objectContaining({ apiKey: "seller-key", body: { tokenId: "10", price: "1000", duration: expect.any(String) } }),
+    );
+  });
+
   it("falls back early without time travel when the listing is not loopback-eligible", async () => {
     await expect(advanceLocalForkPastMarketplaceTradingLock({
       provider: {
@@ -3460,10 +3510,10 @@ describe("base sepolia operator setup helpers", () => {
       activeListing: true,
       purchaseReadiness: "unverified",
       status: "blocked",
-      reason: "listing remains active in readback, but its expiration time has already passed",
+      reason: "listing remains active in readback, but its expiration time has already passed; cancel-listing returned HTTP 500",
       approval: null,
       listing: {
-        submission: null,
+        submission: { status: 500, payload: { error: "cancel failed" } },
         readback: {
           status: 200,
           payload: {
