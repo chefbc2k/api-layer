@@ -1263,7 +1263,7 @@
           "VoiceLicenseFacet.updateLicenseTerms",
           "VoiceLicenseFacet.withdrawLicenseRevenue"
         ],
-        "defaultAcceptedMethods": 108,
+        "defaultAcceptedMethods": 109,
         "inventoryReconciliationRequired": false,
         "reconciledAgainst": {
           "sourceCommit": "f32163750e19ed0af9cb00971378daf062865740",
@@ -2652,16 +2652,19 @@
           "artifactSha256": "ddf28b1fbcff7e5d687ab1f26262201b633ec0fc693e3b3e7f1c4709663ad3c4",
           "aggregateArtifact": "verify-local-fork-indexer-output.json",
           "aggregateSha256": "e4175e18b01ec08d8a44a8028c2c7ed225e6aa8a1079b9ee73d4dd483cca311c",
-          "exactHeadCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/50230793770",
-          "postMergeCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/50232008237",
-          "result": "Added exact local-fork receipt, event, PostgreSQL raw-event/block-journal, and idempotent replay proof for BurnThresholdFacet.thresholdBurnExcess via POST /v1/tokenomics/commands/threshold-burn-excess. The focused integration test and indexer ingestion passed. Local cumulative durable proof advances from 136/260 to 137/260 (123 remaining); default-branch accepted proof remains 108/260. The full aggregate runner was separately executed and failed with two HTTP integration fixture failures and three safe-read gaps; see the sanitized aggregate report.",
+          "exactHeadCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/50239000763",
+          "postMergeCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/50240174479",
+          "result": "Added exact local-fork receipt, event, PostgreSQL raw-event/block-journal, and idempotent replay proof for BurnThresholdFacet.thresholdBurnExcess via POST /v1/tokenomics/commands/threshold-burn-excess. The focused integration test and indexer ingestion passed. Local cumulative durable proof advances from 136/260 to 137/260 (123 remaining); default-branch accepted proof is now 109/260 after PR #60 merged and post-merge CI passed. The full aggregate runner was separately executed and failed with two HTTP integration fixture failures and three safe-read gaps; see the sanitized aggregate report.",
           "checks": [
             "Exact source commit is default master d678e36 (PR #59); exact-head CI and post-merge default CI both succeeded.",
             "Focused API test passed on a disposable Base Sepolia fork hosted at loopback 127.0.0.1:8548, chainId 84532; live writes were disabled.",
             "Indexer proof ingested 8 receipts and 8 raw events; new distinct key is BurnThresholdFacet.thresholdBurnExcess; PostgreSQL replay was idempotent and unchanged.",
-            "Cumulative durable artifact records 4,021 receipts, 6,092 raw events, 4,064 projections, 137/260 methods, 123 open."
+            "Cumulative durable artifact records 4,021 receipts, 6,092 raw events, 4,064 projections, 137/260 methods, 123 open.",
+            "PR #60 merged as 23be7f7bdea099bb62c5f492576d6999f036c975; exact-head API Quality run 50239000763 and post-merge default run 50240174479 both passed all configured gates."
           ],
-          "limitation": "Local fork evidence only; this record does not increase defaultAcceptedMethods. Aggregate assurance remains failed due InvalidTierConfig in StakingFacet.setStakingPaused, InvalidRole in thresholdSetBurnLimit during suite ordering, ProposalFacet.getActiveProposals timeout, ProposalFacet.queue HTTP 500, and VestingFacet.calculateDevFundVesting HTTP 500."
+          "limitation": "Local fork evidence only; default branch now accepts 109/260; remaining catalog methods and aggregate release gaps remain open. Aggregate assurance remains failed due InvalidTierConfig in StakingFacet.setStakingPaused, InvalidRole in thresholdSetBurnLimit during suite ordering, ProposalFacet.getActiveProposals timeout, ProposalFacet.queue HTTP 500, and VestingFacet.calculateDevFundVesting HTTP 500.",
+          "defaultDeliveryCommit": "23be7f7bdea099bb62c5f492576d6999f036c975",
+          "postMergeCiConclusion": "success"
         },
         {
           "sourceCommit": "d678e36ea367a5c93bf5590cb9b179261dd88935",
