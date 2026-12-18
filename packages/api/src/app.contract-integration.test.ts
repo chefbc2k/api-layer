@@ -7257,6 +7257,10 @@ describeLive("HTTP API contract integration", () => {
       { address: founderAddress, minimumWei: ethers.parseEther("0.00002") },
     ])) return;
 
+    const founderRole = id("FOUNDER_ROLE");
+    const founderRoleBefore = await accessControl.hasRole(founderRole, founderAddress);
+    const founderSunsetSnapshot = await captureReceiptSnapshot();
+
     const submitAccessControlWrite = async (
       routePath: string,
       body: Record<string, unknown>,
@@ -7334,7 +7338,10 @@ describeLive("HTTP API contract integration", () => {
       "FounderSunsetExecuted",
     );
     expect(await accessControl.isFounderSunsetActive()).toBe(true);
-    expect(await accessControl.hasRole(id("FOUNDER_ROLE"), founderAddress)).toBe(false);
+    expect(await accessControl.hasRole(founderRole, founderAddress)).toBe(false);
+    expect(await restoreReceiptSnapshot(founderSunsetSnapshot)).toBe(true);
+    expect(await accessControl.hasRole(founderRole, founderAddress)).toBe(founderRoleBefore);
+    expect(await accessControl.isFounderSunsetActive()).toBe(false);
   }, 180_000);
 
   it("proves the emergency incident, containment, scheduled-resume, and immediate-resume receipts", async (ctx) => {

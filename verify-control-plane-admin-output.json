@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T22:49:44.172Z",
+  "generatedAt": "2026-12-18T08:26:26.238Z",
   "summary": "proven working",
   "reports": {
     "control-plane-admin-writes": {
@@ -24,14 +24,14 @@
           "route": "POST /v1/diamond-admin/admin/set-trusted-init-contract",
           "actor": "control-plane-proof-a-key",
           "status": 202,
-          "txHash": "0xe47d93bb59e478916bfb2c0da12cfa7a25db3e91d878b20eacee9f490eaa949a",
+          "txHash": "0x4b598651d9045f1dcc0ab4441c062a28c92958fb063c9c106361a56484d6a912",
           "receiptStatus": 1
         },
         {
           "route": "POST /v1/diamond-admin/admin/set-trusted-init-selector",
           "actor": "control-plane-proof-a-key",
           "status": 202,
-          "txHash": "0x4df6ff19f6ce8299339301663d47696f9f59bd568b957ce9a5300793acb1891b",
+          "txHash": "0x7fb1f4d42feeee89a1561461155c1510ddead6251848d33c88c70d7bd3702689",
           "receiptStatus": 1,
           "readback": {
             "getter": "isTrustedInitSelector",
@@ -44,12 +44,12 @@
           "route": "POST /v1/diamond-admin/admin/set-trusted-init-codehash",
           "actor": "control-plane-proof-a-key",
           "status": 202,
-          "txHash": "0x9db7d738f4fe009251375dadb2b4d23b509c2eacb1679ab4f9a8ed329ceb11e9",
+          "txHash": "0x5881dd5b3607ca1a0f1d74603714849182ecdd879d3a29a051f200f1c698915d",
           "receiptStatus": 1,
           "readback": {
             "getter": "getTrustedInitCodehash",
             "before": "0x0000000000000000000000000000000000000000000000000000000000000000",
-            "after": "0x0d64c01eec9bf92cd43bf31612a663da8e1c0e63dddc4133f4a549ba56e68a9a",
+            "after": "0x6189b6038e0a01bb0a83008275da532bc863cd204dd9a8440105e0f7048df283",
             "changed": true
           }
         },
@@ -57,19 +57,19 @@
           "route": "POST /v1/emergency/admin/set-resume-delay",
           "actor": "control-plane-proof-a-key",
           "status": 202,
-          "txHash": "0xac21237bda3d557395b6553026bbbfbac9f16a4fe1f4fdffbd9e719c9c8ee57e",
+          "txHash": "0x16534c2855912571b4c0d7dcd587197292df9fb059071cd6b12539e3eb1e528d",
           "receiptStatus": 1
         },
         {
           "route": "POST /v1/emergency/admin/set-emergency-timeout",
           "actor": "control-plane-proof-b-key",
           "status": 202,
-          "txHash": "0x97b278c1c2109dea736a34189e729eb9a04af97df1b82030c9ae655d83981b82",
+          "txHash": "0x11abf66395363f98d17538211b6d9e3c1ce5a462fce729ded615fc1866ba9741",
           "receiptStatus": 1,
           "readback": {
             "getter": "getEmergencyTimeout",
-            "before": "7201",
-            "after": "7202",
+            "before": "86400",
+            "after": "7201",
             "changed": true
           }
         },
@@ -77,7 +77,7 @@
           "route": "POST /v1/emergency/admin/set-recipient-whitelist",
           "actor": "control-plane-proof-b-key",
           "status": 202,
-          "txHash": "0x118851eb1fa4e61b4e63826da2c7538a85fa18eff3da29b478c7bc2c216e4353",
+          "txHash": "0xa93d9af58009cedf27976d6e7d75ae953f08bfed319c61d8cebb81bc7cf23b1d",
           "receiptStatus": 1,
           "readback": {
             "getter": "isRecipientWhitelisted",
@@ -90,14 +90,14 @@
           "route": "POST /v1/emergency/admin/update-withdrawal-config",
           "actor": "control-plane-proof-b-key",
           "status": 202,
-          "txHash": "0xf1ff3b2fbb19f14abe63dc6414c9053b0a1244998f9c3b3e22997dc12462cde9",
+          "txHash": "0x2a96c71bbf1f9f3ed303fa086bf65af443418e7123ba1f2eb63d3f9f9f43b65c",
           "receiptStatus": 1
         },
         {
           "route": "POST /v1/diamond-admin/admin/set-upgrade-control-enforced",
           "actor": "control-plane-proof-b-key",
           "status": 202,
-          "txHash": "0x780e0737668a29bf80930540f32fa3065f66614fb6afa977c561c9ed921a6811",
+          "txHash": "0xdd1095b5ee79e7dd4f1b55de0354e2a0b765f1d576f9c004f04527685d1bdd6f",
           "receiptStatus": 1,
           "readback": {
             "getter": "getUpgradeControlStatus",
