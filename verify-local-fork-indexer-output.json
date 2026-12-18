@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T23:09:57.620Z",
+  "generatedAt": "2026-12-18T06:07:30.380Z",
   "summary": "proven working",
   "totals": {
-    "artifactTransactionHashes": 4018,
-    "includedArtifacts": 6,
+    "artifactTransactionHashes": 4021,
+    "includedArtifacts": 7,
     "skippedArtifacts": 0,
-    "indexedReceipts": 4018,
-    "provenWriteMethods": 136,
+    "indexedReceipts": 4021,
+    "provenWriteMethods": 137,
     "catalogWriteMethods": 260,
-    "remainingWriteMethods": 124,
-    "rawEvents": 6087,
+    "remainingWriteMethods": 123,
+    "rawEvents": 6092,
     "projectionRows": 4064
   },
   "reports": {
@@ -17850,6 +17850,62 @@
           "methodKey": "BurnThresholdFacet.thresholdBurnTokens",
           "affectedFacet": "BurnThresholdFacet",
           "methodSignature": "thresholdBurnTokens(uint256)",
+          "txHash": "0x90a082289cc57fe57f8d17e35b2c128e6698203fb334d0126087bc9c5682c09a",
+          "blockNumber": 73260583,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "7",
+              "logIndex": 0,
+              "eventKey": "null.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "8",
+              "logIndex": 1,
+              "eventKey": "BurnThresholdFacet.ThresholdBurn(address,uint256,uint256,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "7",
+                "8"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73260583",
+                  "block_hash": "0xbd9adc47976674ef924bc978151565749ebddb98051b3efd8d6d3c1251814764"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/http-contract-receipts-threshold-2026-12-18.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "BurnThresholdFacet.thresholdBurnTokens",
+          "affectedFacet": "BurnThresholdFacet",
+          "methodSignature": "thresholdBurnTokens(uint256)",
           "txHash": "0xe2a9413d70c031e022585c6985017cea9bf57b98a8703061d408438f3310a2e4",
           "blockNumber": 72690755,
           "receipt": {
@@ -19006,6 +19062,56 @@
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
             ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "BurnThresholdFacet.thresholdSetBurnLimit",
+          "affectedFacet": "BurnThresholdFacet",
+          "methodSignature": "thresholdSetBurnLimit(uint256)",
+          "txHash": "0xfdf1bb76d2265af214c134ce887790ff8217806b0cfcaa5bff97e71f6b75eb23",
+          "blockNumber": 73260581,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "4",
+              "logIndex": 0,
+              "eventKey": "BurnThresholdFacet.BurnThresholdUpdated(uint256,uint256,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "4"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73260581",
+                  "block_hash": "0xce6f96afb9608af60373f7a927ae87654c9a76b4ff785353b9a19178f0f6e00d"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/http-contract-receipts-threshold-2026-12-18.json"
+            ],
+            "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
         }
@@ -256219,6 +256325,76 @@
             "producers": [
               "scripts/verify-layer1-remaining.ts"
             ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "BurnThresholdFacet.thresholdBurnExcess": {
+      "routes": [
+        "POST /v1/tokenomics/commands/threshold-burn-excess"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "BurnThresholdFacet.thresholdBurnExcess",
+          "affectedFacet": "BurnThresholdFacet",
+          "methodSignature": "thresholdBurnExcess(address)",
+          "txHash": "0x387885bcc11a64b24022c3e4ac2fc6e7228ca3106b051f08fcd722e689922f56",
+          "blockNumber": 73260582,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "5",
+              "logIndex": 0,
+              "eventKey": "null.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "6",
+              "logIndex": 1,
+              "eventKey": "BurnThresholdFacet.ThresholdBurn(address,uint256,uint256,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "5",
+                "6"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73260582",
+                  "block_hash": "0x369c185b6911e47c1f522fee6cdc964bf165a2a190e427d576ff2b96fbcda4a5"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/http-contract-receipts-threshold-2026-12-18.json"
+            ],
+            "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
         }
