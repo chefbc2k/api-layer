@@ -2845,6 +2845,28 @@
             "Loopback-only RPC configuration; no Base Sepolia transaction was sent."
           ],
           "limitation": "This revalidates an already proven method and does not reduce the 120-method unique proof gap or deliver method evidence to default."
+        },
+        {
+          "observedAt": "2026-12-18T12:09:35Z",
+          "sourceCommit": "393344ce40856e1053a21811607ed7e568da0fa1",
+          "methodKey": "TokenSupplyFacet.burnFrom",
+          "route": "DELETE /v1/tokenomics/commands/burn-from",
+          "transactionHash": "0x0c9b65d57982b674d93d595bdafe5d2f4a21f43e0d9bcd9dde9370f5591a57c6",
+          "artifact": "output/api05-token-supply-burn-from-proof-2026-12-18.json",
+          "artifactSha256": "16dc027bb2c69f87286a12ed17c6e813d3017908484b0626bcc73e4e701c002d",
+          "indexerArtifact": "verify-local-fork-indexer-output.json",
+          "indexerArtifactSha256": "b6df9f84b254e4f458378bacfe4f7131737aa226216a99b0c42c1183b22f5dea",
+          "runMode": "loopback Base Sepolia fork",
+          "testCommand": "API_LAYER_RUN_CONTRACT_INTEGRATION=1 pnpm exec vitest run packages/api/src/app.contract-integration.test.ts -t \"preserves token supply receipts for durable indexer proof on a disposable fork\" --maxWorkers 1",
+          "result": "Added and passed a genuine new mounted-write proof for TokenSupplyFacet.burnFrom. The DELETE route consumed the outsider allowance of 2; founder balance and total supply each decreased by 2; the expected Transfer-to-zero log and token-supply event query were confirmed. PostgreSQL indexing recorded two receipt logs and one block journal row with unchanged idempotent replay. Cumulative distinct local-fork method proof advanced to 141/260 (119 remain); default branch remains 109/260 (151 not delivered).",
+          "checks": [
+            "Focused integration run: 1 passed, 38 unrelated cases skipped.",
+            "HTTP receipt status 1; allowance 2 -> 0; account balance delta -2; total supply delta -2.",
+            "Transfer(from founder,to zero,amount 2) decoded; API event query returned the transaction.",
+            "Exact PostgreSQL replay: two canonical raw events, block journal row present, replay unchanged.",
+            "Loopback chainId 84532 only; no public Base Sepolia transaction was sent."
+          ],
+          "limitation": "API-05 remains in progress: 119 unique write methods still lack durable method evidence, and only 109/260 method proofs are delivered to default."
         }
       ],
       "deliveredCommit": null,
