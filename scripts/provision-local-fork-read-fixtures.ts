@@ -73,14 +73,13 @@ async function main(): Promise<void> {
     const timestamp = BigInt((await provider.getBlock("latest"))?.timestamp ?? Math.floor(Date.now() / 1_000));
     const result = await ensureLocalForkRightsGroupFixture({
       rpcUrl: config.cbdpRpcUrl,
-      voiceHash,
-      verifiedVoiceHash,
+      voiceHash: verifiedVoiceHash,
       member,
       timestamp,
       fixtureName: `api-local-fork-rights-${Date.now()}`,
-      readExisting: async () => {
+      readExisting: async (targetVoiceHash) => {
         try {
-          await reader.getRightsGroup(voiceHash, 0);
+          await reader.getRightsGroup(targetVoiceHash, 0);
           return true;
         } catch (error) {
           if (isError(error, "CALL_EXCEPTION") && /ARRAY_RANGE_ERROR\(50\)|Panic\(uint256\)/u.test(error.message)) return false;
@@ -90,15 +89,15 @@ async function main(): Promise<void> {
       fundSigner: async () => {
         await provider.send("anvil_setBalance", [founder.address, "0xde0b6b3a7640000"]);
       },
-      createGroup: async ({ name, rights: groups, members }) => {
-        const receipt = await (await rights.createRightsGroup(voiceHash, name, groups, members)).wait();
+      createGroup: async ({ voiceHash: targetVoiceHash, name, rights: groups, members }) => {
+        const receipt = await (await rights.createRightsGroup(targetVoiceHash, name, groups, members)).wait();
         return {
           status: receipt?.status ?? null,
           transactionHash: receipt?.hash ?? "",
           blockNumber: receipt?.blockNumber ?? 0,
         };
       },
-      verifyGroup: async () => { await reader.getRightsGroup(voiceHash, 0); },
+      verifyGroup: async (targetVoiceHash) => { await reader.getRightsGroup(targetVoiceHash, 0); },
     });
 
     const target = outputPath(process.argv.slice(2));

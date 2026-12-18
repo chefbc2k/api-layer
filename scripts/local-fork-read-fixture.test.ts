@@ -36,17 +36,18 @@ describe("local-fork rights read fixture", () => {
   });
 
   it("creates and verifies a deterministic first rights-group read fixture", async () => {
-    const input = { ...baseInput(), verifiedVoiceHash: `0x${"33".repeat(32)}` };
+    const input = baseInput();
     await expect(ensureLocalForkRightsGroupFixture(input)).resolves.toMatchObject({
       status: "created",
       methodKey: "RightsFacet.createRightsGroup",
       groupIndex: "0",
       transactionHash: `0x${"22".repeat(32)}`,
       blockNumber: 42,
-      voiceHash: input.verifiedVoiceHash,
+      voiceHash: input.voiceHash,
     });
     expect(input.fundSigner).toHaveBeenCalledOnce();
     expect(input.createGroup).toHaveBeenCalledWith({
+      voiceHash: input.voiceHash,
       name: input.fixtureName,
       rights: [{
         rightType: "commercial",
@@ -58,10 +59,11 @@ describe("local-fork rights read fixture", () => {
       }],
       members: [input.member],
     });
-    expect(input.verifyGroup).toHaveBeenCalledOnce();
+    expect(input.readExisting).toHaveBeenCalledWith(input.voiceHash);
+    expect(input.verifyGroup).toHaveBeenCalledWith(input.voiceHash);
   });
 
-  it("keeps the configured voice hash when no verified override is provided", async () => {
+  it("returns the same voice hash used for the created group", async () => {
     const input = baseInput();
     await expect(ensureLocalForkRightsGroupFixture(input)).resolves.toMatchObject({
       status: "created",

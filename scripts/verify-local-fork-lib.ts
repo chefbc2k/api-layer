@@ -23,6 +23,8 @@ export type ProofStage = {
   maxAttempts?: number;
   requiredArtifactSummary?: string;
   requiredArtifactStatus?: string;
+  requiredArtifactStatusPath?: string;
+  retainArtifactOnFailure?: boolean;
 };
 
 export type CommandResult = {
@@ -252,6 +254,9 @@ export function buildLocalForkProofPlan(): ProofStage[] {
       args: ["run", "setup:base-sepolia"],
       destructive: true,
       artifactPath: path.join(".runtime", "base-sepolia-operator-fixtures.json"),
+      requiredArtifactStatusPath: "setup.status",
+      requiredArtifactStatus: "ready",
+      retainArtifactOnFailure: true,
     },
     {
       id: "http-contract-proof",
@@ -440,6 +445,13 @@ export async function readOptionalJson(filePath: string | undefined): Promise<un
   return JSON.parse(await readFile(resolved, "utf8")) as unknown;
 }
 
+function getArtifactPathValue(value: unknown, dottedPath: string): unknown {
+  return dottedPath.split(".").reduce<unknown>((current, key) => {
+    if (!current || typeof current !== "object" || Array.isArray(current)) return undefined;
+    return (current as Record<string, unknown>)[key];
+  }, value);
+}
+
 export async function runProofStages(args: {
   stages: ProofStage[];
   env: NodeJS.ProcessEnv;
@@ -490,16 +502,14 @@ export async function runProofStages(args: {
         const record = attemptArtifact && typeof attemptArtifact === "object"
           ? (attemptArtifact as Record<string, unknown>).summary
           : null;
-        const status = attemptArtifact && typeof attemptArtifact === "object"
-          ? (attemptArtifact as Record<string, unknown>).status
-          : null;
+        const status = getArtifactPathValue(attemptArtifact, stage.requiredArtifactStatusPath ?? "status");
         const summaryMatches = !stage.requiredArtifactSummary || record === stage.requiredArtifactSummary;
         const statusMatches = !stage.requiredArtifactStatus || status === stage.requiredArtifactStatus;
         if (!summaryMatches || !statusMatches) {
           commandResult = {
             ...commandResult,
             exitCode: 1,
-            stderr: `${commandResult.stderr}\nproof artifact status/summary was ${JSON.stringify({ status, summary: record })}; expected ${JSON.stringify({ status: stage.requiredArtifactStatus, summary: stage.requiredArtifactSummary })}`.trim(),
+            stderr: `${commandResult.stderr}\nproof artifact status/summary was ${JSON.stringify({ status, summary: record })}; expected ${JSON.stringify({ status: stage.requiredArtifactStatus, summary: stage.requiredArtifactSummary, statusPath: stage.requiredArtifactStatusPath ?? "status" })}`.trim(),
           };
         }
       }
@@ -523,7 +533,7 @@ export async function runProofStages(args: {
         console.warn(`retrying ${stage.id} after exit ${commandResult.exitCode} (${attemptCount}/${maxAttempts})`);
       }
     }
-    if (commandResult.exitCode !== 0 && stage.artifactPath) {
+    if (commandResult.exitCode !== 0 && stage.artifactPath && !stage.retainArtifactOnFailure) {
       const artifactPath = path.isAbsolute(stage.artifactPath)
         ? stage.artifactPath
         : path.resolve(rootDir, stage.artifactPath);

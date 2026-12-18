@@ -160,6 +160,20 @@ export async function waitForReceipt(port: number, txHash: string): Promise<void
   throw new Error(`timed out waiting for receipt ${txHash}`);
 }
 
+async function waitForLoopbackReceipt(provider: JsonRpcProvider, txHash: string): Promise<void> {
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    const receipt = await provider.getTransactionReceipt(txHash);
+    if (receipt) {
+      if (receipt.status !== 1) {
+        throw new Error(`transaction reverted: ${txHash}`);
+      }
+      return;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  throw new Error(`timed out waiting for local-fork receipt ${txHash}`);
+}
+
 export async function retryApiRead<T>(
   read: () => Promise<T>,
   condition: (value: T) => boolean,
@@ -832,7 +846,13 @@ export async function prepareAgedListingFixture(args: {
   retryApiReadFn?: typeof retryApiRead;
 }): Promise<AgedListingFixture> {
   const callApi = args.apiCallFn ?? apiCall;
-  const waitReceipt = args.waitForReceiptFn ?? waitForReceipt;
+  const waitReceipt = args.waitForReceiptFn ?? (async (port: number, txHash: string) => {
+    if (args.provider && isLoopbackRpcUrl(args.rpcUrl ?? "")) {
+      await waitForLoopbackReceipt(args.provider, txHash);
+      return;
+    }
+    await waitForReceipt(port, txHash);
+  });
   const retryRead = args.retryApiReadFn ?? retryApiRead;
   const agedFixture = createEmptyAgedListingFixture();
   const marketplaceCandidates: MarketplaceFixtureCandidate[] = [];
@@ -948,32 +968,61 @@ export async function prepareAgedListingFixture(args: {
       apiKey: "seller-key",
       body: { tokenId: preferredCandidate.tokenId },
     });
+    const findLoopbackFallback = () => isLoopbackRpcUrl(args.rpcUrl ?? "")
+      ? marketplaceCandidates.find((candidate) =>
+          candidate.tokenId !== preferredCandidate.tokenId &&
+          !(candidate.listingReadback.status === 200 && candidate.listingReadback.payload?.isActive === true),
+        )
+      : null;
     if (cancel.status === 202) {
       try {
         await waitReceipt(args.port, extractTxHash(cancel.payload));
-      } catch {
-        Object.assign(agedFixture, createPreferredMarketplaceFixture(preferredCandidate, args.latestTimestamp));
+        await retryRead(
+          () => readMarketplaceListing({
+            marketplace: args.marketplace,
+            port: args.port,
+            tokenId: preferredCandidate.tokenId,
+            apiCallFn: callApi,
+          }),
+          (response) => {
+            const payload = response.payload as Record<string, unknown> | null;
+            return response.status !== 200 || payload?.isActive === false;
+          },
+        );
+        fallbackAsset = {
+          voiceHash: preferredCandidate.voiceHash,
+          tokenId: preferredCandidate.tokenId,
+        };
+      } catch (error) {
+        const loopbackFallback = findLoopbackFallback();
+        if (loopbackFallback) {
+          fallbackAsset = { voiceHash: loopbackFallback.voiceHash, tokenId: loopbackFallback.tokenId };
+        } else {
+          const blockedFixture = createPreferredMarketplaceFixture(preferredCandidate, args.latestTimestamp);
+          const message = error instanceof Error ? error.message : String(error);
+          blockedFixture.reason = `${blockedFixture.reason}; accepted cancel-listing did not clear the expired listing: ${message}`;
+          blockedFixture.listing = {
+            submission: cancel,
+            readback: preferredCandidate.listingReadback,
+          };
+          Object.assign(agedFixture, blockedFixture);
+          return agedFixture;
+        }
+      }
+    } else {
+      const loopbackFallback = findLoopbackFallback();
+      if (loopbackFallback) {
+        fallbackAsset = { voiceHash: loopbackFallback.voiceHash, tokenId: loopbackFallback.tokenId };
+      } else {
+        const blockedFixture = createPreferredMarketplaceFixture(preferredCandidate, args.latestTimestamp);
+        blockedFixture.reason = `${blockedFixture.reason}; cancel-listing returned HTTP ${cancel.status}`;
+        blockedFixture.listing = {
+          submission: cancel,
+          readback: preferredCandidate.listingReadback,
+        };
+        Object.assign(agedFixture, blockedFixture);
         return agedFixture;
       }
-      await retryRead(
-        () => readMarketplaceListing({
-          marketplace: args.marketplace,
-          port: args.port,
-          tokenId: preferredCandidate.tokenId,
-          apiCallFn: callApi,
-        }),
-        (response) => {
-          const payload = response.payload as Record<string, unknown> | null;
-          return response.status !== 200 || payload?.isActive === false;
-        },
-      );
-      fallbackAsset = {
-        voiceHash: preferredCandidate.voiceHash,
-        tokenId: preferredCandidate.tokenId,
-      };
-    } else {
-      Object.assign(agedFixture, createPreferredMarketplaceFixture(preferredCandidate, args.latestTimestamp));
-      return agedFixture;
     }
   }
 
@@ -985,7 +1034,29 @@ export async function prepareAgedListingFixture(args: {
     });
     agedFixture.listing = listing;
     if (listing.status === 202) {
-      await waitReceipt(args.port, extractTxHash(listing.payload));
+      try {
+        await waitReceipt(args.port, extractTxHash(listing.payload));
+      } catch (error) {
+        const readback = await readMarketplaceListing({
+          marketplace: args.marketplace,
+          port: args.port,
+          tokenId: fallbackAsset.tokenId,
+          apiCallFn: callApi,
+        });
+        const blockedFixture = createFallbackMarketplaceFixture(
+          fallbackAsset,
+          listing,
+          readback,
+          agedFixture.approval,
+          args.latestTimestamp,
+        );
+        const message = error instanceof Error ? error.message : String(error);
+        blockedFixture.status = "blocked";
+        blockedFixture.purchaseReadiness = "unverified";
+        blockedFixture.reason = `fallback listing did not produce a successful receipt: ${message}`;
+        Object.assign(agedFixture, blockedFixture);
+        return agedFixture;
+      }
     }
     let effectiveLatestTimestamp = args.latestTimestamp;
     let refreshedListing = await retryRead(

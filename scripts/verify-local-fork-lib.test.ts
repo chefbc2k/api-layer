@@ -305,6 +305,36 @@ describe("local-fork proof planning and reporting", () => {
     expect(results[0]).toMatchObject({ status: "passed", exitCode: 0 });
   });
 
+  it("fails fixture provisioning when nested setup status is blocked", async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "local-fork-nested-status-"));
+    tempDirs.push(dir);
+    const artifactPath = path.join(dir, "fixtures.json");
+    const stage: ProofStage = {
+      id: "fixture",
+      description: "fixture",
+      command: "test",
+      args: [],
+      destructive: false,
+      artifactPath,
+      requiredArtifactStatusPath: "setup.status",
+      requiredArtifactStatus: "ready",
+      retainArtifactOnFailure: true,
+    };
+    const results = await runProofStages({
+      stages: [stage],
+      env: {},
+      continueOnGap: false,
+      execute: async () => {
+        fs.writeFileSync(artifactPath, JSON.stringify({ setup: { status: "blocked", blockers: ["expired listing"] } }));
+        return { exitCode: 0, stdout: "", stderr: "" };
+      },
+    });
+    expect(results[0]).toMatchObject({ status: "failed", exitCode: 1 });
+    expect(results[0].stderrTail).toContain('"blocked"');
+    expect(results[0].artifact).toEqual({ setup: { status: "blocked", blockers: ["expired listing"] } });
+    expect(fs.existsSync(artifactPath)).toBe(true);
+  });
+
   it("normalizes command, artifact, and safe-read gaps", () => {
     const plan = buildLocalForkProofPlan();
     const base = plan[0];
