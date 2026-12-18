@@ -27,7 +27,7 @@ export type AbiRegistry = {
 export type WriteInvariant = {
   abiSignature: string;
   requiredActor: {
-    kind: "self" | "role" | "owner-or-approved" | "contract" | "permissionless";
+    kind: "self" | "role" | "owner-or-approved" | "allowance" | "contract" | "permissionless";
     roles: string[];
     description: string;
   };
@@ -131,7 +131,7 @@ export function validateWriteInvariantMetadata(
       problems.push(`${key}: ABI signature mismatch metadata=${invariant.abiSignature} abi=${method.signature}`);
     }
 
-    requireEnum(problems, key, "requiredActor.kind", invariant.requiredActor?.kind, ["self", "role", "owner-or-approved", "contract", "permissionless"]);
+    requireEnum(problems, key, "requiredActor.kind", invariant.requiredActor?.kind, ["self", "role", "owner-or-approved", "allowance", "contract", "permissionless"]);
     requireDescription(problems, key, "requiredActor.description", invariant.requiredActor?.description);
     if (invariant.requiredActor?.kind === "role" && (invariant.requiredActor.roles ?? []).length === 0) {
       problems.push(`${key}: role actor metadata must name at least one role`);

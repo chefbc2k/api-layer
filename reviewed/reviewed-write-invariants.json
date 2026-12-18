@@ -931,41 +931,44 @@
     "BurnThresholdFacet.thresholdBurnTokensFrom": {
       "abiSignature": "thresholdBurnTokensFrom(address,uint256)",
       "requiredActor": {
-        "kind": "role",
+        "kind": "allowance",
         "roles": [
-          "GOVERNANCE_ROLE",
-          "BURNER_ROLE"
+          "APPROVED_SPENDER"
         ],
-        "description": "The signer must hold the applicable GOVERNANCE_ROLE or BURNER_ROLE privilege for BurnThresholdFacet."
+        "description": "The signer must have sufficient ERC-20 allowance from the account being burned; the contract decrements allowance before burning."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable GOVERNANCE_ROLE or BURNER_ROLE privilege for BurnThresholdFacet."
+          "description": "The signer must have sufficient ERC-20 allowance from the account being burned; the contract decrements allowance before burning."
         },
         {
           "kind": "argument",
-          "description": "All required address inputs are non-zero, distinct where required, and authorized for their declared relationship."
+          "description": "The account is non-zero and has an allowance for msg.sender that is at least amount."
         },
         {
           "kind": "argument",
-          "description": "Numeric amounts, rates, shares, thresholds, and durations remain within the contract-defined non-zero and upper bounds."
-        },
-        {
-          "kind": "funding",
-          "description": "Required balances, allowances, escrow, caps, and protocol liquidity are sufficient before submission."
+          "description": "amount is positive and the account balance remains within the configured burn-threshold guard."
         },
         {
           "kind": "protocol-state",
-          "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
+          "description": "The protocol and token are in a state that permits burning."
         }
       ],
       "postStateReadbacks": {
         "mode": "required",
         "checks": [
           {
-            "method": "BurnThresholdFacet.thresholdGetBurnLimit",
-            "assertion": "BurnThresholdFacet.thresholdGetBurnLimit reflects the receipt-confirmed BurnThresholdFacet.thresholdBurnTokensFrom transition for the affected identifiers and actor."
+            "method": "TokenSupplyFacet.tokenAllowance",
+            "assertion": "TokenSupplyFacet.tokenAllowance reflects the receipt-confirmed BurnThresholdFacet.thresholdBurnTokensFrom transition for the affected identifiers and actor."
+          },
+          {
+            "method": "TokenSupplyFacet.tokenBalanceOf",
+            "assertion": "TokenSupplyFacet.tokenBalanceOf reflects the receipt-confirmed BurnThresholdFacet.thresholdBurnTokensFrom transition for the affected identifiers and actor."
+          },
+          {
+            "method": "TokenSupplyFacet.totalSupply",
+            "assertion": "TokenSupplyFacet.totalSupply reflects the receipt-confirmed BurnThresholdFacet.thresholdBurnTokensFrom transition for the affected identifiers and actor."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."

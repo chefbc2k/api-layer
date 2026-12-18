@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18T11:18:52Z",
+  "sourceCommit": "e849571a28c003cf73be215f72e9d956bf85df7f",
+  "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+  "command": "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol -vv",
+  "result": {
+    "status": "passed",
+    "suites": 1,
+    "tests": 39,
+    "failed": 0,
+    "skipped": 0
+  },
+  "relevantCases": [
+    "test_StakingIntegration_MatchingRewardTokenFundsPool",
+    "test_StakingIntegration_MismatchedRewardTokenKeepsFullUsdcTreasuryAllocation"
+  ],
+  "hostedChecks": {
+    "foundry": "failed before steps",
+    "security": "failed before steps"
+  },
+  "limitation": "Local Foundry evidence only. Hosted CI did not execute; the change is not merged or deployed, and API fork payment failures remain."
+}

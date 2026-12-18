@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18T11:34:12Z",
+  "sourceCommit": "f8baf5aabd7fa0b60bf18503885ac151f2421e58",
+  "pullRequest": "https://github.com/chefbc2k/api-layer/pull/62",
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50284824791",
+  "ciConclusion": "success",
+  "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/50284824791/artifacts/17222437673",
+  "coverage": {
+    "lines": {
+      "covered": 6832,
+      "total": 6832,
+      "percent": 100
+    },
+    "statements": {
+      "covered": 7360,
+      "total": 7360,
+      "percent": 100
+    },
+    "functions": {
+      "covered": 1648,
+      "total": 1648,
+      "percent": 100
+    },
+    "branches": {
+      "covered": 6353,
+      "total": 6353,
+      "percent": 100
+    }
+  },
+  "coverageSummarySha256": "9da8818caa5b06f016a63a8f7c4ba5733145e3593f7daa8f7d42c5a347a0e035",
+  "coverageRawFinalSha256": "a57655da55da9f64c88b9431912a39813df74a65dbca9a6f1072d1a9333c7aa1",
+  "coverageRawSummarySha256": "22ef5c30aa218f8887511da55700e88dd8adb42680975af172a4553ad9fa19ef",
+  "checks": [
+    "Dependency audit",
+    "pinned generated sources",
+    "TypeScript",
+    "Vercel types",
+    "lint",
+    "build",
+    "disposable PostgreSQL/native-USDC fork",
+    "regression",
+    "coverage",
+    "API surface",
+    "actor boundaries",
+    "red team",
+    "indexer assurance",
+    "evidence preservation"
+  ],
+  "result": "Exact-head API Quality CI passed on f8baf5a with 100% lines, statements, functions, and branches. The CI proves the repository quality/coverage gates; the separate fork assurance and deployment acceptance remain open.",
+  "limitations": [
+    "API-05 remains 140/260 locally proven, with no new method proof from run 5.",
+    "The deployed PaymentFacet distribution flow still reverts on the mismatched staking reward-token allowance.",
+    "Contract PRs, Base Sepolia promotion, privacy rollout, and default-branch delivery remain open."
+  ]
+}

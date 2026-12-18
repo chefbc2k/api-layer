@@ -1118,12 +1118,85 @@
           "artifact": "output/contracts-api-release-status-2026-12-17.json",
           "result": "Refreshed CONTRACTS PR #189: still open/draft at 5daf06f; latest Foundry run 49935428834 and Security run 49935428661 both failed. No merge or deployed ProposalFacet.queue proof is present.",
           "limitation": "The status snapshot does not substitute for successful hosted validation, contract merge/deployment, and a clean 446/446 API fork aggregate."
+        },
+        {
+          "sourceCommit": "18d30a7d2288340ee9f4a28ee0610744693eaaf0",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-18-run2.json",
+          "artifactSha256": "52194796b2a1817a5d52f1fc3717a0f4049343b6e08ffd8a04eb870461f04873",
+          "result": "Fresh safe-read aggregate passed 444/446 checks. ProposalFacet.getActiveProposals timed out and ProposalFacet.queue returned HTTP 500. Repository review found ProposalFacet source, tests, and an older governance proposal capture report, but no current proposal packet/APLA document or evidence of a redeployed correction. API-04 remains waiting_dependency.",
+          "limitation": "No deployed contract revision, upgrade transaction, APLA packet, or clean 446/446 read aggregate is established."
+        },
+        {
+          "sourceCommit": "6d9a882e368dcdb6a17c70777a36288006b06627",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-18-run3.json",
+          "artifactSha256": "af48ca500f2838f92e2502e021b03617da892305a65f38ac0741a41b11a54505",
+          "runMode": "local-fork",
+          "result": "The fresh aggregate run failed with nine structured gaps. Generated inventory and fixture setup stages passed; the HTTP contract stage failed twice on AccessControlFacet.scheduleFounderSunset RPC simulation (Alchemy alchemy_simulateExecution HTTP 500 and debug_traceCall unavailable on the Free tier). Marketplace purchase proof failed because distributePaymentFromWithDeadline hit DeadlineExpired. Governance proof artifact summary was deeper issues remain; marketplace read-fixture setup was blocked by an already-expired listing. Safe-read/event probing passed 441/446, with ProposalFacet.getActiveProposals timeout, ProposalFacet.queue HTTP 500, RightsFacet.getRightsGroup fixture missing, and two UpgradeController fixture gaps. PostgreSQL event-indexer replay passed with 4,098 receipts across 9 artifacts, 138/260 proven write methods, 122 remaining, 6,211 raw events, and 4,145 projections.",
+          "checks": [
+            "Exact source was commit 6d9a882e368dcdb6a17c70777a36288006b06627 on codex/api05-threshold-burn-from-proof-20261218; local fork at 127.0.0.1:8548, chainId 84532; live and destructive live flags false.",
+            "Control-plane admin proof passed; layer1 core, completion, and remaining proof stages passed; event-indexer PostgreSQL ingestion and idempotent replay passed.",
+            "The HTTP integration retry passed the dataset lifecycle after founder-sunset snapshot isolation, but failed on unavailable/failed Alchemy simulation for scheduleFounderSunset.",
+            "Marketplace proof failed reproducibly on both attempts because the payment-with-deadline fixture expired before submission; diagnostics also confirm debug_traceCall is unavailable on the configured Alchemy Free tier.",
+            "Safe-read totals: 232 reviewed reads + 214 events = 446 attempted; 441 passed; 5 gaps.",
+            "Cumulative indexer artifact: 4,098 receipts, 138/260 proven methods, 122 remaining, 6,211 raw events, 4,145 projections; run-specific ingestion covered 43 transaction hashes and 34 method keys."
+          ],
+          "limitation": "Failed aggregate; diagnostic evidence, not acceptance. Corrected deployed ProposalFacet.queue and current proposal/APLA packet are still missing; live Base Sepolia transactions were not sent.",
+          "indexerArtifact": "verify-local-fork-indexer-output.json",
+          "indexerArtifactSha256": "dae6246a6df846b08c101406821c83c4b896aa15b62ce177a3472747f5a8067b"
+        },
+        {
+          "sourceCommit": "455d4102cbe4939a3a1096a19ffdfd49f12a5820",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-18-run4.json",
+          "artifactSha256": "500090e07cecddd66c7f6fd9a2d509c727914a1a49efd4f657a6a72137e2a6a7",
+          "runMode": "local-fork",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50265606400",
+          "ciConclusion": "success",
+          "result": "The full local-fork aggregate completed with 11 stages passing and four remaining gaps. Marketplace purchase proof is now proven working (15 routes, 16 evidence records). Safe reads passed 444/446; ProposalFacet.queue still returns HTTP 500 and RightsFacet.getRightsGroup reverts with ARRAY_RANGE_ERROR(50). Governance proof summary remains deeper issues; the HTTP integration stage failed at configureRole with HTTP 500. Exact-head API Quality CI passed on this source.",
+          "checks": [
+            "Run command: pnpm run verify:local-fork --output output/api-release-local-fork-assurance-2026-12-18-run4.json --continue-on-gap, using local Anvil at 127.0.0.1:8548, chainId 84532; live-network flags were not enabled.",
+            "Generated surface gate passed: 492 methods, 218 events, 260/260 write invariants.",
+            "Marketplace purchase proof passed with payment distribution, asset release and withdrawal evidence; artifact SHA-256 dc6371c692bcd6c0508cb872aa393be1618254453b048d3bc34dba79383254b2.",
+            "Safe-read artifact reports 232 reads + 214 events = 446 attempts; 444 passed and two gaps remain.",
+            "Targeted local-fork access-control integration passed 1/1 with 38 unrelated cases skipped when Alchemy simulation and diagnostics were disabled; this confirms the configureRole route can pass without external trace diagnostics."
+          ],
+          "limitation": "Aggregate is not accepted: deployed ProposalFacet.queue and proposal/APLA packet evidence are absent; RightsFacet.getRightsGroup needs a valid fixture or explicit disposition; governance proof remains unresolved; no contract deployment or live Base Sepolia transaction occurred."
+        },
+        {
+          "sourceCommit": "c1d70b49ab7374a7e33a77266293a5281f66f7d5",
+          "url": "https://github.com/chefbc2k/api-layer/commit/c1d70b49ab7374a7e33a77266293a5281f66f7d5",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-18-run5.json",
+          "artifactSha256": "ac5095dcb15161abfad1928646ddc155338cc92adcc19b5b3d2d8e7ec13db729",
+          "runMode": "local-fork",
+          "safeReadTotals": {
+            "reviewedReadCount": 232,
+            "reviewedEventCount": 214,
+            "attempted": 446,
+            "passed": 444,
+            "gaps": 2
+          },
+          "result": "Run 5 completed with five aggregate gaps: the two HTTP economic integration tests failed on deployed payment behavior, the fixture-backed marketplace purchase reverted, governance proof reported deeper issues, and safe reads remained 444/446 (ProposalFacet.queue and RightsFacet.getRightsGroup returned HTTP 500). A local call trace proved the payer USDC transfer succeeds; the later reward funding call fails because the staking facet pulls its configured USPK token while PaymentFacet had approved USDC. CONTRACTS PR #190 now contains a tested token-compatibility guard; hosted checks failed before any workflow steps and deployment is still absent.",
+          "checks": [
+            "Exact-source disposable fork used loopback RPC only; no live transaction or contract deployment occurred.",
+            "Indexing and replay passed; current cumulative durable proof remains 140/260 exact write methods.",
+            "Payment-facet compatibility change is in CONTRACTS PR #190 at e849571a; the exact fork still runs the pre-deployment contract and must be rerun after review/deployment."
+          ],
+          "limitation": "Aggregate remains failed and API-04 is waiting_dependency. ProposalFacet.queue still lacks corrected deployed behavior; PR #189, APLA packet review/deployment, hosted checks and an exact clean rerun remain open."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "5daf06f11937c516d0b85c18f5d34404fd9c8b72",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "ciRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/50281603119",
+          "ciConclusion": "failure",
+          "artifact": "docs/UPGRADE_PROPOSAL_FACET.md",
+          "result": "Read-only review found a ProposalFacet upgrade and rollback runbook in PR #189, including selector replacement, storage-preserving deployment, selector verification, and rollback steps. A search of tracked CONTRACTS documentation found no APLA/proposal packet. Latest hosted Foundry run 50281603119 failed before executing any job steps; PR #189 remains draft/open and no deployment evidence exists.",
+          "limitation": "The runbook is not an APLA packet or owner approval. The approved target, hosted contract checks, owner key, simulation, deployed transaction/block, and API-04 rerun are still required."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "CONTRACTS release owner",
-        "action": "Review and merge CONTRACTS PR #189, including the dedicated UpgradeProposalFacet replacement script and rollback runbook. Restore the GitHub Actions account billing/spending-limit gate, rerun hosted Foundry/security checks, deploy the corrected facet through the approved Base Sepolia upgrade process, record deployed ABI/revision and transaction/block evidence, then rerun the API-04 aggregate. The block-based fix and local regression pass exist; the deployed facet still has the queue read gap and no deployment evidence."
+        "action": "Review and merge CONTRACTS PR #189, restore the GitHub Actions account billing/spending-limit capacity and rerun hosted Foundry/security checks, and provide the current APLA/proposal packet (none was found in tracked CONTRACTS documentation). Then deploy the corrected facet through the approved Base Sepolia upgrade process using the authorized owner key, record deployed ABI/revision and transaction/block evidence, and rerun the API-04 aggregate. The block-based fix, selector replacement script, rollback runbook, and local regressions are present; deployed ProposalFacet.queue behavior remains unfixed and unverified."
       },
       "handoffNote": "Standalone tooling buildout job paused as consolidated. Required actual guarded-fork/full-runner release evidence remains OPEN here; deterministic CI does not claim that evidence."
     },
@@ -1136,15 +1209,12 @@
       ],
       "acceptance": "Reconcile and deliver stronger proof artifact, then full exact-method execution/post-state/PostgreSQL/replay evidence for every fixed mounted key; contract-only exceptions need explicit reviewed policy.",
       "baseline": {
-        "localAcceptedMethods": 137,
+        "localAcceptedMethods": 140,
         "mountedMethods": 260,
         "openMethodKeys": [
-          "AccessControlFacet.emergencyForceAdd",
           "AccessControlFacet.executeFounderSunset",
           "AccessControlFacet.scheduleFounderSunset",
           "AccessControlFacet.setPaused",
-          "AccessControlFacet.setRecoveryActive",
-          "BurnThresholdFacet.thresholdBurnTokensFrom",
           "DiamondCutFacet.diamondCut",
           "EchoScoreFacetV3.batchUpdateScores",
           "EchoScoreFacetV3.pauseEchoScoreV3",
@@ -1266,10 +1336,10 @@
         "defaultAcceptedMethods": 109,
         "inventoryReconciliationRequired": false,
         "reconciledAgainst": {
-          "sourceCommit": "f32163750e19ed0af9cb00971378daf062865740",
+          "sourceCommit": "18d30a7d2288340ee9f4a28ee0610744693eaaf0",
           "catalog": "packages/client/src/index.ts#getAllWriteInvariantDefinitions",
           "proofArtifact": "verify-local-fork-indexer-output.json",
-          "proofArtifactSha256": "8246270cdaecb38479aabd30f379ddeac8420b9c48feda524d6bb3ed237d5262"
+          "proofArtifactSha256": "46d02b58f3702c8fbc2b325d5687f2b636d236d5f6e8337cb8f5feb04adfb576"
         }
       },
       "evidence": [
@@ -2672,6 +2742,189 @@
           "artifactSha256": "2dc4cec168cf37de8b2f46a85b128ede316a742a69bedf5d6a5c29ba2785809f",
           "result": "Recorded the full aggregate run failure with sanitized structured gaps; this negative evidence is retained so focused proof is not conflated with aggregate acceptance.",
           "limitation": "Aggregate runner remains a release blocker pending the listed HTTP fixture/state-order and safe-read gaps."
+        },
+        {
+          "sourceCommit": "18d30a7d2288340ee9f4a28ee0610744693eaaf0",
+          "artifact": "output/api05-threshold-burn-from-proof-2026-12-18.json",
+          "artifactSha256": "51e66541e1580acb06b4348083160da0197b46d85602ad8bd2a5e004d959f1d4",
+          "aggregateArtifact": "verify-local-fork-indexer-output.json",
+          "aggregateSha256": "46d02b58f3702c8fbc2b325d5687f2b636d236d5f6e8337cb8f5feb04adfb576",
+          "aggregateRunArtifact": "output/api-release-local-fork-assurance-2026-12-18-run2.json",
+          "aggregateRunSha256": "52194796b2a1817a5d52f1fc3717a0f4049343b6e08ffd8a04eb870461f04873",
+          "result": "Added exact method proof for BurnThresholdFacet.thresholdBurnTokensFrom through the API on a disposable Base Sepolia fork at loopback. The successful receipt records allowance consumption, founder balance and total-supply deltas, decoded ThresholdBurn event, and successful API event query. Independent PostgreSQL ingestion found two canonical raw-event rows and one block-journal row; replay was idempotent. Cumulative local proof is 138/260 methods (122 remain); default-branch proof remains 109/260.",
+          "checks": [
+            "Focused role-guard suite: 93 tests passed.",
+            "Focused contract integration: the delegated threshold-burn proof passed (1 passed, 38 unrelated tests skipped).",
+            "Local-fork PostgreSQL receipt proof: 1 transaction / 1 write method; 2 raw events; replay unchanged.",
+            "Cumulative artifact: 4,067 receipts, 138 proven methods, 260 catalog methods, 122 remaining, 6,162 raw events, 4,108 projections.",
+            "Fresh aggregate assurance is retained as failed evidence: two HTTP integration failures (staking InvalidTierConfig and threshold setter InvalidRole), governance runner missing SENDER, ProposalFacet.getActiveProposals timeout, and ProposalFacet.queue HTTP 500."
+          ],
+          "transactionHash": "0xe23289254a1f199574582401fa0808ea00d1e187a3b83202cd7b6f7bccd6cad6",
+          "blockNumber": 73289635,
+          "limitation": "Local-fork proof only; no Base Sepolia live write. The new method evidence is not yet delivered to default. Full aggregate assurance remains failed."
+        },
+        {
+          "sourceCommit": "6d9a882e368dcdb6a17c70777a36288006b06627",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-18-run3.json",
+          "artifactSha256": "af48ca500f2838f92e2502e021b03617da892305a65f38ac0741a41b11a54505",
+          "result": "Recorded the latest failed aggregate and refreshed cumulative indexer evidence. The proof ledger remains 138/260 locally proven methods and 109/260 delivered on default (151 locally proven methods are not on default; 122 methods lack local method proof). The 260/260 API-01 invariant catalog and line/statement/function coverage gates measure different acceptance and do not substitute for exact method execution, post-state, PostgreSQL, and replay evidence.",
+          "checks": [
+            "Founder-sunset snapshot isolation followed by staking lifecycle passed in a focused fork run; dataset lifecycle passed in the full retry.",
+            "Aggregate remained failed with RPC, deadline, governance, and fixture gaps; no methods were newly accepted from this aggregate.",
+            "Exact-head API Quality CI on 6d9a882 passed: https://github.com/chefbc2k/api-layer/actions/runs/50250939963.",
+            "The subsequent uncommitted snapshot-isolation patch is not covered by that CI run and requires fresh exact-head CI."
+          ],
+          "limitation": "Local fork only. API-04/06/07 external deployment prerequisites remain open; source patch needs a fresh CI run."
+        },
+        {
+          "sourceCommit": "f2122516a76d42a49795cd22db77c01c51f74d47",
+          "artifact": "verify-local-fork-indexer-output.json",
+          "artifactSha256": "bad8f293e13dd6dbc8621e05d87fe71638f3832bff4a247e9fa8b0c40f3f7a6e",
+          "sourceReceiptArtifact": ".runtime/local-fork-proofs/http-contract-receipts.json",
+          "sourceReceiptArtifactSha256": "8bb4912bd18f597e407e7f471ea77977375c7758b3bb5950ada19abb1e2e5f2c",
+          "result": "Added exact API-executed local-fork proofs for AccessControlFacet.setRecoveryActive and AccessControlFacet.emergencyForceAdd. The integration scenario also executed and verified scheduleFounderSunset/executeFounderSunset, then rolled back those irreversible writes to preserve later suite state; their rolled-back receipts are intentionally excluded from durable method counts. Compensating state restoration left the recovery setting and temporary role assignment in their initial state while preserving the two target-method receipts.",
+          "checks": [
+            "Focused disposable-fork integration passed: one case passed, 38 unrelated cases skipped; the four API write routes returned accepted receipts and live post-state checks passed.",
+            "PostgreSQL indexer replay passed: the run ingested 46 transaction hashes across 5 artifacts, covering 36 distinct method keys; cumulative durable method proof advanced from 138/260 to 140/260.",
+            "New exact method keys: AccessControlFacet.setRecoveryActive (two receipts, including restoration) and AccessControlFacet.emergencyForceAdd (one receipt).",
+            "TypeScript build check passed before the final test-fixture compensation adjustment; PR API Quality run 50264558931 is still in progress on earlier commit f2122516a76d42a49795cd22db77c01c51f74d47."
+          ],
+          "transactionHashes": [
+            "0x4b606c2d171cec00b0d9e710b34cc4903e22be9edee3c033fcdf0700c674e0bf",
+            "0xbe7102d722bc11bcc74f5b077afeadc12f4ccaec3a8f068aeae2b7eeb1ec5eba",
+            "0x3ddfe3a9e040f3515a2235d1aaea38994b399fbdbd5ea1742156fe07229da031"
+          ],
+          "limitation": "Disposable local fork only. Default-branch accepted evidence remains 109/260. Founder-sunset writes were rolled back, so those two keys remain open until a separate isolated proof can preserve their receipts."
+        },
+        {
+          "sourceCommit": "455d4102cbe4939a3a1096a19ffdfd49f12a5820",
+          "artifact": "verify-local-fork-indexer-output.json",
+          "artifactSha256": "0a31670b98f7684b5f9347df45f3ed9e24a5a5a3bb62f75f0131d7b658e0a2b6",
+          "aggregateArtifact": "output/api-release-local-fork-assurance-2026-12-18-run4.json",
+          "aggregateArtifactSha256": "500090e07cecddd66c7f6fd9a2d509c727914a1a49efd4f657a6a72137e2a6a7",
+          "marketplaceArtifact": ".runtime/local-fork-proofs/marketplace-purchase.json",
+          "marketplaceArtifactSha256": "dc6371c692bcd6c0508cb872aa393be1618254453b048d3bc34dba79383254b2",
+          "result": "Run 4 event-indexer ingestion and replay passed: cumulative evidence is 4,157 receipts, 140/260 durable method keys, 6,305 raw events and 4,211 projections. The run ingested 56 transaction hashes across five artifacts and covered 47 method keys in that batch, but added no new cumulative method key beyond 140. Default-delivered proof remains 109/260.",
+          "checks": [
+            "PostgreSQL ingestion and idempotent replay passed for the 56 run-specific transaction hashes.",
+            "Cumulative durable method proof: 140/260 (120 without evidence); default branch: 109/260 (151 not delivered).",
+            "The previously open AccessControlFacet.setRecoveryActive and AccessControlFacet.emergencyForceAdd keys now have durable receipts and remain included in the cumulative 140."
+          ],
+          "limitation": "Run 4 increased receipts but did not advance the unique-method count. Local disposable-fork evidence is not default-branch delivery or production deployment certification."
+        },
+        {
+          "sourceCommit": "c1d70b49ab7374a7e33a77266293a5281f66f7d5",
+          "artifact": "verify-local-fork-indexer-output.json",
+          "artifactSha256": "e1c73a4ebbc7c7a3f5e33f989a47cfea4e1caabea43a6964a9ccbe6a5510fba3",
+          "result": "Run 5 indexed 43 receipts from four artifacts, covering 34 run-specific write-method keys, 64 raw events, 49 projections, and idempotent replay. The cumulative durable artifact now has 4,200 receipts, 6,369 raw events, 4,259 projections, and remains 140/260 distinct methods (120 local methods without proof; default remains 109/260). The 34 run keys overlapped existing cumulative proof, so this run added no newly accepted method.",
+          "limitation": "Local disposable-fork evidence only. Default-branch proof remains 109/260; exact method proofs and aggregate acceptance remain open."
+        },
+        {
+          "sourceCommit": "6a7591d12c6a61322cbeca85e7ccb0f762da2f5c",
+          "artifact": "output/api05-payment-distribution-recheck-2026-12-18.json",
+          "artifactSha256": "cb8b5f40b1cfbb8d491efc0eaf592c996a708ab7df6832059f7211bf997edc69",
+          "url": "https://github.com/chefbc2k/api-layer/pull/62",
+          "result": "Fresh exact-source loopback integration rerun reproduced both payment-distribution failures at the deployed PaymentFacet staking allocation. The workflow reached the contract call after setting the buyer payment-token balance and allowance; both calls then reverted with selector 0x13be252b. No new API-05 method proof was added.",
+          "checks": [
+            "Focused Vitest run: 2 selected payment distribution tests failed; 37 unrelated tests skipped.",
+            "The prior run5 debug_traceCall attributed the downstream revert to the mismatched staking reward-token allowance.",
+            "CONTRACTS PR #190 contains the locally tested token-compatibility guard; its hosted CI has not run and it is not deployed.",
+            "Test executed against a loopback Base Sepolia fork; no live network transaction was sent."
+          ],
+          "limitation": "Failure evidence only. API-05 remains in progress pending corrected contract deployment, successful proof runs and default delivery."
+        },
+        {
+          "observedAt": "2026-12-18T12:03:21Z",
+          "sourceCommit": "ac188542ff4e011e3e0f0ac4762d220fe3e896cd",
+          "runMode": "loopback Base Sepolia fork",
+          "methodKey": "BurnThresholdFacet.thresholdBurnTokensFrom",
+          "route": "POST /v1/tokenomics/commands/threshold-burn-tokens-from",
+          "transactionHash": "0x6d9c24e96531a92c0bc6954f56319c042be30fea78fbccb33f214d18dd01c994",
+          "artifact": "output/api05-threshold-burn-from-proof-2026-12-18.json",
+          "artifactSha256": "603fb29489df7d52da5f980014d6c6fa256697a48d80a8196512e844631dc68f",
+          "indexerArtifact": "verify-local-fork-indexer-output.json",
+          "indexerArtifactSha256": "96702fc7dcf31d7dbba2b27ca51f0c51a27eeb6cd23810e6668a6a19f6ed1549",
+          "exactHeadCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/50290452157",
+          "testCommand": "API_LAYER_RUN_CONTRACT_INTEGRATION=1 pnpm exec vitest run packages/api/src/app.contract-integration.test.ts -t \"preserves token supply receipts for durable indexer proof on a disposable fork\" --maxWorkers 1",
+          "result": "Fresh delegated threshold-burn HTTP proof passed on loopback chain 84532: receipt status 1; one unit allowance was consumed; account balance and total supply each decreased by one; ThresholdBurn event and API event query were confirmed. PostgreSQL indexing recorded both receipt logs and the block journal, and idempotent replay was unchanged. The method was already in the cumulative proven set, so unique coverage remains 140/260, with 120 unproven.",
+          "checks": [
+            "Focused HTTP contract integration: 1 passed, 38 unrelated integration cases skipped.",
+            "Fresh transaction 0x6d9c24e96531a92c0bc6954f56319c042be30fea78fbccb33f214d18dd01c994 at block 73291832, status 1, two logs.",
+            "PostgreSQL receipt index: two canonical raw events, one block-journal row; idempotent replay unchanged.",
+            "Cumulative unique methods: 140/260; default-branch evidence remains 109/260.",
+            "Loopback-only RPC configuration; no Base Sepolia transaction was sent."
+          ],
+          "limitation": "This revalidates an already proven method and does not reduce the 120-method unique proof gap or deliver method evidence to default."
+        },
+        {
+          "observedAt": "2026-12-18T12:09:35Z",
+          "sourceCommit": "393344ce40856e1053a21811607ed7e568da0fa1",
+          "methodKey": "TokenSupplyFacet.burnFrom",
+          "route": "DELETE /v1/tokenomics/commands/burn-from",
+          "transactionHash": "0x0c9b65d57982b674d93d595bdafe5d2f4a21f43e0d9bcd9dde9370f5591a57c6",
+          "artifact": "output/api05-token-supply-burn-from-proof-2026-12-18.json",
+          "artifactSha256": "16dc027bb2c69f87286a12ed17c6e813d3017908484b0626bcc73e4e701c002d",
+          "indexerArtifact": "verify-local-fork-indexer-output.json",
+          "indexerArtifactSha256": "b6df9f84b254e4f458378bacfe4f7131737aa226216a99b0c42c1183b22f5dea",
+          "runMode": "loopback Base Sepolia fork",
+          "testCommand": "API_LAYER_RUN_CONTRACT_INTEGRATION=1 pnpm exec vitest run packages/api/src/app.contract-integration.test.ts -t \"preserves token supply receipts for durable indexer proof on a disposable fork\" --maxWorkers 1",
+          "result": "Added and passed a genuine new mounted-write proof for TokenSupplyFacet.burnFrom. The DELETE route consumed the outsider allowance of 2; founder balance and total supply each decreased by 2; the expected Transfer-to-zero log and token-supply event query were confirmed. PostgreSQL indexing recorded two receipt logs and one block journal row with unchanged idempotent replay. Cumulative distinct local-fork method proof advanced to 141/260 (119 remain); default branch remains 109/260 (151 not delivered).",
+          "checks": [
+            "Focused integration run: 1 passed, 38 unrelated cases skipped.",
+            "HTTP receipt status 1; allowance 2 -> 0; account balance delta -2; total supply delta -2.",
+            "Transfer(from founder,to zero,amount 2) decoded; API event query returned the transaction.",
+            "Exact PostgreSQL replay: two canonical raw events, block journal row present, replay unchanged.",
+            "Loopback chainId 84532 only; no public Base Sepolia transaction was sent."
+          ],
+          "limitation": "API-05 remains in progress: 119 unique write methods still lack durable method evidence, and only 109/260 method proofs are delivered to default."
+        },
+        {
+          "observedAt": "2026-12-18T12:16:50Z",
+          "sourceCommit": "748353a377d07e468e935f0585ea701ff7c7e1b9",
+          "runMode": "separate isolated loopback Base Sepolia fork",
+          "methodKeys": [
+            "AccessControlFacet.scheduleFounderSunset",
+            "AccessControlFacet.executeFounderSunset"
+          ],
+          "transactionHashes": [
+            "0x5a48183f0030674935fe98e4d7c0e19774d4259355af2ac8268e0150e7626358",
+            "0x5f101a3d4fd612a27c1725751a36e2621664dacb3f4e62239088eea5ed3a7855"
+          ],
+          "artifact": "output/api05-founder-sunset-durable-proof-2026-12-18.json",
+          "artifactSha256": "6411d0e33195e83fe3548b288fdf221a9f693681839d8bc920986a23d3ddb13d",
+          "receiptArtifact": "output/api05-founder-sunset-access-control-2026-12-18.json",
+          "receiptArtifactSha256": "587784264a98aa241c66883175901fce94e71baee65bc8c5975a71e529771484",
+          "indexerArtifact": "verify-local-fork-indexer-output.json",
+          "indexerArtifactSha256": "68b02e3904569a2e227a4b5e3f090c18b64c17f22d3f10703643be7695a53a35",
+          "testCommand": "API_LAYER_RUN_CONTRACT_INTEGRATION=1 API_LAYER_PRESERVE_FOUNDER_SUNSET_RECEIPTS=1 pnpm exec vitest run packages/api/src/app.contract-integration.test.ts -t \"proves four reachable AccessControl writes and rejects excluded setPaused\" --maxWorkers 1",
+          "testResult": "1 passed, 38 unrelated integration cases skipped; test used a separately launched disposable Anvil fork on loopback port 18548, then the fork was stopped.",
+          "indexerCommand": "pnpm run proof:indexer:local-fork-receipts",
+          "result": "Added two new mounted-write proofs: founder-sunset schedule and execution. The isolated-fork API integration passed and preserved both successful receipts/events; PostgreSQL recorded their decoded raw events and canonical block journal rows, and idempotent replay was unchanged. Cumulative distinct local-fork method evidence advanced to 143/260 (117 remain); default-branch evidence is 109/260 (151 not delivered).",
+          "checks": [
+            "Exact HTTP routes returned successful receipts for scheduleFounderSunset and executeFounderSunset; expected FounderSunsetScheduled and FounderSunsetExecuted events verified.",
+            "The disposable fork was separately launched on 127.0.0.1:18548 and shut down after indexing; the shared 127.0.0.1:8548 fork was not modified.",
+            "PostgreSQL replay recorded receipt events and block journal rows for both methods; replay unchanged.",
+            "Test: 1 passed, 38 unrelated integration tests skipped.",
+            "No Base Sepolia transactions were sent."
+          ],
+          "limitation": "API-05 remains in progress: 117 unique methods lack durable proof, and only 109/260 proven methods are delivered to default."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "46ac6516902b95c23b2f9972013f5aa395d2eda2",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/62",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50294165002",
+          "ciConclusion": "success",
+          "artifactId": 17224973067,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/50294165002/artifacts/17224973067",
+          "result": "Exact-head API Quality CI passed. Coverage reported 100% lines, statements, functions, and branches. The run also passed dependency audit, generated-source checks, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, API surface, actor boundaries, red team, indexer assurance, and evidence preservation. API surface validated 492 HTTP methods and the write-invariant registry validated 260/260 ABI write methods. These checks do not establish durable per-method transaction receipts.",
+          "checks": [
+            "Exact PR-head CI 50294165002 succeeded on 46ac6516902b95c23b2f9972013f5aa395d2eda2.",
+            "Coverage: all four measured dimensions 100%.",
+            "HTTP API coverage validated 492 methods; write invariant registry validated 260/260 ABI write methods.",
+            "API-05 durable method evidence remains 143/260 local and 109/260 on default."
+          ],
+          "limitation": "API-05 still lacks durable receipt/state/PostgreSQL/replay evidence for 117 mounted write methods locally; 34 additional local proofs are not on default. Runtime aggregate, contract deployment, live workflow, privacy rollout, and delivery acceptance remain open."
         }
       ],
       "deliveredCommit": null,
@@ -3385,6 +3638,59 @@
             "Weak-approval rejection and reset-after-execution passed."
           ],
           "limitation": "Local Foundry proof only. Hosted contract validation, merge/deployment, deployed TREASURY_SIGNER_ROLE grants, and deployed approval observability remain open."
+        },
+        {
+          "sourceCommit": "e849571a28c003cf73be215f72e9d956bf85df7f",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "localTestCommand": "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol",
+          "localTestResult": "passed: 39 tests, 0 failed, on PR head e849571a28c003cf73be215f72e9d956bf85df7f; the two token-match/mismatch regressions also passed 2/2.",
+          "result": "Added a PaymentFacet guard based on the actual StakingStorage reward token: allocate fees to staking only when it matches the payment token; otherwise retain the full USDC platform portion as treasury payable and emit StakingRewardAllocationRedirectedToTreasury. The targeted run5 trace identified the reproduced cross-token failure. PR #190 is still draft/open.",
+          "contractChecks": [
+            {
+              "runId": 50281603119,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/50281603119",
+              "conclusion": "failure",
+              "detail": "Foundry workflow failed before executing any steps; GitHub logs are unavailable."
+            },
+            {
+              "runId": 50281603136,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/50281603136",
+              "conclusion": "failure",
+              "detail": "Slither and Aderyn jobs failed before executing any steps; Halmos skipped. GitHub logs are unavailable."
+            }
+          ],
+          "checks": [
+            "forge fmt --check and git diff --check passed.",
+            "Hosted workflow jobs contained no steps; local Slither/Aderyn binaries are not installed in the contract environment.",
+            "No deployment, supported role grant, approval observation, or beneficiary payout evidence exists."
+          ],
+          "limitation": "Local Foundry proof only. Hosted contract/security checks, review, merge/deployment, role/approval evidence, and deployed beneficiary credit remain required."
+        },
+        {
+          "sourceCommit": "e849571a28c003cf73be215f72e9d956bf85df7f",
+          "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "artifact": "output/api06-payment-facet-foundry-2026-12-18.json",
+          "artifactSha256": "602fd2d487d54384d183ea4181c8263d57bb4f9dd75ba9ca8309d4d4eecc2042",
+          "result": "Re-ran the exact PR #190 PaymentFacet branch-coverage suite; all 39 Foundry tests passed, including matching and mismatched staking reward-token paths.",
+          "checks": [
+            "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol -vv: 39 passed, 0 failed, 0 skipped"
+          ],
+          "limitation": "Hosted Foundry/security checks failed before executing steps; no merge, deployment, treasury role grant, approval evidence, or beneficiary payout evidence exists."
+        },
+        {
+          "sourceCommit": "e849571a28c003cf73be215f72e9d956bf85df7f",
+          "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "relatedContractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "artifact": "output/api06-contract-slither-2026-12-18.json",
+          "artifactSha256": "1af22c185d7c696eefce433f88e9b010975f58f41491766e37624bbef605b2d4",
+          "result": "Ran Slither 0.11.6 against both changed contract facets. Scoped PaymentFacet and VestingFacet scans each analyzed the full build with 35 detectors and reported zero findings in the selected changed file. The broader #190 repository scan reported six findings, all outside PaymentFacet, in legacy, multisig, reentrancy harness, and mock code.",
+          "checks": [
+            "PaymentFacet scoped Slither: 0 findings, exit 0.",
+            "VestingFacet scoped Slither: 0 findings, exit 0.",
+            "Full #190 repository Slither: 6 findings, exit 255; no finding names the changed PaymentFacet."
+          ],
+          "limitation": "Local analyzer evidence does not replace hosted security/Foundry checks. PR #190 hosted jobs failed before steps; neither contract PR is merged/deployed, and treasury roles/approval/beneficiary deployment evidence remains missing."
         }
       ],
       "deliveredCommit": null,
@@ -6693,12 +6999,117 @@
             "Post-merge default API Quality CI 49950737814 succeeded."
           ],
           "limitation": "This is ledger and API repository CI delivery only. Contract hosted validation/deployment, local-fork runtime prerequisites, testnet workflows, treasury-role and beneficiary proof, and deployment/privacy acceptance remain open."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "recordedAgainstDefaultCommit": "origin/master as read during this update",
+          "sourceCommit": "6d9a882e368dcdb6a17c70777a36288006b06627",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/62",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50250939963",
+          "ciConclusion": "success",
+          "result": "PR #62 exact-head API Quality CI 50250939963 passed on 6d9a882. Run-3 adds failed aggregate diagnostics and refreshed cumulative indexer totals. The later founder-sunset snapshot-isolation fix remains uncommitted and is not covered by that CI. API-08 stays open.",
+          "checks": [
+            "Latest accepted top-level criteria: API-01, API-02, API-03, TEST-01; 4/14 = 28.6% under the ledger count policy.",
+            "API-05 durable method proofs: 138/260 local, 109/260 default; additional aggregate did not add new method keys.",
+            "The 83 frozen worktree records include 11 retained user-work items; three retained passenger contents remain unavailable and cannot be reviewed or closed.",
+            "User-expanded deployment gates remain open: contract/APLA review and deployment; treasury roles/approval and beneficiary payout; authorized marketplace/governance testnet workflows; C19/C20 and owner-scoped privacy rollout."
+          ],
+          "limitation": "No contract or API production changes deployed and no Base Sepolia live workflows performed. Exact CI is needed after the snapshot-isolation patch."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "30e691acdb693d4ee7f5f6779797427d5e87ef15",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/62",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50258931309",
+          "ciConclusion": "success",
+          "result": "Exact-head API Quality CI passed on commit 30e691a, including regression, coverage, API surface, actor-boundary, red-team, indexer assurance, and evidence-preservation gates. The local-fork aggregate remains failed as recorded; CI success does not close API-04 or the external release prerequisites.",
+          "checks": [
+            "TypeScript, Vercel entrypoint types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
+          ],
+          "limitation": "Subsequent marketplace deadline/expired-fixture and read-fixture decoupling edits are not covered by this run and require a new exact-head CI result."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "455d4102cbe4939a3a1096a19ffdfd49f12a5820",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/62",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50265606400",
+          "ciConclusion": "success",
+          "ciArtifactId": 17212767905,
+          "ciCoverageSummarySha256": "9da8818caa5b06f016a63a8f7c4ba5733145e3593f7daa8f7d42c5a347a0e035",
+          "result": "Exact-head API Quality CI passed on 455d410, including regression, measured coverage, API surface, actor boundaries, red team, indexer assurance and evidence preservation. The downloaded coverage-summary artifact reports 100% lines, statements, functions and branches. The local-fork aggregate run 4 on the same source remains failed with the API-04 gaps recorded above.",
+          "checks": [
+            "Run: https://github.com/chefbc2k/api-layer/actions/runs/50265606400",
+            "Coverage artifact: 100% lines (6,832/6,832), statements (7,360/7,360), functions (1,648/1,648), branches (6,353/6,353).",
+            "CI artifact id 17212767905; coverage-summary SHA-256 9da8818caa5b06f016a63a8f7c4ba5733145e3593f7daa8f7d42c5a347a0e035."
+          ],
+          "limitation": "CI verifies the open PR head, not default-branch delivery. API-04 through API-07, C19/C20, PRIV-ROLLOUT, and retained DELIVERY-01 passengers remain unaccepted."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "6a7591d12c6a61322cbeca85e7ccb0f762da2f5c",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/62",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50282064234",
+          "ciConclusion": "success",
+          "artifact": "output/api08-exact-head-ci-2026-12-18-run50282064234.json",
+          "artifactSha256": "ec04e0a35a9ad73e47ede4f5f66f2bc6602e6d1787cfc189ceaf2033e582b1fd",
+          "result": "Exact-head API Quality CI passed on 6a7591d. All listed quality gates completed successfully; API-08 remains open because upstream method, contract deployment, testnet, privacy, and default-delivery requirements remain unaccepted.",
+          "checks": [
+            "Dependency audit",
+            "pinned generated sources",
+            "TypeScript",
+            "lint",
+            "build",
+            "PostgreSQL/native-USDC fork",
+            "regression",
+            "coverage",
+            "API surface",
+            "actor boundaries",
+            "red team",
+            "indexer assurance",
+            "evidence preservation"
+          ],
+          "limitation": "Successful CI is not proof of the failed local-fork aggregate or missing deployed/external acceptance."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "f8baf5aabd7fa0b60bf18503885ac151f2421e58",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/62",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50284824791",
+          "ciConclusion": "success",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/50284824791/artifacts/17222437673",
+          "artifact": "output/api08-exact-head-ci-2026-12-18-run50284824791.json",
+          "artifactSha256": "b9e29b2cafa3f6b9cbb866c49773f37b5c41984258d5eafea7cd8df798a0cbdd",
+          "coverageSummarySha256": "9da8818caa5b06f016a63a8f7c4ba5733145e3593f7daa8f7d42c5a347a0e035",
+          "result": "Exact-head API Quality CI passed on f8baf5a with 100% lines, statements, functions, and branches. The CI proves the repository quality/coverage gates; the separate fork assurance and deployment acceptance remain open.",
+          "checks": [
+            "Exact-head API Quality CI success on f8baf5a.",
+            "Coverage artifact: lines 6832/6832 (100%), statements 7360/7360 (100%), functions 1648/1648 (100%), branches 6353/6353 (100%).",
+            "Regression, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ],
+          "limitation": "API-08 remains open pending all upstream method, contract deployment, testnet, privacy, and default-delivery acceptance."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "46ac6516902b95c23b2f9972013f5aa395d2eda2",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/62",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50294165002",
+          "ciConclusion": "success",
+          "artifactId": 17224973067,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/50294165002/artifacts/17224973067",
+          "result": "Exact-head API Quality CI passed. Coverage reported 100% lines, statements, functions, and branches. The run also passed dependency audit, generated-source checks, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, API surface, actor boundaries, red team, indexer assurance, and evidence preservation. API surface validated 492 HTTP methods and the write-invariant registry validated 260/260 ABI write methods. These checks do not establish durable per-method transaction receipts.",
+          "checks": [
+            "Exact PR-head CI 50294165002 succeeded on 46ac6516902b95c23b2f9972013f5aa395d2eda2.",
+            "Coverage: all four measured dimensions 100%.",
+            "HTTP API coverage validated 492 methods; write invariant registry validated 260/260 ABI write methods.",
+            "API-05 durable method evidence remains 143/260 local and 109/260 on default."
+          ],
+          "limitation": "API-05 still lacks durable receipt/state/PostgreSQL/replay evidence for 117 mounted write methods locally; 34 additional local proofs are not on default. Runtime aggregate, contract deployment, live workflow, privacy rollout, and delivery acceptance remain open."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "API release coordinator and deployment/security owners",
-        "action": "The 100% raw coverage threshold is verified on exact-head hosted CI. Keep API-08 open until its upstream release requirements are accepted and delivered: API-04 deployed ProposalFacet.queue correction and 446/446 read aggregate; API-05 remaining 124 exact-method proofs at the latest local aggregate (136/260, including this threshold-burn method); the remote default ledger is now 108/260 after delivery of the threshold-burn proof, and the other 124 local method keys still need proof or reviewed policy dispositions; API-06 deployed treasury roles/approval and vesting beneficiary proof; API-07 the two authorized fixture-backed Base Sepolia workflows; C19/C20/PRIV-ROLLOUT deployment, security and owner-scoped privacy acceptance; and DELIVERY-01 default-branch delivery. Contract candidate validation also requires restoration of GitHub Actions account billing/spending capacity; current CONTRACTS workflow annotations confirm jobs are blocked before steps. Current CONTRACTS PR #189/#190/#191 now include dedicated upgrade/deployment paths and local Foundry proof, but hosted validation remains blocked by GitHub account billing/spending limits; no contract deployment or deployed beneficiary/role evidence exists."
+        "action": "Keep API-08 open until upstream release requirements are accepted and delivered: API-04 corrected deployed ProposalFacet.queue, identified/reviewed proposal/APLA packet, and clean 446/446 read aggregate (latest run 4 passed 444/446 and marketplace proof but retains queue, RightsFacet.getRightsGroup, governance, and configureRole gaps); API-05 has 143/260 distinct local receipt-proven methods (117 without durable local proof) and 109/260 on default (34 local proofs not delivered); API-06 deployed treasury-role/approval and beneficiary-payout proof; API-07 the two authorized fixture-backed Base Sepolia workflows; C19/C20/PRIV-ROLLOUT deployment, security and owner-scoped privacy acceptance; and DELIVERY-01 retained-passenger review/default delivery. Exact-head API Quality CI 50265606400 passed on 455d410 with 100% measured line, statement, function and branch coverage, but local-fork aggregate run 4 failed. Latest exact-head API CI 50294165002 passed on 46ac651 with 100% measured line, statement, function, and branch coverage plus all configured gates. CONTRACTS PRs #189/#190/#191 remain unmerged and undeployed."
       }
     },
     {

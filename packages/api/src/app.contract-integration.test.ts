@@ -776,6 +776,23 @@ describeLive("HTTP API contract integration", () => {
     return true;
   }
 
+  async function ensureForkPaymentTokenBalance(paymentToken: Contract, recipient: string, minimum: bigint) {
+    const current = BigInt(await paymentToken.balanceOf(recipient));
+    if (current >= minimum) {
+      return;
+    }
+    if (!isLoopbackRpcUrl(activeRpcUrl)) {
+      throw new Error("payment-token fixture funding is restricted to an isolated loopback fork");
+    }
+
+    const amount = minimum - current;
+    const founderBalance = BigInt(await paymentToken.balanceOf(founderAddress));
+    expect(founderBalance, "loopback fork founder token balance").toBeGreaterThanOrEqual(amount);
+    const receipt = await (await paymentToken.connect(founderWallet).transfer(recipient, amount)).wait();
+    expect(receipt?.status).toBe(1);
+    expect(BigInt(await paymentToken.balanceOf(recipient))).toBeGreaterThanOrEqual(minimum);
+  }
+
   beforeAll(async () => {
     const runtimeEnvironment = await resolveRuntimeConfig(repoEnv);
     const forkRuntime = await startLocalForkIfNeeded(runtimeEnvironment);
@@ -2027,10 +2044,12 @@ describeLive("HTTP API contract integration", () => {
       const paymentTokenAddress = await paymentFacet.getUsdcToken();
       const paymentToken = new Contract(paymentTokenAddress, [
         "function balanceOf(address account) view returns (uint256)",
+        "function allowance(address owner,address spender) view returns (uint256)",
         "function approve(address spender,uint256 amount) returns (bool)",
+        "function transfer(address to,uint256 amount) returns (bool)",
       ], provider);
       const distributionAmount = 101n;
-      expect(BigInt(await paymentToken.balanceOf(marketplaceBuyerWallet.address))).toBeGreaterThanOrEqual(distributionAmount);
+      await ensureForkPaymentTokenBalance(paymentToken, marketplaceBuyerWallet.address, distributionAmount);
       const buyerNonce = await provider.getTransactionCount(marketplaceBuyerWallet.address, "pending");
       const approvalReceipt = await (await paymentToken.connect(marketplaceBuyerWallet).approve(
         diamondAddress,
@@ -2038,6 +2057,8 @@ describeLive("HTTP API contract integration", () => {
         { nonce: buyerNonce },
       )).wait();
       expect(approvalReceipt?.status).toBe(1);
+      expect(BigInt(await paymentToken.allowance(marketplaceBuyerWallet.address, diamondAddress)))
+        .toBeGreaterThanOrEqual(distributionAmount);
       const distributionReceipt = await (await paymentFacet.connect(marketplaceBuyerWallet).distributePayment(
         tokenId,
         distributionAmount,
@@ -2219,9 +2240,10 @@ describeLive("HTTP API contract integration", () => {
         "function balanceOf(address account) view returns (uint256)",
         "function allowance(address owner,address spender) view returns (uint256)",
         "function approve(address spender,uint256 amount) returns (bool)",
+        "function transfer(address to,uint256 amount) returns (bool)",
       ], provider);
       const distributionAmount = 101n;
-      expect(BigInt(await paymentToken.balanceOf(marketplaceBuyerWallet.address))).toBeGreaterThanOrEqual(distributionAmount);
+      await ensureForkPaymentTokenBalance(paymentToken, marketplaceBuyerWallet.address, distributionAmount);
 
       const readPending = async () => ({
         seller: BigInt(await paymentFacet.getPendingPayments(configuredPayees.seller)),
@@ -2270,6 +2292,8 @@ describeLive("HTTP API contract integration", () => {
         { nonce: buyerNonce },
       )).wait();
       expect(approvalReceipt?.status).toBe(1);
+      expect(BigInt(await paymentToken.allowance(marketplaceBuyerWallet.address, diamondAddress)))
+        .toBeGreaterThanOrEqual(distributionAmount);
       const before = await readDistributionEconomics();
 
       const latestBlock = await provider.getBlock("latest");
@@ -7256,6 +7280,10 @@ describeLive("HTTP API contract integration", () => {
     if (await skipWhenFundingBlocked(ctx, "AccessControl receipt/indexer proof", [
       { address: founderAddress, minimumWei: ethers.parseEther("0.00002") },
     ])) return;
+    const preserveFounderSunsetReceipts = process.env.API_LAYER_PRESERVE_FOUNDER_SUNSET_RECEIPTS === "1";
+
+    const founderRole = id("FOUNDER_ROLE");
+    const founderRoleBefore = await accessControl.hasRole(founderRole, founderAddress);
 
     const submitAccessControlWrite = async (
       routePath: string,
@@ -7292,6 +7320,8 @@ describeLive("HTTP API contract integration", () => {
 
     const boardMemberRole = id("BOARD_MEMBER_ROLE");
     const recoveredBoardMember = Wallet.createRandom().address;
+    const recoveryActiveBefore = Boolean((await accessControl.getRoleConfig(boardMemberRole)).recoveryActive);
+    const recoveredBoardMemberRoleBefore = await accessControl.hasRole(boardMemberRole, recoveredBoardMember);
     const recoveryProof = await submitAccessControlWrite(
       "/v1/access-control/admin/set-recovery-active",
       { role: boardMemberRole, active: true },
@@ -7300,6 +7330,10 @@ describeLive("HTTP API contract integration", () => {
     expect(recoveryProof.receipt.logs).toHaveLength(0);
     expect((await accessControl.getRoleConfig(boardMemberRole)).recoveryActive).toBe(true);
 
+    // The emergency add is already covered by durable proof. On the shared
+    // fork, revert its fixture role instead of attempting a revoke that may
+    // not be authorized by the role's current admin configuration.
+    const forceAddSnapshot = preserveFounderSunsetReceipts ? null : await captureReceiptSnapshot();
     const forceAddProof = await submitAccessControlWrite(
       "/v1/access-control/admin/emergency-force-add",
       { role: boardMemberRole, account: recoveredBoardMember },
@@ -7307,6 +7341,18 @@ describeLive("HTTP API contract integration", () => {
     );
     expect(forceAddProof.receipt.logs).toHaveLength(0);
     expect(await accessControl.hasRole(boardMemberRole, recoveredBoardMember)).toBe(true);
+    if (forceAddSnapshot) {
+      expect(await restoreReceiptSnapshot(forceAddSnapshot)).toBe(true);
+      expect(await accessControl.hasRole(boardMemberRole, recoveredBoardMember)).toBe(recoveredBoardMemberRoleBefore);
+    }
+
+    const recoveryRestoreProof = await submitAccessControlWrite(
+      "/v1/access-control/admin/set-recovery-active",
+      { role: boardMemberRole, active: recoveryActiveBefore },
+      null,
+    );
+    expect(recoveryRestoreProof.receipt.logs).toHaveLength(0);
+    expect(Boolean((await accessControl.getRoleConfig(boardMemberRole)).recoveryActive)).toBe(recoveryActiveBefore);
 
     const emergencyStateBefore = await emergencyFacet.getEmergencyState();
     const founderNonceBeforePausedAttempt = await provider.getTransactionCount(founderAddress);
@@ -7318,9 +7364,16 @@ describeLive("HTTP API contract integration", () => {
     expect(await provider.getTransactionCount(founderAddress)).toBe(founderNonceBeforePausedAttempt);
     expect(await emergencyFacet.getEmergencyState()).toBe(emergencyStateBefore);
 
+    // Keep the eventless recovery writes and their receipts durable for the
+    // indexer proof. By default, roll back the irreversible founder-sunset
+    // lifecycle so the shared loopback fork stays reusable. A dedicated fork
+    // may opt in to preserving these receipts for durable method proof.
+    const founderSunsetSnapshot = preserveFounderSunsetReceipts ? null : await captureReceiptSnapshot();
     const latestBlock = await provider.getBlock("latest");
-    const executeAt = BigInt(latestBlock!.timestamp + 5);
-    await submitAccessControlWrite(
+    // Keep enough headroom for the API preflight and signer queue before mining
+    // the scheduled execution on a busy or remotely backed local fork.
+    const executeAt = BigInt(latestBlock!.timestamp + 3_600);
+    const scheduleFounderSunsetProof = await submitAccessControlWrite(
       "/v1/access-control/admin/schedule-founder-sunset",
       { executeAt: executeAt.toString() },
       "FounderSunsetScheduled",
@@ -7328,13 +7381,22 @@ describeLive("HTTP API contract integration", () => {
     await provider.send("evm_setNextBlockTimestamp", [ethers.toQuantity(executeAt)]);
     await provider.send("anvil_mine", ["0x1"]);
 
-    await submitAccessControlWrite(
+    const executeFounderSunsetProof = await submitAccessControlWrite(
       "/v1/access-control/admin/execute-founder-sunset",
       {},
       "FounderSunsetExecuted",
     );
     expect(await accessControl.isFounderSunsetActive()).toBe(true);
-    expect(await accessControl.hasRole(id("FOUNDER_ROLE"), founderAddress)).toBe(false);
+    expect(await accessControl.hasRole(founderRole, founderAddress)).toBe(false);
+    if (founderSunsetSnapshot) {
+      expect(await restoreReceiptSnapshot(founderSunsetSnapshot)).toBe(true);
+      expect(await accessControl.hasRole(founderRole, founderAddress)).toBe(founderRoleBefore);
+      expect(await accessControl.isFounderSunsetActive()).toBe(false);
+    } else {
+      expect(scheduleFounderSunsetProof.receipt.status).toBe(1);
+      expect(executeFounderSunsetProof.receipt.status).toBe(1);
+      expect(await accessControl.isFounderSunsetActive()).toBe(true);
+    }
   }, 180_000);
 
   it("proves the emergency incident, containment, scheduled-resume, and immediate-resume receipts", async (ctx) => {
@@ -7755,6 +7817,7 @@ describeLive("HTTP API contract integration", () => {
     }
     if (await skipWhenFundingBlocked(ctx, "durable token supply receipt proof", [
       { address: founderAddress, minimumWei: ethers.parseEther("0.00003") },
+      { address: outsiderWallet.address, minimumWei: ethers.parseEther("0.00001") },
     ])) {
       return;
     }
@@ -7924,5 +7987,191 @@ describeLive("HTTP API contract integration", () => {
       "tokenomics threshold burn event query",
     );
     expect(indexedThresholdBurn.status).toBe(200);
+
+    const delegatedBurnAmount = 1n;
+    const delegatedAllowanceBeforeApproval = await tokenSupplyFacet.tokenAllowance(founderAddress, outsiderWallet.address);
+    const delegatedFounderBalanceBefore = await tokenSupplyFacet.tokenBalanceOf(founderAddress);
+    const delegatedSupplyBefore = await tokenSupplyFacet.totalSupply();
+    const allowanceApprovalResponse = await apiCall(port, "POST", "/v1/tokenomics/commands/token-approve", {
+      body: { spender: outsiderWallet.address, amount: delegatedBurnAmount.toString() },
+    });
+    expect(allowanceApprovalResponse.status, JSON.stringify(allowanceApprovalResponse.payload)).toBe(202);
+    const allowanceApprovalTxHash = extractTxHash(allowanceApprovalResponse.payload);
+    await expectReceipt(allowanceApprovalTxHash);
+    expect(await tokenSupplyFacet.tokenAllowance(founderAddress, outsiderWallet.address)).toBe(delegatedBurnAmount);
+
+    const delegatedBurnResponse = await apiCall(port, "POST", "/v1/tokenomics/commands/threshold-burn-tokens-from", {
+      apiKey: "outsider-key",
+      body: { account: founderAddress, amount: delegatedBurnAmount.toString() },
+    });
+    expect(delegatedBurnResponse.status, JSON.stringify(delegatedBurnResponse.payload)).toBe(202);
+    const delegatedBurnTxHash = extractTxHash(delegatedBurnResponse.payload);
+    await expectReceipt(delegatedBurnTxHash);
+    const delegatedBurnReceipt = await provider.getTransactionReceipt(delegatedBurnTxHash);
+    expect(delegatedBurnReceipt?.status).toBe(1);
+    const delegatedBurnEvents = delegatedBurnReceipt!.logs.flatMap((log) => {
+      try {
+        return [burnThresholdFacet.interface.parseLog(log)].filter((event) => event?.name === "ThresholdBurn");
+      } catch {
+        return [];
+      }
+    });
+    expect(delegatedBurnEvents).toHaveLength(1);
+    expect(delegatedBurnEvents[0]?.args[0]).toBe(founderAddress);
+    expect(delegatedBurnEvents[0]?.args[1]).toBe(delegatedBurnAmount);
+    expect(await tokenSupplyFacet.tokenAllowance(founderAddress, outsiderWallet.address)).toBe(0n);
+    expect(await tokenSupplyFacet.tokenBalanceOf(founderAddress)).toBe(delegatedFounderBalanceBefore - delegatedBurnAmount);
+    expect(await tokenSupplyFacet.totalSupply()).toBe(delegatedSupplyBefore - delegatedBurnAmount);
+    const delegatedAllowanceAfterBurn = await tokenSupplyFacet.tokenAllowance(founderAddress, outsiderWallet.address);
+    const delegatedFounderBalanceAfter = await tokenSupplyFacet.tokenBalanceOf(founderAddress);
+    const delegatedSupplyAfter = await tokenSupplyFacet.totalSupply();
+    const indexedDelegatedBurn = await waitFor(
+      () => apiCall(port, "POST", "/v1/tokenomics/events/threshold-burn/query", {
+        apiKey: "read-key",
+        body: {
+          fromBlock: String(delegatedBurnReceipt!.blockNumber),
+          toBlock: String(delegatedBurnReceipt!.blockNumber),
+        },
+      }),
+      (response) => response.status === 200 && Array.isArray(response.payload) && response.payload.some(
+        (log) => (log as Record<string, unknown>).transactionHash === delegatedBurnTxHash,
+      ),
+      "tokenomics delegated threshold burn event query",
+    );
+    expect(indexedDelegatedBurn.status).toBe(200);
+
+    const burnFromAmount = 2n;
+    const burnFromAllowanceBeforeApproval = await tokenSupplyFacet.tokenAllowance(founderAddress, outsiderWallet.address);
+    const burnFromFounderBalanceBefore = await tokenSupplyFacet.tokenBalanceOf(founderAddress);
+    const burnFromSupplyBefore = await tokenSupplyFacet.totalSupply();
+    const burnFromApproval = await apiCall(port, "POST", "/v1/tokenomics/commands/token-approve", {
+      body: { spender: outsiderWallet.address, amount: burnFromAmount.toString() },
+    });
+    expect(burnFromApproval.status, JSON.stringify(burnFromApproval.payload)).toBe(202);
+    const burnFromApprovalTxHash = extractTxHash(burnFromApproval.payload);
+    await expectReceipt(burnFromApprovalTxHash);
+    expect(await tokenSupplyFacet.tokenAllowance(founderAddress, outsiderWallet.address)).toBe(burnFromAmount);
+
+    const burnFromResponse = await apiCall(port, "DELETE", "/v1/tokenomics/commands/burn-from", {
+      apiKey: "outsider-key",
+      body: { account: founderAddress, amount: burnFromAmount.toString() },
+    });
+    expect(burnFromResponse.status, JSON.stringify(burnFromResponse.payload)).toBe(202);
+    const burnFromTxHash = extractTxHash(burnFromResponse.payload);
+    await expectReceipt(burnFromTxHash);
+    const burnFromReceipt = await provider.getTransactionReceipt(burnFromTxHash);
+    expect(burnFromReceipt?.status).toBe(1);
+    const burnFromEvents = burnFromReceipt!.logs.flatMap((log) => {
+      try {
+        return [tokenSupplyFacet.interface.parseLog(log)].filter((event) => event?.name === "Transfer");
+      } catch {
+        return [];
+      }
+    });
+    expect(burnFromEvents).toHaveLength(1);
+    expect(burnFromEvents[0]?.args[0]).toBe(founderAddress);
+    expect(burnFromEvents[0]?.args[1]).toBe(ethers.ZeroAddress);
+    expect(burnFromEvents[0]?.args[2]).toBe(burnFromAmount);
+    expect(await tokenSupplyFacet.tokenAllowance(founderAddress, outsiderWallet.address)).toBe(0n);
+    expect(await tokenSupplyFacet.tokenBalanceOf(founderAddress)).toBe(burnFromFounderBalanceBefore - burnFromAmount);
+    expect(await tokenSupplyFacet.totalSupply()).toBe(burnFromSupplyBefore - burnFromAmount);
+    const burnFromAllowanceAfter = await tokenSupplyFacet.tokenAllowance(founderAddress, outsiderWallet.address);
+    const burnFromFounderBalanceAfter = await tokenSupplyFacet.tokenBalanceOf(founderAddress);
+    const burnFromSupplyAfter = await tokenSupplyFacet.totalSupply();
+    const indexedBurnFrom = await waitFor(
+      () => apiCall(port, "POST", "/v1/tokenomics/events/transfer/query/token-supply", {
+        apiKey: "read-key",
+        body: {
+          fromBlock: String(burnFromReceipt!.blockNumber),
+          toBlock: String(burnFromReceipt!.blockNumber),
+        },
+      }),
+      (response) => response.status === 200 && Array.isArray(response.payload) && response.payload.some(
+        (log) => (log as Record<string, unknown>).transactionHash === burnFromTxHash,
+      ),
+      "token-supply burn-from transfer event query",
+    );
+    expect(indexedBurnFrom.status).toBe(200);
+
+    const burnFromProofArtifactPath = process.env.API_LAYER_TOKEN_SUPPLY_BURN_FROM_PROOF_ARTIFACT;
+    if (burnFromProofArtifactPath) {
+      const resolvedProofArtifactPath = path.resolve(burnFromProofArtifactPath);
+      await mkdir(path.dirname(resolvedProofArtifactPath), { recursive: true });
+      await writeFile(resolvedProofArtifactPath, `${JSON.stringify({
+        schemaVersion: 1,
+        generatedAt: new Date().toISOString(),
+        network: { mode: "local-fork", chainId: Number((await provider.getNetwork()).chainId) },
+        methodKey: "TokenSupplyFacet.burnFrom",
+        route: "DELETE /v1/tokenomics/commands/burn-from",
+        account: founderAddress,
+        spender: outsiderWallet.address,
+        transactionHash: burnFromTxHash,
+        blockNumber: burnFromReceipt!.blockNumber,
+        receipt: { status: Number(burnFromReceipt!.status), logCount: burnFromReceipt!.logs.length },
+        allowance: {
+          beforeApproval: burnFromAllowanceBeforeApproval.toString(),
+          afterApproval: burnFromAmount.toString(),
+          afterBurn: burnFromAllowanceAfter.toString(),
+          consumed: burnFromAmount.toString(),
+        },
+        accountBalance: {
+          before: burnFromFounderBalanceBefore.toString(),
+          after: burnFromFounderBalanceAfter.toString(),
+          delta: (burnFromFounderBalanceAfter - burnFromFounderBalanceBefore).toString(),
+        },
+        totalSupply: {
+          before: burnFromSupplyBefore.toString(),
+          after: burnFromSupplyAfter.toString(),
+          delta: (burnFromSupplyAfter - burnFromSupplyBefore).toString(),
+        },
+        event: {
+          name: "Transfer",
+          from: String(burnFromEvents[0]?.args[0]),
+          to: String(burnFromEvents[0]?.args[1]),
+          amount: String(burnFromEvents[0]?.args[2]),
+        },
+        apiEventQuery: { status: indexedBurnFrom.status, transactionFound: true },
+      }, null, 2)}\n`);
+    }
+
+    const proofArtifactPath = process.env.API_LAYER_THRESHOLD_BURN_FROM_PROOF_ARTIFACT;
+    if (proofArtifactPath) {
+      const resolvedProofArtifactPath = path.resolve(proofArtifactPath);
+      await mkdir(path.dirname(resolvedProofArtifactPath), { recursive: true });
+      await writeFile(resolvedProofArtifactPath, `${JSON.stringify({
+        schemaVersion: 1,
+        generatedAt: new Date().toISOString(),
+        network: { mode: "local-fork", chainId: Number((await provider.getNetwork()).chainId) },
+        methodKey: "BurnThresholdFacet.thresholdBurnTokensFrom",
+        route: "POST /v1/tokenomics/commands/threshold-burn-tokens-from",
+        account: founderAddress,
+        spender: outsiderWallet.address,
+        transactionHash: delegatedBurnTxHash,
+        blockNumber: delegatedBurnReceipt!.blockNumber,
+        receipt: { status: Number(delegatedBurnReceipt!.status), logCount: delegatedBurnReceipt!.logs.length },
+        allowance: {
+          beforeApproval: delegatedAllowanceBeforeApproval.toString(),
+          afterApproval: delegatedBurnAmount.toString(),
+          afterBurn: delegatedAllowanceAfterBurn.toString(),
+          consumed: delegatedBurnAmount.toString(),
+        },
+        accountBalance: {
+          before: delegatedFounderBalanceBefore.toString(),
+          after: delegatedFounderBalanceAfter.toString(),
+          delta: (delegatedFounderBalanceAfter - delegatedFounderBalanceBefore).toString(),
+        },
+        totalSupply: {
+          before: delegatedSupplyBefore.toString(),
+          after: delegatedSupplyAfter.toString(),
+          delta: (delegatedSupplyAfter - delegatedSupplyBefore).toString(),
+        },
+        event: {
+          name: "ThresholdBurn",
+          account: String(delegatedBurnEvents[0]?.args[0]),
+          amount: String(delegatedBurnEvents[0]?.args[1]),
+        },
+        apiEventQuery: { status: indexedDelegatedBurn.status, transactionFound: true },
+      }, null, 2)}\n`);
+    }
   }, 120_000);
 });

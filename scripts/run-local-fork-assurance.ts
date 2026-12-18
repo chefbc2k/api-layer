@@ -77,6 +77,15 @@ async function main(): Promise<void> {
       API_LAYER_CONTRACT_RECEIPT_ARTIFACT: path.join(".runtime", "local-fork-proofs", "http-contract-receipts.json"),
       API_LAYER_TEST_FOUNDER_PRIVATE_KEY: runtime.env.PRIVATE_KEY,
       API_LAYER_ASSURANCE_MODE: mode,
+      // Local-fork requests execute against loopback Anvil. Optional Alchemy
+      // simulation and trace diagnostics must not reach the external provider;
+      // the local RPC estimate/call and receipt checks remain authoritative.
+      ...(mode === "local-fork"
+        ? {
+            API_LAYER_ENABLE_ALCHEMY_SIMULATION: "false",
+            API_LAYER_ENABLE_ALCHEMY_DIAGNOSTICS: "false",
+          }
+        : {}),
     });
     const stageResults = await runProofStages({
       stages,

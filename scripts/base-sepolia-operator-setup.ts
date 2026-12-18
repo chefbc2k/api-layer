@@ -980,7 +980,8 @@ export async function prepareAgedListingFixture(args: {
   if (fallbackAsset) {
     const listing = await callApi(args.port, "POST", "/v1/marketplace/commands/list-asset", {
       apiKey: "seller-key",
-      body: { tokenId: fallbackAsset.tokenId, price: "1000", duration: "0" },
+      // Keep this fixture alive through later fork stages that may advance local time.
+      body: { tokenId: fallbackAsset.tokenId, price: "1000", duration: String(90n * 24n * 60n * 60n) },
     });
     agedFixture.listing = listing;
     if (listing.status === 202) {

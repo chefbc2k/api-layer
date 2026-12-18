@@ -96,8 +96,8 @@ describe("actor negative-path coverage", () => {
     const report = buildActorNegativePathReport(policy, surface, reviewed, "2026-08-03T00:00:00.000Z");
     const roleGated = report.methods.filter((method) => method.requiredActor.kind === "role");
 
-    expect(roleGated).toHaveLength(147);
-    expect(report.totals.roleLifecycleCaseCount).toBe(3_087);
+    expect(roleGated).toHaveLength(146);
+    expect(report.totals.roleLifecycleCaseCount).toBe(3_066);
     for (const method of roleGated) {
       expect(method.roleLifecycleDenials).toEqual(["stale-role", "revoked-role", "expired-validity-window"]);
       expect(method.actors.every((actor) => actor.contractDenials.includes("missing-required-role"))).toBe(true);
@@ -148,6 +148,9 @@ describe("actor negative-path coverage", () => {
       expect(methods.length).toBeGreaterThan(0);
       expect(methods.every((method) => method.actors.every((actor) => actor.contractDenials.includes(denial)))).toBe(true);
     }
+    const allowanceMethod = report.methods.find(({ method }) => method === "BurnThresholdFacet.thresholdBurnTokensFrom");
+    expect(allowanceMethod?.requiredActor.kind).toBe("allowance");
+    expect(allowanceMethod?.actors.every((actor) => actor.contractDenials.includes("insufficient-token-allowance"))).toBe(true);
     expect(report.methods.filter((method) => method.requiredActor.kind === "permissionless")
       .every((method) => method.actors.every((actor) => actor.contractDenials.length === 0))).toBe(true);
   });
