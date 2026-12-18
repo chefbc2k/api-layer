@@ -1192,6 +1192,21 @@
           "artifact": "docs/UPGRADE_PROPOSAL_FACET.md",
           "result": "Read-only review found a ProposalFacet upgrade and rollback runbook in PR #189, including selector replacement, storage-preserving deployment, selector verification, and rollback steps. A search of tracked CONTRACTS documentation found no APLA/proposal packet. Latest hosted Foundry run 50281603119 failed before executing any job steps; PR #189 remains draft/open and no deployment evidence exists.",
           "limitation": "The runbook is not an APLA packet or owner approval. The approved target, hosted contract checks, owner key, simulation, deployed transaction/block, and API-04 rerun are still required."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "5daf06f11937c516d0b85c18f5d34404fd9c8b72",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "artifact": "output/contracts-pr-189-local-foundry-2026-12-18.json",
+          "artifactSha256": "bd4a7c6c215920ebc063740c7d4ae759e862b5354006cc9ba548a0f0995fde6e",
+          "testCommand": "forge test --json --match-path test/foundry/governance/ProposalFacet.t.sol",
+          "result": "Exact PR #189 source compiled locally and the targeted ProposalFacet Foundry suite passed 56/56 tests. Hosted Foundry and security jobs did not start because GitHub Actions reported an account billing/spending-limit gate (runner_id=0, no steps); those statuses are not contract test failures. The PR remains open/draft; deployed ProposalFacet.queue and the API aggregate are not yet verified.",
+          "checks": [
+            "Local Foundry: 56 passed, 0 failed, 0 skipped.",
+            "GitHub Foundry run 49935428834 and security run 49935428661 have runner_id=0 and no executed steps.",
+            "Annotation states: recent account payments failed or the spending limit needs to be increased."
+          ],
+          "limitation": "Local unit tests do not substitute for hosted security analysis, deployed queue behavior, or the 446-read API fork aggregate; contract deployment evidence remains missing."
         }
       ],
       "deliveredCommit": null,
@@ -3822,6 +3837,38 @@
             "Exact-head API Quality CI 50336124029 passed all configured gates on 6b3e8b2; the local-fork aggregate has not yet been rerun."
           ],
           "limitation": "The current worktree has no approved RPC, Diamond address, signer configuration, or reachable loopback fork. The integration/fork aggregate still needs to run after CI with the approved isolated setup; no beneficiary or treasury payout proof is claimed."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "e849571a28c003cf73be215f72e9d956bf85df7f",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "artifact": "output/contracts-api06-local-foundry-2026-12-18.json",
+          "artifactSha256": "c80fbc6be49e80f7688797b1b806275e5dd3c1e23e2d476a8c5572937c90a4ba",
+          "testCommand": "forge test -v --summary --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol",
+          "result": "Exact PR #190 source passed the local PaymentFacetBranchCoverage Foundry suite (39/39; 0 failures), including treasury signer/admin-chain and multisig approval regression cases. Hosted GitHub Foundry/security jobs did not start because account billing/spending limits blocked runner startup. No deployed transaction was sent; API-06 remains in_progress.",
+          "checks": [
+            "Local Foundry: 39 passed, 0 failed.",
+            "https://github.com/chefbc2k/CONTRACTS/actions/runs/50281603119",
+            "https://github.com/chefbc2k/CONTRACTS/actions/runs/50281603136",
+            "GitHub annotations: the jobs were not started because recent account payments failed or the spending limit needs to be increased. Hosted contract tests/security analysis did not execute."
+          ],
+          "limitation": "Local unit tests do not prove deployed capability/beneficiary behavior, hosted security analysis, or API/PostgreSQL/replay acceptance; contract deployment remains outstanding."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "artifact": "output/contracts-api06-local-foundry-2026-12-18.json",
+          "artifactSha256": "c80fbc6be49e80f7688797b1b806275e5dd3c1e23e2d476a8c5572937c90a4ba",
+          "testCommand": "forge test -v --summary --match-path test/foundry/token/vesting/VestingCreationTest.t.sol; forge test -v --summary --match-path test/foundry/token/vesting/VestingEdgeCaseTest.t.sol",
+          "result": "Exact PR #191 source passed the local vesting creation and edge-case Foundry suites (59/59; 0 failures). The standard release test verified beneficiary credit and supply conservation. Hosted GitHub Foundry/security jobs did not start because account billing/spending limits blocked runner startup. No deployed transaction was sent; API-06 remains in_progress.",
+          "checks": [
+            "Local Foundry: 59 passed, 0 failed.",
+            "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287740",
+            "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287775",
+            "GitHub annotations: the jobs were not started because recent account payments failed or the spending limit needs to be increased. Hosted contract tests/security analysis did not execute."
+          ],
+          "limitation": "Local unit tests do not prove deployed capability/beneficiary behavior, hosted security analysis, or API/PostgreSQL/replay acceptance; contract deployment remains outstanding."
         }
       ],
       "deliveredCommit": null,
@@ -7277,6 +7324,20 @@
             "Coverage counters: lines 6,832/6,832; statements 7,360/7,360; functions 1,648/1,648; branches 6,353/6,353."
           ],
           "limitation": "100% measured code coverage does not provide successful on-chain write receipts, resolve the ProposalFacet.queue safe-read defect, validate the proposal/APLA packet, or accept the economic, Base Sepolia, and privacy deployment criteria."
+        },
+        {
+          "sourceCommit": "320a6d661b46edf2d787212b44a0a06c1df9ee22",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/50343718609",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50343718609",
+          "ciRunId": 50343718609,
+          "result": "Exact-head API Quality CI passed on PR #71 head 320a6d6. It passed dependency audit, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation. This is documentation/evidence delivery only; it does not change API-05 receipt proof or establish deployment acceptance.",
+          "coverage": {
+            "lines": 100,
+            "statements": 100,
+            "functions": 100,
+            "branches": 100
+          },
+          "limitation": "API-08 remains open pending contract deployment and corrected ProposalFacet.queue, accepted proposal/APLA packet and deployed evidence, treasury/beneficiary deployment proof, Base Sepolia actor workflows, API privacy rollout, and remaining delivery dispositions."
         }
       ],
       "deliveredCommit": null,
