@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T07:43:43.985Z",
+  "generatedAt": "2026-12-18T12:02:59.415Z",
   "network": {
     "mode": "local-fork",
     "chainId": 84532
@@ -8,9 +8,9 @@
   "methodKey": "BurnThresholdFacet.thresholdBurnTokensFrom",
   "route": "POST /v1/tokenomics/commands/threshold-burn-tokens-from",
   "account": "0x3605020bb497c0ad07635E9ca0021Ba60f1244a2",
-  "spender": "0x0ae0d0e74cA56AeCACe224644579A05cE6c4eB4D",
-  "transactionHash": "0xe23289254a1f199574582401fa0808ea00d1e187a3b83202cd7b6f7bccd6cad6",
-  "blockNumber": 73289635,
+  "spender": "0x85a954DB8CBFC69c107A24cce59cbaF78EcA8F00",
+  "transactionHash": "0x6d9c24e96531a92c0bc6954f56319c042be30fea78fbccb33f214d18dd01c994",
+  "blockNumber": 73291832,
   "receipt": {
     "status": 1,
     "logCount": 2
@@ -39,5 +39,71 @@
   "apiEventQuery": {
     "status": 200,
     "transactionFound": true
+  },
+  "indexerEvidence": {
+    "generatedAt": "2026-12-18T12:03:21.919Z",
+    "ingestionScript": "scripts/run-local-fork-indexer-proof.ts",
+    "methodProof": {
+      "localFork": true,
+      "methodKey": "BurnThresholdFacet.thresholdBurnTokensFrom",
+      "affectedFacet": "BurnThresholdFacet",
+      "methodSignature": "thresholdBurnTokensFrom(address,uint256)",
+      "txHash": "0x6d9c24e96531a92c0bc6954f56319c042be30fea78fbccb33f214d18dd01c994",
+      "blockNumber": 73291832,
+      "receipt": {
+        "status": 1,
+        "logCount": 2
+      },
+      "decodedEvents": [
+        {
+          "rawEventId": "1",
+          "logIndex": 0,
+          "eventKey": "null.Transfer(address,address,uint256)"
+        },
+        {
+          "rawEventId": "2",
+          "logIndex": 1,
+          "eventKey": "BurnThresholdFacet.ThresholdBurn(address,uint256,uint256,uint256)"
+        }
+      ],
+      "postgres": {
+        "rawEvents": {
+          "table": "raw_events",
+          "rowCount": 2,
+          "rowIds": [
+            "1",
+            "2"
+          ]
+        },
+        "projections": [],
+        "blockJournal": {
+          "table": "indexer_blocks",
+          "rowCount": 1,
+          "rows": [
+            {
+              "block_number": "73291832",
+              "block_hash": "0x757c1c55013ccca2b86219b564daf0e6e190841d8b1647cfd5c1d15af0be06ca"
+            }
+          ]
+        }
+      },
+      "replay": {
+        "status": "idempotent",
+        "unchanged": true
+      },
+      "source": {
+        "workflowArtifacts": [
+          "output/api05-threshold-burn-from-proof-2026-12-18.json"
+        ],
+        "producers": [],
+        "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+      }
+    }
+  },
+  "cumulativeMethodEvidence": {
+    "provenWriteMethods": 140,
+    "catalogWriteMethods": 260,
+    "remainingWriteMethods": 120,
+    "interpretation": "This method already existed in the cumulative proven set; the fresh transaction adds corroborating proof but no unique method."
   }
 }

@@ -2822,6 +2822,29 @@
             "Test executed against a loopback Base Sepolia fork; no live network transaction was sent."
           ],
           "limitation": "Failure evidence only. API-05 remains in progress pending corrected contract deployment, successful proof runs and default delivery."
+        },
+        {
+          "observedAt": "2026-12-18T12:03:21Z",
+          "sourceCommit": "ac188542ff4e011e3e0f0ac4762d220fe3e896cd",
+          "runMode": "loopback Base Sepolia fork",
+          "methodKey": "BurnThresholdFacet.thresholdBurnTokensFrom",
+          "route": "POST /v1/tokenomics/commands/threshold-burn-tokens-from",
+          "transactionHash": "0x6d9c24e96531a92c0bc6954f56319c042be30fea78fbccb33f214d18dd01c994",
+          "artifact": "output/api05-threshold-burn-from-proof-2026-12-18.json",
+          "artifactSha256": "603fb29489df7d52da5f980014d6c6fa256697a48d80a8196512e844631dc68f",
+          "indexerArtifact": "verify-local-fork-indexer-output.json",
+          "indexerArtifactSha256": "96702fc7dcf31d7dbba2b27ca51f0c51a27eeb6cd23810e6668a6a19f6ed1549",
+          "exactHeadCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/50290452157",
+          "testCommand": "API_LAYER_RUN_CONTRACT_INTEGRATION=1 pnpm exec vitest run packages/api/src/app.contract-integration.test.ts -t \"preserves token supply receipts for durable indexer proof on a disposable fork\" --maxWorkers 1",
+          "result": "Fresh delegated threshold-burn HTTP proof passed on loopback chain 84532: receipt status 1; one unit allowance was consumed; account balance and total supply each decreased by one; ThresholdBurn event and API event query were confirmed. PostgreSQL indexing recorded both receipt logs and the block journal, and idempotent replay was unchanged. The method was already in the cumulative proven set, so unique coverage remains 140/260, with 120 unproven.",
+          "checks": [
+            "Focused HTTP contract integration: 1 passed, 38 unrelated integration cases skipped.",
+            "Fresh transaction 0x6d9c24e96531a92c0bc6954f56319c042be30fea78fbccb33f214d18dd01c994 at block 73291832, status 1, two logs.",
+            "PostgreSQL receipt index: two canonical raw events, one block-journal row; idempotent replay unchanged.",
+            "Cumulative unique methods: 140/260; default-branch evidence remains 109/260.",
+            "Loopback-only RPC configuration; no Base Sepolia transaction was sent."
+          ],
+          "limitation": "This revalidates an already proven method and does not reduce the 120-method unique proof gap or deliver method evidence to default."
         }
       ],
       "deliveredCommit": null,
