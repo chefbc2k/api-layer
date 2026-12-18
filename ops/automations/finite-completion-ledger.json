@@ -2907,7 +2907,7 @@
             "Test: 1 passed, 38 unrelated integration tests skipped.",
             "No Base Sepolia transactions were sent."
           ],
-          "limitation": "API-05 remains in progress: 117 unique methods lack durable proof, and only 109/260 proven methods are delivered to default."
+          "limitation": "At the time this proof was added, default contained 109/260. PR #62 subsequently merged these local proofs to default; current default coverage is 143/260, with 117 remaining."
         },
         {
           "observedOn": "2026-12-18",
@@ -2925,6 +2925,20 @@
             "API-05 durable method evidence remains 143/260 local and 109/260 on default."
           ],
           "limitation": "API-05 still lacks durable receipt/state/PostgreSQL/replay evidence for 117 mounted write methods locally; 34 additional local proofs are not on default. Runtime aggregate, contract deployment, live workflow, privacy rollout, and delivery acceptance remain open."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "d2189256c9fc44d9d5c927599f859fd0e3c8cb61",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/62",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50297841395",
+          "ciConclusion": null,
+          "result": "Merged PR #62 to default as d2189256c9fc44d9d5c927599f859fd0e3c8cb61. The 34 locally proven methods that were absent from default are now delivered; current distinct durable receipt evidence is 143/260 on default, with 117 methods still lacking durable proof. Exact default-branch API Quality CI 50297841395 is running.",
+          "checks": [
+            "PR #62 merged to master; default now contains the 34 previously undelivered local method proofs.",
+            "API-05 cumulative durable receipts: 143/260 on default; 117 remain.",
+            "Post-merge exact-head CI is pending."
+          ],
+          "limitation": "This delivery does not close API-05. Remaining method-level receipt/state/PostgreSQL/replay evidence and all other release acceptance criteria remain open."
         }
       ],
       "deliveredCommit": null,
@@ -7104,12 +7118,26 @@
             "API-05 durable method evidence remains 143/260 local and 109/260 on default."
           ],
           "limitation": "API-05 still lacks durable receipt/state/PostgreSQL/replay evidence for 117 mounted write methods locally; 34 additional local proofs are not on default. Runtime aggregate, contract deployment, live workflow, privacy rollout, and delivery acceptance remain open."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "d2189256c9fc44d9d5c927599f859fd0e3c8cb61",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/62",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50297841395",
+          "ciConclusion": null,
+          "result": "Merged PR #62 to default as d2189256c9fc44d9d5c927599f859fd0e3c8cb61. The 34 locally proven methods that were absent from default are now delivered; current distinct durable receipt evidence is 143/260 on default, with 117 methods still lacking durable proof. Exact default-branch API Quality CI 50297841395 is running.",
+          "checks": [
+            "PR #62 merged to master; default now contains the 34 previously undelivered local method proofs.",
+            "API-05 cumulative durable receipts: 143/260 on default; 117 remain.",
+            "Post-merge exact-head CI is pending."
+          ],
+          "limitation": "This delivery does not close API-05. Remaining method-level receipt/state/PostgreSQL/replay evidence and all other release acceptance criteria remain open."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "API release coordinator and deployment/security owners",
-        "action": "Keep API-08 open until upstream release requirements are accepted and delivered: API-04 corrected deployed ProposalFacet.queue, identified/reviewed proposal/APLA packet, and clean 446/446 read aggregate (latest run 4 passed 444/446 and marketplace proof but retains queue, RightsFacet.getRightsGroup, governance, and configureRole gaps); API-05 has 143/260 distinct local receipt-proven methods (117 without durable local proof) and 109/260 on default (34 local proofs not delivered); API-06 deployed treasury-role/approval and beneficiary-payout proof; API-07 the two authorized fixture-backed Base Sepolia workflows; C19/C20/PRIV-ROLLOUT deployment, security and owner-scoped privacy acceptance; and DELIVERY-01 retained-passenger review/default delivery. Exact-head API Quality CI 50265606400 passed on 455d410 with 100% measured line, statement, function and branch coverage, but local-fork aggregate run 4 failed. Latest exact-head API CI 50294165002 passed on 46ac651 with 100% measured line, statement, function, and branch coverage plus all configured gates. CONTRACTS PRs #189/#190/#191 remain unmerged and undeployed."
+        "action": "Keep API-08 open until upstream release requirements are accepted and delivered: API-04 corrected deployed ProposalFacet.queue, identified/reviewed proposal/APLA packet, and clean 446/446 read aggregate (latest run 4 passed 444/446 and marketplace proof but retains queue, RightsFacet.getRightsGroup, governance, and configureRole gaps); API-05 now has 143/260 distinct receipt-proven methods delivered to default after PR #62 merged; 117 methods still lack durable proof; API-06 deployed treasury-role/approval and beneficiary-payout proof; API-07 the two authorized fixture-backed Base Sepolia workflows; C19/C20/PRIV-ROLLOUT deployment, security and owner-scoped privacy acceptance; and DELIVERY-01 retained-passenger review/default delivery. Exact-head API Quality CI 50265606400 passed on 455d410 with 100% measured line, statement, function and branch coverage, but local-fork aggregate run 4 failed. Exact-head API CI 50294165002 passed on 46ac651, and exact-head CI 50296089145 passed on 45a109f with 100% measured line, statement, function, and branch coverage plus all configured gates. Post-merge default CI 50297841395 is running. CONTRACTS PRs #189/#190/#191 remain unmerged and undeployed."
       }
     },
     {
