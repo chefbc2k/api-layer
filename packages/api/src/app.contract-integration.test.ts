@@ -7924,5 +7924,53 @@ describeLive("HTTP API contract integration", () => {
       "tokenomics threshold burn event query",
     );
     expect(indexedThresholdBurn.status).toBe(200);
+
+    const delegatedBurnAmount = 1n;
+    const delegatedFounderBalanceBefore = await tokenSupplyFacet.tokenBalanceOf(founderAddress);
+    const delegatedSupplyBefore = await tokenSupplyFacet.totalSupply();
+    const allowanceApprovalResponse = await apiCall(port, "POST", "/v1/tokenomics/commands/token-approve", {
+      body: { spender: outsiderWallet.address, amount: delegatedBurnAmount.toString() },
+    });
+    expect(allowanceApprovalResponse.status, JSON.stringify(allowanceApprovalResponse.payload)).toBe(202);
+    const allowanceApprovalTxHash = extractTxHash(allowanceApprovalResponse.payload);
+    await expectReceipt(allowanceApprovalTxHash);
+    expect(await tokenSupplyFacet.tokenAllowance(founderAddress, outsiderWallet.address)).toBe(delegatedBurnAmount);
+
+    const delegatedBurnResponse = await apiCall(port, "POST", "/v1/tokenomics/commands/threshold-burn-tokens-from", {
+      apiKey: "outsider-key",
+      body: { account: founderAddress, amount: delegatedBurnAmount.toString() },
+    });
+    expect(delegatedBurnResponse.status, JSON.stringify(delegatedBurnResponse.payload)).toBe(202);
+    const delegatedBurnTxHash = extractTxHash(delegatedBurnResponse.payload);
+    await expectReceipt(delegatedBurnTxHash);
+    const delegatedBurnReceipt = await provider.getTransactionReceipt(delegatedBurnTxHash);
+    expect(delegatedBurnReceipt?.status).toBe(1);
+    const delegatedBurnEvents = delegatedBurnReceipt!.logs.flatMap((log) => {
+      try {
+        return [burnThresholdFacet.interface.parseLog(log)].filter((event) => event?.name === "ThresholdBurn");
+      } catch {
+        return [];
+      }
+    });
+    expect(delegatedBurnEvents).toHaveLength(1);
+    expect(delegatedBurnEvents[0]?.args[0]).toBe(founderAddress);
+    expect(delegatedBurnEvents[0]?.args[1]).toBe(delegatedBurnAmount);
+    expect(await tokenSupplyFacet.tokenAllowance(founderAddress, outsiderWallet.address)).toBe(0n);
+    expect(await tokenSupplyFacet.tokenBalanceOf(founderAddress)).toBe(delegatedFounderBalanceBefore - delegatedBurnAmount);
+    expect(await tokenSupplyFacet.totalSupply()).toBe(delegatedSupplyBefore - delegatedBurnAmount);
+    const indexedDelegatedBurn = await waitFor(
+      () => apiCall(port, "POST", "/v1/tokenomics/events/threshold-burn/query", {
+        apiKey: "read-key",
+        body: {
+          fromBlock: String(delegatedBurnReceipt!.blockNumber),
+          toBlock: String(delegatedBurnReceipt!.blockNumber),
+        },
+      }),
+      (response) => response.status === 200 && Array.isArray(response.payload) && response.payload.some(
+        (log) => (log as Record<string, unknown>).transactionHash === delegatedBurnTxHash,
+      ),
+      "tokenomics delegated threshold burn event query",
+    );
+    expect(indexedDelegatedBurn.status).toBe(200);
   }, 120_000);
 });

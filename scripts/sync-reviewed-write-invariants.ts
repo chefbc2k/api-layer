@@ -167,6 +167,7 @@ const allEventsRequiredMethods = new Set([
 ]);
 
 const readbackOverrides: Record<string, string[]> = {
+  "BurnThresholdFacet.thresholdBurnTokensFrom": ["TokenSupplyFacet.tokenAllowance", "TokenSupplyFacet.tokenBalanceOf", "TokenSupplyFacet.totalSupply"],
   "AccessControlFacet.emergencyForceAdd": ["AccessControlFacet.hasRole"],
   "AccessControlFacet.setPaused": ["EmergencyFacet.getEmergencyState"],
   "AccessControlFacet.setRecoveryActive": ["AccessControlFacet.getRoleConfig"],
@@ -222,6 +223,13 @@ function similarity(left: string, right: string): number {
 }
 
 function actorFor(method: AbiMethod): WriteInvariant["requiredActor"] {
+  if (method.facetName === "BurnThresholdFacet" && method.methodName === "thresholdBurnTokensFrom") {
+    return {
+      kind: "allowance",
+      roles: ["APPROVED_SPENDER"],
+      description: "The signer must have sufficient ERC-20 allowance from the account being burned; the contract decrements allowance before burning.",
+    };
+  }
   if (method.facetName === "AccessControlFacet" && method.methodName === "emergencyForceAdd") {
     return {
       kind: "role",
@@ -263,6 +271,14 @@ function actorFor(method: AbiMethod): WriteInvariant["requiredActor"] {
 }
 
 function preconditionsFor(method: AbiMethod, actor: WriteInvariant["requiredActor"]): WriteInvariant["preconditions"] {
+  if (method.facetName === "BurnThresholdFacet" && method.methodName === "thresholdBurnTokensFrom") {
+    return [
+      { kind: "authorization", description: actor.description },
+      { kind: "argument", description: "The account is non-zero and has an allowance for msg.sender that is at least amount." },
+      { kind: "argument", description: "amount is positive and the account balance remains within the configured burn-threshold guard." },
+      { kind: "protocol-state", description: "The protocol and token are in a state that permits burning." },
+    ];
+  }
   if (method.facetName === "AccessControlFacet" && method.methodName === "emergencyForceAdd") {
     return [
       { kind: "authorization", description: actor.description },
@@ -425,7 +441,7 @@ function liveSafetyFor(method: AbiMethod): WriteInvariant["liveNetworkSafety"] {
   if (neverAutomateMethod.test(method.methodName)) {
     return { classification: "never-automate-live", requiresExplicitOptIn: true, rationale: "This write can irreversibly upgrade, mint, transfer control, withdraw emergency funds, or change global emergency posture; automated proofs must stay on an isolated fork." };
   }
-  if (destructiveLiveFacets.has(method.facetName) || configMethod.test(method.methodName) || actorFor(method).kind === "role") {
+  if (destructiveLiveFacets.has(method.facetName) || configMethod.test(method.methodName) || actorFor(method).kind === "role" || actorFor(method).kind === "allowance") {
     return { classification: "fork-only", requiresExplicitOptIn: true, rationale: "This privileged or protocol-wide mutation is destructive to shared state and is permitted only on an isolated fork by default." };
   }
   return { classification: "safe-with-fixture", requiresExplicitOptIn: true, rationale: "Live execution requires an explicitly funded, disposable fixture actor and resource; local-fork proof remains the default." };
