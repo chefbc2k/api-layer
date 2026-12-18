@@ -7229,12 +7229,29 @@
           "exactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/50323593996",
           "defaultCi": "https://github.com/chefbc2k/api-layer/actions/runs/50326219221",
           "result": "PR #67 merged the OwnershipFacet evidence-metadata correction. Exact-head and post-merge default API Quality CI passed. This did not add runtime receipt proof or change the 143/260 method evidence count; all contract deployment, economic, Base Sepolia, and privacy rollout requirements remain open."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "e588c13fee8369a801270980f800d6c934627202",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/68",
+          "exactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/50329127665",
+          "defaultCi": "https://github.com/chefbc2k/api-layer/actions/runs/50331226753",
+          "exactHeadCiConclusion": "success",
+          "defaultCiConclusion": "success",
+          "artifact": "https://github.com/chefbc2k/api-layer/actions/runs/50331226753/artifacts/17243436080",
+          "result": "The post-merge default API Quality run passed on e588c13. Its retained canonical coverage artifact reports 100% lines (6,832/6,832), statements (7,360/7,360), functions (1,648/1,648), and branches (6,353/6,353). This supersedes the earlier 99.92/99.89/99.87/99.57 checkpoint for current default coverage; the exact-method receipt count and deployment/runtime acceptance are separate and remain open.",
+          "checks": [
+            "Post-merge default API Quality CI 50331226753 passed all configured gates on e588c13.",
+            "Downloaded coverage/coverage-summary.json from artifact 17243436080; SHA-256 9da8818caa5b06f016a63a8f7c4ba5733145e3593f7daa8f7d42c5a347a0e035.",
+            "Coverage counters: lines 6,832/6,832; statements 7,360/7,360; functions 1,648/1,648; branches 6,353/6,353."
+          ],
+          "limitation": "100% measured code coverage does not provide successful on-chain write receipts, resolve the ProposalFacet.queue safe-read defect, validate the proposal/APLA packet, or accept the economic, Base Sepolia, and privacy deployment criteria."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "API release coordinator and deployment/security owners",
-        "action": "Keep API-08 open until upstream release requirements are accepted and delivered: API-04 corrected deployed ProposalFacet.queue, identified/reviewed proposal/APLA packet, and clean 446/446 read aggregate (latest run 4 passed 444/446 and marketplace proof but retains queue, RightsFacet.getRightsGroup, governance, and configureRole gaps); API-05 now has 143/260 distinct receipt-proven methods delivered to default after PR #62 merged; 117 ABI keys lack receipt proof: 115 are mounted-method proof gaps; 2 are intentional, safety-tested HTTP exclusions (not receipt proofs), pending acceptance under the policy-exception clause; API-06 deployed treasury-role/approval and beneficiary-payout proof; API-07 the two authorized fixture-backed Base Sepolia workflows; C19/C20/PRIV-ROLLOUT deployment, security and owner-scoped privacy acceptance; and DELIVERY-01 retained-passenger review/default delivery. Exact-head API Quality CI 50265606400 passed on 455d410 with 100% measured line, statement, function and branch coverage, but local-fork aggregate run 4 failed. Exact-head API CI 50294165002 passed on 46ac651, and exact-head CI 50296089145 passed on 45a109f with 100% measured line, statement, function, and branch coverage plus all configured gates. Post-merge default CI 50297841395 passed on d2189256c9fc44d9d5c927599f859fd0e3c8cb61 with 100% measured coverage and all configured gates. CONTRACTS PRs #189/#190/#191 remain unmerged and undeployed."
+        "action": "Keep API-08 open until upstream release requirements are accepted and delivered: API-04 corrected deployed ProposalFacet.queue, identified/reviewed proposal/APLA packet, and clean 446/446 read aggregate (latest run 4 passed 444/446 and marketplace proof but retains queue, RightsFacet.getRightsGroup, governance, and configureRole gaps); API-05 now has 143/260 distinct receipt-proven methods delivered to default after PR #62 merged; 117 ABI keys lack receipt proof: 115 are mounted-method proof gaps; 2 are intentional, safety-tested HTTP exclusions (not receipt proofs), pending acceptance under the policy-exception clause; API-06 deployed treasury-role/approval and beneficiary-payout proof; API-07 the two authorized fixture-backed Base Sepolia workflows; C19/C20/PRIV-ROLLOUT deployment, security and owner-scoped privacy acceptance; and DELIVERY-01 retained-passenger review/default delivery. Exact-head API Quality CI 50265606400 passed on 455d410 with 100% measured line, statement, function and branch coverage, but local-fork aggregate run 4 failed. Exact-head API CI 50294165002 passed on 46ac651, and exact-head CI 50296089145 passed on 45a109f with 100% measured line, statement, function, and branch coverage plus all configured gates. Post-merge default CI 50297841395 passed on d2189256c9fc44d9d5c927599f859fd0e3c8cb61 with 100% measured coverage and all configured gates. CONTRACTS PRs #189/#190/#191 remain unmerged and undeployed. Latest post-merge default API Quality CI 50331226753 passed on e588c13; retained artifact 17243436080 proves 100% lines, statements, functions, and branches (SHA-256 9da8818caa5b06f016a63a8f7c4ba5733145e3593f7daa8f7d42c5a347a0e035). The prior 99.92% checkpoint is stale; coverage is currently complete on default. This does not close runtime or deployment gates."
       }
     },
     {
