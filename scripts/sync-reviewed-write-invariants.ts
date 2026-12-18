@@ -47,6 +47,7 @@ const roleByFacet: Record<string, string[]> = {
 const selfMethod = /^(acceptOwnership|approve|authorize|burn$|burnFrom|claim|delegate|delegateBySig|executeUnstake|purchaseAsset|recordLicensedUsage|registerVoiceAsset$|releaseStandardVesting|releaseTokensFor|releaseTwaveVesting|releaseVestedTokens|renounceRole|requestUnstake|stake$|tokenApprove|tokenTransferFrom|transfer$|transferFrom|transferLicense|transferTwaveVesting|transferVestingSchedule|withdrawLicenseRevenue|withdrawPayments)/u;
 const permissionlessMethod = /^(advanceEpoch|releaseStandardVestingFor|releaseTwaveVestingFor|thresholdBurnExcess|updateDelegatedVotingPower|updateDelegatedVotingPowerBatch|updateVotingPower|updateVotingPowerBatch)$/u;
 const contractMethod = /^(distributePayment|distributePaymentFrom|distributePaymentFromWithDeadline|distributePaymentWithDeadline|escrowAsset|onERC721Received|recordRoyaltyPaymentFrom|recordUsageFrom|releaseAsset|updateAssetState)$/u;
+const governorSelfCallMethod = /^(setDefaultGasLimit|setTrustedTarget|updateProposalThreshold|updateQuorumNumerator|updateVotingDelay|updateVotingPeriod)$/u;
 const ownerMethod = /^(addBeneficiary|addCollaborator|addDatasets|addInheritanceRequirement|addVoiceAssets|appendAssets|approveVoiceAsset|authorizeUser|burnDataset|cancelListing|createDataset|createLegacyPlan|createLicense|createLicenseFromTemplate|createLicenseWithMarketplace|createRightsGroup|createTemplate|customizeRoyaltyRate|generateAndSetEncryptionKey|grantAccess|grantRight|initiateInheritance|issueLicense|listAsset|lockVoiceAsset|recordRoyaltyPayment|recordUsage|registerVoiceFingerprint|removeAsset|removeCollaborator|revokeAccess|revokeLicense|revokeRight|revokeUser|safeTransferFrom|setBeneficiaryRelationship|setDatasetStatus|setInheritanceConditions|setLicense|setMetadata|setRoyalty|setTemplateStatus|transferFromVoiceAsset|unlockVoiceAsset|updateBasicAcousticFeatures|updateBeneficiary|updateClassificationCategory|updateCollaboratorShare|updateGeographicData|updateLicenseTerms|updateListingPrice|updateTemplate|updateVoiceClassifications)$/u;
 
 const destructiveLiveFacets = new Set([
@@ -167,6 +168,10 @@ const allEventsRequiredMethods = new Set([
 ]);
 
 const readbackOverrides: Record<string, string[]> = {
+  "GovernorFacet.updateProposalThreshold": ["GovernorFacet.getVotingConfig"],
+  "GovernorFacet.updateQuorumNumerator": ["GovernorFacet.getVotingConfig"],
+  "GovernorFacet.updateVotingDelay": ["GovernorFacet.getVotingConfig"],
+  "GovernorFacet.updateVotingPeriod": ["GovernorFacet.getVotingConfig"],
   "BurnThresholdFacet.thresholdBurnTokensFrom": ["TokenSupplyFacet.tokenAllowance", "TokenSupplyFacet.tokenBalanceOf", "TokenSupplyFacet.totalSupply"],
   "AccessControlFacet.emergencyForceAdd": ["AccessControlFacet.hasRole"],
   "AccessControlFacet.setPaused": ["EmergencyFacet.getEmergencyState"],
@@ -223,6 +228,13 @@ function similarity(left: string, right: string): number {
 }
 
 function actorFor(method: AbiMethod): WriteInvariant["requiredActor"] {
+  if (method.facetName === "GovernorFacet" && governorSelfCallMethod.test(method.methodName)) {
+    return {
+      kind: "contract",
+      roles: ["DIAMOND_SELF_CALL"],
+      description: "The Diamond invokes this GovernorFacet method through its own address during governance proposal execution; direct EOA calls are rejected.",
+    };
+  }
   if (method.facetName === "OwnershipFacet" && method.methodName === "acceptOwnership") {
     return {
       kind: "pending-owner",
@@ -335,6 +347,13 @@ function scoreReadback(write: AbiMethod, read: AbiMethod): number {
 }
 
 function readbacksFor(key: string, method: AbiMethod, registry: AbiRegistry): WriteInvariant["postStateReadbacks"] {
+  if (key === "GovernorFacet.setTrustedTarget" || key === "GovernorFacet.setDefaultGasLimit") {
+    return {
+      mode: "none",
+      checks: [],
+      rationale: "The current deployed ABI exposes no state getter for this setting. The exact governance event is the available on-chain evidence; do not claim a getter readback until one is deployed.",
+    };
+  }
   if (method.methodName === "onERC721Received") {
     return { mode: "none", checks: [], rationale: "This receiver callback returns an acceptance selector and has no standalone persisted post-state contract." };
   }

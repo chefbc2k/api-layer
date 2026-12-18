@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "generatedAt": "2026-12-06T14:13:26.542Z",
+  "generatedAt": "2026-12-18T15:59:20.238Z",
   "totals": {
     "abiWriteMethodCount": 260,
     "writeMethodCount": 258,
@@ -8,7 +8,7 @@
     "actorMethodCaseCount": 1806,
     "apiBoundaryCaseCount": 1032,
     "adminApiRoleCaseCount": 196,
-    "roleLifecycleCaseCount": 3087,
+    "roleLifecycleCaseCount": 2940,
     "additionalHttpWriteCount": 6,
     "totalMountedHttpWriteCount": 264,
     "additionalHttpDomainCount": 1,
@@ -521,11 +521,9 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "ADMIN_ROLE_FOR_TARGET_ROLE",
-          "TIMELOCK_ROLE",
-          "FOUNDER_ROLE"
+          "EMERGENCY_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable ADMIN_ROLE_FOR_TARGET_ROLE or TIMELOCK_ROLE or FOUNDER_ROLE privilege for AccessControlFacet."
+        "description": "The signer must hold EMERGENCY_ADMIN_ROLE to invoke the emergency recovery grant."
       },
       "apiBoundaryDenials": [
         "unknown-api-key",
@@ -1168,11 +1166,9 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "ADMIN_ROLE_FOR_TARGET_ROLE",
-          "TIMELOCK_ROLE",
-          "FOUNDER_ROLE"
+          "TIMELOCK_ROLE"
         ],
-        "description": "The signer must hold the applicable ADMIN_ROLE_FOR_TARGET_ROLE or TIMELOCK_ROLE or FOUNDER_ROLE privilege for AccessControlFacet."
+        "description": "The signer must hold TIMELOCK_ROLE to update role recovery configuration."
       },
       "apiBoundaryDenials": [
         "unknown-api-key",
@@ -1463,12 +1459,11 @@
       "domain": "tokenomics",
       "path": "/v1/tokenomics/commands/threshold-burn-tokens-from",
       "requiredActor": {
-        "kind": "role",
+        "kind": "allowance",
         "roles": [
-          "GOVERNANCE_ROLE",
-          "BURNER_ROLE"
+          "APPROVED_SPENDER"
         ],
-        "description": "The signer must hold the applicable GOVERNANCE_ROLE or BURNER_ROLE privilege for BurnThresholdFacet."
+        "description": "The signer must have sufficient ERC-20 allowance from the account being burned; the contract decrements allowance before burning."
       },
       "apiBoundaryDenials": [
         "unknown-api-key",
@@ -1476,59 +1471,55 @@
         "api-key-signer-mismatch",
         "api-key-wallet-mismatch"
       ],
-      "roleLifecycleDenials": [
-        "stale-role",
-        "revoked-role",
-        "expired-validity-window"
-      ],
+      "roleLifecycleDenials": [],
       "actors": [
         {
           "actor": "founder",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "insufficient-token-allowance"
           ]
         },
         {
           "actor": "admin",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "insufficient-token-allowance"
           ]
         },
         {
           "actor": "operator",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "insufficient-token-allowance"
           ]
         },
         {
           "actor": "buyer",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "insufficient-token-allowance"
           ]
         },
         {
           "actor": "seller",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "insufficient-token-allowance"
           ]
         },
         {
           "actor": "licensee",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "insufficient-token-allowance"
           ]
         },
         {
           "actor": "collaborator",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "insufficient-token-allowance"
           ]
         }
       ]
@@ -1540,10 +1531,10 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "GOVERNANCE_ROLE",
-          "BURNER_ROLE"
+          "FOUNDER_ROLE",
+          "PLATFORM_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable GOVERNANCE_ROLE or BURNER_ROLE privilege for BurnThresholdFacet."
+        "description": "The signer must hold FOUNDER_ROLE or PLATFORM_ADMIN_ROLE; BurnThresholdFacet.thresholdSetBurnLimit enforces these exact roles."
       },
       "apiBoundaryDenials": [
         "unknown-api-key",
@@ -5263,12 +5254,11 @@
       "domain": "governance",
       "path": "/v1/governance/commands/set-default-gas-limit",
       "requiredActor": {
-        "kind": "role",
+        "kind": "contract",
         "roles": [
-          "GOVERNANCE_ROLE",
-          "TIMELOCK_ROLE"
+          "DIAMOND_SELF_CALL"
         ],
-        "description": "The signer must hold the applicable GOVERNANCE_ROLE or TIMELOCK_ROLE privilege for GovernorFacet."
+        "description": "The Diamond invokes this GovernorFacet method through its own address during governance proposal execution; direct EOA calls are rejected."
       },
       "apiBoundaryDenials": [
         "unknown-api-key",
@@ -5276,59 +5266,55 @@
         "api-key-signer-mismatch",
         "api-key-wallet-mismatch"
       ],
-      "roleLifecycleDenials": [
-        "stale-role",
-        "revoked-role",
-        "expired-validity-window"
-      ],
+      "roleLifecycleDenials": [],
       "actors": [
         {
           "actor": "founder",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "admin",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "operator",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "buyer",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "seller",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "licensee",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "collaborator",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         }
       ]
@@ -5338,12 +5324,11 @@
       "domain": "governance",
       "path": "/v1/governance/commands/set-trusted-target",
       "requiredActor": {
-        "kind": "role",
+        "kind": "contract",
         "roles": [
-          "GOVERNANCE_ROLE",
-          "TIMELOCK_ROLE"
+          "DIAMOND_SELF_CALL"
         ],
-        "description": "The signer must hold the applicable GOVERNANCE_ROLE or TIMELOCK_ROLE privilege for GovernorFacet."
+        "description": "The Diamond invokes this GovernorFacet method through its own address during governance proposal execution; direct EOA calls are rejected."
       },
       "apiBoundaryDenials": [
         "unknown-api-key",
@@ -5351,59 +5336,55 @@
         "api-key-signer-mismatch",
         "api-key-wallet-mismatch"
       ],
-      "roleLifecycleDenials": [
-        "stale-role",
-        "revoked-role",
-        "expired-validity-window"
-      ],
+      "roleLifecycleDenials": [],
       "actors": [
         {
           "actor": "founder",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "admin",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "operator",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "buyer",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "seller",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "licensee",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "collaborator",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         }
       ]
@@ -5413,12 +5394,11 @@
       "domain": "governance",
       "path": "/v1/governance/commands/update-proposal-threshold",
       "requiredActor": {
-        "kind": "role",
+        "kind": "contract",
         "roles": [
-          "GOVERNANCE_ROLE",
-          "TIMELOCK_ROLE"
+          "DIAMOND_SELF_CALL"
         ],
-        "description": "The signer must hold the applicable GOVERNANCE_ROLE or TIMELOCK_ROLE privilege for GovernorFacet."
+        "description": "The Diamond invokes this GovernorFacet method through its own address during governance proposal execution; direct EOA calls are rejected."
       },
       "apiBoundaryDenials": [
         "unknown-api-key",
@@ -5426,59 +5406,55 @@
         "api-key-signer-mismatch",
         "api-key-wallet-mismatch"
       ],
-      "roleLifecycleDenials": [
-        "stale-role",
-        "revoked-role",
-        "expired-validity-window"
-      ],
+      "roleLifecycleDenials": [],
       "actors": [
         {
           "actor": "founder",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "admin",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "operator",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "buyer",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "seller",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "licensee",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "collaborator",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         }
       ]
@@ -5488,12 +5464,11 @@
       "domain": "governance",
       "path": "/v1/governance/commands/update-quorum-numerator",
       "requiredActor": {
-        "kind": "role",
+        "kind": "contract",
         "roles": [
-          "GOVERNANCE_ROLE",
-          "TIMELOCK_ROLE"
+          "DIAMOND_SELF_CALL"
         ],
-        "description": "The signer must hold the applicable GOVERNANCE_ROLE or TIMELOCK_ROLE privilege for GovernorFacet."
+        "description": "The Diamond invokes this GovernorFacet method through its own address during governance proposal execution; direct EOA calls are rejected."
       },
       "apiBoundaryDenials": [
         "unknown-api-key",
@@ -5501,59 +5476,55 @@
         "api-key-signer-mismatch",
         "api-key-wallet-mismatch"
       ],
-      "roleLifecycleDenials": [
-        "stale-role",
-        "revoked-role",
-        "expired-validity-window"
-      ],
+      "roleLifecycleDenials": [],
       "actors": [
         {
           "actor": "founder",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "admin",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "operator",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "buyer",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "seller",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "licensee",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "collaborator",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         }
       ]
@@ -5563,12 +5534,11 @@
       "domain": "governance",
       "path": "/v1/governance/commands/update-voting-delay",
       "requiredActor": {
-        "kind": "role",
+        "kind": "contract",
         "roles": [
-          "GOVERNANCE_ROLE",
-          "TIMELOCK_ROLE"
+          "DIAMOND_SELF_CALL"
         ],
-        "description": "The signer must hold the applicable GOVERNANCE_ROLE or TIMELOCK_ROLE privilege for GovernorFacet."
+        "description": "The Diamond invokes this GovernorFacet method through its own address during governance proposal execution; direct EOA calls are rejected."
       },
       "apiBoundaryDenials": [
         "unknown-api-key",
@@ -5576,59 +5546,55 @@
         "api-key-signer-mismatch",
         "api-key-wallet-mismatch"
       ],
-      "roleLifecycleDenials": [
-        "stale-role",
-        "revoked-role",
-        "expired-validity-window"
-      ],
+      "roleLifecycleDenials": [],
       "actors": [
         {
           "actor": "founder",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "admin",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "operator",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "buyer",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "seller",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "licensee",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "collaborator",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         }
       ]
@@ -5638,12 +5604,11 @@
       "domain": "governance",
       "path": "/v1/governance/commands/update-voting-period",
       "requiredActor": {
-        "kind": "role",
+        "kind": "contract",
         "roles": [
-          "GOVERNANCE_ROLE",
-          "TIMELOCK_ROLE"
+          "DIAMOND_SELF_CALL"
         ],
-        "description": "The signer must hold the applicable GOVERNANCE_ROLE or TIMELOCK_ROLE privilege for GovernorFacet."
+        "description": "The Diamond invokes this GovernorFacet method through its own address during governance proposal execution; direct EOA calls are rejected."
       },
       "apiBoundaryDenials": [
         "unknown-api-key",
@@ -5651,59 +5616,55 @@
         "api-key-signer-mismatch",
         "api-key-wallet-mismatch"
       ],
-      "roleLifecycleDenials": [
-        "stale-role",
-        "revoked-role",
-        "expired-validity-window"
-      ],
+      "roleLifecycleDenials": [],
       "actors": [
         {
           "actor": "founder",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "admin",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "operator",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "buyer",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "seller",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "licensee",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         },
         {
           "actor": "collaborator",
           "apiRoleDenials": [],
           "contractDenials": [
-            "missing-required-role"
+            "eoa-not-authorized-protocol-contract"
           ]
         }
       ]
@@ -8021,9 +7982,9 @@
       "domain": "ownership",
       "path": "/v1/ownership/commands/accept-ownership",
       "requiredActor": {
-        "kind": "self",
+        "kind": "pending-owner",
         "roles": [],
-        "description": "The signer acts on its own allowance, entitlement, position, or beneficiary state."
+        "description": "The signer must equal OwnershipFacet.pendingOwner; no role or current-owner privilege grants acceptance."
       },
       "apiBoundaryDenials": [
         "unknown-api-key",
@@ -8037,49 +7998,49 @@
           "actor": "founder",
           "apiRoleDenials": [],
           "contractDenials": [
-            "signer-subject-mismatch"
+            "not-current-pending-owner"
           ]
         },
         {
           "actor": "admin",
           "apiRoleDenials": [],
           "contractDenials": [
-            "signer-subject-mismatch"
+            "not-current-pending-owner"
           ]
         },
         {
           "actor": "operator",
           "apiRoleDenials": [],
           "contractDenials": [
-            "signer-subject-mismatch"
+            "not-current-pending-owner"
           ]
         },
         {
           "actor": "buyer",
           "apiRoleDenials": [],
           "contractDenials": [
-            "signer-subject-mismatch"
+            "not-current-pending-owner"
           ]
         },
         {
           "actor": "seller",
           "apiRoleDenials": [],
           "contractDenials": [
-            "signer-subject-mismatch"
+            "not-current-pending-owner"
           ]
         },
         {
           "actor": "licensee",
           "apiRoleDenials": [],
           "contractDenials": [
-            "signer-subject-mismatch"
+            "not-current-pending-owner"
           ]
         },
         {
           "actor": "collaborator",
           "apiRoleDenials": [],
           "contractDenials": [
-            "signer-subject-mismatch"
+            "not-current-pending-owner"
           ]
         }
       ]
