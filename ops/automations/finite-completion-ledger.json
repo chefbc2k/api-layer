@@ -1181,12 +1181,22 @@
             "Payment-facet compatibility change is in CONTRACTS PR #190 at e849571a; the exact fork still runs the pre-deployment contract and must be rerun after review/deployment."
           ],
           "limitation": "Aggregate remains failed and API-04 is waiting_dependency. ProposalFacet.queue still lacks corrected deployed behavior; PR #189, APLA packet review/deployment, hosted checks and an exact clean rerun remain open."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "5daf06f11937c516d0b85c18f5d34404fd9c8b72",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "ciRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/50281603119",
+          "ciConclusion": "failure",
+          "artifact": "docs/UPGRADE_PROPOSAL_FACET.md",
+          "result": "Read-only review found a ProposalFacet upgrade and rollback runbook in PR #189, including selector replacement, storage-preserving deployment, selector verification, and rollback steps. A search of tracked CONTRACTS documentation found no APLA/proposal packet. Latest hosted Foundry run 50281603119 failed before executing any job steps; PR #189 remains draft/open and no deployment evidence exists.",
+          "limitation": "The runbook is not an APLA packet or owner approval. The approved target, hosted contract checks, owner key, simulation, deployed transaction/block, and API-04 rerun are still required."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "CONTRACTS release owner",
-        "action": "Review and merge CONTRACTS PR #189, including the dedicated UpgradeProposalFacet replacement script and rollback runbook. Restore the GitHub Actions account billing/spending-limit gate, rerun hosted Foundry/security checks, deploy the corrected facet through the approved Base Sepolia upgrade process, record deployed ABI/revision and transaction/block evidence, then rerun the API-04 aggregate. The block-based fix and local regression pass exist; the deployed facet still has the queue read gap and no deployment evidence."
+        "action": "Review and merge CONTRACTS PR #189, restore the GitHub Actions account billing/spending-limit capacity and rerun hosted Foundry/security checks, and provide the current APLA/proposal packet (none was found in tracked CONTRACTS documentation). Then deploy the corrected facet through the approved Base Sepolia upgrade process using the authorized owner key, record deployed ABI/revision and transaction/block evidence, and rerun the API-04 aggregate. The block-based fix, selector replacement script, rollback runbook, and local regressions are present; deployed ProposalFacet.queue behavior remains unfixed and unverified."
       },
       "handoffNote": "Standalone tooling buildout job paused as consolidated. Required actual guarded-fork/full-runner release evidence remains OPEN here; deterministic CI does not claim that evidence."
     },
@@ -2898,6 +2908,23 @@
             "No Base Sepolia transactions were sent."
           ],
           "limitation": "API-05 remains in progress: 117 unique methods lack durable proof, and only 109/260 proven methods are delivered to default."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "46ac6516902b95c23b2f9972013f5aa395d2eda2",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/62",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50294165002",
+          "ciConclusion": "success",
+          "artifactId": 17224973067,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/50294165002/artifacts/17224973067",
+          "result": "Exact-head API Quality CI passed. Coverage reported 100% lines, statements, functions, and branches. The run also passed dependency audit, generated-source checks, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, API surface, actor boundaries, red team, indexer assurance, and evidence preservation. API surface validated 492 HTTP methods and the write-invariant registry validated 260/260 ABI write methods. These checks do not establish durable per-method transaction receipts.",
+          "checks": [
+            "Exact PR-head CI 50294165002 succeeded on 46ac6516902b95c23b2f9972013f5aa395d2eda2.",
+            "Coverage: all four measured dimensions 100%.",
+            "HTTP API coverage validated 492 methods; write invariant registry validated 260/260 ABI write methods.",
+            "API-05 durable method evidence remains 143/260 local and 109/260 on default."
+          ],
+          "limitation": "API-05 still lacks durable receipt/state/PostgreSQL/replay evidence for 117 mounted write methods locally; 34 additional local proofs are not on default. Runtime aggregate, contract deployment, live workflow, privacy rollout, and delivery acceptance remain open."
         }
       ],
       "deliveredCommit": null,
@@ -7060,12 +7087,29 @@
             "Regression, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
           ],
           "limitation": "API-08 remains open pending all upstream method, contract deployment, testnet, privacy, and default-delivery acceptance."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "46ac6516902b95c23b2f9972013f5aa395d2eda2",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/62",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50294165002",
+          "ciConclusion": "success",
+          "artifactId": 17224973067,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/50294165002/artifacts/17224973067",
+          "result": "Exact-head API Quality CI passed. Coverage reported 100% lines, statements, functions, and branches. The run also passed dependency audit, generated-source checks, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, API surface, actor boundaries, red team, indexer assurance, and evidence preservation. API surface validated 492 HTTP methods and the write-invariant registry validated 260/260 ABI write methods. These checks do not establish durable per-method transaction receipts.",
+          "checks": [
+            "Exact PR-head CI 50294165002 succeeded on 46ac6516902b95c23b2f9972013f5aa395d2eda2.",
+            "Coverage: all four measured dimensions 100%.",
+            "HTTP API coverage validated 492 methods; write invariant registry validated 260/260 ABI write methods.",
+            "API-05 durable method evidence remains 143/260 local and 109/260 on default."
+          ],
+          "limitation": "API-05 still lacks durable receipt/state/PostgreSQL/replay evidence for 117 mounted write methods locally; 34 additional local proofs are not on default. Runtime aggregate, contract deployment, live workflow, privacy rollout, and delivery acceptance remain open."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "API release coordinator and deployment/security owners",
-        "action": "Keep API-08 open until upstream release requirements are accepted and delivered: API-04 corrected deployed ProposalFacet.queue, identified/reviewed proposal/APLA packet, and clean 446/446 read aggregate (latest run 4 passed 444/446 and marketplace proof but retains queue, RightsFacet.getRightsGroup, governance, and configureRole gaps); API-05 has 140/260 locally proven methods (120 without durable proof) and 109/260 on default (151 not delivered); API-06 deployed treasury-role/approval and beneficiary-payout proof; API-07 the two authorized fixture-backed Base Sepolia workflows; C19/C20/PRIV-ROLLOUT deployment, security and owner-scoped privacy acceptance; and DELIVERY-01 retained-passenger review/default delivery. Exact-head API Quality CI 50265606400 passed on 455d410 with 100% measured line, statement, function and branch coverage, but local-fork aggregate run 4 failed. CONTRACTS PRs #189/#190/#191 remain unmerged and undeployed."
+        "action": "Keep API-08 open until upstream release requirements are accepted and delivered: API-04 corrected deployed ProposalFacet.queue, identified/reviewed proposal/APLA packet, and clean 446/446 read aggregate (latest run 4 passed 444/446 and marketplace proof but retains queue, RightsFacet.getRightsGroup, governance, and configureRole gaps); API-05 has 143/260 distinct local receipt-proven methods (117 without durable local proof) and 109/260 on default (34 local proofs not delivered); API-06 deployed treasury-role/approval and beneficiary-payout proof; API-07 the two authorized fixture-backed Base Sepolia workflows; C19/C20/PRIV-ROLLOUT deployment, security and owner-scoped privacy acceptance; and DELIVERY-01 retained-passenger review/default delivery. Exact-head API Quality CI 50265606400 passed on 455d410 with 100% measured line, statement, function and branch coverage, but local-fork aggregate run 4 failed. Latest exact-head API CI 50294165002 passed on 46ac651 with 100% measured line, statement, function, and branch coverage plus all configured gates. CONTRACTS PRs #189/#190/#191 remain unmerged and undeployed."
       }
     },
     {
