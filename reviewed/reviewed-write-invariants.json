@@ -1022,15 +1022,15 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "GOVERNANCE_ROLE",
-          "BURNER_ROLE"
+          "FOUNDER_ROLE",
+          "PLATFORM_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable GOVERNANCE_ROLE or BURNER_ROLE privilege for BurnThresholdFacet."
+        "description": "The signer must hold FOUNDER_ROLE or PLATFORM_ADMIN_ROLE; BurnThresholdFacet.thresholdSetBurnLimit enforces these exact roles."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable GOVERNANCE_ROLE or BURNER_ROLE privilege for BurnThresholdFacet."
+          "description": "The signer must hold FOUNDER_ROLE or PLATFORM_ADMIN_ROLE; BurnThresholdFacet.thresholdSetBurnLimit enforces these exact roles."
         },
         {
           "kind": "argument",
