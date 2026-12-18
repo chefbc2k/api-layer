@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-18",
+  "reviewedAgainstDefaultCommit": "394d9c650a9493b787f90b278bd80cd6de4b5ad1",
+  "sourceInventory": "output/delivery-01-user-expanded-recheck-2026-12-17.json",
+  "records": [
+    {
+      "branch": "codex/api-assurance-gap-completion-20261115",
+      "frozenCommit": "99f61893231b07fcdfa2d3582fbf43e6ca122984",
+      "worktreePath": "/private/tmp/api-assurance-gap-20261115",
+      "frozenCommitIsAncestorOfDefault": true,
+      "committedTree": "One five-line documentation change in docs/COINBASE_USDC_BUILD_LOG.md; no unique source passenger remains in the frozen commit.",
+      "uncommittedEntries": 790,
+      "currentPathContents": "The path has node_modules and empty package directories but no source files or Git metadata.",
+      "disposition": "committed_tree_delivered_uncommitted_passenger_unavailable",
+      "acceptanceEffect": "Committed portion is delivered. The 790 uncommitted entries remain unreviewed and keep this retained worktree record open."
+    },
+    {
+      "branch": "codex/contracts-api-20261115",
+      "frozenCommit": "c6a5334b88ad5dcd07508d15769879f5adef14b0",
+      "worktreePath": "/private/tmp/contracts-api-20261115",
+      "frozenCommitIsAncestorOfDefault": false,
+      "frozenCommitRefPresentLocally": true,
+      "committedTree": "One seven-line dated historical baseline audit in CHANGELOG.md. The 2026-12-07 review classified this docs-only change as superseded by current pinned code generation and release evidence; it contains no implementation passenger.",
+      "priorReview": "output/delivery-01-20261115-contracts-api-baseline-docs-branch-review-2026-12-07.json",
+      "currentPathContents": "The path has node_modules and empty package directories but no source files or Git metadata; uncommitted contents cannot be inventoried.",
+      "disposition": "committed_documentation_superseded_uncommitted_passenger_unavailable",
+      "acceptanceEffect": "The frozen commit is reviewed and its historical note remains superseded. The unavailable uncommitted contract passenger keeps this retained worktree record open."
+    },
+    {
+      "branch": "codex/red-team-harness-20261115",
+      "frozenCommit": "1b1e0700edcd53d0ed9d51aa383d2ce47d57a9ca",
+      "worktreePath": "/private/tmp/red-team-harness-20261115",
+      "frozenCommitIsAncestorOfDefault": true,
+      "committedTree": "One five-line documentation change in docs/COINBASE_USDC_BUILD_LOG.md; no unique source passenger remains in the frozen commit.",
+      "uncommittedEntries": 791,
+      "currentPathContents": "The path has node_modules and empty package directories but no source files or Git metadata.",
+      "disposition": "committed_tree_delivered_uncommitted_passenger_unavailable",
+      "acceptanceEffect": "Committed portion is delivered. The 791 uncommitted entries remain unreviewed and keep this retained worktree record open."
+    }
+  ],
+  "result": "The frozen commits are available and their committed trees have been inspected. Two frozen commits are already ancestors of default; the third is a reviewed, superseded historical documentation-only change. The previously reported blocker is specifically the three lost uncommitted passengers, not missing frozen commits. DELIVERY-01 remains in progress until those passengers are restored or exported and reviewed.",
+  "artifactSha256": "89296bdac91a38adb59199a5ad9861acdf5e6d44282b8f6cdb739f8047dcf85b"
+}
