@@ -3055,6 +3055,31 @@
             "Exact-head API Quality CI 50336043490 passed regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation on the PR head."
           ],
           "limitation": "This corrects actor and readback metadata only. It adds no runtime receipt evidence; default remains 143/260, with 115 mounted method proofs outstanding and 2 HTTP exclusions pending policy acceptance."
+        },
+        {
+          "sourceCommit": "2b5e60830e7e651e871e25af03796c4068a648f2",
+          "url": "https://github.com/chefbc2k/api-layer/commit/2b5e60830e7e651e871e25af03796c4068a648f2",
+          "artifact": "output/api05-method-proof-gap-map-2026-12-18.json",
+          "artifactSha256": "47149d9381b42dab7b4b638ccd530e7f7094385702e48462edf5c7f197f668f7",
+          "result": "Refreshed the API-05 method-by-method gap map against the current default-branch write-invariant registry and cumulative receipt/indexer report. The stale Dec 16 map showed 135/260 proven and 125 missing; current default is 143/260 proven and 117 missing. Eight methods from the old missing set now have current durable proof. The remaining set is exactly 115 mounted HTTP writes plus two unmounted policy exceptions.",
+          "inventory": {
+            "writeInvariantKeys": 260,
+            "durableProvenMethods": 143,
+            "missingDurableMethods": 117,
+            "mountedHttpWrites": 258,
+            "mountedUnproven": 115,
+            "noRouteExceptions": 2,
+            "indexedReceipts": 4207,
+            "rawEvents": 6375,
+            "projectionRows": 4259
+          },
+          "checks": [
+            "Set reconciliation against current reviewed-write-invariants.json and verify-local-fork-indexer-output.json produced exactly 143 proven keys and 117 missing keys with no extras or omissions.",
+            "All 115 mounted gap entries carry current actor, precondition, post-state, event, balance, replay, live-safety, and indexer policy from reviewed-write-invariants.json; route metadata was joined from reviewed-api-surface.json.",
+            "Two no-route methods remain separately classified as one provisional fail-closed exclusion and one reviewed legacy policy exception.",
+            "Artifact JSON parses and git diff --check passed."
+          ],
+          "limitation": "This is a current inventory/acceptance map only; it adds no transaction receipts and does not reduce API-05. The 115 mounted methods still need exact execution, receipt, method-specific state, PostgreSQL, and replay evidence; both no-route exceptions still need reviewer disposition."
         }
       ],
       "deliveredCommit": null,
