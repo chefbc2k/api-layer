@@ -1207,6 +1207,36 @@
             "Annotation states: recent account payments failed or the spending limit needs to be increased."
           ],
           "limitation": "Local unit tests do not substitute for hosted security analysis, deployed queue behavior, or the 446-read API fork aggregate; contract deployment evidence remains missing."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "f1be1227f42cc877c0a36477208084a629d05b57",
+          "runMode": "local-fork",
+          "command": "pnpm run verify:local-fork --output /tmp/api-release-assurance-20261218-f1be122.json --continue-on-gap",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-18-f1be122.json",
+          "artifactSha256": "7f1d0becbe967fff1a8d97de16123eca4e9c53e57c76a0231eef0dc64fb8db1a",
+          "safeReadArtifact": "output/api-release-safe-reads-2026-12-18-f1be122.json",
+          "safeReadArtifactSha256": "83e9392421ed49e0d3776f57fcd2d51a4e4c74179b24993f0747d721ada06596",
+          "result": "Fresh current-default local-fork assurance ran against Base Sepolia. HTTP contract integration passed 39/39 after one runner retry. The 446 safe-read/event sweep passed 444/446. The aggregate remains failed: the governance workflow proposal queue returned ProposalExpired before voting, GET /v1/governance/queries/queue returned HTTP 500, and GET /v1/licensing/queries/get-rights-group returned HTTP 500.",
+          "checks": [
+            "Preflight and runner report confirmed local-fork mode; live-run flags were false and no live transaction was submitted.",
+            "12 of 13 runner stages passed; governance-proof failed after two attempts because the locally created proposal was already expired under the currently deployed queue behavior.",
+            "Safe-read artifact records 444 passes out of 446; ProposalFacet.queue and RightsFacet.getRightsGroup are the two HTTP 500 gaps.",
+            "The fixture setup also recorded an expired pre-existing marketplace listing; it did not prevent the 39-test HTTP integration stage from passing."
+          ],
+          "limitation": "This local-fork result does not verify an updated deployment. API-04 remains waiting_dependency pending contract owner review/deployment and a clean queue plus 446/446 read aggregate."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "f1be1227f42cc877c0a36477208084a629d05b57",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-18-f1be122.json",
+          "result": "A fresh local-fork run passed HTTP contract integration 39/39 and safe reads/events 444/446 but failed aggregate acceptance on governance ProposalExpired, queue HTTP 500, and rights-group HTTP 500. Review also found the runner marked fixture provisioning passed despite nested setup.status=blocked. The runner now validates the nested setup status and requires ready; focused test added. This is a runner-integrity fix only and does not resolve the external deployed contract blocker.",
+          "checks": [
+            "pnpm exec vitest run scripts/verify-local-fork-lib.test.ts --maxWorkers 1: 19 passed.",
+            "git diff --check passed; release ledger JSON parses.",
+            "Live opt-in false; local fork only; no live transaction submitted."
+          ],
+          "limitation": "Corrected runner has unit coverage but has not yet been delivered to default or exercised in another full assurance run."
         }
       ],
       "deliveredCommit": null,
@@ -3080,6 +3110,42 @@
             "Artifact JSON parses and git diff --check passed."
           ],
           "limitation": "This is a current inventory/acceptance map only; it adds no transaction receipts and does not reduce API-05. The 115 mounted methods still need exact execution, receipt, method-specific state, PostgreSQL, and replay evidence; both no-route exceptions still need reviewer disposition."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "f1be1227f42cc877c0a36477208084a629d05b57",
+          "runMode": "local-fork",
+          "command": "pnpm run verify:local-fork --output /tmp/api-release-assurance-20261218-f1be122.json --continue-on-gap",
+          "runArtifact": "output/api05-local-fork-indexer-2026-12-18-f1be122.json",
+          "runArtifactSha256": "25c9ac8fd37077310e5c4f7138797849aefab3d0fafdba1c37766be9288afcc6",
+          "cumulativeArtifact": "verify-local-fork-indexer-output.json",
+          "cumulativeArtifactSha256": "65846fa306b5ecdcc799d2bd5ef14daa461739283ac8248c074886ff6ecfd597",
+          "aggregateRunnerArtifact": "output/api-release-local-fork-assurance-2026-12-18-f1be122.json",
+          "aggregateRunnerArtifactSha256": "7f1d0becbe967fff1a8d97de16123eca4e9c53e57c76a0231eef0dc64fb8db1a",
+          "result": "The fresh run indexed 244 transaction hashes across 138 distinct write methods. Its receipts were added to the cumulative default-source evidence artifact, increasing receipt hashes from 4,207 to 4,395 and raw events from 6,375 to 6,666. Distinct durable method evidence remains 143/260; no new method key was added, so 117 remain.",
+          "totals": {
+            "runTransactionHashes": 244,
+            "runProvenWriteMethods": 138,
+            "cumulativeTransactionHashes": 4395,
+            "cumulativeProvenWriteMethods": 143,
+            "catalogWriteMethods": 260,
+            "remainingWriteMethods": 117,
+            "cumulativeRawEvents": 6666,
+            "cumulativeProjectionRows": 4436
+          },
+          "delta": {
+            "transactionHashes": 188,
+            "rawEvents": 291,
+            "projectionRows": 177,
+            "newDistinctMethods": 0
+          },
+          "checks": [
+            "Exact source commit is the current default head f1be1227f42cc877c0a36477208084a629d05b57.",
+            "The local-fork event-indexer proof passed receipt decoding, PostgreSQL persistence, and idempotent replay checks for its 244 receipt set.",
+            "Set comparison confirmed the cumulative method-key set is unchanged from 143; this refresh adds receipt instances, not distinct methods.",
+            "Overall aggregate remains failed on the three API-04 governance/read gaps, so API-05 remains in_progress."
+          ],
+          "limitation": "This run does not close any new API-05 method key and does not satisfy the green-aggregate requirement."
         }
       ],
       "deliveredCommit": null,
@@ -7424,6 +7490,18 @@
             "Downloaded and verified raw coverage artifact 17254374967; SHA-256 d4e92b610c912aa2e353f09c09780bf00bc2d8226e456da3c91512774690fd40."
           ],
           "limitation": "This closes the current numeric coverage gate only. API-08 remains open for deployed contract behavior, exact-method receipts, Base Sepolia workflows, provider/security acceptance, privacy rollout, and remaining DELIVERY-01 worktree passengers."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "f1be1227f42cc877c0a36477208084a629d05b57",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-18-f1be122.json",
+          "result": "Current default release baseline confirms 4/14 top-level ledger items accepted (28.6%). This is the ledger policy percentage; it is separate from 100% line, statement, function and branch coverage on default, and separate from API-05 143/260 receipt-backed method coverage. A false-green provisioning-stage check is now corrected in an undelivered worktree patch; CI/default delivery pending.",
+          "checks": [
+            "Latest local fork aggregate: 39/39 HTTP integration tests; 444/446 safe reads/events; overall failed with 3 gaps.",
+            "API-05 durable method-level receipt evidence is 143/260 (54.9%), with 117 lacking receipt evidence; 2 of those are intentional HTTP exclusions pending reviewed policy disposition.",
+            "Focused runner tests pass 19/19."
+          ],
+          "limitation": "No production/testnet transactions were submitted. API-08 remains open for deployed contract, runtime, privacy, and external owner inputs."
         }
       ],
       "deliveredCommit": null,
