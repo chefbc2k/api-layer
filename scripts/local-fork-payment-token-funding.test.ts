@@ -75,4 +75,28 @@ describe("local-fork payment-token funding", () => {
     await expect(ensureForkPaymentTokenBalance(f.args as Parameters<typeof ensureForkPaymentTokenBalance>[0]))
       .rejects.toThrow("mint succeeded without funding");
   });
+
+  it("rejects a failed mint transaction receipt", async () => {
+    const f = fixture({ mint: async () => ({ status: 0 as const }) });
+    await expect(ensureForkPaymentTokenBalance(f.args as Parameters<typeof ensureForkPaymentTokenBalance>[0]))
+      .rejects.toThrow("payment-token mint transaction failed");
+  });
+
+  it("rejects a failed fallback transfer receipt", async () => {
+    const f = fixture({
+      simulateMint: async () => { throw new Error("mint unavailable"); },
+      transferFromFunder: async () => ({ status: 0 as const }),
+    });
+    await expect(ensureForkPaymentTokenBalance(f.args as Parameters<typeof ensureForkPaymentTokenBalance>[0]))
+      .rejects.toThrow("payment-token funding transfer failed");
+  });
+
+  it("rejects a successful transfer receipt that did not fund the recipient", async () => {
+    const f = fixture({
+      simulateMint: async () => { throw new Error("mint unavailable"); },
+      transferFromFunder: async () => ({ status: 1 as const }),
+    });
+    await expect(ensureForkPaymentTokenBalance(f.args as Parameters<typeof ensureForkPaymentTokenBalance>[0]))
+      .rejects.toThrow("transfer did not fund the requested recipient balance");
+  });
 });
