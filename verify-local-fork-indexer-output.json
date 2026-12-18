@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T12:03:21.919Z",
+  "generatedAt": "2026-12-18T12:09:35.156Z",
   "summary": "proven working",
   "totals": {
-    "artifactTransactionHashes": 4201,
-    "includedArtifacts": 9,
+    "artifactTransactionHashes": 4202,
+    "includedArtifacts": 10,
     "skippedArtifacts": 0,
-    "indexedReceipts": 4201,
-    "provenWriteMethods": 140,
+    "indexedReceipts": 4202,
+    "provenWriteMethods": 141,
     "catalogWriteMethods": 260,
-    "remainingWriteMethods": 120,
-    "rawEvents": 6371,
+    "remainingWriteMethods": 119,
+    "rawEvents": 6373,
     "projectionRows": 4259
   },
   "reports": {
@@ -92203,6 +92203,76 @@
           "source": {
             "workflowArtifacts": [
               ".runtime/local-fork-proofs/threshold-burn-tokens-from-2026-12-18.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "TokenSupplyFacet.burnFrom": {
+      "routes": [
+        "DELETE /v1/tokenomics/commands/burn-from"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "TokenSupplyFacet.burnFrom",
+          "affectedFacet": "TokenSupplyFacet",
+          "methodSignature": "burnFrom(address,uint256)",
+          "txHash": "0x0c9b65d57982b674d93d595bdafe5d2f4a21f43e0d9bcd9dde9370f5591a57c6",
+          "blockNumber": 73291844,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "1",
+              "logIndex": 0,
+              "eventKey": "null.Approval(address,address,uint256)"
+            },
+            {
+              "rawEventId": "2",
+              "logIndex": 1,
+              "eventKey": "TokenSupplyFacet.Transfer(address,address,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "1",
+                "2"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73291844",
+                  "block_hash": "0x8898501266e953f6605e77fbc7fbcf6a59a75b77830b06c0f0a2a00f43e3dc4b"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/api05-token-supply-burn-from-proof-2026-12-18.json"
             ],
             "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"

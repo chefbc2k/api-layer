@@ -8029,6 +8029,100 @@ describeLive("HTTP API contract integration", () => {
     );
     expect(indexedDelegatedBurn.status).toBe(200);
 
+    const burnFromAmount = 2n;
+    const burnFromAllowanceBeforeApproval = await tokenSupplyFacet.tokenAllowance(founderAddress, outsiderWallet.address);
+    const burnFromFounderBalanceBefore = await tokenSupplyFacet.tokenBalanceOf(founderAddress);
+    const burnFromSupplyBefore = await tokenSupplyFacet.totalSupply();
+    const burnFromApproval = await apiCall(port, "POST", "/v1/tokenomics/commands/token-approve", {
+      body: { spender: outsiderWallet.address, amount: burnFromAmount.toString() },
+    });
+    expect(burnFromApproval.status, JSON.stringify(burnFromApproval.payload)).toBe(202);
+    const burnFromApprovalTxHash = extractTxHash(burnFromApproval.payload);
+    await expectReceipt(burnFromApprovalTxHash);
+    expect(await tokenSupplyFacet.tokenAllowance(founderAddress, outsiderWallet.address)).toBe(burnFromAmount);
+
+    const burnFromResponse = await apiCall(port, "DELETE", "/v1/tokenomics/commands/burn-from", {
+      apiKey: "outsider-key",
+      body: { account: founderAddress, amount: burnFromAmount.toString() },
+    });
+    expect(burnFromResponse.status, JSON.stringify(burnFromResponse.payload)).toBe(202);
+    const burnFromTxHash = extractTxHash(burnFromResponse.payload);
+    await expectReceipt(burnFromTxHash);
+    const burnFromReceipt = await provider.getTransactionReceipt(burnFromTxHash);
+    expect(burnFromReceipt?.status).toBe(1);
+    const burnFromEvents = burnFromReceipt!.logs.flatMap((log) => {
+      try {
+        return [tokenSupplyFacet.interface.parseLog(log)].filter((event) => event?.name === "Transfer");
+      } catch {
+        return [];
+      }
+    });
+    expect(burnFromEvents).toHaveLength(1);
+    expect(burnFromEvents[0]?.args[0]).toBe(founderAddress);
+    expect(burnFromEvents[0]?.args[1]).toBe(ethers.ZeroAddress);
+    expect(burnFromEvents[0]?.args[2]).toBe(burnFromAmount);
+    expect(await tokenSupplyFacet.tokenAllowance(founderAddress, outsiderWallet.address)).toBe(0n);
+    expect(await tokenSupplyFacet.tokenBalanceOf(founderAddress)).toBe(burnFromFounderBalanceBefore - burnFromAmount);
+    expect(await tokenSupplyFacet.totalSupply()).toBe(burnFromSupplyBefore - burnFromAmount);
+    const burnFromAllowanceAfter = await tokenSupplyFacet.tokenAllowance(founderAddress, outsiderWallet.address);
+    const burnFromFounderBalanceAfter = await tokenSupplyFacet.tokenBalanceOf(founderAddress);
+    const burnFromSupplyAfter = await tokenSupplyFacet.totalSupply();
+    const indexedBurnFrom = await waitFor(
+      () => apiCall(port, "POST", "/v1/tokenomics/events/transfer/query/token-supply", {
+        apiKey: "read-key",
+        body: {
+          fromBlock: String(burnFromReceipt!.blockNumber),
+          toBlock: String(burnFromReceipt!.blockNumber),
+        },
+      }),
+      (response) => response.status === 200 && Array.isArray(response.payload) && response.payload.some(
+        (log) => (log as Record<string, unknown>).transactionHash === burnFromTxHash,
+      ),
+      "token-supply burn-from transfer event query",
+    );
+    expect(indexedBurnFrom.status).toBe(200);
+
+    const burnFromProofArtifactPath = process.env.API_LAYER_TOKEN_SUPPLY_BURN_FROM_PROOF_ARTIFACT;
+    if (burnFromProofArtifactPath) {
+      const resolvedProofArtifactPath = path.resolve(burnFromProofArtifactPath);
+      await mkdir(path.dirname(resolvedProofArtifactPath), { recursive: true });
+      await writeFile(resolvedProofArtifactPath, `${JSON.stringify({
+        schemaVersion: 1,
+        generatedAt: new Date().toISOString(),
+        network: { mode: "local-fork", chainId: Number((await provider.getNetwork()).chainId) },
+        methodKey: "TokenSupplyFacet.burnFrom",
+        route: "DELETE /v1/tokenomics/commands/burn-from",
+        account: founderAddress,
+        spender: outsiderWallet.address,
+        transactionHash: burnFromTxHash,
+        blockNumber: burnFromReceipt!.blockNumber,
+        receipt: { status: Number(burnFromReceipt!.status), logCount: burnFromReceipt!.logs.length },
+        allowance: {
+          beforeApproval: burnFromAllowanceBeforeApproval.toString(),
+          afterApproval: burnFromAmount.toString(),
+          afterBurn: burnFromAllowanceAfter.toString(),
+          consumed: burnFromAmount.toString(),
+        },
+        accountBalance: {
+          before: burnFromFounderBalanceBefore.toString(),
+          after: burnFromFounderBalanceAfter.toString(),
+          delta: (burnFromFounderBalanceAfter - burnFromFounderBalanceBefore).toString(),
+        },
+        totalSupply: {
+          before: burnFromSupplyBefore.toString(),
+          after: burnFromSupplyAfter.toString(),
+          delta: (burnFromSupplyAfter - burnFromSupplyBefore).toString(),
+        },
+        event: {
+          name: "Transfer",
+          from: String(burnFromEvents[0]?.args[0]),
+          to: String(burnFromEvents[0]?.args[1]),
+          amount: String(burnFromEvents[0]?.args[2]),
+        },
+        apiEventQuery: { status: indexedBurnFrom.status, transactionFound: true },
+      }, null, 2)}\n`);
+    }
+
     const proofArtifactPath = process.env.API_LAYER_THRESHOLD_BURN_FROM_PROOF_ARTIFACT;
     if (proofArtifactPath) {
       const resolvedProofArtifactPath = path.resolve(proofArtifactPath);
