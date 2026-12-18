@@ -318,6 +318,7 @@ describe("local-fork proof planning and reporting", () => {
       artifactPath,
       requiredArtifactStatusPath: "setup.status",
       requiredArtifactStatus: "ready",
+      retainArtifactOnFailure: true,
     };
     const results = await runProofStages({
       stages: [stage],
@@ -330,6 +331,8 @@ describe("local-fork proof planning and reporting", () => {
     });
     expect(results[0]).toMatchObject({ status: "failed", exitCode: 1 });
     expect(results[0].stderrTail).toContain('"blocked"');
+    expect(results[0].artifact).toEqual({ setup: { status: "blocked", blockers: ["expired listing"] } });
+    expect(fs.existsSync(artifactPath)).toBe(true);
   });
 
   it("normalizes command, artifact, and safe-read gaps", () => {

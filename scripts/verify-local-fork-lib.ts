@@ -24,6 +24,7 @@ export type ProofStage = {
   requiredArtifactSummary?: string;
   requiredArtifactStatus?: string;
   requiredArtifactStatusPath?: string;
+  retainArtifactOnFailure?: boolean;
 };
 
 export type CommandResult = {
@@ -255,6 +256,7 @@ export function buildLocalForkProofPlan(): ProofStage[] {
       artifactPath: path.join(".runtime", "base-sepolia-operator-fixtures.json"),
       requiredArtifactStatusPath: "setup.status",
       requiredArtifactStatus: "ready",
+      retainArtifactOnFailure: true,
     },
     {
       id: "http-contract-proof",
@@ -531,7 +533,7 @@ export async function runProofStages(args: {
         console.warn(`retrying ${stage.id} after exit ${commandResult.exitCode} (${attemptCount}/${maxAttempts})`);
       }
     }
-    if (commandResult.exitCode !== 0 && stage.artifactPath) {
+    if (commandResult.exitCode !== 0 && stage.artifactPath && !stage.retainArtifactOnFailure) {
       const artifactPath = path.isAbsolute(stage.artifactPath)
         ? stage.artifactPath
         : path.resolve(rootDir, stage.artifactPath);

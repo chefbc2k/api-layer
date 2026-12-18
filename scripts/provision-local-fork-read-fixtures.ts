@@ -73,8 +73,7 @@ async function main(): Promise<void> {
     const timestamp = BigInt((await provider.getBlock("latest"))?.timestamp ?? Math.floor(Date.now() / 1_000));
     const result = await ensureLocalForkRightsGroupFixture({
       rpcUrl: config.cbdpRpcUrl,
-      voiceHash,
-      verifiedVoiceHash,
+      voiceHash: verifiedVoiceHash,
       member,
       timestamp,
       fixtureName: `api-local-fork-rights-${Date.now()}`,
