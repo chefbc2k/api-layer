@@ -9845,12 +9845,57 @@
             "Default-branch API Quality workflow completed successfully after PR #51 merge.",
             "TypeScript, Vercel entrypoint types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, and indexer assurance passed."
           ]
+        },
+        {
+          "observedOn": "2026-12-18",
+          "recordType": "retained_worktree_commit_recheck",
+          "branch": "codex/api-assurance-gap-completion-20261115",
+          "sourceCommit": "99f61893231b07fcdfa2d3582fbf43e6ca122984",
+          "worktreePath": "/private/tmp/api-assurance-gap-20261115",
+          "dirtyEntries": 790,
+          "disposition": "committed_tree_delivered_uncommitted_passenger_unavailable",
+          "artifact": "output/delivery-01-retained-commit-recheck-2026-12-18.json",
+          "artifactSha256": "89296bdac91a38adb59199a5ad9861acdf5e6d44282b8f6cdb739f8047dcf85b",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/99f61893231b07fcdfa2d3582fbf43e6ca122984"
+          ],
+          "result": "Frozen commit is an ancestor of current default and changes only five documentation lines. The 790 uncommitted entries cannot be inspected because the retained path has no source files or Git metadata; this worktree record remains open."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "recordType": "retained_worktree_commit_recheck",
+          "branch": "codex/contracts-api-20261115",
+          "sourceCommit": "c6a5334b88ad5dcd07508d15769879f5adef14b0",
+          "worktreePath": "/private/tmp/contracts-api-20261115",
+          "dirtyEntries": null,
+          "disposition": "committed_documentation_superseded_uncommitted_passenger_unavailable",
+          "artifact": "output/delivery-01-retained-commit-recheck-2026-12-18.json",
+          "artifactSha256": "89296bdac91a38adb59199a5ad9861acdf5e6d44282b8f6cdb739f8047dcf85b",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/c6a5334b88ad5dcd07508d15769879f5adef14b0"
+          ],
+          "result": "The frozen commit is available locally and changes only a seven-line historical CHANGELOG audit, already reviewed as superseded by current pinned-codegen/release evidence on 2026-12-07. The retained path has no source files or Git metadata, so its uncommitted contract passenger remains unavailable and the worktree record remains open."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "recordType": "retained_worktree_commit_recheck",
+          "branch": "codex/red-team-harness-20261115",
+          "sourceCommit": "1b1e0700edcd53d0ed9d51aa383d2ce47d57a9ca",
+          "worktreePath": "/private/tmp/red-team-harness-20261115",
+          "dirtyEntries": 791,
+          "disposition": "committed_tree_delivered_uncommitted_passenger_unavailable",
+          "artifact": "output/delivery-01-retained-commit-recheck-2026-12-18.json",
+          "artifactSha256": "89296bdac91a38adb59199a5ad9861acdf5e6d44282b8f6cdb739f8047dcf85b",
+          "references": [
+            "https://github.com/chefbc2k/api-layer/commit/1b1e0700edcd53d0ed9d51aa383d2ce47d57a9ca"
+          ],
+          "result": "Frozen commit is an ancestor of current default and changes only five documentation lines. The 791 uncommitted entries cannot be inspected because the retained path has no source files or Git metadata; this worktree record remains open."
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
       "blocker": {
         "owner": "API release coordinator",
-        "action": "Restore/export the uncommitted contents for three retained records so they can be reviewed: /private/tmp/api-assurance-gap-20261115 (790 dirty entries), /private/tmp/red-team-harness-20261115 (791), and /private/tmp/contracts-api-20261115 (unreadable Git checkout, frozen commit c6a5334b88ad5dcd07508d15769879f5adef14b0). Their frozen committed trees do not expose the missing dirty passenger contents. Eight other retained worktrees have evidence-backed default-equivalent, superseded, or stale-unmounted-policy dispositions; no unrelated local work was modified."
+        "action": "Restore or export the uncommitted contents for the three retained records so their passengers can be reviewed: /private/tmp/api-assurance-gap-20261115 (790 entries), /private/tmp/red-team-harness-20261115 (791 entries), and /private/tmp/contracts-api-20261115 (uncommitted passenger unavailable). The frozen commits are present and reviewed: two are already ancestors of current default; the third is a superseded historical changelog-only audit. The retained paths currently contain only node_modules and empty package directories, without source files or Git metadata. Keep these three records open until the missing uncommitted contents are restored/exported and reviewed."
       },
       "completionNote": "All clean in-scope candidate rows are now reviewed, and eight of 11 retained worktrees have evidence-backed dispositions. Three retained dirty/unreadable worktrees remain open pending restoration/export of their uncommitted contents. The 31 historical candidate-pending branches reconciled to 34 and were delivered by PR #16."
     },
