@@ -1281,6 +1281,18 @@
             "Event indexer: 4,849 receipts indexed, 138 distinct write methods proved in this local run, replay idempotent. This run does not increase the separately ledgered 143/260 default evidence count.",
             "Exact-head API Quality CI 50390726860 passed on 98ba8449affa4ecd0270ff4c5df0a0958479ab73. Aggregate status remains failed due fixture/setup and the listed read gaps."
           ]
+        },
+        {
+          "sourceCommit": "5daf06f11937c516d0b85c18f5d34404fd9c8b72",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "artifact": "test/foundry/governance/ProposalFacet.t.sol",
+          "localTestCommand": "forge test --match-path test/foundry/governance/ProposalFacet.t.sol -vv",
+          "localTestResult": "passed: 56 tests, 0 failed, on exact current PR #189 head 5daf06f11937c516d0b85c18f5d34404fd9c8b72; includes test_QueueViewFunction_UsesBlockBasedExpiryWindow.",
+          "result": "Focused local Foundry suite passes on the current PR head. Hosted Foundry/Slither/Aderyn checks remain failed without retained job logs; the ProposalFacet deployment and corrected deployed queue proof remain outstanding.",
+          "checks": [
+            "Runbook docs/UPGRADE_PROPOSAL_FACET.md is present on the PR branch, but does not substitute for a populated owner-approved APLA packet or deployment evidence.",
+            "No contract deployment or Base Sepolia transaction was performed."
+          ]
         }
       ],
       "deliveredCommit": null,
@@ -4039,6 +4051,30 @@
             "GitHub annotations: the jobs were not started because recent account payments failed or the spending limit needs to be increased. Hosted contract tests/security analysis did not execute."
           ],
           "limitation": "Local unit tests do not prove deployed capability/beneficiary behavior, hosted security analysis, or API/PostgreSQL/replay acceptance; contract deployment remains outstanding."
+        },
+        {
+          "sourceCommit": "e849571a28c003cf73be215f72e9d956bf85df7f",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "artifact": "test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol",
+          "localTestCommand": "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol -vv",
+          "localTestResult": "passed: 39 tests, 0 failed, on exact current PR #190 head e849571a28c003cf73be215f72e9d956bf85df7f.",
+          "result": "Local Foundry proves the supported treasury signer admin chain, reward-token mismatch treasury-allocation behavior, and multisig approval/withdrawal branches on this source. Hosted contract checks remain failing/skipped, and no deployed role grant or approval observability is evidenced."
+        },
+        {
+          "sourceCommit": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "artifact": "test/foundry/token/vesting/VestingEdgeCaseTest.t.sol",
+          "localTestCommand": "forge test --match-path test/foundry/token/vesting/VestingEdgeCaseTest.t.sol -vv",
+          "localTestResult": "passed: 36 tests, 0 failed, on exact current PR #191 head 97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd.",
+          "result": "Local Foundry includes test_StandardRelease_CreditsBeneficiaryAndConservesSupply and related vesting/revocation cases. It proves contract-source behavior in the test harness only; beneficiary payout on the deployed contract remains unverified."
+        },
+        {
+          "sourceCommit": "03558b42146fa190527593aeca88bb3aab12881f",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/192",
+          "artifact": "test/foundry/governance/GovernorFacetTest.t.sol",
+          "localTestCommand": "forge test --match-path test/foundry/governance/GovernorFacetTest.t.sol -vv",
+          "localTestResult": "passed: 12 tests, 0 failed, on exact current PR #192 head 03558b42146fa190527593aeca88bb3aab12881f.",
+          "result": "Local Foundry includes default gas-limit authorization and governor settings checks. Hosted contract checks remain failing/skipped; deployed gas-limit event/readback evidence remains outstanding."
         }
       ],
       "deliveredCommit": null,
