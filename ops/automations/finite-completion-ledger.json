@@ -1315,6 +1315,18 @@
           "artifact": "proposal-review/USPEAKS_LITE_PAPER_APLA_REVIEW_DRAFT_2026-12-18.md",
           "result": "A user-owned local Lite Paper APLA review draft exists and includes caveats that economics and capability claims are design targets pending approved deployment evidence. It is not an approved/distributed packet, not updated in Google Drive, and not deployed to a contract. The Drive update failed with ACCESS_TOKEN_SCOPE_INSUFFICIENT; the PPTX pitch deck was not readable. The prior status note has an outdated VestingEdgeCase test count; current focused local suite evidence is 36/36, not 59/59.",
           "limitation": "Need authorized Drive update scope, readable source deck, required owners/approvers, and actual deployment evidence before calling packet final or deployed."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "recordType": "apla_draft_content_review_followup",
+          "artifact": "/Users/chef/Public/api-layer/proposal-review/USPEAKS_LITE_PAPER_APLA_REVIEW_DRAFT_2026-12-18.md",
+          "result": "Further local draft review corrected the marketplace-fee presentation: a $100 example had additive internal allocations exceeding the total 8.5% sale fee because staking and buyback were also allocated from that pool. The revised draft labels the internal waterfall unreconciled pending contract/treasury-owner approval, qualifies capability claims as design intent unless deployment is verified, corrects the VestingEdgeCase local test count to 36/36, and removes unsupported fair-launch and unlimited-upgradeability claims. Local copy checks show balanced code fences and no trailing whitespace.",
+          "checks": [
+            "The source Drive document and PPTX remain unchanged; local draft is not approved or distributed.",
+            "Hosted contract checks on PR #189 remain failing. The PR source contains a block-based ProposalFacet expiry correction and a regression test, but it is not deployed.",
+            "Proposal queue runtime evidence remains failing with ProposalExpired(uint256) against the currently forked deployment."
+          ],
+          "limitation": "Before APLA distribution, owners must approve the fee waterfall, provide any missing packet data/contact links, enable authorized Drive updates, make the PPTX readable, and provide current deployment evidence."
         }
       ],
       "deliveredCommit": null,
@@ -7653,6 +7665,15 @@
             "143/260 is the default durable receipt-backed method evidence count; latest local-fork run proves 138/260 in its own snapshot and is not additive.",
             "Code coverage counters do not establish method receipts or deployed contract behavior."
           ]
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "2542679c50d32afcded74b19f26a9c9e8eb6fe75",
+          "url": "https://github.com/chefbc2k/api-layer/pull/75",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50400118075",
+          "ciRunId": 50400118075,
+          "ciConclusion": "success",
+          "result": "Exact-head API Quality CI passed on PR #75 commit 2542679c. This validates the API-layer changes and evidence ledger on that head; release acceptance remains 4/14 (28.6%) and is not advanced by a documentation/CI pass alone."
         }
       ],
       "deliveredCommit": null,
