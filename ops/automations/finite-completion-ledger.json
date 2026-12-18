@@ -2633,6 +2633,19 @@
             "nextAction": "Contract/API integration owner must verify the Base Sepolia deployed facet revision and fork fixture role state. Only then rerun the setter and dependent thresholdBurnExcess lifecycle through HTTP with receipt, event, state, PostgreSQL, and replay evidence."
           },
           "limitation": "No thresholdBurnExcess receipt/PostgreSQL/replay proof was accepted from this aggregate."
+        },
+        {
+          "sourceCommit": "179e0ab48ebfe58645268a72601f3a64c23aaf48",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/59",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50229588554",
+          "ciConclusion": "success",
+          "result": "Corrected the reviewed thresholdSetBurnLimit actor metadata to match BurnThresholdFacet.sol: FOUNDER_ROLE or PLATFORM_ADMIN_ROLE. Exact-head API Quality CI passed all configured gates on this source commit. This is metadata/source reconciliation only: API-05 remains at 136/260 local and 108/260 on default, with no new method-level receipt, post-state, PostgreSQL, or replay proof.",
+          "checks": [
+            "Source reviewed: /Users/chef/Public/CONTRACTS/contracts/token/core/BurnThresholdFacet.sol checks PLATFORM_ADMIN_ROLE or FOUNDER_ROLE and reverts InvalidRole otherwise.",
+            "The API reviewed invariant no longer claims GOVERNANCE_ROLE/BURNER_ROLE for this setter.",
+            "Exact-head API Quality run 50229588554 passed dependency audit, generated-source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
+          ],
+          "limitation": "The local worktree lacked node_modules, so the derived actor-negative-path report was not regenerated locally. CI passed but no runtime integration case was executed for thresholdSetBurnLimit or thresholdBurnExcess; their durable API-05 method proof remains open."
         }
       ],
       "deliveredCommit": null,
