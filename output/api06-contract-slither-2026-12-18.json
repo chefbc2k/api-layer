@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18T11:56:18Z",
+  "apiPullRequest": "https://github.com/chefbc2k/api-layer/pull/62",
+  "apiLedgerHead": "3fd6d695439a7a3696cbb3e8de9226eb2bdf55c7",
+  "tool": {
+    "name": "Slither",
+    "version": "0.11.6",
+    "installation": "ephemeral uvx environment"
+  },
+  "results": [
+    {
+      "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+      "contractCommit": "e849571a28c003cf73be215f72e9d956bf85df7f",
+      "scope": "full repository, filtered with project run_slither defaults",
+      "command": "uvx --from slither-analyzer slither . --exclude-dependencies --exclude-medium --exclude immutable-states --filter-paths '(test/|script/|node_modules/|lib/|out/|cache/|broadcast/|crytic-export/)'",
+      "contractsAnalyzed": 304,
+      "detectors": 35,
+      "findings": 6,
+      "exitCode": 255,
+      "findingsSummary": [
+        {
+          "detector": "arbitrary-send-erc20",
+          "locations": [
+            "LegacyLib.transferDatasetControl"
+          ]
+        },
+        {
+          "detector": "arbitrary-send-eth",
+          "locations": [
+            "MultiSigFacet.execute"
+          ]
+        },
+        {
+          "detector": "controlled-delegatecall",
+          "locations": [
+            "DiamondReentrancyMock.callFacetA",
+            "DiamondReentrancyMock.callFacetB"
+          ]
+        },
+        {
+          "detector": "unchecked-transfer",
+          "locations": [
+            "MockStakingRewardsSink.fundRewardPool",
+            "MockBuybackRouter.executeBuyback"
+          ]
+        }
+      ],
+      "changedPaymentFacetFindings": 0
+    },
+    {
+      "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+      "contractCommit": "e849571a28c003cf73be215f72e9d956bf85df7f",
+      "scope": "PaymentFacet changed file only",
+      "command": "uvx --from slither-analyzer slither . --exclude-dependencies --exclude-medium --exclude immutable-states --include-paths 'contracts/marketplace/facets/PaymentFacet.sol'",
+      "contractsAnalyzed": 304,
+      "detectors": 35,
+      "findings": 0,
+      "exitCode": 0
+    },
+    {
+      "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+      "contractCommit": "97ac45bbfd1d802a34dbb20c83f7fac88e7f86bd",
+      "scope": "VestingFacet changed file only",
+      "command": "uvx --from slither-analyzer slither . --exclude-dependencies --exclude-medium --exclude immutable-states --include-paths 'contracts/token/vesting/VestingFacet.sol'",
+      "contractsAnalyzed": 304,
+      "detectors": 35,
+      "findings": 0,
+      "exitCode": 0
+    }
+  ],
+  "limitation": "This is local static analysis, not hosted CI. The full repository scan is not clean. GitHub-hosted Foundry/security checks for PR #190 still fail before steps and neither contract change is deployed."
+}

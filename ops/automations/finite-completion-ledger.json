@@ -3574,6 +3574,20 @@
             "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol -vv: 39 passed, 0 failed, 0 skipped"
           ],
           "limitation": "Hosted Foundry/security checks failed before executing steps; no merge, deployment, treasury role grant, approval evidence, or beneficiary payout evidence exists."
+        },
+        {
+          "sourceCommit": "e849571a28c003cf73be215f72e9d956bf85df7f",
+          "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "relatedContractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "artifact": "output/api06-contract-slither-2026-12-18.json",
+          "artifactSha256": "1af22c185d7c696eefce433f88e9b010975f58f41491766e37624bbef605b2d4",
+          "result": "Ran Slither 0.11.6 against both changed contract facets. Scoped PaymentFacet and VestingFacet scans each analyzed the full build with 35 detectors and reported zero findings in the selected changed file. The broader #190 repository scan reported six findings, all outside PaymentFacet, in legacy, multisig, reentrancy harness, and mock code.",
+          "checks": [
+            "PaymentFacet scoped Slither: 0 findings, exit 0.",
+            "VestingFacet scoped Slither: 0 findings, exit 0.",
+            "Full #190 repository Slither: 6 findings, exit 255; no finding names the changed PaymentFacet."
+          ],
+          "limitation": "Local analyzer evidence does not replace hosted security/Foundry checks. PR #190 hosted jobs failed before steps; neither contract PR is merged/deployed, and treasury roles/approval/beneficiary deployment evidence remains missing."
         }
       ],
       "deliveredCommit": null,
