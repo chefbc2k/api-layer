@@ -11,11 +11,17 @@
     "totalTopLevelItems": 14,
     "acceptanceCompletionPercent": 28.6,
     "metricsAreDistinct": {
-      "writeInvariantInventory": "260/260 methods have generated/reviewed static write invariants; this verifies inventory/policy coverage, not that every method executed with a durable successful receipt.",
-      "durableMethodReceipts": "143/260 distinct write methods have receipt-backed runtime evidence; 117 lack it, including 2 intentional HTTP exclusions pending explicit policy acceptance.",
-      "codeCoverage": "Latest exact-head default CI evidence reports 100% line, statement, function, and branch coverage. These aggregate code execution measures do not prove one durable receipt per ABI method or deployed contract behavior."
+      "writeInvariantInventory": "260/260 methods have generated/reviewed static write invariants; this is inventory/policy coverage, not 260 fixes or 260 successful runtime method proofs.",
+      "durableMethodReceipts": "143/260 distinct write methods have durable receipt-backed runtime evidence in the latest ledgered default evidence; 117 lack receipts, including 2 intended HTTP exclusions still needing explicit policy acceptance. Recheck after the current 216b001 local-fork assurance run.",
+      "codeCoverage": "Current default-branch exact-head CI evidence reports 100% lines, statements, functions, and branches. The active PR #75 exact-head CI for 216b001 is running; aggregate code coverage is distinct from per-method receipts and deployed contract behavior."
     },
-    "scopeNote": "Top-level acceptance completion is a checklist progress measure, not a production readiness claim."
+    "scopeNote": "Top-level acceptance completion is a checklist progress measure, not a production readiness claim.",
+    "expandedScope": {
+      "recordedOn": "2026-12-18",
+      "userRequested": "Review all 83 frozen records; prioritize delivery/disposition of the originally cited 31 candidate dispositions; review proposal/APLA packet and deployed interface; deploy required contract changes and prove treasury roles, approvals and beneficiary payout; provision/fund test actors and run approved live workflows; then complete authorized API privacy rollout with migration/grants, rollback and security disposition.",
+      "tracking": "These are acceptance criteria under API-04/06/07/08, DELIVERY-01, C19/C20 and PRIV-ROLLOUT; they do not add top-level checklist items. DELIVERY-01 reconciled the 31 candidate-pending count to a 34-branch candidate set in later audit evidence. Preserve the 83 frozen worktree-record denominator. No item is accepted solely from the request or from code coverage.",
+      "etaPolicy": "Do not project a calendar completion date from accepted-item count while critical path depends on external contract review/deployment, approved RPC/funding, and owner-scoped deployment/security evidence. Re-estimate after those dependencies arrive."
+    }
   },
   "allowedItemStatuses": [
     "open",
@@ -3158,6 +3164,17 @@
             "Overall aggregate remains failed on the three API-04 governance/read gaps, so API-05 remains in_progress."
           ],
           "limitation": "This run does not close any new API-05 method key and does not satisfy the green-aggregate requirement."
+        },
+        {
+          "sourceCommit": "216b001475c22a2f1cd6b08b649676cba9644658",
+          "url": "https://github.com/chefbc2k/api-layer/pull/75",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50389187111",
+          "result": "PR #75 adds nested fixture-status validation, retains failed fixture artifacts, and passes the selected voice hash through rights-group read/create/verify callbacks. Focused regression set passed 132/132. Exact-head API Quality CI is still running; no increase to the 143/260 durable method receipts is claimed without a completed aggregate and receipt artifact.",
+          "checks": [
+            "Focused: pnpm exec vitest run scripts/local-fork-read-fixture.test.ts scripts/verify-local-fork-lib.test.ts scripts/base-sepolia-operator-setup.test.ts --maxWorkers 1 (132 passed).",
+            "PR head: 216b001475c22a2f1cd6b08b649676cba9644658; API Quality run 50389187111 pending at ledger edit time.",
+            "A new disposable Base Sepolia loopback-only aggregate is running against this head; result not yet accepted."
+          ]
         }
       ],
       "deliveredCommit": null,
