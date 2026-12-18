@@ -38,7 +38,20 @@ function currentCommit(): string | null {
   }
 }
 
+function currentBranch(): string | null {
+  try {
+    return execFileSync("git", ["branch", "--show-current"], { encoding: "utf8" }).trim();
+  } catch {
+    return null;
+  }
+}
+
 async function main(): Promise<void> {
+  // Capture source identity before any long-running stages so a concurrent
+  // branch update cannot cause the final report to mislabel the code tested.
+  const sourceCommit = currentCommit();
+  const sourceBranch = currentBranch();
+  const startedAt = new Date().toISOString();
   const options = parseLocalForkCliOptions(process.argv.slice(2));
   const stages = buildLocalForkProofPlan();
   const configuredRpcUrl = readConfigFromEnv(loadRepoEnv()).cbdpRpcUrl;
@@ -98,6 +111,7 @@ async function main(): Promise<void> {
     const fixtureStage = stageResults.find((stage) => stage.id === "provision-fixtures");
     const report = {
       schemaVersion: 1,
+      startedAt,
       generatedAt: new Date().toISOString(),
       status: stageResults.some((stage) => stage.status === "failed")
         ? "failed"
@@ -105,14 +119,8 @@ async function main(): Promise<void> {
           ? "passed with structured gaps"
           : "proven working",
       source: {
-        commit: currentCommit(),
-        branch: (() => {
-          try {
-            return execFileSync("git", ["branch", "--show-current"], { encoding: "utf8" }).trim();
-          } catch {
-            return null;
-          }
-        })(),
+        commit: sourceCommit,
+        branch: sourceBranch,
       },
       network: {
         mode,

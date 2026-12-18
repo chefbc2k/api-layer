@@ -2700,6 +2700,56 @@ describe("base sepolia operator setup helpers", () => {
     );
   });
 
+  it("retains a blocked fixture artifact when the fallback listing has no successful receipt", async () => {
+    const apiCallFn = vi.fn()
+      .mockResolvedValueOnce({ status: 200, payload: true })
+      .mockResolvedValueOnce({ status: 202, payload: { txHash: "0xreverted-cancel" } })
+      .mockResolvedValueOnce({ status: 202, payload: { txHash: "0xreverted-listing" } });
+    const marketplace = {
+      getListing: vi.fn(async (tokenId: bigint) => tokenId === 11n
+        ? [11n, "0xseller", 1000n, 0n, 10n, 10n, 50n, true] as const
+        : [10n, "0xseller", 1000n, 0n, 10n, 10n, 0n, false] as const),
+    };
+    const provider = {
+      getTransactionReceipt: vi.fn()
+        .mockResolvedValueOnce({ status: 0 })
+        .mockResolvedValueOnce({ status: 0 }),
+    };
+
+    const result = await prepareAgedListingFixture({
+      candidateVoiceHashes: ["0xexpired-active", "0xunlisted"],
+      voiceAsset: {
+        getVoiceAsset: vi.fn(async (voiceHash: string) => ({
+          createdAt: voiceHash === "0xexpired-active" ? "0" : "1",
+        })),
+        getTokenId: vi.fn(async (voiceHash: string) => (voiceHash === "0xexpired-active" ? 11n : 10n)),
+      },
+      sellerAddress: "0xseller",
+      diamondAddress: "0xdiamond",
+      port: 8787,
+      latestTimestamp: 100_000n,
+      rpcUrl: "http://127.0.0.1:8548",
+      provider: provider as any,
+      marketplace,
+      apiCallFn: apiCallFn as any,
+    });
+
+    expect(result).toMatchObject({
+      voiceHash: "0xunlisted",
+      tokenId: "10",
+      activeListing: false,
+      purchaseReadiness: "unverified",
+      status: "blocked",
+      reason: "fallback listing did not produce a successful receipt: transaction reverted: 0xreverted-listing",
+      listing: {
+        submission: { status: 202, payload: { txHash: "0xreverted-listing" } },
+        readback: { status: 200, payload: { isActive: false } },
+      },
+    });
+    expect(provider.getTransactionReceipt).toHaveBeenNthCalledWith(1, "0xreverted-cancel");
+    expect(provider.getTransactionReceipt).toHaveBeenNthCalledWith(2, "0xreverted-listing");
+  });
+
   it("falls back early without time travel when the listing is not loopback-eligible", async () => {
     await expect(advanceLocalForkPastMarketplaceTradingLock({
       provider: {

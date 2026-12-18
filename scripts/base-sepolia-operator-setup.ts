@@ -1034,7 +1034,29 @@ export async function prepareAgedListingFixture(args: {
     });
     agedFixture.listing = listing;
     if (listing.status === 202) {
-      await waitReceipt(args.port, extractTxHash(listing.payload));
+      try {
+        await waitReceipt(args.port, extractTxHash(listing.payload));
+      } catch (error) {
+        const readback = await readMarketplaceListing({
+          marketplace: args.marketplace,
+          port: args.port,
+          tokenId: fallbackAsset.tokenId,
+          apiCallFn: callApi,
+        });
+        const blockedFixture = createFallbackMarketplaceFixture(
+          fallbackAsset,
+          listing,
+          readback,
+          agedFixture.approval,
+          args.latestTimestamp,
+        );
+        const message = error instanceof Error ? error.message : String(error);
+        blockedFixture.status = "blocked";
+        blockedFixture.purchaseReadiness = "unverified";
+        blockedFixture.reason = `fallback listing did not produce a successful receipt: ${message}`;
+        Object.assign(agedFixture, blockedFixture);
+        return agedFixture;
+      }
     }
     let effectiveLatestTimestamp = args.latestTimestamp;
     let refreshedListing = await retryRead(
