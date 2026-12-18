@@ -7324,6 +7324,20 @@
             "Coverage counters: lines 6,832/6,832; statements 7,360/7,360; functions 1,648/1,648; branches 6,353/6,353."
           ],
           "limitation": "100% measured code coverage does not provide successful on-chain write receipts, resolve the ProposalFacet.queue safe-read defect, validate the proposal/APLA packet, or accept the economic, Base Sepolia, and privacy deployment criteria."
+        },
+        {
+          "sourceCommit": "320a6d661b46edf2d787212b44a0a06c1df9ee22",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/50343718609",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50343718609",
+          "ciRunId": 50343718609,
+          "result": "Exact-head API Quality CI passed on PR #71 head 320a6d6. It passed dependency audit, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation. This is documentation/evidence delivery only; it does not change API-05 receipt proof or establish deployment acceptance.",
+          "coverage": {
+            "lines": 100,
+            "statements": 100,
+            "functions": 100,
+            "branches": 100
+          },
+          "limitation": "API-08 remains open pending contract deployment and corrected ProposalFacet.queue, accepted proposal/APLA packet and deployed evidence, treasury/beneficiary deployment proof, Base Sepolia actor workflows, API privacy rollout, and remaining delivery dispositions."
         }
       ],
       "deliveredCommit": null,
