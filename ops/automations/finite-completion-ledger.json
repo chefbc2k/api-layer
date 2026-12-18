@@ -3025,6 +3025,21 @@
             "The corrected specifications make subsequent method-level proof checks match the contract; they do not themselves prove any method receipt or post-state."
           ],
           "limitation": "API-05 remains in progress at 143/260 receipt-proven methods, with 115 mounted-method receipt gaps and 2 intentional HTTP exclusions still requiring policy-exception acceptance."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "7faa32bc3f3dc6ac06a1f9216432abb836b22b65",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/69",
+          "exactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/50336043490",
+          "exactHeadCiConclusion": "success",
+          "result": "Corrected six GovernorFacet onlyGovernance actor entries to DIAMOND_SELF_CALL, changed four voting-config readbacks to exact getVotingConfig fields, and removed unsupported getter assertions for the two current-ABI settings without getters. Updated role-lifecycle expected counts and regenerated actor evidence. Exact-head API Quality CI passed. No on-chain receipts were added; API-05 remains at 143/260.",
+          "checks": [
+            "Filtered canonical codegen passed with 492 mounted methods and 260/260 write invariant entries.",
+            "Focused invariant, actor-boundary, and execution-context suites passed: 112/112 tests.",
+            "TypeScript and coverage:check passed; write invariant coverage remains 260/260.",
+            "Exact-head API Quality CI 50336043490 passed regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation on the PR head."
+          ],
+          "limitation": "This corrects actor and readback metadata only. It adds no runtime receipt evidence; default remains 143/260, with 115 mounted method proofs outstanding and 2 HTTP exclusions pending policy acceptance."
         }
       ],
       "deliveredCommit": null,
