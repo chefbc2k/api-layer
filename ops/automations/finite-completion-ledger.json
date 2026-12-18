@@ -1136,7 +1136,7 @@
       ],
       "acceptance": "Reconcile and deliver stronger proof artifact, then full exact-method execution/post-state/PostgreSQL/replay evidence for every fixed mounted key; contract-only exceptions need explicit reviewed policy.",
       "baseline": {
-        "localAcceptedMethods": 136,
+        "localAcceptedMethods": 137,
         "mountedMethods": 260,
         "openMethodKeys": [
           "AccessControlFacet.emergencyForceAdd",
@@ -1144,7 +1144,6 @@
           "AccessControlFacet.scheduleFounderSunset",
           "AccessControlFacet.setPaused",
           "AccessControlFacet.setRecoveryActive",
-          "BurnThresholdFacet.thresholdBurnExcess",
           "BurnThresholdFacet.thresholdBurnTokensFrom",
           "DiamondCutFacet.diamondCut",
           "EchoScoreFacetV3.batchUpdateScores",
@@ -2646,6 +2645,30 @@
             "Exact-head API Quality run 50229588554 passed dependency audit, generated-source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
           ],
           "limitation": "The local worktree lacked node_modules, so the derived actor-negative-path report was not regenerated locally. CI passed but no runtime integration case was executed for thresholdSetBurnLimit or thresholdBurnExcess; their durable API-05 method proof remains open."
+        },
+        {
+          "sourceCommit": "d678e36ea367a5c93bf5590cb9b179261dd88935",
+          "artifact": "output/api05-threshold-burn-excess-proof-2026-12-18.json",
+          "artifactSha256": "68ce0c08a0f953a50ae0ae408cfa35ae258116ec3a4989a9601b28ff9340868f",
+          "aggregateArtifact": "verify-local-fork-indexer-output.json",
+          "aggregateSha256": "97c5462819a68d038fe214f848986b937c2ecf844c60427c37b9c75318c8d346",
+          "exactHeadCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/50230793770",
+          "postMergeCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/50232008237",
+          "result": "Added exact local-fork receipt, event, PostgreSQL raw-event/block-journal, and idempotent replay proof for BurnThresholdFacet.thresholdBurnExcess via POST /v1/tokenomics/commands/threshold-burn-excess. The focused integration test and indexer ingestion passed. Local cumulative durable proof advances from 136/260 to 137/260 (123 remaining); default-branch accepted proof remains 108/260. The full aggregate runner was separately executed and failed with two HTTP integration fixture failures and three safe-read gaps; see the sanitized aggregate report.",
+          "checks": [
+            "Exact source commit is default master d678e36 (PR #59); exact-head CI and post-merge default CI both succeeded.",
+            "Focused API test passed on a disposable Base Sepolia fork hosted at loopback 127.0.0.1:8548, chainId 84532; live writes were disabled.",
+            "Indexer proof ingested 8 receipts and 8 raw events; new distinct key is BurnThresholdFacet.thresholdBurnExcess; PostgreSQL replay was idempotent and unchanged.",
+            "Cumulative durable artifact records 4,062 receipts, 6,153 raw events, 4,109 projections, 137/260 methods, 123 open."
+          ],
+          "limitation": "Local fork evidence only; this record does not increase defaultAcceptedMethods. Aggregate assurance remains failed due InvalidTierConfig in StakingFacet.setStakingPaused, InvalidRole in thresholdSetBurnLimit during suite ordering, ProposalFacet.getActiveProposals timeout, ProposalFacet.queue HTTP 500, and VestingFacet.calculateDevFundVesting HTTP 500."
+        },
+        {
+          "sourceCommit": "d678e36ea367a5c93bf5590cb9b179261dd88935",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-18-run1.json",
+          "artifactSha256": "2dc4cec168cf37de8b2f46a85b128ede316a742a69bedf5d6a5c29ba2785809f",
+          "result": "Recorded the full aggregate run failure with sanitized structured gaps; this negative evidence is retained so focused proof is not conflated with aggregate acceptance.",
+          "limitation": "Aggregate runner remains a release blocker pending the listed HTTP fixture/state-order and safe-read gaps."
         }
       ],
       "deliveredCommit": null,

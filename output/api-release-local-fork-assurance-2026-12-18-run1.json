@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-18T06:04:47.704Z",
+  "status": "failed",
+  "source": {
+    "commit": "d678e36ea367a5c93bf5590cb9b179261dd88935",
+    "branch": "codex/api05-local-fork-threshold-proof-20261218"
+  },
+  "network": {
+    "mode": "local-fork",
+    "rpcUrl": "http://127.0.0.1:8548",
+    "chainId": 84532,
+    "diamondAddress": "0xa14088AcbF0639EF1C3655768a3001E6B8DC9669",
+    "forkedFrom": "https://sepolia.base.org",
+    "runnerStartedFork": true
+  },
+  "safety": {
+    "liveRunExplicitlyAllowed": false,
+    "liveDestructiveRunExplicitlyAllowed": false,
+    "destructiveStagesDefaultToLocalFork": true,
+    "destructiveStageCheckpoints": true
+  },
+  "gaps": [
+    {
+      "id": "stage:http-contract-proof",
+      "classification": "runner failure",
+      "stageId": "http-contract-proof",
+      "methodKey": null,
+      "route": null,
+      "detail": "command exited with 1: \n\u23af\u23af\u23af\u23af\u23af\u23af\u23af Failed Tests 2 \u23af\u23af\u23af\u23af\u23af\u23af\u23af\n\n FAIL  packages/api/src/app.contract-integration.test.ts > HTTP API contract integration > proves the funded staking reward, claim, and unstake receipt lifecycle\nAssertionError: {\"error\":\"execution reverted: InvalidTierConfig(string)\",\"diagnostics\":{\"route\":{\"httpMethod\":\"PATCH\",\"path\":\"/v1/staking/commands/set-staking-paused\",\"operationId\":\"setStakingPaused\",\"contractFunction\":\"StakingFacet.setStakingPaused(bool)\"},\"alchemy\":{\"enabled\":false,\"simulationEnabled\":false,\"simulationEnforced\":false,\"endpointDetected\":false,\"rpcUrl\":\"http://127.0.0.1:8548\",\"available\":false},\"signer\":\"0x3605020bb497c0ad07635E9ca0021Ba60f1244a2\",\"provider\":\"cbdp\",\"actors\":[{\"address\":\"0x3605020bb497c0ad07635E9ca0021Ba60f1244a2\",\"nonce\":\"2697\",\"balance\":\"25000000000000000\"}],\"trace\":{\"status\":\"disabled\"},\"cause\":\"execution reverted: InvalidTierConfig(string)\"}}: expected 400 to be 202 // Object.is equality\n\n- Expected\n+ Received\n\n- 202\n+ 400\n\n \u276f setStakingPaused packages/api/src/app.contract-integration.test.ts:7543:65\n    7541|         body: { paused },\n    7542|       });\n    7543|       expect(response.status, JSON.stringify(response.payload)).toBe(2\u2026\n       |                                                                 ^\n    7544|       const txHash = extractTxHash(response.payload);\n    7545|       await expectReceipt(txHash);\n \u276f packages/api/src/app.contract-integration.test.ts:7576:5\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/2]\u23af\n\n FAIL  packages/api/src/app.contract-integration.test.ts > HTTP API contract integration > preserves token supply receipts for durable indexer proof on a disposable fork\nAssertionError: {\"error\":\"execution reverted: InvalidRole()\",\"diagnostics\":{\"route\":{\"httpMethod\":\"POST\",\"path\":\"/v1/tokenomics/commands/threshold-set-burn-limit\",\"operationId\":\"thresholdSetBurnLimit\",\"contractFunction\":\"BurnThresholdFacet.thresholdSetBurnLimit(uint256)\"},\"alchemy\":{\"enabled\":false,\"simulationEnabled\":false,\"simulationEnforced\":false,\"endpointDetected\":false,\"rpcUrl\":\"http://127.0.0.1:8548\",\"available\":false},\"signer\":\"0x3605020bb497c0ad07635E9ca0021Ba60f1244a2\",\"provider\":\"cbdp\",\"actors\":[{\"address\":\"0x3605020bb497c0ad07635E9ca0021Ba60f1244a2\",\"nonce\":\"2703\",\"balance\":\"24223793994566558\"}],\"trace\":{\"status\":\"disabled\"},\"cause\":\"execution reverted: InvalidRole()\"}}: expected 400 to be 202 // Object.is equality\n\n- Expected\n+ Received\n\n- 202\n+ 400\n\n \u276f packages/api/src/app.contract-integration.test.ts:7840:85\n    7838|         body: { threshold: \"2500\" },\n    7839|       });\n    7840|       expect(configureBurnLimit.status, JSON.stringify(configureBurnLi\u2026\n       |                                                                                     ^\n    7841|       await expectReceipt(extractTxHash(configureBurnLimit.payload));\n    7842|     }\n\n\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af\n\n"
+    },
+    {
+      "id": "safe-read:ProposalFacet.getActiveProposals",
+      "classification": "proof gap",
+      "stageId": "probe-safe-reads",
+      "methodKey": "ProposalFacet.getActiveProposals",
+      "route": "POST /v1/governance/queries/get-active-proposals",
+      "detail": "safe read request failed: The operation was aborted due to timeout"
+    },
+    {
+      "id": "safe-read:ProposalFacet.queue",
+      "classification": "needs fixture",
+      "stageId": "probe-safe-reads",
+      "methodKey": "ProposalFacet.queue",
+      "route": "GET /v1/governance/queries/queue",
+      "detail": "safe read returned HTTP 500"
+    },
+    {
+      "id": "safe-read:VestingFacet.calculateDevFundVesting",
+      "classification": "proof gap",
+      "stageId": "probe-safe-reads",
+      "methodKey": "VestingFacet.calculateDevFundVesting",
+      "route": "POST /v1/tokenomics/queries/calculate-dev-fund-vesting",
+      "detail": "safe read returned HTTP 500"
+    }
+  ]
+}
