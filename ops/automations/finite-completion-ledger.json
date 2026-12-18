@@ -3,7 +3,7 @@
   "createdOn": "2026-11-15",
   "timezone": "America/Chicago",
   "releaseBaselineCommit": "e7dab3b4639ea971a6d7c5d42cc205f31ebc3b65",
-  "releaseCandidateCommit": "c62ca9e0364302cf9dbb820efe0402e79315f85d",
+  "releaseCandidateCommit": "8d821fc4a152f8109afdfd25157c9fd12c9c30e2",
   "percentagePolicy": "Only evidence-accepted items count; nested fixed method/project criteria retain their original denominators. Ticket closure is not product acceptance. Do not average heterogeneous criteria into production readiness.",
   "allowedItemStatuses": [
     "open",
@@ -3007,6 +3007,24 @@
             "The dedicated setPaused receipt is safety evidence for an excluded HTTP method and does not change the 143/260 mounted-method receipt count."
           ],
           "limitation": "API-05 remains in progress. This merge adds no receipt-backed mounted API method; 115 mounted methods still lack durable receipt/post-state/PostgreSQL/replay evidence, and the two excluded methods require explicit policy-exception acceptance."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "8d821fc4a152f8109afdfd25157c9fd12c9c30e2",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/67",
+          "exactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/50323593996",
+          "defaultCi": "https://github.com/chefbc2k/api-layer/actions/runs/50326219221",
+          "exactHeadCiConclusion": "success",
+          "defaultCiConclusion": "success",
+          "result": "Merged the contract-aligned OwnershipFacet write-invariant corrections. Corrected metadata for acceptOwnership, proposeOwnershipTransfer, cancelOwnershipTransfer, setApprovedOwnerTarget, setOwnershipPolicyEnforced, and transferOwnership, including the pending-owner actor rule. This is metadata and actor-matrix repair only; no transaction receipts were added, so distinct durable method evidence remains 143/260 on default.",
+          "checks": [
+            "Filtered canonical codegen passed: 492 mounted methods, 214 indexed ABI events, and 260/260 write invariant entries.",
+            "Focused invariant/actor tests passed: 18/18; event-assurance tests passed: 210/210.",
+            "Exact-head API Quality CI 50323593996 passed on the PR head.",
+            "Post-merge default API Quality CI 50326219221 passed on 8d821fc4a152f8109afdfd25157c9fd12c9c30e2.",
+            "The corrected specifications make subsequent method-level proof checks match the contract; they do not themselves prove any method receipt or post-state."
+          ],
+          "limitation": "API-05 remains in progress at 143/260 receipt-proven methods, with 115 mounted-method receipt gaps and 2 intentional HTTP exclusions still requiring policy-exception acceptance."
         }
       ],
       "deliveredCommit": null,
@@ -7203,6 +7221,14 @@
           "limitation": "This delivery does not close API-05. Remaining method-level receipt/state/PostgreSQL/replay evidence and other release acceptance criteria remain open.",
           "artifactId": 17227503204,
           "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/50297841395/artifacts/17227503204"
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "8d821fc4a152f8109afdfd25157c9fd12c9c30e2",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/67",
+          "exactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/50323593996",
+          "defaultCi": "https://github.com/chefbc2k/api-layer/actions/runs/50326219221",
+          "result": "PR #67 merged the OwnershipFacet evidence-metadata correction. Exact-head and post-merge default API Quality CI passed. This did not add runtime receipt proof or change the 143/260 method evidence count; all contract deployment, economic, Base Sepolia, and privacy rollout requirements remain open."
         }
       ],
       "deliveredCommit": null,
