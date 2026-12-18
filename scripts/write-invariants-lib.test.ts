@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildWriteInvariantRegistry,
   validateWriteInvariantMetadata,
+  type AbiMethod,
   type AbiRegistry,
   type ReviewedWriteInvariantFile,
   type WriteInvariant,
@@ -77,6 +78,41 @@ function reviewed(method: WriteInvariant = invariant()): ReviewedWriteInvariantF
 }
 
 describe("write invariant metadata", () => {
+  it("models GovernorFacet onlyGovernance setters as Diamond self-calls with truthful readbacks", () => {
+    const names = [
+      "setDefaultGasLimit",
+      "setTrustedTarget",
+      "updateProposalThreshold",
+      "updateQuorumNumerator",
+      "updateVotingDelay",
+      "updateVotingPeriod",
+    ];
+    const governorRegistry: AbiRegistry = {
+      methods: {
+        "GovernorFacet.getVotingConfig": {
+          facetName: "GovernorFacet", wrapperKey: "getVotingConfig", methodName: "getVotingConfig",
+          signature: "getVotingConfig()", category: "read", inputs: [],
+        },
+        ...Object.fromEntries(names.map((methodName) => [`GovernorFacet.${methodName}`, {
+          facetName: "GovernorFacet", wrapperKey: methodName, methodName,
+          signature: `${methodName}()`, category: "write", inputs: [],
+        } satisfies AbiMethod])),
+      },
+      events: {},
+    };
+
+    for (const methodName of names) {
+      const key = `GovernorFacet.${methodName}`;
+      const derived = deriveWriteInvariant(key, governorRegistry.methods[key]!, governorRegistry);
+      expect(derived.requiredActor).toMatchObject({ kind: "contract", roles: ["DIAMOND_SELF_CALL"] });
+      if (methodName.startsWith("update")) {
+        expect(derived.postStateReadbacks).toMatchObject({ mode: "required", checks: [{ method: "GovernorFacet.getVotingConfig" }] });
+      } else {
+        expect(derived.postStateReadbacks).toMatchObject({ mode: "none", checks: [] });
+      }
+    }
+  });
+
   it("builds a generated registry containing every and only ABI write method", () => {
     const output = buildWriteInvariantRegistry(registry, reviewed(), "2026-08-03T12:00:00.000Z");
     expect(output.totals).toEqual({ writeMethodCount: 1, metadataCount: 1 });
