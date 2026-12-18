@@ -223,6 +223,13 @@ function similarity(left: string, right: string): number {
 }
 
 function actorFor(method: AbiMethod): WriteInvariant["requiredActor"] {
+  if (method.facetName === "OwnershipFacet" && method.methodName === "acceptOwnership") {
+    return {
+      kind: "pending-owner",
+      roles: [],
+      description: "The signer must equal OwnershipFacet.pendingOwner; no role or current-owner privilege grants acceptance.",
+    };
+  }
   if (method.facetName === "BurnThresholdFacet" && method.methodName === "thresholdBurnTokensFrom") {
     return {
       kind: "allowance",
