@@ -776,6 +776,23 @@ describeLive("HTTP API contract integration", () => {
     return true;
   }
 
+  async function ensureForkPaymentTokenBalance(paymentToken: Contract, recipient: string, minimum: bigint) {
+    const current = BigInt(await paymentToken.balanceOf(recipient));
+    if (current >= minimum) {
+      return;
+    }
+    if (!isLoopbackRpcUrl(activeRpcUrl)) {
+      throw new Error("payment-token fixture funding is restricted to an isolated loopback fork");
+    }
+
+    const amount = minimum - current;
+    const founderBalance = BigInt(await paymentToken.balanceOf(founderAddress));
+    expect(founderBalance, "loopback fork founder token balance").toBeGreaterThanOrEqual(amount);
+    const receipt = await (await paymentToken.connect(founderWallet).transfer(recipient, amount)).wait();
+    expect(receipt?.status).toBe(1);
+    expect(BigInt(await paymentToken.balanceOf(recipient))).toBeGreaterThanOrEqual(minimum);
+  }
+
   beforeAll(async () => {
     const runtimeEnvironment = await resolveRuntimeConfig(repoEnv);
     const forkRuntime = await startLocalForkIfNeeded(runtimeEnvironment);
@@ -2027,10 +2044,12 @@ describeLive("HTTP API contract integration", () => {
       const paymentTokenAddress = await paymentFacet.getUsdcToken();
       const paymentToken = new Contract(paymentTokenAddress, [
         "function balanceOf(address account) view returns (uint256)",
+        "function allowance(address owner,address spender) view returns (uint256)",
         "function approve(address spender,uint256 amount) returns (bool)",
+        "function transfer(address to,uint256 amount) returns (bool)",
       ], provider);
       const distributionAmount = 101n;
-      expect(BigInt(await paymentToken.balanceOf(marketplaceBuyerWallet.address))).toBeGreaterThanOrEqual(distributionAmount);
+      await ensureForkPaymentTokenBalance(paymentToken, marketplaceBuyerWallet.address, distributionAmount);
       const buyerNonce = await provider.getTransactionCount(marketplaceBuyerWallet.address, "pending");
       const approvalReceipt = await (await paymentToken.connect(marketplaceBuyerWallet).approve(
         diamondAddress,
@@ -2038,6 +2057,8 @@ describeLive("HTTP API contract integration", () => {
         { nonce: buyerNonce },
       )).wait();
       expect(approvalReceipt?.status).toBe(1);
+      expect(BigInt(await paymentToken.allowance(marketplaceBuyerWallet.address, diamondAddress)))
+        .toBeGreaterThanOrEqual(distributionAmount);
       const distributionReceipt = await (await paymentFacet.connect(marketplaceBuyerWallet).distributePayment(
         tokenId,
         distributionAmount,
@@ -2219,9 +2240,10 @@ describeLive("HTTP API contract integration", () => {
         "function balanceOf(address account) view returns (uint256)",
         "function allowance(address owner,address spender) view returns (uint256)",
         "function approve(address spender,uint256 amount) returns (bool)",
+        "function transfer(address to,uint256 amount) returns (bool)",
       ], provider);
       const distributionAmount = 101n;
-      expect(BigInt(await paymentToken.balanceOf(marketplaceBuyerWallet.address))).toBeGreaterThanOrEqual(distributionAmount);
+      await ensureForkPaymentTokenBalance(paymentToken, marketplaceBuyerWallet.address, distributionAmount);
 
       const readPending = async () => ({
         seller: BigInt(await paymentFacet.getPendingPayments(configuredPayees.seller)),
@@ -2270,6 +2292,8 @@ describeLive("HTTP API contract integration", () => {
         { nonce: buyerNonce },
       )).wait();
       expect(approvalReceipt?.status).toBe(1);
+      expect(BigInt(await paymentToken.allowance(marketplaceBuyerWallet.address, diamondAddress)))
+        .toBeGreaterThanOrEqual(distributionAmount);
       const before = await readDistributionEconomics();
 
       const latestBlock = await provider.getBlock("latest");
