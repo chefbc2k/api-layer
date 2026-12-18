@@ -107,5 +107,6 @@
     "notDelivered": 151
   },
   "result": "The isolated-fork AccessControl scenario proved both founder-sunset schedule and execution via mounted HTTP routes, including successful receipts/events, and the receipts were persisted with raw-event/block-journal evidence and idempotent replay.",
-  "limitation": "Local-fork evidence only. It does not verify deployment or deliver method evidence to default."
+  "limitation": "Local-fork evidence only. It does not verify deployment or deliver method evidence to default.",
+  "sourceCommit": "748353a377d07e468e935f0585ea701ff7c7e1b9"
 }

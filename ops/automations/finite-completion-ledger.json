@@ -2867,6 +2867,37 @@
             "Loopback chainId 84532 only; no public Base Sepolia transaction was sent."
           ],
           "limitation": "API-05 remains in progress: 119 unique write methods still lack durable method evidence, and only 109/260 method proofs are delivered to default."
+        },
+        {
+          "observedAt": "2026-12-18T12:16:50Z",
+          "sourceCommit": "748353a377d07e468e935f0585ea701ff7c7e1b9",
+          "runMode": "separate isolated loopback Base Sepolia fork",
+          "methodKeys": [
+            "AccessControlFacet.scheduleFounderSunset",
+            "AccessControlFacet.executeFounderSunset"
+          ],
+          "transactionHashes": [
+            "0x5a48183f0030674935fe98e4d7c0e19774d4259355af2ac8268e0150e7626358",
+            "0x5f101a3d4fd612a27c1725751a36e2621664dacb3f4e62239088eea5ed3a7855"
+          ],
+          "artifact": "output/api05-founder-sunset-durable-proof-2026-12-18.json",
+          "artifactSha256": "6411d0e33195e83fe3548b288fdf221a9f693681839d8bc920986a23d3ddb13d",
+          "receiptArtifact": "output/api05-founder-sunset-access-control-2026-12-18.json",
+          "receiptArtifactSha256": "587784264a98aa241c66883175901fce94e71baee65bc8c5975a71e529771484",
+          "indexerArtifact": "verify-local-fork-indexer-output.json",
+          "indexerArtifactSha256": "68b02e3904569a2e227a4b5e3f090c18b64c17f22d3f10703643be7695a53a35",
+          "testCommand": "API_LAYER_RUN_CONTRACT_INTEGRATION=1 API_LAYER_PRESERVE_FOUNDER_SUNSET_RECEIPTS=1 pnpm exec vitest run packages/api/src/app.contract-integration.test.ts -t \"proves four reachable AccessControl writes and rejects excluded setPaused\" --maxWorkers 1",
+          "testResult": "1 passed, 38 unrelated integration cases skipped; test used a separately launched disposable Anvil fork on loopback port 18548, then the fork was stopped.",
+          "indexerCommand": "pnpm run proof:indexer:local-fork-receipts",
+          "result": "Added two new mounted-write proofs: founder-sunset schedule and execution. The isolated-fork API integration passed and preserved both successful receipts/events; PostgreSQL recorded their decoded raw events and canonical block journal rows, and idempotent replay was unchanged. Cumulative distinct local-fork method evidence advanced to 143/260 (117 remain); default-branch evidence is 109/260 (151 not delivered).",
+          "checks": [
+            "Exact HTTP routes returned successful receipts for scheduleFounderSunset and executeFounderSunset; expected FounderSunsetScheduled and FounderSunsetExecuted events verified.",
+            "The disposable fork was separately launched on 127.0.0.1:18548 and shut down after indexing; the shared 127.0.0.1:8548 fork was not modified.",
+            "PostgreSQL replay recorded receipt events and block journal rows for both methods; replay unchanged.",
+            "Test: 1 passed, 38 unrelated integration tests skipped.",
+            "No Base Sepolia transactions were sent."
+          ],
+          "limitation": "API-05 remains in progress: 117 unique methods lack durable proof, and only 109/260 proven methods are delivered to default."
         }
       ],
       "deliveredCommit": null,
