@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18T11:15:27Z",
+  "sourceCommit": "6a7591d12c6a61322cbeca85e7ccb0f762da2f5c",
+  "pullRequest": "https://github.com/chefbc2k/api-layer/pull/62",
+  "command": "API_LAYER_RUN_CONTRACT_INTEGRATION=1 pnpm exec vitest run packages/api/src/app.contract-integration.test.ts -t 'marketplace withdrawal token custody|payment-split liabilities' --maxWorkers 1",
+  "scope": {
+    "chainId": 84532,
+    "network": "loopback Base Sepolia fork",
+    "liveNetworkTransactions": false
+  },
+  "result": {
+    "status": "failed",
+    "passed": 0,
+    "failed": 2,
+    "skipped": 37
+  },
+  "failure": "Both selected distribution workflows reached PaymentFacet.distributePayment after the fork-only buyer balance and allowance setup, then reverted with selector 0x13be252b. The previous full-run debug_traceCall attributed this downstream revert to insufficient allowance while allocating USDC to the differently configured staking reward token.",
+  "contractFix": {
+    "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+    "commit": "e849571a28c003cf73be215f72e9d956bf85df7f",
+    "status": "local Foundry validated; hosted CI has not executed and no deployment evidence exists"
+  },
+  "acceptanceEffect": "No new API-05 method key was proven. The failure reproduces the deployed-facet payment/staking token mismatch; it does not establish behavior after the proposed PaymentFacet replacement."
+}

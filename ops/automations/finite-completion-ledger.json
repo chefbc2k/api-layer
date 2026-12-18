@@ -2808,6 +2808,20 @@
           "artifactSha256": "e1c73a4ebbc7c7a3f5e33f989a47cfea4e1caabea43a6964a9ccbe6a5510fba3",
           "result": "Run 5 indexed 43 receipts from four artifacts, covering 34 run-specific write-method keys, 64 raw events, 49 projections, and idempotent replay. The cumulative durable artifact now has 4,200 receipts, 6,369 raw events, 4,259 projections, and remains 140/260 distinct methods (120 local methods without proof; default remains 109/260). The 34 run keys overlapped existing cumulative proof, so this run added no newly accepted method.",
           "limitation": "Local disposable-fork evidence only. Default-branch proof remains 109/260; exact method proofs and aggregate acceptance remain open."
+        },
+        {
+          "sourceCommit": "6a7591d12c6a61322cbeca85e7ccb0f762da2f5c",
+          "artifact": "output/api05-payment-distribution-recheck-2026-12-18.json",
+          "artifactSha256": "cb8b5f40b1cfbb8d491efc0eaf592c996a708ab7df6832059f7211bf997edc69",
+          "url": "https://github.com/chefbc2k/api-layer/pull/62",
+          "result": "Fresh exact-source loopback integration rerun reproduced both payment-distribution failures at the deployed PaymentFacet staking allocation. The workflow reached the contract call after setting the buyer payment-token balance and allowance; both calls then reverted with selector 0x13be252b. No new API-05 method proof was added.",
+          "checks": [
+            "Focused Vitest run: 2 selected payment distribution tests failed; 37 unrelated tests skipped.",
+            "The prior run5 debug_traceCall attributed the downstream revert to the mismatched staking reward-token allowance.",
+            "CONTRACTS PR #190 contains the locally tested token-compatibility guard; its hosted CI has not run and it is not deployed.",
+            "Test executed against a loopback Base Sepolia fork; no live network transaction was sent."
+          ],
+          "limitation": "Failure evidence only. API-05 remains in progress pending corrected contract deployment, successful proof runs and default delivery."
         }
       ],
       "deliveredCommit": null,
@@ -3549,6 +3563,17 @@
             "No deployment, supported role grant, approval observation, or beneficiary payout evidence exists."
           ],
           "limitation": "Local Foundry proof only. Hosted contract/security checks, review, merge/deployment, role/approval evidence, and deployed beneficiary credit remain required."
+        },
+        {
+          "sourceCommit": "e849571a28c003cf73be215f72e9d956bf85df7f",
+          "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "artifact": "output/api06-payment-facet-foundry-2026-12-18.json",
+          "artifactSha256": "602fd2d487d54384d183ea4181c8263d57bb4f9dd75ba9ca8309d4d4eecc2042",
+          "result": "Re-ran the exact PR #190 PaymentFacet branch-coverage suite; all 39 Foundry tests passed, including matching and mismatched staking reward-token paths.",
+          "checks": [
+            "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol -vv: 39 passed, 0 failed, 0 skipped"
+          ],
+          "limitation": "Hosted Foundry/security checks failed before executing steps; no merge, deployment, treasury role grant, approval evidence, or beneficiary payout evidence exists."
         }
       ],
       "deliveredCommit": null,
@@ -6901,6 +6926,32 @@
             "CI artifact id 17212767905; coverage-summary SHA-256 9da8818caa5b06f016a63a8f7c4ba5733145e3593f7daa8f7d42c5a347a0e035."
           ],
           "limitation": "CI verifies the open PR head, not default-branch delivery. API-04 through API-07, C19/C20, PRIV-ROLLOUT, and retained DELIVERY-01 passengers remain unaccepted."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "6a7591d12c6a61322cbeca85e7ccb0f762da2f5c",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/62",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50282064234",
+          "ciConclusion": "success",
+          "artifact": "output/api08-exact-head-ci-2026-12-18-run50282064234.json",
+          "artifactSha256": "ec04e0a35a9ad73e47ede4f5f66f2bc6602e6d1787cfc189ceaf2033e582b1fd",
+          "result": "Exact-head API Quality CI passed on 6a7591d. All listed quality gates completed successfully; API-08 remains open because upstream method, contract deployment, testnet, privacy, and default-delivery requirements remain unaccepted.",
+          "checks": [
+            "Dependency audit",
+            "pinned generated sources",
+            "TypeScript",
+            "lint",
+            "build",
+            "PostgreSQL/native-USDC fork",
+            "regression",
+            "coverage",
+            "API surface",
+            "actor boundaries",
+            "red team",
+            "indexer assurance",
+            "evidence preservation"
+          ],
+          "limitation": "Successful CI is not proof of the failed local-fork aggregate or missing deployed/external acceptance."
         }
       ],
       "deliveredCommit": null,

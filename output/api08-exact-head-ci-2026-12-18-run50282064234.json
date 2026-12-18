@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18T11:14:43Z",
+  "sourceCommit": "6a7591d12c6a61322cbeca85e7ccb0f762da2f5c",
+  "pullRequest": "https://github.com/chefbc2k/api-layer/pull/62",
+  "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50282064234",
+  "conclusion": "success",
+  "result": "The exact-head API Quality workflow completed successfully on the recorded PR head.",
+  "checks": [
+    "Dependency audit",
+    "Pinned generated sources",
+    "TypeScript",
+    "lint",
+    "build",
+    "disposable PostgreSQL/native-USDC fork",
+    "regression",
+    "coverage",
+    "API surface",
+    "actor boundaries",
+    "red team",
+    "indexer assurance",
+    "evidence preservation"
+  ],
+  "limitation": "CI success does not close the local-fork release aggregate, API-05 method-proof shortfall, contract deployment, Base Sepolia promotion, privacy rollout, or default-branch delivery."
+}
