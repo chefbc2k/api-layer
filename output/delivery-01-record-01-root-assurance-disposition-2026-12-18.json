@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-18",
+  "record": 1,
+  "branch": "codex/autosave-20261114-root-assurance",
+  "frozenCommit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+  "comparisonBase": "86f58fab72a93abe524dfbc7810c75ec06e51238",
+  "defaultCommit": "f1be1227f42cc877c0a36477208084a629d05b57",
+  "worktreePath": "/Users/chef/Public/api-layer",
+  "reviewedFrozenCommitPaths": 33,
+  "byteEquivalentPaths": 21,
+  "differentPathsSemanticallyReviewed": 12,
+  "byteEquivalentPathsList": [
+    "packages/api/src/modules/governance/primitives/generated/mapping.ts",
+    "packages/api/src/modules/governance/primitives/proposal-reads.test.ts",
+    "packages/api/src/modules/licensing/primitives/generated/mapping.ts",
+    "packages/api/src/modules/licensing/primitives/rights-reads.test.ts",
+    "packages/api/src/modules/tokenomics/primitives/vesting-reads.test.ts",
+    "packages/api/src/modules/voice-assets/primitives/voice-asset-reads.test.ts",
+    "packages/api/src/workflows/access-emergency-governance-command-safety.integration.test.ts",
+    "packages/api/src/workflows/legacy-marketplace-command-safety.integration.test.ts",
+    "packages/api/src/workflows/legacy-ownership-timelock-command-safety.integration.test.ts",
+    "packages/api/src/workflows/legacy-proposal-exclusion-safety.integration.test.ts",
+    "packages/api/src/workflows/payment-command-safety.integration.test.ts",
+    "packages/api/src/workflows/rewards-delegation-vesting-command-safety.integration.test.ts",
+    "packages/api/src/workflows/selected-gap-read-fixtures.test.ts",
+    "packages/api/src/workflows/token-supply-vesting-command-safety.integration.test.ts",
+    "packages/api/src/workflows/voice-asset-transfer-command-safety.integration.test.ts",
+    "packages/api/src/workflows/voice-dataset-license-metadata-command-safety.integration.test.ts",
+    "packages/api/src/workflows/voice-metadata-command-safety.integration.test.ts",
+    "packages/api/src/workflows/voting-power-command-safety.integration.test.ts",
+    "packages/api/src/workflows/whisperblock-command-safety.integration.test.ts",
+    "scripts/api-surface-lib.ts",
+    "scripts/generate-test-roadmap.test.ts"
+  ],
+  "differentPathsList": [
+    "CHANGELOG.md",
+    "output/api-test-gap-report.json",
+    "output/api-test-gap-report.md",
+    "output/gap-builder-plan.json",
+    "output/gap-builder-plan.md",
+    "package.json",
+    "packages/indexer/src/event-assurance.test.ts",
+    "reviewed/reviewed-api-surface.json",
+    "scripts/api-surface-lib.test.ts",
+    "scripts/gap-builder-plan.test.ts",
+    "scripts/generate-test-roadmap.ts",
+    "scripts/seed-api-surface.ts"
+  ],
+  "disposition": "superseded_or_default_equivalent; no unique implementation or test passenger remains; do not merge the old snapshot or overwrite preserved user work",
+  "review": {
+    "sourceAndTests": "The frozen selected-gap read fixtures and command-safety integration tests are present byte-for-byte on current default. The current default also contains the API-surface helper collision/fallback tests and minimum-batch CLI/plan tests. The generated roadmap records the AccessControlFacet.setPaused exclusion and its guard test; seed and HTTP coverage gates exclude it, matching current reviewed API surface.",
+    "staleArtifacts": "Old gap reports/plans, actor/API surface snapshots, and event-assurance counts differ because later default evidence and inventories supersede the snapshot. The frozen package test scripts/dependency declarations are older than current default and omit later test suites; no configuration should be copied back.",
+    "preservedDirtyUserWork": "The root checkout has a separate dirty reviewed/reviewed-write-invariants.json patch. Prior semantic review found its two-entry buyback invariant patch already represented on default. The root checkout remains untouched."
+  },
+  "evidence": [
+    "Git tree comparison against the frozen base: 20/33 changed paths are byte-identical to current default; the remaining 13 paths were read and classified above.",
+    "Current default CI run 50371725237 succeeded, including test:redteam and coverage:check; this verifies current default gates but does not close API-04/05/06/07/08 or establish deployed behavior.",
+    "Current default roadmap/gap-builder tests include the frozen batch-minimum, percent-target, CLI-entrypoint, stale-count, and fallback-route assertions.",
+    "Current default scripts/generate-test-roadmap.ts excludes AccessControlFacet.setPaused with its safety guard; scripts/seed-api-surface.ts and scripts/check-http-api-coverage.ts also exclude it."
+  ],
+  "acceptanceEffect": "Disposition only, pending PR #75 exact-head CI and default delivery. No API acceptance item or method proof count changes."
+}

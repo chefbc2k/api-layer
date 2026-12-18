@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-18",
+  "record": 79,
+  "branch": "codex/economic-invariants-20261012",
+  "frozenCommit": "754ade06a27fb58c4211f181fb8e9b5e8003eff2",
+  "worktreePath": "/Users/chef/Public/api-layer-economic-invariants-20261012",
+  "dirtyPaths": [
+    "CHANGELOG.md",
+    "docs/API_TESTING_AND_RED_TEAM_ROADMAP.md"
+  ],
+  "frozenCommitPassenger": "Documentation-only: 3 insertions and 1 deletion across CHANGELOG.md and the API assurance roadmap; no source, tests, or deployment artifact changed.",
+  "dirtyWorktreePassenger": "13 additional lines of historical status notes describe Nov 12 test counts and blockers. No implementation or new proof artifact is present.",
+  "disposition": "superseded_historical_economic_status; current default API-06 ledger and Dec 16–18 contract evidence supersede the notes; no source passenger to merge",
+  "evidence": [
+    "Frozen commit diff: CHANGELOG.md and docs/API_TESTING_AND_RED_TEAM_ROADMAP.md only.",
+    "The dirty notes repeat Nov 10/12 focused 81/81 workflow results and earlier 260-invariant inventory, then restate the already-known beneficiary-credit, treasury-role, approval-observability and payment/indexer blockers.",
+    "Current default API-06 acceptance ledger records exact current contract PR heads, focused tests, hosted-check blockers, and outstanding deployed role/approval/beneficiary evidence.",
+    "Current API-06 contract PR evidence includes PR #191 vesting tests (36/36) and PR #190 treasury/approval code review; source tests do not establish deployed payout or role evidence."
+  ],
+  "worktreeHandling": "Read-only review only; no checkout, branch, or dirty file was modified.",
+  "acceptanceEffect": "Disposition only, pending PR #75 exact-head CI and default delivery. API-06 remains in progress; no economic or deployment acceptance changes."
+}

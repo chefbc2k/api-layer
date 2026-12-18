@@ -10965,6 +10965,36 @@
             "Current local fork artifact: output/api-release-local-fork-assurance-2026-12-18-run6.json (11/13 stages, failed as recorded).",
             "The separate three missing-payload records remain open."
           ]
+        },
+        {
+          "observedOn": "2026-12-18",
+          "recordType": "frozen_record_disposition",
+          "record": 1,
+          "branch": "codex/autosave-20261114-root-assurance",
+          "sourceCommit": "e74cae8794e7633ef3a44f9a691010d4df3e6876",
+          "artifact": "output/delivery-01-record-01-root-assurance-disposition-2026-12-18.json",
+          "result": "Content-level review of the 33-path frozen root-assurance delta found 20 byte-identical files on current default and 13 remaining historical/generated/config/test artifacts with no missing implementation or test passenger. The current default carries the route-collision/batch-plan tests and the setPaused exclusion/guard. A separate dirty buyback invariant file in the user checkout was previously verified default-equivalent and remains untouched.",
+          "checks": [
+            "Compared frozen commit against base 86f58fa and remote default f1be122.",
+            "Default test:redteam and coverage:check passed in run 50371725237.",
+            "No source or worktree changes were made."
+          ],
+          "limitation": "Disposition candidate only until PR #75 is accepted on default. Does not close API-04 or add API-05 method receipts."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "recordType": "frozen_record_disposition",
+          "record": 79,
+          "branch": "codex/economic-invariants-20261012",
+          "sourceCommit": "754ade06a27fb58c4211f181fb8e9b5e8003eff2",
+          "artifact": "output/delivery-01-record-79-economic-invariants-disposition-2026-12-18.json",
+          "result": "The frozen commit and dirty additions contain only historical CHANGELOG/roadmap status notes; current default API-06 ledger and Dec 16–18 contract evidence supersede their blockers and status. No source, test, or deployable proof passenger was identified. The dirty worktree was left untouched.",
+          "checks": [
+            "Frozen commit diff contains only CHANGELOG.md and docs/API_TESTING_AND_RED_TEAM_ROADMAP.md.",
+            "Read-only inspection of dirty additions: 13 historical lines, no implementation/test changes.",
+            "Current API-06 ledger keeps deployed treasury-role, approval observability, beneficiary credit, and payout evidence open."
+          ],
+          "limitation": "Disposition candidate only until PR #75 is accepted on default. API-06 remains in progress."
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
