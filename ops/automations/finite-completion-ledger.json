@@ -7674,6 +7674,15 @@
           "ciRunId": 50400118075,
           "ciConclusion": "success",
           "result": "Exact-head API Quality CI passed on PR #75 commit 2542679c. This validates the API-layer changes and evidence ledger on that head; release acceptance remains 4/14 (28.6%) and is not advanced by a documentation/CI pass alone."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "f2ab0d887efd3dea75d1abc78cea6ce2806b36c4",
+          "url": "https://github.com/chefbc2k/api-layer/pull/75",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50405013508",
+          "ciRunId": 50405013508,
+          "ciConclusion": "success",
+          "result": "Exact-head API Quality CI passed on PR #75 commit f2ab0d8. This verifies the release-ledger clarification on vesting test scopes and preserves current acceptance at 4/14 (28.6%); contract deployment, method receipts, and external rollout prerequisites remain open."
         }
       ],
       "deliveredCommit": null,
