@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-18T13:49:11.561Z",
+  "summary": "proven working",
+  "status": "proven working",
+  "network": {
+    "chainId": 84532,
+    "mode": "local-fork"
+  },
+  "rolledBackReceiptObservations": 3,
+  "transactionHashes": [
+    "0x023610f5469d2ec56a93bcd5958ea0cea9903cfe1b2325c8139825e73a12c96f",
+    "0x6633e4b30b11701ce384166eaf32e86369f55599a7ec345e23243053680a263e",
+    "0x6650ad4d3c1674fb470a4e53b47d25cb9daa01cdd4d18bf0568c8b08aeb55dfd",
+    "0xaab1e74ea76556ce70d0b58ec40ea9f8d3a991fce2533ce7b006653f67b18d2d",
+    "0xd903db2ee1b45b16aabc470e49bc1f2ee19c78cfd574b0c1d0ebfea1100e389d"
+  ],
+  "methodEvidence": [
+    {
+      "methodKey": "AccessControlFacet.setPaused",
+      "httpRoute": "POST /v1/access-control/admin/set-paused",
+      "httpStatus": 404,
+      "policy": "intentionally excluded from HTTP; direct contract calls only",
+      "diamondEmergencyAdminRolePresentBefore": false,
+      "emergencyAdminRoleGrantedOnlyOnLocalFork": true,
+      "emergencyRoleGrantTxHash": "0x023610f5469d2ec56a93bcd5958ea0cea9903cfe1b2325c8139825e73a12c96f",
+      "pauseTxHash": "0xaab1e74ea76556ce70d0b58ec40ea9f8d3a991fce2533ce7b006653f67b18d2d",
+      "pauseReceiptStatus": 1,
+      "pauseEventObserved": true,
+      "pausedState": "PAUSED",
+      "resumeTxHash": "0x6650ad4d3c1674fb470a4e53b47d25cb9daa01cdd4d18bf0568c8b08aeb55dfd",
+      "resumeReceiptStatus": 1,
+      "resumeEventObserved": true,
+      "finalState": "NORMAL",
+      "receiptsPreservedForIndexer": true
+    }
+  ],
+  "sourceCommit": "affa6c7716618360c1cb111bd4c6fe8508c796de",
+  "testCommand": "API_LAYER_RUN_CONTRACT_INTEGRATION=1 API_LAYER_AUTO_FORK=1 API_LAYER_PRESERVE_SET_PAUSED_RECEIPTS=1 RPC_URL=http://127.0.0.1:18548 API_LAYER_CONTRACT_RECEIPT_ARTIFACT=output/api05-access-control-set-paused-receipt-2026-12-18.json pnpm exec vitest run packages/api/src/app.contract-integration.test.ts -t 'proves reachable AccessControl writes, direct setPaused receipts, and the excluded HTTP route' --maxWorkers 1",
+  "testResult": "passed: 1 test, 38 skipped, disposable Base Sepolia local fork, chainId 84532; no live transaction sent.",
+  "limitation": "The indexer proof runner rejects AccessControlFacet.setPaused because there is no HTTP endpoint registry entry. This direct contract receipt is not a mounted-HTTP-method receipt and does not increase API-05 durable method coverage."
+}
