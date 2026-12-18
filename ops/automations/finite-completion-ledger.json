@@ -7338,6 +7338,46 @@
             "branches": 100
           },
           "limitation": "API-08 remains open pending contract deployment and corrected ProposalFacet.queue, accepted proposal/APLA packet and deployed evidence, treasury/beneficiary deployment proof, Base Sepolia actor workflows, API privacy rollout, and remaining delivery dispositions."
+        },
+        {
+          "sourceCommit": "272955705d7112740fd81ee5085f904d79fc7c5e",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/50354299450",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50354299450",
+          "ciRunId": 50354299450,
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/50354299450/artifacts/17253950884",
+          "coverageRawSummarySha256": "6244fe9b0aee8e508839cd94516816cace92f33e1c48b930c1ceb5d6ba323052",
+          "result": "Post-merge default API Quality CI passed on 2729557. Its retained raw coverage artifact reports lines 6,852/6,853 (99.98%), statements 7,381/7,384 (99.95%), functions 1,649/1,649 (100%), and branches 6,366/6,369 (99.95%). Raw coverage localizes the uncovered failure paths to scripts/local-fork-payment-token-funding.ts: mint receipt failure, transfer receipt failure, and a successful transfer that leaves the recipient underfunded. Added focused regression cases for all three in follow-up commit 9329b8853482db611598126d373fd51949aea4d1; the targeted suite passed 9/9 locally.",
+          "coverage": {
+            "lines": "6852/6853 (99.98%)",
+            "statements": "7381/7384 (99.95%)",
+            "functions": "1649/1649 (100%)",
+            "branches": "6366/6369 (99.95%)"
+          },
+          "checks": [
+            "Post-merge exact-default API Quality workflow 50354299450 succeeded.",
+            "Focused local suite: NODE_PATH=/Users/chef/Public/api-layer/node_modules /Users/chef/Public/api-layer/node_modules/.bin/vitest run scripts/local-fork-payment-token-funding.test.ts --maxWorkers 1; 9/9 passed."
+          ],
+          "limitation": "The earlier 100% coverage checkpoint on e588c13 is not representative of post-merge 2729557. The newly added failure-path tests need exact-head CI coverage verification before claiming the counters recovered to 100%; API-08 remains open for that and all contract/deployment/privacy/workflow acceptance."
+        },
+        {
+          "sourceCommit": "8fc0f41d9cceeb0d37684a77f1fb972d3fa02a1e",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/50357248836",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50357248836",
+          "ciRunId": 50357248836,
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/50357248836/artifacts/17255340448",
+          "coverageRawSummarySha256": "d4e92b610c912aa2e353f09c09780bf00bc2d8226e456da3c91512774690fd40",
+          "result": "Exact-head API Quality CI passed on PR #72 head 8fc0f41. Coverage returned to 100% on all four raw counters: lines 6,853/6,853, statements 7,384/7,384, functions 1,649/1,649, and branches 6,369/6,369. The new regression cases covered all three previously uncovered helper failures: mint receipt failure, transfer receipt failure, and a successful transfer receipt without sufficient recipient balance.",
+          "coverage": {
+            "lines": "6853/6853 (100%)",
+            "statements": "7384/7384 (100%)",
+            "functions": "1649/1649 (100%)",
+            "branches": "6369/6369 (100%)"
+          },
+          "checks": [
+            "All configured API Quality steps passed: dependency audit, generated-source bootstrap, TypeScript, Vercel entrypoint types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation.",
+            "Focused local suite passed 9/9 on the three failure paths."
+          ],
+          "limitation": "The 100% result is verified on this exact PR head; it must remain green on default after merge. API-08 remains open for contract deployment, runtime method receipts, Base Sepolia workflows, privacy rollout, provider acceptance, and retained worktree passenger disposition."
         }
       ],
       "deliveredCommit": null,
