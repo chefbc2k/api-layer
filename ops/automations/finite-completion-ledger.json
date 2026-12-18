@@ -6952,6 +6952,24 @@
             "evidence preservation"
           ],
           "limitation": "Successful CI is not proof of the failed local-fork aggregate or missing deployed/external acceptance."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "f8baf5aabd7fa0b60bf18503885ac151f2421e58",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/62",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50284824791",
+          "ciConclusion": "success",
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/50284824791/artifacts/17222437673",
+          "artifact": "output/api08-exact-head-ci-2026-12-18-run50284824791.json",
+          "artifactSha256": "b9e29b2cafa3f6b9cbb866c49773f37b5c41984258d5eafea7cd8df798a0cbdd",
+          "coverageSummarySha256": "9da8818caa5b06f016a63a8f7c4ba5733145e3593f7daa8f7d42c5a347a0e035",
+          "result": "Exact-head API Quality CI passed on f8baf5a with 100% lines, statements, functions, and branches. The CI proves the repository quality/coverage gates; the separate fork assurance and deployment acceptance remain open.",
+          "checks": [
+            "Exact-head API Quality CI success on f8baf5a.",
+            "Coverage artifact: lines 6832/6832 (100%), statements 7360/7360 (100%), functions 1648/1648 (100%), branches 6353/6353 (100%).",
+            "Regression, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed."
+          ],
+          "limitation": "API-08 remains open pending all upstream method, contract deployment, testnet, privacy, and default-delivery acceptance."
         }
       ],
       "deliveredCommit": null,
