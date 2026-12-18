@@ -99,15 +99,15 @@
     "idempotentReplay": "passed"
   },
   "cumulativeIndexerTotals": {
-    "artifactTransactionHashes": 4062,
+    "artifactTransactionHashes": 4021,
     "includedArtifacts": 7,
     "skippedArtifacts": 0,
-    "indexedReceipts": 4062,
+    "indexedReceipts": 4021,
     "provenWriteMethods": 137,
     "catalogWriteMethods": 260,
     "remainingWriteMethods": 123,
-    "rawEvents": 6153,
-    "projectionRows": 4109
+    "rawEvents": 6092,
+    "projectionRows": 4064
   },
   "aggregateRunner": "output/api-release-local-fork-assurance-2026-12-18-run1.json",
   "limitation": "This proves local-fork behavior only. API-05 default-branch accepted count remains 108/260; this method is not counted accepted until evidence delivery and exact-head/default CI."
