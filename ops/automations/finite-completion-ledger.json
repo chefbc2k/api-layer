@@ -2969,7 +2969,29 @@
             "No Base Sepolia live transaction or deployed role grant was sent.",
             "The fork was restored/isolated; the temporary role grant is not a live permission change."
           ],
-          "limitation": "Proves the direct contract behavior and clarifies the system-role prerequisite only. API-05 remains open pending explicit reviewed policy and mounted-method receipt proof for the other missing entries."
+          "limitation": "Proves the direct contract behavior and clarifies the system-role prerequisite only. API-05 remains open pending explicit reviewed policy and mounted-method receipt proof for the other missing entries.",
+          "ciHeadCommit": "b527a140c4a30c62a2dea010d02e3c628426dc29",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50309026097",
+          "ciRunId": 50309026097,
+          "ciConclusion": "success",
+          "ciChecks": [
+            "dependency audit",
+            "generated source checks",
+            "TypeScript",
+            "Vercel entrypoint types",
+            "lint",
+            "build",
+            "disposable PostgreSQL and native USDC fork",
+            "regression",
+            "coverage",
+            "API surface",
+            "actor boundaries",
+            "red team",
+            "indexer assurance",
+            "preserved measured evidence"
+          ],
+          "ciArtifactId": 17233281372,
+          "ciArtifactArchiveSha256": "0a3c1c36ddbf9d66fff973b8bb9375876fad42be098fd53756b7733c16ba9547"
         }
       ],
       "deliveredCommit": null,
