@@ -7378,6 +7378,27 @@
             "Focused local suite passed 9/9 on the three failure paths."
           ],
           "limitation": "The 100% result is verified on this exact PR head; it must remain green on default after merge. API-08 remains open for contract deployment, runtime method receipts, Base Sepolia workflows, privacy rollout, provider acceptance, and retained worktree passenger disposition."
+        },
+        {
+          "sourceCommit": "c6a80b2f8b14aa6a5f6d32924fbcc4486d5973a3",
+          "url": "https://github.com/chefbc2k/api-layer/commit/c6a80b2f8b14aa6a5f6d32924fbcc4486d5973a3",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50361699683",
+          "ciRunId": 50361699683,
+          "ciArtifact": "https://github.com/chefbc2k/api-layer/actions/runs/50361699683/artifacts/17254374967",
+          "coverageRawSummarySha256": "d4e92b610c912aa2e353f09c09780bf00bc2d8226e456da3c91512774690fd40",
+          "result": "The focused payment-token funding failure tests and their ledger evidence merged to default as c6a80b2. Exact post-merge default API Quality CI 50361699683 passed. The retained raw coverage artifact confirms lines 6,853/6,853, statements 7,384/7,384, functions 1,649/1,649, and branches 6,369/6,369 (100% each), including all three previously uncovered helper failure paths.",
+          "coverage": {
+            "lines": "6853/6853 (100%)",
+            "statements": "7384/7384 (100%)",
+            "functions": "1649/1649 (100%)",
+            "branches": "6369/6369 (100%)"
+          },
+          "checks": [
+            "Squash merge of PR #72 delivered the failure-path tests to default.",
+            "Exact post-merge API Quality workflow 50361699683 completed successfully.",
+            "Downloaded and verified raw coverage artifact 17254374967; SHA-256 d4e92b610c912aa2e353f09c09780bf00bc2d8226e456da3c91512774690fd40."
+          ],
+          "limitation": "This closes the current numeric coverage gate only. API-08 remains open for deployed contract behavior, exact-method receipts, Base Sepolia workflows, provider/security acceptance, privacy rollout, and remaining DELIVERY-01 worktree passengers."
         }
       ],
       "deliveredCommit": null,
@@ -12527,6 +12548,16 @@
             "Base Sepolia promotion remains paused behind API-04.",
             "Daily branch consolidation remains paused after DELIVERY-01 acceptance."
           ]
+        },
+        {
+          "sourceCommit": "c6a80b2f8b14aa6a5f6d32924fbcc4486d5973a3",
+          "url": "https://github.com/chefbc2k/api-layer/commit/c6a80b2f8b14aa6a5f6d32924fbcc4486d5973a3",
+          "result": "Rechecked current Codex automation.toml files for the API release owners. Three automations are ACTIVE: api-assurance-economic-invariants (API-06), api-assurance-production-indexer-write-coverage (API-04/API-05), and contracts-api (API-08/C19/C20/PRIV-ROLLOUT/COORD-01). The other nine API-scoped entries are PAUSED. The three active owners still map to unfinished acceptance, so none is eligible to pause as completed.",
+          "checks": [
+            "Read-only status check of /Users/chef/.codex/automations/api-assurance-*/automation.toml and /Users/chef/.codex/automations/contracts-api/automation.toml.",
+            "No scheduler status was changed."
+          ],
+          "limitation": "This is a local Codex scheduler snapshot; it does not establish completion of the active owners’ release items."
         }
       ],
       "deliveredCommit": null,
