@@ -28,6 +28,7 @@ import {
 } from "../../../generated/typechain/index.js";
 import { facetRegistry } from "../../client/src/generated/index.js";
 import { resolveRuntimeConfig, verifyNetwork } from "../../../scripts/alchemy-debug-lib.js";
+import { ensureForkPaymentTokenBalance as ensureIsolatedForkPaymentTokenBalance } from "../../../scripts/local-fork-payment-token-funding.js";
 import { requireVoiceLicenseCreatedEventRoute } from "../../../scripts/verify-layer1-helpers.js";
 import type { ApiExecutionContext } from "./shared/execution-context.js";
 import { RateLimiter } from "./shared/rate-limit.js";
@@ -779,20 +780,23 @@ describeLive("HTTP API contract integration", () => {
   }
 
   async function ensureForkPaymentTokenBalance(paymentToken: Contract, recipient: string, minimum: bigint) {
-    const current = BigInt(await paymentToken.balanceOf(recipient));
-    if (current >= minimum) {
-      return;
-    }
-    if (!isLoopbackRpcUrl(activeRpcUrl)) {
-      throw new Error("payment-token fixture funding is restricted to an isolated loopback fork");
-    }
-
-    const amount = minimum - current;
-    const founderBalance = BigInt(await paymentToken.balanceOf(founderAddress));
-    expect(founderBalance, "loopback fork founder token balance").toBeGreaterThanOrEqual(amount);
-    const receipt = await (await paymentToken.connect(founderWallet).transfer(recipient, amount)).wait();
-    expect(receipt?.status).toBe(1);
-    expect(BigInt(await paymentToken.balanceOf(recipient))).toBeGreaterThanOrEqual(minimum);
+    const tokenWithFunder = paymentToken.connect(founderWallet);
+    await ensureIsolatedForkPaymentTokenBalance({
+      isLoopbackFork: isLoopbackRpcUrl(activeRpcUrl),
+      recipient,
+      minimumBalance: minimum,
+      readBalance: async (account) => BigInt(await paymentToken.balanceOf(account)),
+      simulateMint: async (target, amount) => tokenWithFunder.getFunction("mint").staticCall(target, amount),
+      mint: async (target, amount) => {
+        const receipt = await (await tokenWithFunder.getFunction("mint")(target, amount)).wait();
+        return { status: receipt?.status ?? null };
+      },
+      readFunderBalance: async () => BigInt(await paymentToken.balanceOf(founderAddress)),
+      transferFromFunder: async (target, amount) => {
+        const receipt = await (await tokenWithFunder.transfer(target, amount)).wait();
+        return { status: receipt?.status ?? null };
+      },
+    });
   }
 
   beforeAll(async () => {
@@ -2055,6 +2059,8 @@ describeLive("HTTP API contract integration", () => {
         "function allowance(address owner,address spender) view returns (uint256)",
         "function approve(address spender,uint256 amount) returns (bool)",
         "function transfer(address to,uint256 amount) returns (bool)",
+        "function mint(address to,uint256 amount)",
+        "function mint(address to,uint256 amount)",
       ], provider);
       const distributionAmount = 101n;
       await ensureForkPaymentTokenBalance(paymentToken, marketplaceBuyerWallet.address, distributionAmount);
@@ -2249,6 +2255,8 @@ describeLive("HTTP API contract integration", () => {
         "function allowance(address owner,address spender) view returns (uint256)",
         "function approve(address spender,uint256 amount) returns (bool)",
         "function transfer(address to,uint256 amount) returns (bool)",
+        "function mint(address to,uint256 amount)",
+        "function mint(address to,uint256 amount)",
       ], provider);
       const distributionAmount = 101n;
       await ensureForkPaymentTokenBalance(paymentToken, marketplaceBuyerWallet.address, distributionAmount);
