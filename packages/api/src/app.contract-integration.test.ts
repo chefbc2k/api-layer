@@ -7259,7 +7259,6 @@ describeLive("HTTP API contract integration", () => {
 
     const founderRole = id("FOUNDER_ROLE");
     const founderRoleBefore = await accessControl.hasRole(founderRole, founderAddress);
-    const founderSunsetSnapshot = await captureReceiptSnapshot();
 
     const submitAccessControlWrite = async (
       routePath: string,
@@ -7296,6 +7295,8 @@ describeLive("HTTP API contract integration", () => {
 
     const boardMemberRole = id("BOARD_MEMBER_ROLE");
     const recoveredBoardMember = Wallet.createRandom().address;
+    const recoveryActiveBefore = Boolean((await accessControl.getRoleConfig(boardMemberRole)).recoveryActive);
+    const recoveredBoardMemberRoleBefore = await accessControl.hasRole(boardMemberRole, recoveredBoardMember);
     const recoveryProof = await submitAccessControlWrite(
       "/v1/access-control/admin/set-recovery-active",
       { role: boardMemberRole, active: true },
@@ -7312,6 +7313,20 @@ describeLive("HTTP API contract integration", () => {
     expect(forceAddProof.receipt.logs).toHaveLength(0);
     expect(await accessControl.hasRole(boardMemberRole, recoveredBoardMember)).toBe(true);
 
+    const recoveryRestoreProof = await submitAccessControlWrite(
+      "/v1/access-control/admin/set-recovery-active",
+      { role: boardMemberRole, active: recoveryActiveBefore },
+      null,
+    );
+    expect(recoveryRestoreProof.receipt.logs).toHaveLength(0);
+    expect(Boolean((await accessControl.getRoleConfig(boardMemberRole)).recoveryActive)).toBe(recoveryActiveBefore);
+
+    if (!recoveredBoardMemberRoleBefore) {
+      const accessControlWriter = accessControl.connect(founderWallet) as Contract;
+      await (await accessControlWriter.revokeRole(boardMemberRole, recoveredBoardMember, "fork fixture cleanup")).wait();
+      expect(await accessControl.hasRole(boardMemberRole, recoveredBoardMember)).toBe(false);
+    }
+
     const emergencyStateBefore = await emergencyFacet.getEmergencyState();
     const founderNonceBeforePausedAttempt = await provider.getTransactionCount(founderAddress);
     const pausedResponse = await apiCall(port, "POST", "/v1/access-control/admin/set-paused", {
@@ -7322,6 +7337,9 @@ describeLive("HTTP API contract integration", () => {
     expect(await provider.getTransactionCount(founderAddress)).toBe(founderNonceBeforePausedAttempt);
     expect(await emergencyFacet.getEmergencyState()).toBe(emergencyStateBefore);
 
+    // Keep the eventless recovery writes and their receipts durable for the
+    // indexer proof. Roll back only the irreversible founder-sunset lifecycle.
+    const founderSunsetSnapshot = await captureReceiptSnapshot();
     const latestBlock = await provider.getBlock("latest");
     // Keep enough headroom for the API preflight and signer queue before mining
     // the scheduled execution on a busy or remotely backed local fork.

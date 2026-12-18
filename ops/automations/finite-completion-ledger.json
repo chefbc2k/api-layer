@@ -1161,14 +1161,12 @@
       ],
       "acceptance": "Reconcile and deliver stronger proof artifact, then full exact-method execution/post-state/PostgreSQL/replay evidence for every fixed mounted key; contract-only exceptions need explicit reviewed policy.",
       "baseline": {
-        "localAcceptedMethods": 138,
+        "localAcceptedMethods": 140,
         "mountedMethods": 260,
         "openMethodKeys": [
-          "AccessControlFacet.emergencyForceAdd",
           "AccessControlFacet.executeFounderSunset",
           "AccessControlFacet.scheduleFounderSunset",
           "AccessControlFacet.setPaused",
-          "AccessControlFacet.setRecoveryActive",
           "DiamondCutFacet.diamondCut",
           "EchoScoreFacetV3.batchUpdateScores",
           "EchoScoreFacetV3.pauseEchoScoreV3",
@@ -2729,6 +2727,26 @@
             "The subsequent uncommitted snapshot-isolation patch is not covered by that CI run and requires fresh exact-head CI."
           ],
           "limitation": "Local fork only. API-04/06/07 external deployment prerequisites remain open; source patch needs a fresh CI run."
+        },
+        {
+          "sourceCommit": "f2122516a76d42a49795cd22db77c01c51f74d47",
+          "artifact": "verify-local-fork-indexer-output.json",
+          "artifactSha256": "bad8f293e13dd6dbc8621e05d87fe71638f3832bff4a247e9fa8b0c40f3f7a6e",
+          "sourceReceiptArtifact": ".runtime/local-fork-proofs/http-contract-receipts.json",
+          "sourceReceiptArtifactSha256": "8bb4912bd18f597e407e7f471ea77977375c7758b3bb5950ada19abb1e2e5f2c",
+          "result": "Added exact API-executed local-fork proofs for AccessControlFacet.setRecoveryActive and AccessControlFacet.emergencyForceAdd. The integration scenario also executed and verified scheduleFounderSunset/executeFounderSunset, then rolled back those irreversible writes to preserve later suite state; their rolled-back receipts are intentionally excluded from durable method counts. Compensating state restoration left the recovery setting and temporary role assignment in their initial state while preserving the two target-method receipts.",
+          "checks": [
+            "Focused disposable-fork integration passed: one case passed, 38 unrelated cases skipped; the four API write routes returned accepted receipts and live post-state checks passed.",
+            "PostgreSQL indexer replay passed: the run ingested 46 transaction hashes across 5 artifacts, covering 36 distinct method keys; cumulative durable method proof advanced from 138/260 to 140/260.",
+            "New exact method keys: AccessControlFacet.setRecoveryActive (two receipts, including restoration) and AccessControlFacet.emergencyForceAdd (one receipt).",
+            "TypeScript build check passed before the final test-fixture compensation adjustment; PR API Quality run 50264558931 is still in progress on earlier commit f2122516a76d42a49795cd22db77c01c51f74d47."
+          ],
+          "transactionHashes": [
+            "0x4b606c2d171cec00b0d9e710b34cc4903e22be9edee3c033fcdf0700c674e0bf",
+            "0xbe7102d722bc11bcc74f5b077afeadc12f4ccaec3a8f068aeae2b7eeb1ec5eba",
+            "0x3ddfe3a9e040f3515a2235d1aaea38994b399fbdbd5ea1742156fe07229da031"
+          ],
+          "limitation": "Disposable local fork only. Default-branch accepted evidence remains 109/260. Founder-sunset writes were rolled back, so those two keys remain open until a separate isolated proof can preserve their receipts."
         }
       ],
       "deliveredCommit": null,
@@ -6783,7 +6801,7 @@
       "deliveredCommit": null,
       "blocker": {
         "owner": "API release coordinator and deployment/security owners",
-        "action": "Keep API-08 open until upstream release requirements are accepted and delivered: API-04 deployed ProposalFacet.queue correction, identified/reviewed proposal packet and clean 446/446 read aggregate; API-05 has 138/260 locally proven methods (122 without durable method proof) and 109/260 on default (151 not delivered); API-06 deployed treasury-role/approval and beneficiary-payout proof; API-07 the two authorized fixture-backed Base Sepolia workflows; C19/C20/PRIV-ROLLOUT deployment, security, and owner-scoped privacy acceptance; and DELIVERY-01 retained-passenger review/default delivery. PR #62 exact-head API Quality CI 50250939963 passed on 6d9a882; the later founder-sunset snapshot-isolation patch is not yet covered and needs fresh exact-head CI. CONTRACTS PR #189/#190/#191 remain unmerged with failing/unavailable hosted checks and no deployment evidence."
+        "action": "Keep API-08 open until upstream release requirements are accepted and delivered: API-04 deployed ProposalFacet.queue correction, identified/reviewed proposal packet and clean 446/446 read aggregate; API-05 has 140/260 locally proven methods (120 without durable method proof) and 109/260 on default (151 not delivered); API-06 deployed treasury-role/approval and beneficiary-payout proof; API-07 the two authorized fixture-backed Base Sepolia workflows; C19/C20/PRIV-ROLLOUT deployment, security, and owner-scoped privacy acceptance; and DELIVERY-01 retained-passenger review/default delivery. PR #62 exact-head API Quality CI 50250939963 passed on 6d9a882; the later founder-sunset snapshot-isolation patch is not yet covered and needs fresh exact-head CI. CONTRACTS PR #189/#190/#191 remain unmerged with failing/unavailable hosted checks and no deployment evidence."
       }
     },
     {

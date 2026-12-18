@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T08:37:50.720Z",
+  "generatedAt": "2026-12-18T09:21:43.206Z",
   "summary": "proven working",
   "totals": {
-    "artifactTransactionHashes": 4098,
+    "artifactTransactionHashes": 4101,
     "includedArtifacts": 9,
     "skippedArtifacts": 0,
-    "indexedReceipts": 4098,
-    "provenWriteMethods": 138,
+    "indexedReceipts": 4101,
+    "provenWriteMethods": 140,
     "catalogWriteMethods": 260,
-    "remainingWriteMethods": 122,
+    "remainingWriteMethods": 120,
     "rawEvents": 6211,
     "projectionRows": 4145
   },
@@ -2847,6 +2847,64 @@
                 {
                   "block_number": "63046680",
                   "block_hash": "0xa1ae441c4942020d43bcdf22773ba7ea2f7591466876d739edd0acd18027a273"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/http-contract-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "AccessControlFacet.emergencyForceAdd": {
+      "routes": [
+        "POST /v1/access-control/admin/emergency-force-add"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "AccessControlFacet.emergencyForceAdd",
+          "affectedFacet": "AccessControlFacet",
+          "methodSignature": "emergencyForceAdd(bytes32,address)",
+          "txHash": "0x3ddfe3a9e040f3515a2235d1aaea38994b399fbdbd5ea1742156fe07229da031",
+          "blockNumber": 73291691,
+          "receipt": {
+            "status": 1,
+            "logCount": 0
+          },
+          "decodedEvents": [],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 0,
+              "rowIds": []
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73291691",
+                  "block_hash": "0xba8af655bb813bebb36d31786a0effc10d14708c6215043b7b6cbc1c4142d153"
                 }
               ]
             }
@@ -14899,6 +14957,108 @@
                 {
                   "block_number": "47882524",
                   "block_hash": "0x78b67f966ba5cf9e3a5e1e3f07e7e3dcd16ca1f2c9428736e870fed827c497c5"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/http-contract-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "AccessControlFacet.setRecoveryActive": {
+      "routes": [
+        "POST /v1/access-control/admin/set-recovery-active"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "AccessControlFacet.setRecoveryActive",
+          "affectedFacet": "AccessControlFacet",
+          "methodSignature": "setRecoveryActive(bytes32,bool)",
+          "txHash": "0x4b606c2d171cec00b0d9e710b34cc4903e22be9edee3c033fcdf0700c674e0bf",
+          "blockNumber": 73291692,
+          "receipt": {
+            "status": 1,
+            "logCount": 0
+          },
+          "decodedEvents": [],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 0,
+              "rowIds": []
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73291692",
+                  "block_hash": "0x0f63ba1a20ca320e1f93c5dbee6d8101dcf238867483e9f0b5bd0fecfa6f21aa"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/http-contract-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "AccessControlFacet.setRecoveryActive",
+          "affectedFacet": "AccessControlFacet",
+          "methodSignature": "setRecoveryActive(bytes32,bool)",
+          "txHash": "0xbe7102d722bc11bcc74f5b077afeadc12f4ccaec3a8f068aeae2b7eeb1ec5eba",
+          "blockNumber": 73291690,
+          "receipt": {
+            "status": 1,
+            "logCount": 0
+          },
+          "decodedEvents": [],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 0,
+              "rowIds": []
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73291690",
+                  "block_hash": "0x58d9d3120121939d85877aea2921139ce98fe2d32da4b43f3c60cfd6a4325644"
                 }
               ]
             }
