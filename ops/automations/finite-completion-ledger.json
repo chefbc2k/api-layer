@@ -3213,6 +3213,18 @@
             "No new method count is credited to the default-branch 143/260 durable-receipt measure from this local-only run.",
             "Exact-head API Quality CI 50390726860 passed; overall local aggregate still failed its other acceptance stages."
           ]
+        },
+        {
+          "sourceCommit": "3b927bcdc21d295f781744108a676e62dec1da53",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/75",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50392539347",
+          "ciConclusion": "success",
+          "result": "Exact-head API Quality CI passed on 3b927bc, including all configured API quality gates. Focused local-fork operator setup regressions passed 109/109 on this source before the follow-up direct-loopback-receipt improvement.",
+          "checks": [
+            "GitHub Actions API Quality run 50392539347 completed successfully on exact head 3b927bcdc21d295f781744108a676e62dec1da53.",
+            "The same-source local aggregate from 98ba844 remained failed at setup and five safe reads; it does not change accepted method receipts.",
+            "Default-delivered durable method receipts remain 143/260 pending remaining proofs and delivery."
+          ]
         }
       ],
       "deliveredCommit": null,

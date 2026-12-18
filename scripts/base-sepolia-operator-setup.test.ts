@@ -2641,6 +2641,65 @@ describe("base sepolia operator setup helpers", () => {
     );
   });
 
+  it("checks loopback transaction receipts directly and recovers with an unlisted seller asset", async () => {
+    let fallbackListed = false;
+    const apiCallFn = vi.fn()
+      .mockResolvedValueOnce({ status: 200, payload: true })
+      .mockResolvedValueOnce({ status: 202, payload: { txHash: "0xreverted-cancel" } })
+      .mockImplementationOnce(async (_port: number, method: string) => {
+        if (method === "POST") fallbackListed = true;
+        return { status: 202, payload: { txHash: "0xnew-listing" } };
+      });
+    const marketplace = {
+      getListing: vi.fn(async (tokenId: bigint) => {
+        if (tokenId === 11n) return [11n, "0xseller", 1000n, 0n, 10n, 10n, 50n, true] as const;
+        return fallbackListed
+          ? [10n, "0xseller", 1000n, 0n, 11n, 11n, 300_000n, true] as const
+          : [10n, "0xseller", 1000n, 0n, 10n, 10n, 0n, false] as const;
+      }),
+    };
+    const provider = {
+      getBlock: vi.fn().mockResolvedValue({ timestamp: 100_000 }),
+      send: vi.fn().mockResolvedValue({ timestamp: "100000" }),
+      getTransactionReceipt: vi.fn()
+        .mockResolvedValueOnce({ status: 0 })
+        .mockResolvedValueOnce({ status: 1 }),
+    };
+
+    const result = await prepareAgedListingFixture({
+      candidateVoiceHashes: ["0xexpired-active", "0xunlisted"],
+      voiceAsset: {
+        getVoiceAsset: vi.fn(async (voiceHash: string) => ({
+          createdAt: voiceHash === "0xexpired-active" ? "0" : "1",
+        })),
+        getTokenId: vi.fn(async (voiceHash: string) => (voiceHash === "0xexpired-active" ? 11n : 10n)),
+      },
+      sellerAddress: "0xseller",
+      diamondAddress: "0xdiamond",
+      port: 8787,
+      latestTimestamp: 100_000n,
+      rpcUrl: "http://127.0.0.1:8548",
+      provider: provider as any,
+      marketplace,
+      apiCallFn: apiCallFn as any,
+    });
+
+    expect(result).toMatchObject({
+      voiceHash: "0xunlisted",
+      tokenId: "10",
+      status: "ready",
+      purchaseReadiness: "purchase-ready",
+    });
+    expect(provider.getTransactionReceipt).toHaveBeenNthCalledWith(1, "0xreverted-cancel");
+    expect(provider.getTransactionReceipt).toHaveBeenNthCalledWith(2, "0xnew-listing");
+    expect(apiCallFn).not.toHaveBeenCalledWith(
+      8787,
+      "GET",
+      expect.stringMatching(/^\/v1\/transactions\//),
+      expect.anything(),
+    );
+  });
+
   it("falls back early without time travel when the listing is not loopback-eligible", async () => {
     await expect(advanceLocalForkPastMarketplaceTradingLock({
       provider: {
