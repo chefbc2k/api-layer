@@ -6795,46 +6795,50 @@
     "OwnershipFacet.acceptOwnership": {
       "abiSignature": "acceptOwnership()",
       "requiredActor": {
-        "kind": "self",
+        "kind": "pending-owner",
         "roles": [],
-        "description": "The signer acts on its own allowance, entitlement, position, or beneficiary state."
+        "description": "The signer must equal OwnershipFacet.pendingOwner; no role or current-owner privilege grants acceptance."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer acts on its own allowance, entitlement, position, or beneficiary state."
+          "description": "The signer must equal OwnershipFacet.pendingOwner; no role or current-owner privilege grants acceptance."
         },
         {
-          "kind": "protocol-state",
-          "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
+          "kind": "lifecycle",
+          "description": "A non-zero pending owner must exist, and msg.sender must equal that exact pending owner."
         }
       ],
       "postStateReadbacks": {
         "mode": "required",
         "checks": [
           {
-            "method": "OwnershipFacet.isOwnershipPolicyEnforced",
-            "assertion": "OwnershipFacet.isOwnershipPolicyEnforced reflects the receipt-confirmed OwnershipFacet.acceptOwnership transition for the affected identifiers and actor."
+            "method": "OwnershipFacet.owner",
+            "assertion": "OwnershipFacet.owner equals the caller that accepted the transfer."
+          },
+          {
+            "method": "OwnershipFacet.pendingOwner",
+            "assertion": "OwnershipFacet.pendingOwner is the zero address after acceptance."
           }
         ],
-        "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
+        "rationale": "Receipt success alone is insufficient; verify the new owner and cleared pending-owner state after finality."
       },
       "emittedEvents": {
         "mode": "all",
         "events": [
           "OwnershipFacet.OwnershipTransferred"
         ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
+        "rationale": "Successful acceptance emits OwnershipTransferred with the prior and new owner."
       },
       "balanceEffects": {
         "mode": "none",
         "effects": [],
-        "rationale": "This write changes protocol configuration or lifecycle state without moving an asset balance."
+        "rationale": "Accepting ownership changes Diamond owner and synchronized OWNER_ROLE membership but does not transfer tokens or custody."
       },
       "replayConstraints": {
-        "mode": "repeatable",
+        "mode": "state-transition",
         "keyFields": [],
-        "assertion": "Repeated calls are allowed only when each call independently satisfies authorization and state guards; each receipt must reconcile its own effects."
+        "assertion": "After acceptance, pendingOwner is cleared; the same caller cannot accept again unless a new transfer is proposed."
       },
       "liveNetworkSafety": {
         "classification": "fork-only",
@@ -6849,7 +6853,7 @@
         "projections": [
           "ownership_transfers:current"
         ],
-        "assertion": "Every expected log is decoded and projected once; duplicate ingestion is idempotent and the current/ledger projection matches post-state readbacks."
+        "assertion": "OwnershipTransferred is decoded and projected once; replay is idempotent and owner()/pendingOwner() match final state."
       }
     },
     "OwnershipFacet.cancelOwnershipTransfer": {
@@ -6864,19 +6868,15 @@
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable DIAMOND_OWNER privilege for OwnershipFacet."
-        },
-        {
-          "kind": "protocol-state",
-          "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
+          "description": "The signer must hold DIAMOND_OWNER, the current Diamond contract owner, for OwnershipFacet."
         }
       ],
       "postStateReadbacks": {
         "mode": "required",
         "checks": [
           {
-            "method": "OwnershipFacet.isOwnershipPolicyEnforced",
-            "assertion": "OwnershipFacet.isOwnershipPolicyEnforced reflects the receipt-confirmed OwnershipFacet.cancelOwnershipTransfer transition for the affected identifiers and actor."
+            "method": "OwnershipFacet.pendingOwner",
+            "assertion": "OwnershipFacet.pendingOwner is 0x0000000000000000000000000000000000000000 after the receipt-confirmed cancellation."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
@@ -6886,28 +6886,17 @@
         "events": [
           "OwnershipFacet.OwnershipTransferCancelled"
         ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
+        "rationale": "A successful cancellation emits OwnershipTransferCancelled."
       },
       "balanceEffects": {
-        "mode": "tracked",
-        "effects": [
-          {
-            "asset": "erc20",
-            "direction": "transfer",
-            "accounts": [
-              "caller",
-              "affected owner or beneficiary",
-              "protocol custody/treasury when applicable"
-            ],
-            "assertion": "Pre/post balances and allowances reconcile exactly with receipt amounts, fees, burns, mints, custody, and protocol-accounting deltas; failed or replayed calls move no value."
-          }
-        ],
-        "rationale": "This method can change ownership, custody, allowance, entitlement, supply, or a withdrawable balance."
+        "mode": "none",
+        "effects": [],
+        "rationale": "Cancelling a pending ownership transfer clears pending-owner state and emits OwnershipTransferCancelled; it does not move assets."
       },
       "replayConstraints": {
-        "mode": "state-transition",
+        "mode": "repeatable",
         "keyFields": [],
-        "assertion": "A second submission must observe the advanced lifecycle state and cannot repeat one-time ownership, value, or entitlement effects."
+        "assertion": "Each authorized cancellation independently clears pendingOwner (or confirms no transfer is pending) and emits its own receipt; no asset effect occurs."
       },
       "liveNetworkSafety": {
         "classification": "fork-only",
@@ -6922,7 +6911,7 @@
         "projections": [
           "ownership_transfers:current"
         ],
-        "assertion": "Every expected log is decoded and projected once; duplicate ingestion is idempotent and the current/ledger projection matches post-state readbacks."
+        "assertion": "OwnershipTransferCancelled is decoded and projected once per transaction; replay does not duplicate the projection and the pending-owner state is zero."
       }
     },
     "OwnershipFacet.proposeOwnershipTransfer": {
@@ -6937,58 +6926,41 @@
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable DIAMOND_OWNER privilege for OwnershipFacet."
+          "description": "The signer must hold DIAMOND_OWNER, the current Diamond contract owner, for OwnershipFacet."
         },
         {
           "kind": "argument",
-          "description": "All required address inputs are non-zero, distinct where required, and authorized for their declared relationship."
-        },
-        {
-          "kind": "protocol-state",
-          "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
+          "description": "The proposed owner must be non-zero; when approved-contract-target enforcement is enabled, it must be a contract address approved by the current owner."
         }
       ],
       "postStateReadbacks": {
         "mode": "required",
         "checks": [
           {
-            "method": "OwnershipFacet.isOwnershipPolicyEnforced",
-            "assertion": "OwnershipFacet.isOwnershipPolicyEnforced reflects the receipt-confirmed OwnershipFacet.proposeOwnershipTransfer transition for the affected identifiers and actor."
+            "method": "OwnershipFacet.pendingOwner",
+            "assertion": "OwnershipFacet.pendingOwner equals the proposed owner from the receipt-confirmed request."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
       },
       "emittedEvents": {
-        "mode": "one-of",
+        "mode": "all",
         "events": [
-          "OwnershipFacet.OwnershipTransferCancelled",
-          "OwnershipFacet.OwnershipTransferProposed",
-          "OwnershipFacet.OwnershipTransferred"
+          "OwnershipFacet.OwnershipTransferProposed"
         ],
-        "rationale": "The successful path must emit the applicable canonical event variant."
+        "rationale": "A successful proposal emits the current owner and pending owner."
       },
       "balanceEffects": {
-        "mode": "tracked",
-        "effects": [
-          {
-            "asset": "erc20",
-            "direction": "transfer",
-            "accounts": [
-              "caller",
-              "affected owner or beneficiary",
-              "protocol custody/treasury when applicable"
-            ],
-            "assertion": "Pre/post balances and allowances reconcile exactly with receipt amounts, fees, burns, mints, custody, and protocol-accounting deltas; failed or replayed calls move no value."
-          }
-        ],
-        "rationale": "This method can change ownership, custody, allowance, entitlement, supply, or a withdrawable balance."
+        "mode": "none",
+        "effects": [],
+        "rationale": "Proposing an owner updates pending-owner state and emits OwnershipTransferProposed; it does not transfer assets or change current ownership."
       },
       "replayConstraints": {
-        "mode": "state-transition",
+        "mode": "repeatable",
         "keyFields": [
           "_newOwner"
         ],
-        "assertion": "A second submission must observe the advanced lifecycle state and cannot repeat one-time ownership, value, or entitlement effects."
+        "assertion": "The current owner may replace the pending owner or resubmit the same target; each receipt must contain its own proposal event and match the final pendingOwner readback."
       },
       "liveNetworkSafety": {
         "classification": "fork-only",
@@ -6998,14 +6970,12 @@
       "indexerExpectations": {
         "mode": "required",
         "events": [
-          "OwnershipFacet.OwnershipTransferCancelled",
-          "OwnershipFacet.OwnershipTransferProposed",
-          "OwnershipFacet.OwnershipTransferred"
+          "OwnershipFacet.OwnershipTransferProposed"
         ],
         "projections": [
           "ownership_transfers:current"
         ],
-        "assertion": "Every expected log is decoded and projected once; duplicate ingestion is idempotent and the current/ledger projection matches post-state readbacks."
+        "assertion": "OwnershipTransferProposed is decoded and projected once per transaction; replay does not duplicate rows and current pendingOwner matches the proposed target."
       }
     },
     "OwnershipFacet.setApprovedOwnerTarget": {
@@ -7020,15 +6990,11 @@
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable DIAMOND_OWNER privilege for OwnershipFacet."
+          "description": "The signer must hold DIAMOND_OWNER, the current Diamond contract owner, for OwnershipFacet."
         },
         {
           "kind": "argument",
-          "description": "All required address inputs are non-zero, distinct where required, and authorized for their declared relationship."
-        },
-        {
-          "kind": "protocol-state",
-          "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
+          "description": "The approved owner target address must be non-zero."
         }
       ],
       "postStateReadbacks": {
@@ -7036,7 +7002,7 @@
         "checks": [
           {
             "method": "OwnershipFacet.isOwnerTargetApproved",
-            "assertion": "OwnershipFacet.isOwnerTargetApproved reflects the receipt-confirmed OwnershipFacet.setApprovedOwnerTarget transition for the affected identifiers and actor."
+            "assertion": "OwnershipFacet.isOwnerTargetApproved(target) equals the approved boolean from the receipt-confirmed request."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
@@ -7046,23 +7012,12 @@
         "events": [
           "OwnershipFacet.OwnershipTargetApprovalSet"
         ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
+        "rationale": "A successful target-policy change emits OwnershipTargetApprovalSet."
       },
       "balanceEffects": {
-        "mode": "tracked",
-        "effects": [
-          {
-            "asset": "erc20",
-            "direction": "transfer",
-            "accounts": [
-              "caller",
-              "affected owner or beneficiary",
-              "protocol custody/treasury when applicable"
-            ],
-            "assertion": "Pre/post balances and allowances reconcile exactly with receipt amounts, fees, burns, mints, custody, and protocol-accounting deltas; failed or replayed calls move no value."
-          }
-        ],
-        "rationale": "This method can change ownership, custody, allowance, entitlement, supply, or a withdrawable balance."
+        "mode": "none",
+        "effects": [],
+        "rationale": "Approving or revoking an owner target changes only ownership-policy storage and emits OwnershipTargetApprovalSet."
       },
       "replayConstraints": {
         "mode": "idempotent",
@@ -7070,7 +7025,7 @@
           "target",
           "approved"
         ],
-        "assertion": "Repeating the same target state either leaves state unchanged or reverts without additional balance, event-projection, or lifecycle effects."
+        "assertion": "Repeating the same target state leaves approval state unchanged or reverts, without asset effects or duplicate indexer projections."
       },
       "liveNetworkSafety": {
         "classification": "fork-only",
@@ -7085,7 +7040,7 @@
         "projections": [
           "ownership_transfers:current"
         ],
-        "assertion": "Every expected log is decoded and projected once; duplicate ingestion is idempotent and the current/ledger projection matches post-state readbacks."
+        "assertion": "The ownership-policy event is decoded and projected once into its configured ownership_transfers current projection; replay does not duplicate the projection and the policy readback matches the receipt."
       }
     },
     "OwnershipFacet.setOwnershipPolicyEnforced": {
@@ -7100,11 +7055,11 @@
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable DIAMOND_OWNER privilege for OwnershipFacet."
+          "description": "The signer must hold DIAMOND_OWNER, the current Diamond contract owner, for OwnershipFacet."
         },
         {
-          "kind": "protocol-state",
-          "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
+          "kind": "argument",
+          "description": "Disabling enforcement reverts after approved-contract-target enforcement is enabled; enabling enforcement is allowed."
         }
       ],
       "postStateReadbacks": {
@@ -7112,7 +7067,7 @@
         "checks": [
           {
             "method": "OwnershipFacet.isOwnershipPolicyEnforced",
-            "assertion": "OwnershipFacet.isOwnershipPolicyEnforced reflects the receipt-confirmed OwnershipFacet.setOwnershipPolicyEnforced transition for the affected identifiers and actor."
+            "assertion": "OwnershipFacet.isOwnershipPolicyEnforced equals the enforced boolean from the receipt-confirmed request."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
@@ -7122,19 +7077,19 @@
         "events": [
           "OwnershipFacet.OwnershipPolicyEnforcementSet"
         ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
+        "rationale": "A successful policy change emits OwnershipPolicyEnforcementSet."
       },
       "balanceEffects": {
         "mode": "none",
         "effects": [],
-        "rationale": "This write changes protocol configuration or lifecycle state without moving an asset balance."
+        "rationale": "Changing the ownership-policy flag changes only policy storage and emits OwnershipPolicyEnforcementSet."
       },
       "replayConstraints": {
         "mode": "idempotent",
         "keyFields": [
           "enforced"
         ],
-        "assertion": "Repeating the same target state either leaves state unchanged or reverts without additional balance, event-projection, or lifecycle effects."
+        "assertion": "Repeating the same policy value leaves the flag unchanged or reverts; attempting to disable an already enabled locked policy reverts."
       },
       "liveNetworkSafety": {
         "classification": "fork-only",
@@ -7149,7 +7104,7 @@
         "projections": [
           "ownership_transfers:current"
         ],
-        "assertion": "Every expected log is decoded and projected once; duplicate ingestion is idempotent and the current/ledger projection matches post-state readbacks."
+        "assertion": "The ownership-policy event is decoded and projected once into its configured ownership_transfers current projection; replay does not duplicate the projection and the policy readback matches the receipt."
       }
     },
     "OwnershipFacet.transferOwnership": {
@@ -7164,58 +7119,45 @@
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable DIAMOND_OWNER privilege for OwnershipFacet."
+          "description": "The signer must hold DIAMOND_OWNER, the current Diamond contract owner, for OwnershipFacet."
         },
         {
           "kind": "argument",
-          "description": "All required address inputs are non-zero, distinct where required, and authorized for their declared relationship."
-        },
-        {
-          "kind": "protocol-state",
-          "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
+          "description": "The new owner must be non-zero; when approved-contract-target enforcement is enabled, it must be an approved contract. AccessControl storage must be initialized so OWNER_ROLE synchronization succeeds."
         }
       ],
       "postStateReadbacks": {
         "mode": "required",
         "checks": [
           {
-            "method": "OwnershipFacet.isOwnershipPolicyEnforced",
-            "assertion": "OwnershipFacet.isOwnershipPolicyEnforced reflects the receipt-confirmed OwnershipFacet.transferOwnership transition for the affected identifiers and actor."
+            "method": "OwnershipFacet.owner",
+            "assertion": "OwnershipFacet.owner equals the new owner from the receipt-confirmed request."
+          },
+          {
+            "method": "OwnershipFacet.pendingOwner",
+            "assertion": "OwnershipFacet.pendingOwner is 0x0000000000000000000000000000000000000000 after direct ownership transfer."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
       },
       "emittedEvents": {
-        "mode": "one-of",
+        "mode": "all",
         "events": [
-          "OwnershipFacet.OwnershipTransferCancelled",
-          "OwnershipFacet.OwnershipTransferProposed",
           "OwnershipFacet.OwnershipTransferred"
         ],
-        "rationale": "The successful path must emit the applicable canonical event variant."
+        "rationale": "A successful direct transfer emits OwnershipTransferred with the previous and new owners."
       },
       "balanceEffects": {
-        "mode": "tracked",
-        "effects": [
-          {
-            "asset": "erc20",
-            "direction": "transfer",
-            "accounts": [
-              "caller",
-              "affected owner or beneficiary",
-              "protocol custody/treasury when applicable"
-            ],
-            "assertion": "Pre/post balances and allowances reconcile exactly with receipt amounts, fees, burns, mints, custody, and protocol-accounting deltas; failed or replayed calls move no value."
-          }
-        ],
-        "rationale": "This method can change ownership, custody, allowance, entitlement, supply, or a withdrawable balance."
+        "mode": "none",
+        "effects": [],
+        "rationale": "Direct ownership transfer changes Diamond owner and synchronized OWNER_ROLE membership but does not transfer tokens or custody."
       },
       "replayConstraints": {
         "mode": "state-transition",
         "keyFields": [
           "_newOwner"
         ],
-        "assertion": "A second submission must observe the advanced lifecycle state and cannot repeat one-time ownership, value, or entitlement effects."
+        "assertion": "After the transfer, the former owner cannot repeat the write; owner() must show the new owner and no pending owner remains."
       },
       "liveNetworkSafety": {
         "classification": "never-automate-live",
@@ -7225,14 +7167,12 @@
       "indexerExpectations": {
         "mode": "required",
         "events": [
-          "OwnershipFacet.OwnershipTransferCancelled",
-          "OwnershipFacet.OwnershipTransferProposed",
           "OwnershipFacet.OwnershipTransferred"
         ],
         "projections": [
           "ownership_transfers:current"
         ],
-        "assertion": "Every expected log is decoded and projected once; duplicate ingestion is idempotent and the current/ledger projection matches post-state readbacks."
+        "assertion": "OwnershipTransferred is decoded and projected once; replay is idempotent and owner() matches the new owner."
       }
     },
     "PaymentFacet.approveMultisigWithdrawal": {

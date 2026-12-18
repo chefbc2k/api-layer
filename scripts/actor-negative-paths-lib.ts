@@ -92,6 +92,8 @@ function contractDenialsFor(kind: WriteInvariant["requiredActor"]["kind"]): stri
       return ["missing-required-role"];
     case "owner-or-approved":
       return ["not-owner-or-approved"];
+    case "pending-owner":
+      return ["not-current-pending-owner"];
     case "allowance":
       return ["insufficient-token-allowance"];
     case "self":

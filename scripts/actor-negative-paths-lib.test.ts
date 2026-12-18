@@ -135,10 +135,11 @@ describe("actor negative-path coverage", () => {
     )).toBe(true);
   });
 
-  it("maps ownership, self, contract-only, and permissionless writes to their correct negative condition", () => {
+  it("maps ownership, pending-owner, self, contract-only, and permissionless writes to their correct negative condition", () => {
     const report = buildActorNegativePathReport(policy, surface, reviewed, "2026-08-03T00:00:00.000Z");
     const expected = {
       "owner-or-approved": "not-owner-or-approved",
+      "pending-owner": "not-current-pending-owner",
       self: "signer-subject-mismatch",
       contract: "eoa-not-authorized-protocol-contract",
     } as const;
