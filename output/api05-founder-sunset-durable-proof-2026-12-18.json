@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-18T12:16:50Z",
+  "mode": "isolated loopback Base Sepolia fork",
+  "chainId": 84532,
+  "receiptArtifact": "output/api05-founder-sunset-access-control-2026-12-18.json",
+  "receiptTransactionHashes": [
+    "0x401b5108eaffaab5add12f34cecc6b63f083dac807cd58f18fe4b994163c1d62",
+    "0x5a48183f0030674935fe98e4d7c0e19774d4259355af2ac8268e0150e7626358",
+    "0x5f101a3d4fd612a27c1725751a36e2621664dacb3f4e62239088eea5ed3a7855",
+    "0x6633e4b30b11701ce384166eaf32e86369f55599a7ec345e23243053680a263e",
+    "0xc9f30df087eaf58f1935ffd3d2202e7426f3584433ba2a8a0e6ab581c98073b3"
+  ],
+  "testCommand": "API_LAYER_RUN_CONTRACT_INTEGRATION=1 API_LAYER_PRESERVE_FOUNDER_SUNSET_RECEIPTS=1 pnpm exec vitest run packages/api/src/app.contract-integration.test.ts -t \"proves four reachable AccessControl writes and rejects excluded setPaused\" --maxWorkers 1",
+  "testResult": "1 passed, 38 unrelated integration cases skipped; test used a separately launched disposable Anvil fork on loopback port 18548, then the fork was stopped.",
+  "indexerCommand": "pnpm run proof:indexer:local-fork-receipts",
+  "newMethodProofs": [
+    {
+      "methodKey": "AccessControlFacet.scheduleFounderSunset",
+      "transactionHash": "0x5a48183f0030674935fe98e4d7c0e19774d4259355af2ac8268e0150e7626358",
+      "blockNumber": 73371649,
+      "receipt": {
+        "status": 1,
+        "logCount": 1
+      },
+      "decodedEvents": [
+        {
+          "rawEventId": "1",
+          "logIndex": 0,
+          "eventKey": "AccessControlFacet.FounderSunsetScheduled(uint256)"
+        }
+      ],
+      "postgres": {
+        "rawEvents": {
+          "table": "raw_events",
+          "rowCount": 1,
+          "rowIds": [
+            "1"
+          ]
+        },
+        "projections": [],
+        "blockJournal": {
+          "table": "indexer_blocks",
+          "rowCount": 1,
+          "rows": [
+            {
+              "block_number": "73371649",
+              "block_hash": "0x87c8ef303f4fc4a2f089c9e5660eb384dc77650828920b609e8748dfb99589b7"
+            }
+          ]
+        }
+      },
+      "replay": {
+        "status": "idempotent",
+        "unchanged": true
+      }
+    },
+    {
+      "methodKey": "AccessControlFacet.executeFounderSunset",
+      "transactionHash": "0x5f101a3d4fd612a27c1725751a36e2621664dacb3f4e62239088eea5ed3a7855",
+      "blockNumber": 73371651,
+      "receipt": {
+        "status": 1,
+        "logCount": 1
+      },
+      "decodedEvents": [
+        {
+          "rawEventId": "2",
+          "logIndex": 0,
+          "eventKey": "AccessControlFacet.FounderSunsetExecuted(uint256)"
+        }
+      ],
+      "postgres": {
+        "rawEvents": {
+          "table": "raw_events",
+          "rowCount": 1,
+          "rowIds": [
+            "2"
+          ]
+        },
+        "projections": [],
+        "blockJournal": {
+          "table": "indexer_blocks",
+          "rowCount": 1,
+          "rows": [
+            {
+              "block_number": "73371651",
+              "block_hash": "0x0be3b621a00d6673f381697f1c84e6c9821109eb597045a63a8fe2692e9cc52b"
+            }
+          ]
+        }
+      },
+      "replay": {
+        "status": "idempotent",
+        "unchanged": true
+      }
+    }
+  ],
+  "cumulativeMethodTotals": {
+    "proven": 143,
+    "total": 260,
+    "remaining": 117
+  },
+  "defaultBranchMethodProof": {
+    "proven": 109,
+    "total": 260,
+    "notDelivered": 151
+  },
+  "result": "The isolated-fork AccessControl scenario proved both founder-sunset schedule and execution via mounted HTTP routes, including successful receipts/events, and the receipts were persisted with raw-event/block-journal evidence and idempotent replay.",
+  "limitation": "Local-fork evidence only. It does not verify deployment or deliver method evidence to default."
+}

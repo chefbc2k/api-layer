@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T12:09:35.156Z",
+  "generatedAt": "2026-12-18T12:16:51.071Z",
   "summary": "proven working",
   "totals": {
-    "artifactTransactionHashes": 4202,
-    "includedArtifacts": 10,
+    "artifactTransactionHashes": 4207,
+    "includedArtifacts": 11,
     "skippedArtifacts": 0,
-    "indexedReceipts": 4202,
-    "provenWriteMethods": 141,
+    "indexedReceipts": 4207,
+    "provenWriteMethods": 143,
     "catalogWriteMethods": 260,
-    "remainingWriteMethods": 119,
-    "rawEvents": 6373,
+    "remainingWriteMethods": 117,
+    "rawEvents": 6375,
     "projectionRows": 4259
   },
   "reports": {
@@ -2920,6 +2920,112 @@
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
             ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "AccessControlFacet.emergencyForceAdd",
+          "affectedFacet": "AccessControlFacet",
+          "methodSignature": "emergencyForceAdd(bytes32,address)",
+          "txHash": "0xc9f30df087eaf58f1935ffd3d2202e7426f3584433ba2a8a0e6ab581c98073b3",
+          "blockNumber": 73371647,
+          "receipt": {
+            "status": 1,
+            "logCount": 0
+          },
+          "decodedEvents": [],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 0,
+              "rowIds": []
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73371647",
+                  "block_hash": "0x874509c2a5362cf6352bc59aac04164240e7d591de516ebeb423a6132f8b05b8"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/api05-founder-sunset-access-control-2026-12-18.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "AccessControlFacet.executeFounderSunset": {
+      "routes": [
+        "POST /v1/access-control/admin/execute-founder-sunset"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "AccessControlFacet.executeFounderSunset",
+          "affectedFacet": "AccessControlFacet",
+          "methodSignature": "executeFounderSunset()",
+          "txHash": "0x5f101a3d4fd612a27c1725751a36e2621664dacb3f4e62239088eea5ed3a7855",
+          "blockNumber": 73371651,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "2",
+              "logIndex": 0,
+              "eventKey": "AccessControlFacet.FounderSunsetExecuted(uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "2"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73371651",
+                  "block_hash": "0x0be3b621a00d6673f381697f1c84e6c9821109eb597045a63a8fe2692e9cc52b"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/api05-founder-sunset-access-control-2026-12-18.json"
+            ],
+            "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
         }
@@ -14512,6 +14618,70 @@
       "classification": "proven working",
       "result": "proven working"
     },
+    "AccessControlFacet.scheduleFounderSunset": {
+      "routes": [
+        "POST /v1/access-control/admin/schedule-founder-sunset"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "AccessControlFacet.scheduleFounderSunset",
+          "affectedFacet": "AccessControlFacet",
+          "methodSignature": "scheduleFounderSunset(uint256)",
+          "txHash": "0x5a48183f0030674935fe98e4d7c0e19774d4259355af2ac8268e0150e7626358",
+          "blockNumber": 73371649,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "1",
+              "logIndex": 0,
+              "eventKey": "AccessControlFacet.FounderSunsetScheduled(uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "1"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73371649",
+                  "block_hash": "0x87c8ef303f4fc4a2f089c9e5660eb384dc77650828920b609e8748dfb99589b7"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/api05-founder-sunset-access-control-2026-12-18.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
     "AccessControlFacet.setDefaultValidityPeriod": {
       "routes": [
         "POST /v1/access-control/admin/set-default-validity-period"
@@ -14994,6 +15164,48 @@
           "methodKey": "AccessControlFacet.setRecoveryActive",
           "affectedFacet": "AccessControlFacet",
           "methodSignature": "setRecoveryActive(bytes32,bool)",
+          "txHash": "0x401b5108eaffaab5add12f34cecc6b63f083dac807cd58f18fe4b994163c1d62",
+          "blockNumber": 73371648,
+          "receipt": {
+            "status": 1,
+            "logCount": 0
+          },
+          "decodedEvents": [],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 0,
+              "rowIds": []
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73371648",
+                  "block_hash": "0x22766480c9f790e945172dbce9b25ca0fb08ab79b2d4b6f117c0263b918102b9"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/api05-founder-sunset-access-control-2026-12-18.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "AccessControlFacet.setRecoveryActive",
+          "affectedFacet": "AccessControlFacet",
+          "methodSignature": "setRecoveryActive(bytes32,bool)",
           "txHash": "0x4b606c2d171cec00b0d9e710b34cc4903e22be9edee3c033fcdf0700c674e0bf",
           "blockNumber": 73291692,
           "receipt": {
@@ -15030,6 +15242,48 @@
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
             ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "AccessControlFacet.setRecoveryActive",
+          "affectedFacet": "AccessControlFacet",
+          "methodSignature": "setRecoveryActive(bytes32,bool)",
+          "txHash": "0x6633e4b30b11701ce384166eaf32e86369f55599a7ec345e23243053680a263e",
+          "blockNumber": 73371646,
+          "receipt": {
+            "status": 1,
+            "logCount": 0
+          },
+          "decodedEvents": [],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 0,
+              "rowIds": []
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73371646",
+                  "block_hash": "0x38373681275d4af5ee0262e3271f911bf38b5bb9196f482564b9e3753a8977fe"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/api05-founder-sunset-access-control-2026-12-18.json"
+            ],
+            "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
         },

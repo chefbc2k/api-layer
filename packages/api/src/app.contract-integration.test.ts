@@ -7280,6 +7280,7 @@ describeLive("HTTP API contract integration", () => {
     if (await skipWhenFundingBlocked(ctx, "AccessControl receipt/indexer proof", [
       { address: founderAddress, minimumWei: ethers.parseEther("0.00002") },
     ])) return;
+    const preserveFounderSunsetReceipts = process.env.API_LAYER_PRESERVE_FOUNDER_SUNSET_RECEIPTS === "1";
 
     const founderRole = id("FOUNDER_ROLE");
     const founderRoleBefore = await accessControl.hasRole(founderRole, founderAddress);
@@ -7345,7 +7346,7 @@ describeLive("HTTP API contract integration", () => {
     expect(recoveryRestoreProof.receipt.logs).toHaveLength(0);
     expect(Boolean((await accessControl.getRoleConfig(boardMemberRole)).recoveryActive)).toBe(recoveryActiveBefore);
 
-    if (!recoveredBoardMemberRoleBefore) {
+    if (!recoveredBoardMemberRoleBefore && !preserveFounderSunsetReceipts) {
       const accessControlWriter = accessControl.connect(founderWallet) as Contract;
       await (await accessControlWriter.revokeRole(boardMemberRole, recoveredBoardMember, "fork fixture cleanup")).wait();
       expect(await accessControl.hasRole(boardMemberRole, recoveredBoardMember)).toBe(false);
@@ -7362,13 +7363,15 @@ describeLive("HTTP API contract integration", () => {
     expect(await emergencyFacet.getEmergencyState()).toBe(emergencyStateBefore);
 
     // Keep the eventless recovery writes and their receipts durable for the
-    // indexer proof. Roll back only the irreversible founder-sunset lifecycle.
-    const founderSunsetSnapshot = await captureReceiptSnapshot();
+    // indexer proof. By default, roll back the irreversible founder-sunset
+    // lifecycle so the shared loopback fork stays reusable. A dedicated fork
+    // may opt in to preserving these receipts for durable method proof.
+    const founderSunsetSnapshot = preserveFounderSunsetReceipts ? null : await captureReceiptSnapshot();
     const latestBlock = await provider.getBlock("latest");
     // Keep enough headroom for the API preflight and signer queue before mining
     // the scheduled execution on a busy or remotely backed local fork.
     const executeAt = BigInt(latestBlock!.timestamp + 3_600);
-    await submitAccessControlWrite(
+    const scheduleFounderSunsetProof = await submitAccessControlWrite(
       "/v1/access-control/admin/schedule-founder-sunset",
       { executeAt: executeAt.toString() },
       "FounderSunsetScheduled",
@@ -7376,16 +7379,22 @@ describeLive("HTTP API contract integration", () => {
     await provider.send("evm_setNextBlockTimestamp", [ethers.toQuantity(executeAt)]);
     await provider.send("anvil_mine", ["0x1"]);
 
-    await submitAccessControlWrite(
+    const executeFounderSunsetProof = await submitAccessControlWrite(
       "/v1/access-control/admin/execute-founder-sunset",
       {},
       "FounderSunsetExecuted",
     );
     expect(await accessControl.isFounderSunsetActive()).toBe(true);
     expect(await accessControl.hasRole(founderRole, founderAddress)).toBe(false);
-    expect(await restoreReceiptSnapshot(founderSunsetSnapshot)).toBe(true);
-    expect(await accessControl.hasRole(founderRole, founderAddress)).toBe(founderRoleBefore);
-    expect(await accessControl.isFounderSunsetActive()).toBe(false);
+    if (founderSunsetSnapshot) {
+      expect(await restoreReceiptSnapshot(founderSunsetSnapshot)).toBe(true);
+      expect(await accessControl.hasRole(founderRole, founderAddress)).toBe(founderRoleBefore);
+      expect(await accessControl.isFounderSunsetActive()).toBe(false);
+    } else {
+      expect(scheduleFounderSunsetProof.receipt.status).toBe(1);
+      expect(executeFounderSunsetProof.receipt.status).toBe(1);
+      expect(await accessControl.isFounderSunsetActive()).toBe(true);
+    }
   }, 180_000);
 
   it("proves the emergency incident, containment, scheduled-resume, and immediate-resume receipts", async (ctx) => {

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-18T12:16:48.770Z",
+  "summary": "proven working",
+  "status": "proven working",
+  "rolledBackReceiptObservations": 0,
+  "transactionHashes": [
+    "0x401b5108eaffaab5add12f34cecc6b63f083dac807cd58f18fe4b994163c1d62",
+    "0x5a48183f0030674935fe98e4d7c0e19774d4259355af2ac8268e0150e7626358",
+    "0x5f101a3d4fd612a27c1725751a36e2621664dacb3f4e62239088eea5ed3a7855",
+    "0x6633e4b30b11701ce384166eaf32e86369f55599a7ec345e23243053680a263e",
+    "0xc9f30df087eaf58f1935ffd3d2202e7426f3584433ba2a8a0e6ab581c98073b3"
+  ]
+}
