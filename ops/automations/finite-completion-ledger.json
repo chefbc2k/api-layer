@@ -1192,6 +1192,21 @@
           "artifact": "docs/UPGRADE_PROPOSAL_FACET.md",
           "result": "Read-only review found a ProposalFacet upgrade and rollback runbook in PR #189, including selector replacement, storage-preserving deployment, selector verification, and rollback steps. A search of tracked CONTRACTS documentation found no APLA/proposal packet. Latest hosted Foundry run 50281603119 failed before executing any job steps; PR #189 remains draft/open and no deployment evidence exists.",
           "limitation": "The runbook is not an APLA packet or owner approval. The approved target, hosted contract checks, owner key, simulation, deployed transaction/block, and API-04 rerun are still required."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "5daf06f11937c516d0b85c18f5d34404fd9c8b72",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "artifact": "output/contracts-pr-189-local-foundry-2026-12-18.json",
+          "artifactSha256": "bd4a7c6c215920ebc063740c7d4ae759e862b5354006cc9ba548a0f0995fde6e",
+          "testCommand": "forge test --json --match-path test/foundry/governance/ProposalFacet.t.sol",
+          "result": "Exact PR #189 source compiled locally and the targeted ProposalFacet Foundry suite passed 56/56 tests. Hosted Foundry and security jobs did not start because GitHub Actions reported an account billing/spending-limit gate (runner_id=0, no steps); those statuses are not contract test failures. The PR remains open/draft; deployed ProposalFacet.queue and the API aggregate are not yet verified.",
+          "checks": [
+            "Local Foundry: 56 passed, 0 failed, 0 skipped.",
+            "GitHub Foundry run 49935428834 and security run 49935428661 have runner_id=0 and no executed steps.",
+            "Annotation states: recent account payments failed or the spending limit needs to be increased."
+          ],
+          "limitation": "Local unit tests do not substitute for hosted security analysis, deployed queue behavior, or the 446-read API fork aggregate; contract deployment evidence remains missing."
         }
       ],
       "deliveredCommit": null,
