@@ -9890,6 +9890,24 @@
             "https://github.com/chefbc2k/api-layer/commit/1b1e0700edcd53d0ed9d51aa383d2ce47d57a9ca"
           ],
           "result": "Frozen commit is an ancestor of current default and changes only five documentation lines. The 791 uncommitted entries cannot be inspected because the retained path has no source files or Git metadata; this worktree record remains open."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "recordType": "retained_worktree_recheck_delivery",
+          "sourceCommit": "6eb59ee072ba3ccdb5ad32b562a1ba2bda876bfe",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/57",
+          "mergedCommit": "c894c240111edfd713d54e5115a36f6b8e1603d4",
+          "artifact": "output/delivery-01-retained-commit-recheck-2026-12-18.json",
+          "artifactSha256": "89296bdac91a38adb59199a5ad9861acdf5e6d44282b8f6cdb739f8047dcf85b",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50220537841",
+          "ciRunId": 50220537841,
+          "ciHeadCommit": "6eb59ee072ba3ccdb5ad32b562a1ba2bda876bfe",
+          "ciConclusion": "success",
+          "defaultBranchCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/50221662760",
+          "defaultBranchCiRunId": 50221662760,
+          "defaultBranchCiHeadCommit": "c894c240111edfd713d54e5115a36f6b8e1603d4",
+          "defaultBranchCiConclusion": "success",
+          "result": "PR #57 merged the retained frozen-commit recheck to default. Exact PR-head API Quality CI and exact merged-commit API Quality CI passed. DELIVERY-01 remains in progress because the three unavailable uncommitted passengers still need recovery/export and review."
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
