@@ -3638,7 +3638,29 @@
             "Configured payment token identity differs from canonical Base Sepolia USDC; deployment/payment owner must confirm whether MOCK is intentional or provide an approved token configuration/deployment plan.",
             "API-04 remains unaccepted; explicit promotion opt-in is unset and API profile RPC values remain loopback."
           ],
-          "limitation": "This is read-only chain/configuration evidence only. It does not establish deployment approval, fixture readiness, API-04 acceptance, or permission to change the deployed token configuration."
+          "limitation": "This is read-only chain/configuration evidence only. It does not establish deployment approval, fixture readiness, API-04 acceptance, or permission to change the deployed token configuration.",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/56",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50216242087",
+          "ciRunId": 50216242087,
+          "ciHeadCommit": "da482cb0ee3d0eb4587467a12d196aa46af204e6",
+          "ciConclusion": "success",
+          "ciChecks": [
+            "Critical dependency audit",
+            "Pinned selector codegen",
+            "TypeScript",
+            "Vercel entrypoint types",
+            "Lint",
+            "Build",
+            "Disposable PostgreSQL and native USDC fork",
+            "Regression",
+            "Coverage",
+            "API surface",
+            "Actor boundaries",
+            "Red team",
+            "Indexer assurance",
+            "Evidence preservation"
+          ],
+          "ciLimitation": "This verifies the API-07 read-only evidence and ledger delivery on this PR head only. It does not accept API-07 or establish API-04 deployment, token configuration approval, actor funding, or promotion transactions."
         }
       ],
       "deliveredCommit": null,
