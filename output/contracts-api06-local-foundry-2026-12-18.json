@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "recordType": "local_contract_api06_validation",
+  "observedOn": "2026-12-18",
+  "results": {
+    "pr190": {
+      "pullRequest": 190,
+      "url": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+      "sourceCommit": "e849571a28c003cf73be215f72e9d956bf85df7f",
+      "command": "forge test -v --summary --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol",
+      "runUrls": [
+        "https://github.com/chefbc2k/CONTRACTS/actions/runs/50281603119",
+        "https://github.com/chefbc2k/CONTRACTS/actions/runs/50281603136"
+      ],
+      "tests": [
+        {
+          "name": "test_BuybackMechanism_AmountExceedsAccumulator()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_BuybackMechanism_BuybackPaused()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_BuybackMechanism_CadenceNotMet()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_BuybackMechanism_RouterFailure()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_BuybackMechanism_ThresholdValidation()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_BuybackMechanism_TokenNotSet()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_MevProtection_CommitHashValidation()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_MevProtection_CommitmentAlreadyRevealed()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_MevProtection_CommitmentMismatch()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_MevProtection_CommitmentNotFound()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_MevProtection_RevealDeadlineExpired()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_MevProtection_RevealTooEarly()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_MultiTokenPayment_ApprovalFailure()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_MultiTokenPayment_InsufficientBalance()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_MultiTokenPayment_TokenTransferFailure()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_MultiTokenPayment_USDC_Success()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_PaymentDistribution_ContractPaused()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_PaymentDistribution_DeadlineExpired()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_PaymentDistribution_FlashbotsSuggested()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_PaymentDistribution_HighValueRequiresCommit()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_PaymentDistribution_InvalidDistribution()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_PaymentDistribution_InvalidToken()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_PaymentDistribution_ZeroAmount()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_StakingIntegration_AllocationCalculation()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_StakingIntegration_AllocationTooHigh()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_StakingIntegration_AllocationTooLow()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_StakingIntegration_MatchingRewardTokenFundsPool()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_StakingIntegration_MismatchedRewardTokenKeepsFullUsdcTreasuryAllocation()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_TreasurySignerRoleUsesSupportedAdminChain()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_TreasuryWithdrawal_CooldownEnforcement()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_TreasuryWithdrawal_InsufficientApprovals()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_TreasuryWithdrawal_InvalidMultisigApproval()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_TreasuryWithdrawal_LimitExceeded()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_TreasuryWithdrawal_MultisigApproval()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_TreasuryWithdrawal_MultisigApprovalsResetAfterExecution()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_TreasuryWithdrawal_MultisigPathEnforcesWithdrawalLimit()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_TreasuryWithdrawal_RejectsWeakRequiredApprovals()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_TreasuryWithdrawal_WindowExpiration()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_WithdrawAmountPath_RespectsPause()",
+          "status": "PASS"
+        }
+      ]
+    },
+    "pr191": {
+      "pullRequest": 191,
+      "url": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+      "sourceCommit": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
+      "commands": [
+        "forge test -v --summary --match-path test/foundry/token/vesting/VestingCreationTest.t.sol",
+        "forge test -v --summary --match-path test/foundry/token/vesting/VestingEdgeCaseTest.t.sol"
+      ],
+      "runUrls": [
+        "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287740",
+        "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287775"
+      ],
+      "tests": [
+        {
+          "name": "testCreateAllVestingTypes()",
+          "status": "PASS"
+        },
+        {
+          "name": "testCreateCexVesting()",
+          "status": "PASS"
+        },
+        {
+          "name": "testCreateDevFundVesting()",
+          "status": "PASS"
+        },
+        {
+          "name": "testCreateFounderVesting()",
+          "status": "PASS"
+        },
+        {
+          "name": "testCreateFounderVestingMaxAmount()",
+          "status": "PASS"
+        },
+        {
+          "name": "testCreateFounderVestingMinAmount()",
+          "status": "PASS"
+        },
+        {
+          "name": "testCreateMultipleVestingSchedules()",
+          "status": "PASS"
+        },
+        {
+          "name": "testCreatePublicVesting()",
+          "status": "PASS"
+        },
+        {
+          "name": "testCreateTeamVestingAdvisor()",
+          "status": "PASS"
+        },
+        {
+          "name": "testCreateTeamVestingExecutive()",
+          "status": "PASS"
+        },
+        {
+          "name": "testCreateTeamVestingTeam()",
+          "status": "PASS"
+        },
+        {
+          "name": "testCreateVestingLargeAmount()",
+          "status": "PASS"
+        },
+        {
+          "name": "testRevertCreateCexVestingUnauthorized()",
+          "status": "PASS"
+        },
+        {
+          "name": "testRevertCreateDevFundVestingUnauthorized()",
+          "status": "PASS"
+        },
+        {
+          "name": "testRevertCreateFounderVestingExistingSchedule()",
+          "status": "PASS"
+        },
+        {
+          "name": "testRevertCreateFounderVestingUnauthorized()",
+          "status": "PASS"
+        },
+        {
+          "name": "testRevertCreateFounderVestingZeroAddress()",
+          "status": "PASS"
+        },
+        {
+          "name": "testRevertCreateFounderVestingZeroAmount()",
+          "status": "PASS"
+        },
+        {
+          "name": "testRevertCreatePublicVestingUnauthorized()",
+          "status": "PASS"
+        },
+        {
+          "name": "testRevertCreateTeamVestingExistingSchedule()",
+          "status": "PASS"
+        },
+        {
+          "name": "testRevertCreateTeamVestingUnauthorized()",
+          "status": "PASS"
+        },
+        {
+          "name": "testRevertCreateTeamVestingZeroAddress()",
+          "status": "PASS"
+        },
+        {
+          "name": "testRevertCreateTeamVestingZeroAmount()",
+          "status": "PASS"
+        },
+        {
+          "name": "testAmountSubtractionEdgeCases()",
+          "status": "PASS"
+        },
+        {
+          "name": "testBlockTimestampBoundaries()",
+          "status": "PASS"
+        },
+        {
+          "name": "testCalculationOverflowProtection()",
+          "status": "PASS"
+        },
+        {
+          "name": "testCliffBoundaryAmount()",
+          "status": "PASS"
+        },
+        {
+          "name": "testComplexCalculationLimits()",
+          "status": "PASS"
+        },
+        {
+          "name": "testConcurrentReleaseAttempts()",
+          "status": "PASS"
+        },
+        {
+          "name": "testConcurrentTransferAttempts()",
+          "status": "PASS"
+        },
+        {
+          "name": "testCreateWithMinimalPositiveAmount()",
+          "status": "PASS"
+        },
+        {
+          "name": "testEmergencyScenarioOperations()",
+          "status": "PASS"
+        },
+        {
+          "name": "testGasLimitWithManySchedules()",
+          "status": "PASS"
+        },
+        {
+          "name": "testMaximumVestingAmount()",
+          "status": "PASS"
+        },
+        {
+          "name": "testMaximumVestingDuration()",
+          "status": "PASS"
+        },
+        {
+          "name": "testMinimumVestingAmount()",
+          "status": "PASS"
+        },
+        {
+          "name": "testMinimumVestingDuration()",
+          "status": "PASS"
+        },
+        {
+          "name": "testOperationsWithContractAddresses()",
+          "status": "PASS"
+        },
+        {
+          "name": "testRapidStateChanges()",
+          "status": "PASS"
+        },
+        {
+          "name": "testReentrancyProtectionRelease()",
+          "status": "PASS"
+        },
+        {
+          "name": "testReleaseAtExactCliffTime()",
+          "status": "PASS"
+        },
+        {
+          "name": "testReleaseAtExactFullVesting()",
+          "status": "PASS"
+        },
+        {
+          "name": "testReleaseOneSecondAfterCliff()",
+          "status": "PASS"
+        },
+        {
+          "name": "testReleaseOneSecondBeforeFullVesting()",
+          "status": "PASS"
+        },
+        {
+          "name": "testRevertCreateWithMaxUint256()",
+          "status": "PASS"
+        },
+        {
+          "name": "testStorageSlotCollisions()",
+          "status": "PASS"
+        },
+        {
+          "name": "testUnpredictableBlockConditions()",
+          "status": "PASS"
+        },
+        {
+          "name": "testZeroVestingDuration()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_CreateDevFundAndPublicAndCex_RevertBranches()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_CreateTeamVesting_RevertsInvalidType()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_QuarterlyStandardFunctions_Branches()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_ReleaseStandardVestingFor_CliffAndRevokedBranches()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_RevokedSchedule_RevertPaths()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_StandardRelease_CreditsBeneficiaryAndConservesSupply()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_StandardRelease_FunctionPaths()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_StandardVestingViews_AndCalculators()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_StandardVesting_RevertsWithoutSchedule()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_StandardViews_RevertWhenRevoked()",
+          "status": "PASS"
+        },
+        {
+          "name": "test_veGetVestingSchedule_RevertsWithoutSchedule()",
+          "status": "PASS"
+        }
+      ]
+    }
+  },
+  "testCounts": {
+    "pr190": {
+      "passed": 39,
+      "failed": 0
+    },
+    "pr191": {
+      "passed": 59,
+      "failed": 0
+    }
+  },
+  "notableBeneficiaryProof": "PR #191 test_StandardRelease_CreditsBeneficiaryAndConservesSupply passed.",
+  "hostedCiStatus": "GitHub annotations: the jobs were not started because recent account payments failed or the spending limit needs to be increased. Hosted contract tests/security analysis did not execute.",
+  "limitations": [
+    "Local Foundry tests do not establish deployed treasury roles/approval observability or deployed beneficiary payout.",
+    "No contract deployment or chain transaction was performed.",
+    "Hosted CI/security jobs remain blocked before startup by GitHub account billing."
+  ]
+}
