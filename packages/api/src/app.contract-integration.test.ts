@@ -7330,6 +7330,10 @@ describeLive("HTTP API contract integration", () => {
     expect(recoveryProof.receipt.logs).toHaveLength(0);
     expect((await accessControl.getRoleConfig(boardMemberRole)).recoveryActive).toBe(true);
 
+    // The emergency add is already covered by durable proof. On the shared
+    // fork, revert its fixture role instead of attempting a revoke that may
+    // not be authorized by the role's current admin configuration.
+    const forceAddSnapshot = preserveFounderSunsetReceipts ? null : await captureReceiptSnapshot();
     const forceAddProof = await submitAccessControlWrite(
       "/v1/access-control/admin/emergency-force-add",
       { role: boardMemberRole, account: recoveredBoardMember },
@@ -7337,6 +7341,10 @@ describeLive("HTTP API contract integration", () => {
     );
     expect(forceAddProof.receipt.logs).toHaveLength(0);
     expect(await accessControl.hasRole(boardMemberRole, recoveredBoardMember)).toBe(true);
+    if (forceAddSnapshot) {
+      expect(await restoreReceiptSnapshot(forceAddSnapshot)).toBe(true);
+      expect(await accessControl.hasRole(boardMemberRole, recoveredBoardMember)).toBe(recoveredBoardMemberRoleBefore);
+    }
 
     const recoveryRestoreProof = await submitAccessControlWrite(
       "/v1/access-control/admin/set-recovery-active",
@@ -7345,12 +7353,6 @@ describeLive("HTTP API contract integration", () => {
     );
     expect(recoveryRestoreProof.receipt.logs).toHaveLength(0);
     expect(Boolean((await accessControl.getRoleConfig(boardMemberRole)).recoveryActive)).toBe(recoveryActiveBefore);
-
-    if (!recoveredBoardMemberRoleBefore && !preserveFounderSunsetReceipts) {
-      const accessControlWriter = accessControl.connect(founderWallet) as Contract;
-      await (await accessControlWriter.revokeRole(boardMemberRole, recoveredBoardMember, "fork fixture cleanup")).wait();
-      expect(await accessControl.hasRole(boardMemberRole, recoveredBoardMember)).toBe(false);
-    }
 
     const emergencyStateBefore = await emergencyFacet.getEmergencyState();
     const founderNonceBeforePausedAttempt = await provider.getTransactionCount(founderAddress);
