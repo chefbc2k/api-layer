@@ -1118,6 +1118,13 @@
           "artifact": "output/contracts-api-release-status-2026-12-17.json",
           "result": "Refreshed CONTRACTS PR #189: still open/draft at 5daf06f; latest Foundry run 49935428834 and Security run 49935428661 both failed. No merge or deployed ProposalFacet.queue proof is present.",
           "limitation": "The status snapshot does not substitute for successful hosted validation, contract merge/deployment, and a clean 446/446 API fork aggregate."
+        },
+        {
+          "sourceCommit": "18d30a7d2288340ee9f4a28ee0610744693eaaf0",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-18-run2.json",
+          "artifactSha256": "52194796b2a1817a5d52f1fc3717a0f4049343b6e08ffd8a04eb870461f04873",
+          "result": "Fresh safe-read aggregate passed 444/446 checks. ProposalFacet.getActiveProposals timed out and ProposalFacet.queue returned HTTP 500. Repository review found ProposalFacet source, tests, and an older governance proposal capture report, but no current proposal packet/APLA document or evidence of a redeployed correction. API-04 remains waiting_dependency.",
+          "limitation": "No deployed contract revision, upgrade transaction, APLA packet, or clean 446/446 read aggregate is established."
         }
       ],
       "deliveredCommit": null,
@@ -1136,7 +1143,7 @@
       ],
       "acceptance": "Reconcile and deliver stronger proof artifact, then full exact-method execution/post-state/PostgreSQL/replay evidence for every fixed mounted key; contract-only exceptions need explicit reviewed policy.",
       "baseline": {
-        "localAcceptedMethods": 137,
+        "localAcceptedMethods": 138,
         "mountedMethods": 260,
         "openMethodKeys": [
           "AccessControlFacet.emergencyForceAdd",
@@ -1144,7 +1151,6 @@
           "AccessControlFacet.scheduleFounderSunset",
           "AccessControlFacet.setPaused",
           "AccessControlFacet.setRecoveryActive",
-          "BurnThresholdFacet.thresholdBurnTokensFrom",
           "DiamondCutFacet.diamondCut",
           "EchoScoreFacetV3.batchUpdateScores",
           "EchoScoreFacetV3.pauseEchoScoreV3",
@@ -1266,10 +1272,10 @@
         "defaultAcceptedMethods": 109,
         "inventoryReconciliationRequired": false,
         "reconciledAgainst": {
-          "sourceCommit": "f32163750e19ed0af9cb00971378daf062865740",
+          "sourceCommit": "18d30a7d2288340ee9f4a28ee0610744693eaaf0",
           "catalog": "packages/client/src/index.ts#getAllWriteInvariantDefinitions",
           "proofArtifact": "verify-local-fork-indexer-output.json",
-          "proofArtifactSha256": "8246270cdaecb38479aabd30f379ddeac8420b9c48feda524d6bb3ed237d5262"
+          "proofArtifactSha256": "46d02b58f3702c8fbc2b325d5687f2b636d236d5f6e8337cb8f5feb04adfb576"
         }
       },
       "evidence": [
@@ -2672,6 +2678,26 @@
           "artifactSha256": "2dc4cec168cf37de8b2f46a85b128ede316a742a69bedf5d6a5c29ba2785809f",
           "result": "Recorded the full aggregate run failure with sanitized structured gaps; this negative evidence is retained so focused proof is not conflated with aggregate acceptance.",
           "limitation": "Aggregate runner remains a release blocker pending the listed HTTP fixture/state-order and safe-read gaps."
+        },
+        {
+          "sourceCommit": "18d30a7d2288340ee9f4a28ee0610744693eaaf0",
+          "artifact": "output/api05-threshold-burn-from-proof-2026-12-18.json",
+          "artifactSha256": "51e66541e1580acb06b4348083160da0197b46d85602ad8bd2a5e004d959f1d4",
+          "aggregateArtifact": "verify-local-fork-indexer-output.json",
+          "aggregateSha256": "46d02b58f3702c8fbc2b325d5687f2b636d236d5f6e8337cb8f5feb04adfb576",
+          "aggregateRunArtifact": "output/api-release-local-fork-assurance-2026-12-18-run2.json",
+          "aggregateRunSha256": "52194796b2a1817a5d52f1fc3717a0f4049343b6e08ffd8a04eb870461f04873",
+          "result": "Added exact method proof for BurnThresholdFacet.thresholdBurnTokensFrom through the API on a disposable Base Sepolia fork at loopback. The successful receipt records allowance consumption, founder balance and total-supply deltas, decoded ThresholdBurn event, and successful API event query. Independent PostgreSQL ingestion found two canonical raw-event rows and one block-journal row; replay was idempotent. Cumulative local proof is 138/260 methods (122 remain); default-branch proof remains 109/260.",
+          "checks": [
+            "Focused role-guard suite: 93 tests passed.",
+            "Focused contract integration: the delegated threshold-burn proof passed (1 passed, 38 unrelated tests skipped).",
+            "Local-fork PostgreSQL receipt proof: 1 transaction / 1 write method; 2 raw events; replay unchanged.",
+            "Cumulative artifact: 4,067 receipts, 138 proven methods, 260 catalog methods, 122 remaining, 6,162 raw events, 4,108 projections.",
+            "Fresh aggregate assurance is retained as failed evidence: two HTTP integration failures (staking InvalidTierConfig and threshold setter InvalidRole), governance runner missing SENDER, ProposalFacet.getActiveProposals timeout, and ProposalFacet.queue HTTP 500."
+          ],
+          "transactionHash": "0xe23289254a1f199574582401fa0808ea00d1e187a3b83202cd7b6f7bccd6cad6",
+          "blockNumber": 73289635,
+          "limitation": "Local-fork proof only; no Base Sepolia live write. The new method evidence is not yet delivered to default. Full aggregate assurance remains failed."
         }
       ],
       "deliveredCommit": null,
@@ -6698,7 +6724,7 @@
       "deliveredCommit": null,
       "blocker": {
         "owner": "API release coordinator and deployment/security owners",
-        "action": "The 100% raw coverage threshold is verified on exact-head hosted CI. Keep API-08 open until its upstream release requirements are accepted and delivered: API-04 deployed ProposalFacet.queue correction and 446/446 read aggregate; API-05 remaining 124 exact-method proofs at the latest local aggregate (136/260, including this threshold-burn method); the remote default ledger is now 108/260 after delivery of the threshold-burn proof, and the other 124 local method keys still need proof or reviewed policy dispositions; API-06 deployed treasury roles/approval and vesting beneficiary proof; API-07 the two authorized fixture-backed Base Sepolia workflows; C19/C20/PRIV-ROLLOUT deployment, security and owner-scoped privacy acceptance; and DELIVERY-01 default-branch delivery. Contract candidate validation also requires restoration of GitHub Actions account billing/spending capacity; current CONTRACTS workflow annotations confirm jobs are blocked before steps. Current CONTRACTS PR #189/#190/#191 now include dedicated upgrade/deployment paths and local Foundry proof, but hosted validation remains blocked by GitHub account billing/spending limits; no contract deployment or deployed beneficiary/role evidence exists."
+        "action": "Keep API-08 open until upstream release requirements are accepted and delivered: API-04 deployed ProposalFacet.queue correction, identified/reviewed proposal packet and clean 446/446 read aggregate; API-05 has 138/260 locally proven methods (122 without durable method proof) and 109/260 on default (151 not delivered); API-06 deployed treasury-role/approval and beneficiary-payout proof; API-07 the two authorized fixture-backed Base Sepolia workflows; C19/C20/PRIV-ROLLOUT deployment, security, and owner-scoped privacy acceptance; and DELIVERY-01 retained-passenger review/default delivery. PR #62 latest exact-head CI failed its role-count assertion, so this head has no green current CI result; exact-head CI must pass after the correction is delivered. CONTRACTS PR #189/#190/#191 remain unmerged with failing/unavailable hosted checks and no deployment evidence."
       }
     },
     {
