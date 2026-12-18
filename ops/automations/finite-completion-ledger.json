@@ -116,7 +116,7 @@
       "dependsOn": [
         "API-01"
       ],
-      "acceptance": "Configured deterministic existing runner, green aggregate receipt/event/post-state/gap artifacts and runner gates with default delivery.",
+      "acceptance": "Configured deterministic existing runner, green aggregate receipt/event/post-state/gap artifacts and runner gates with default delivery. Also review the current proposal packet and deployed contract interface for readability and required APLA changes; if changes are needed, update the packet and verify its redeployment to the currently used contract, including deployed ProposalFacet.queue behavior.",
       "baseline": null,
       "evidence": [
         {
@@ -2699,7 +2699,7 @@
       "ownerAutomationId": "api-assurance-economic-invariants",
       "status": "in_progress",
       "dependsOn": [],
-      "acceptance": "Freeze concrete economic blocker/method subcriteria, then prove actual beneficiary credit, supported treasury roles, approval observability and named economic consequences with real fork/PostgreSQL/replay evidence; funding/provider portions reference their owners.",
+      "acceptance": "Freeze concrete economic blocker/method subcriteria, then prove actual beneficiary credit, supported treasury roles, approval observability and named economic consequences with real fork/PostgreSQL/replay evidence; funding/provider portions reference their owners. Review whether treasury rule changes are required for capability evidence; if required, implement and deploy them to the currently used contract. Prove actor roles, approval observability, beneficiary payout/credit, supply conservation, and best-practice beneficiary evidence.",
       "baseline": {
         "sourceCommit": "52aa54d3bcf8ee0eae5d6f2f0651c9ee678d9560",
         "checklist": [
@@ -3401,7 +3401,7 @@
         "API-01",
         "API-04"
       ],
-      "acceptance": "Both marketplace and governance safe Base Sepolia scenarios accepted with configured deliberate live readiness, tx/block/actor/delta/events and default delivery.",
+      "acceptance": "Both marketplace and governance safe Base Sepolia scenarios accepted with configured deliberate live readiness, tx/block/actor/delta/events and default delivery. Run only after contract/economic prerequisites are accepted: create or verify isolated origin/home-scope test identities, provision/fund the approved actors, configure explicit live opt-in and the approved non-loopback RPC, then prove both workflows and record exact actor, transaction, block, balance-delta, and event evidence.",
       "baseline": null,
       "evidence": [
         {
