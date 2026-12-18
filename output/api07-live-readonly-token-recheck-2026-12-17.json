@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "kind": "api07-live-readonly-target-and-funding-recheck",
+  "observedAt": "2026-12-18T03:17:29.289Z",
+  "sourceDefaultCommit": "7bbf82a80be7452fb005108c9bd9a9b71fb4255f",
+  "network": {
+    "name": "Base Sepolia",
+    "chainId": 84532,
+    "latestBlock": 73209903,
+    "rpcCredentialValueRecorded": false
+  },
+  "target": {
+    "diamondAddress": "0xa14088AcbF0639EF1C3655768a3001E6B8DC9669",
+    "diamondCodePresent": true,
+    "diamondCodeBytes": 1291
+  },
+  "paymentToken": {
+    "configuredByDiamond": "0xf976bb0f0a4091d41B149AE6D4Cda8cac232b2F2",
+    "configuredSymbol": "MOCK",
+    "configuredDecimals": 18,
+    "matchesCircleBaseSepoliaUsdc": false,
+    "canonicalBaseSepoliaUsdc": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "canonicalSymbol": "USDC",
+    "canonicalDecimals": 6,
+    "canonicalUsdcCodePresent": true,
+    "tokenIdentitySource": "Read directly from the canonical token's symbol() and decimals() calls on Base Sepolia.",
+    "releaseDisposition": "The configured token is not canonical Base Sepolia USDC. The deployment/payment owner must confirm whether MOCK is intentional for these fixture-backed workflows or provide an approved token configuration and deployment path before API-07 can claim USDC readiness."
+  },
+  "actors": {
+    "privateKeysRecorded": false,
+    "addressesRecorded": false,
+    "threeConfiguredActorsAreDistinct": true,
+    "nativeBalancesEth": [
+      0.000101104999999919,
+      0.000100264176943067,
+      0.000100873999999919
+    ],
+    "configuredMockTokenBalances": [
+      9.03e-13,
+      6.405e-15,
+      4e-15
+    ],
+    "configuredMockTokenBuyerAllowance": 4e-15,
+    "canonicalUsdcBalances": [
+      0,
+      0,
+      0
+    ],
+    "canonicalUsdcBuyerAllowance": 0,
+    "fundingReady": false
+  },
+  "safety": {
+    "operations": [
+      "eth_chainId",
+      "eth_blockNumber",
+      "eth_getCode",
+      "eth_call"
+    ],
+    "readOnly": true,
+    "transactionsSent": false,
+    "signaturesRequested": false,
+    "promotionOptInChanged": false,
+    "environmentFilesChanged": false
+  },
+  "acceptanceEffect": "The live target existence check is now verified. API-07 remains waiting_dependency: API-04 is unaccepted; the secure API profile still lacks explicit promotion opt-in and uses loopback RPC URLs; the three actors have no canonical test USDC and only about 0.0001 native token each; the deployed diamond's payment token is MOCK (18 decimals), not canonical Base Sepolia USDC."
+}

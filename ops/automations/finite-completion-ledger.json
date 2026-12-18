@@ -3625,12 +3625,48 @@
             "explicit-live-opt-in, direct-live-rpc, and direct-diagnostics-rpc failed"
           ],
           "limitation": "API-07 still waits for API-04 and an approved direct non-loopback RPC with explicit secure-profile opt-in; the marketplace and governance fixture workflows remain unexecuted."
+        },
+        {
+          "sourceCommit": "7bbf82a80be7452fb005108c9bd9a9b71fb4255f",
+          "artifact": "output/api07-live-readonly-token-recheck-2026-12-17.json",
+          "observedAt": "2026-12-18T03:17:29.289Z",
+          "command": "Read-only ethers JSON-RPC calls: eth_chainId, eth_blockNumber, eth_getCode, eth_call; RPC URL and signer keys loaded in memory and not logged.",
+          "result": "Base Sepolia chainId 84532 and configured diamond code were confirmed at block 73209903. Diamond PaymentFacet.getUsdcToken() returns token 0xf976bb0f0a4091d41B149AE6D4Cda8cac232b2F2 (symbol MOCK, 18 decimals), not canonical Base Sepolia USDC 0x036CbD53842c5426634e7929541eC2318f3dCF7e (symbol USDC, 6 decimals). Founder/seller/buyer actors are distinct but have zero canonical USDC, zero buyer canonical-USDC allowance, and about 0.0001 native token each. No transactions or signatures were sent.",
+          "checks": [
+            "Live target existence is now confirmed read-only.",
+            "Canonical USDC balances and allowance do not satisfy promotion fixture funding.",
+            "Configured payment token identity differs from canonical Base Sepolia USDC; deployment/payment owner must confirm whether MOCK is intentional or provide an approved token configuration/deployment plan.",
+            "API-04 remains unaccepted; explicit promotion opt-in is unset and API profile RPC values remain loopback."
+          ],
+          "limitation": "This is read-only chain/configuration evidence only. It does not establish deployment approval, fixture readiness, API-04 acceptance, or permission to change the deployed token configuration.",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/56",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50216242087",
+          "ciRunId": 50216242087,
+          "ciHeadCommit": "da482cb0ee3d0eb4587467a12d196aa46af204e6",
+          "ciConclusion": "success",
+          "ciChecks": [
+            "Critical dependency audit",
+            "Pinned selector codegen",
+            "TypeScript",
+            "Vercel entrypoint types",
+            "Lint",
+            "Build",
+            "Disposable PostgreSQL and native USDC fork",
+            "Regression",
+            "Coverage",
+            "API surface",
+            "Actor boundaries",
+            "Red team",
+            "Indexer assurance",
+            "Evidence preservation"
+          ],
+          "ciLimitation": "This verifies the API-07 read-only evidence and ledger delivery on this PR head only. It does not accept API-07 or establish API-04 deployment, token configuration approval, actor funding, or promotion transactions."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
-        "owner": "API release operator",
-        "action": "Resolve API-04 first. The current secure .env has valid distinct founder/seller/buyer identities and founder/SENDER match, but API_LAYER_BASE_SEPOLIA_PROMOTION_READY is unset and both RPC URLs resolve to loopback 127.0.0.1:8548. Configure approved direct non-loopback Base Sepolia RPCs and explicit opt-in in the approved secure profile. Then confirm buyer USDC/allowance, aged listing, governance proposer role/voting power, and run both authorized fixture-backed workflows. The fresh read-only preflight exited before the live target query; no workflow transactions were sent."
+        "owner": "API release operator and API deployment/payment owner",
+        "action": "Resolve API-04 first. The current live target and diamond code are reachable, but the API profile still has explicit promotion opt-in unset and loopback RPC URLs. Read-only inspection at Base Sepolia block 73209903 found the diamond payment token is MOCK (18 decimals), not canonical Base Sepolia USDC (6 decimals), and the three distinct configured actors have zero canonical USDC and zero buyer allowance, with only about 0.0001 native token each. The deployment/payment owner must confirm whether MOCK is intentional for these two workflows or provide an approved token configuration and deployment path. Then use an approved direct Base Sepolia RPC, explicitly opt in, provision sufficient test funds and allowance through the approved path, verify aged listing/governance readiness, and run the two authorized fixture-backed workflows. No live workflow transaction was sent."
       },
       "handoffNote": "Do not change local .env or send testnet transactions until API-04 is accepted, the approved secure profile explicitly opts in, and fixture funding is verified. The two fixture-backed workflows have already been authorized by the user."
     },
