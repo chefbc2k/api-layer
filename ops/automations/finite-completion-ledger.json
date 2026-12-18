@@ -3791,6 +3791,22 @@
             "Full #190 repository Slither: 6 findings, exit 255; no finding names the changed PaymentFacet."
           ],
           "limitation": "Local analyzer evidence does not replace hosted security/Foundry checks. PR #190 hosted jobs failed before steps; neither contract PR is merged/deployed, and treasury roles/approval/beneficiary deployment evidence remains missing."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "e82c07071657daba6e276a201d3ca993200dce76",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/70",
+          "exactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/50335838224",
+          "exactHeadCiConclusion": "in_progress",
+          "result": "Reconciled the two local-fork marketplace/treasury regression failures in the Dec 18 run 5 artifact: the loopback buyer began with zero payment tokens and the old fixture required the founder to hold enough tokens for transfer. Added a loopback-only funding helper that simulates an authorized token mint, verifies the minted balance, otherwise uses a funded transfer, and fails closed when neither is possible. This is fixture readiness work only; it adds no on-chain receipts and does not accept API-06.",
+          "checks": [
+            "Source failure artifact: output/api-release-local-fork-assurance-2026-12-18-run5.json (source commit c1d70b49ab7374a7e33a77266293a5281f66f7d5); two marketplace/treasury cases failed at the zero buyer token balance check.",
+            "Focused helper tests passed 6/6 for existing balance, non-loopback rejection, mint, transfer fallback, no-funding failure, and mint-without-balance failure.",
+            "pnpm exec tsc -p tsconfig.json --noEmit passed.",
+            "Focused ESLint passed on the integration fixture and helper files.",
+            "Exact-head API Quality CI 50335838224 is in progress; the local-fork aggregate has not yet been rerun."
+          ],
+          "limitation": "The current worktree has no approved RPC, Diamond address, signer configuration, or reachable loopback fork. The integration/fork aggregate still needs to run after CI with the approved isolated setup; no beneficiary or treasury payout proof is claimed."
         }
       ],
       "deliveredCommit": null,
