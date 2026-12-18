@@ -4,7 +4,7 @@ The user's scope clarification supersedes the earlier cross-repository completio
 
 ## Applied state
 
-- **Current Codex automation inventory checked December 16, 2026:** 3 active and 34 paused across 37 automations. The 3 active API jobs are `api-assurance-production-indexer-write-coverage`, `api-assurance-economic-invariants`, and `contracts-api`; each still owns open API-04/API-05, API-06, or API-08/rollout work.
+- **Current Codex automation inventory rechecked December 18, 2026:** 3 active and 34 paused across 37 automations. The 3 active API jobs are `api-assurance-production-indexer-write-coverage`, `api-assurance-economic-invariants`, and `contracts-api`; each still owns open API-04/API-05, API-06, or API-08/rollout work.
 - **13 of the 16 API-scoped jobs are paused.** This includes completed/consolidated owners (API-01, API-02, DELIVERY-01, TEST-01) and dependency/external-waiting owners (API-07, C19/C20). There is no completed job among the 3 active jobs to pause at this snapshot.
 - The other 21 Codex automations are paused. The prior Paperclip stop receipt remains historical; no Paperclip work is part of this API release.
 - No further automation creation or non-API resumption is authorized by this plan. Resume a paused API owner only when its recorded dependency changes.
@@ -29,7 +29,7 @@ Current verification is actual GitHub [API quality run 43797771150](https://gith
 
 | Job | Owned API scope | Stopping point |
 | --- | --- | --- |
-| Production Indexer Write Coverage | API-04/API-05; API-03 is already accepted | Merge CONTRACTS PR #189 with its guarded ProposalFacet replacement script/runbook, restore GitHub billing, run hosted checks, deploy, rerun API-04, and continue exact-method proof. Local regression passes; hosted contract validation is blocked by GitHub payment/spending-limit enforcement. Latest artifact has 136/260 local proofs; default is 108/260 after PR #27 delivery, leaving 124 local method keys open. |
+| Production Indexer Write Coverage | API-04/API-05; API-03 is already accepted | Merge CONTRACTS PR #189 with its guarded ProposalFacet replacement script/runbook, restore GitHub billing, run hosted checks, deploy, rerun API-04, and continue exact-method proof. Local regression passes; hosted contract validation is blocked by GitHub payment/spending-limit enforcement. Latest cumulative artifact has 140/260 local durable method proofs; default is 109/260, leaving 120 local keys without durable proof and 151 local proofs not delivered to default. Run 4 added receipts but no new unique method key. |
 | Economic Invariants | API-06 | Finish deployed treasury role/approval observability and vesting beneficiary-credit proof. Candidate contract PR #190 has a dedicated PaymentFacet replacement/rollback script, generated selector manifest, and 10 focused Foundry tests passing locally. PR #191 has the local beneficiary-credit regression. Hosted checks cannot start because GitHub reports account payment failure or an insufficient spending limit; deployed role/payout evidence is absent. |
 | API release completion coordinator | API-08, PRIV-ROLLOUT, COORD-01 | Close only after API release, owner-scoped privacy rollout, security/deployment and coordination criteria have verified evidence. |
 
@@ -38,7 +38,7 @@ Base Sepolia Promotion and Coinbase backend completion are paused while their AP
 
 ## Ledger and stop rules
 
-`ops/automations/finite-completion-ledger.json` contains **14 API acceptance items**. API-01/API-02/API-03, DELIVERY-01, and TEST-01 are accepted (5/14 top-level items, 35.7%); API-04/API-05/API-06/API-08 and external/dependency items remain open. The 24 removed PC/frontend items remain preserved under `excludedItems` with `excluded_scope`; exclusions are not earned completion and are not prerequisites. Do not average heterogeneous ticket/method/unit counts into a production-readiness percentage.
+`ops/automations/finite-completion-ledger.json` contains **14 API acceptance items**. API-01/API-02/API-03 and TEST-01 are accepted (4/14 top-level items, 28.6%); DELIVERY-01 remains in progress pending three unavailable uncommitted passengers. API-04/API-05/API-06/API-08 and external/dependency items remain open. The 24 removed PC/frontend items remain preserved under `excludedItems` with `excluded_scope`; exclusions are not earned completion and are not prerequisites. Do not average heterogeneous ticket/method/unit counts into a production-readiness percentage.
 
 Read the latest actual default branch and owning instructions before edits, preserve unrelated worktrees, use pinned dependencies and explicit deployment selection, and update only owned ledger fields from current source. Source and commits belong to this repo and its isolated worktrees. Never blindly replace concurrent JSON owner updates. Validate meaningful affected tests and all required gates; unavailable integrations remain blockers. Safely deliver scoped changes to the actual default `master`, verify remote refs and real CI, and retain exact proof/source/command/result/commit evidence.
 

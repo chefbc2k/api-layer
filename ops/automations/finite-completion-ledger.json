@@ -1143,6 +1143,23 @@
           "limitation": "Failed aggregate; diagnostic evidence, not acceptance. Corrected deployed ProposalFacet.queue and current proposal/APLA packet are still missing; live Base Sepolia transactions were not sent.",
           "indexerArtifact": "verify-local-fork-indexer-output.json",
           "indexerArtifactSha256": "dae6246a6df846b08c101406821c83c4b896aa15b62ce177a3472747f5a8067b"
+        },
+        {
+          "sourceCommit": "455d4102cbe4939a3a1096a19ffdfd49f12a5820",
+          "artifact": "output/api-release-local-fork-assurance-2026-12-18-run4.json",
+          "artifactSha256": "500090e07cecddd66c7f6fd9a2d509c727914a1a49efd4f657a6a72137e2a6a7",
+          "runMode": "local-fork",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50265606400",
+          "ciConclusion": "success",
+          "result": "The full local-fork aggregate completed with 11 stages passing and four remaining gaps. Marketplace purchase proof is now proven working (15 routes, 16 evidence records). Safe reads passed 444/446; ProposalFacet.queue still returns HTTP 500 and RightsFacet.getRightsGroup reverts with ARRAY_RANGE_ERROR(50). Governance proof summary remains deeper issues; the HTTP integration stage failed at configureRole with HTTP 500. Exact-head API Quality CI passed on this source.",
+          "checks": [
+            "Run command: pnpm run verify:local-fork --output output/api-release-local-fork-assurance-2026-12-18-run4.json --continue-on-gap, using local Anvil at 127.0.0.1:8548, chainId 84532; live-network flags were not enabled.",
+            "Generated surface gate passed: 492 methods, 218 events, 260/260 write invariants.",
+            "Marketplace purchase proof passed with payment distribution, asset release and withdrawal evidence; artifact SHA-256 dc6371c692bcd6c0508cb872aa393be1618254453b048d3bc34dba79383254b2.",
+            "Safe-read artifact reports 232 reads + 214 events = 446 attempts; 444 passed and two gaps remain.",
+            "Targeted local-fork access-control integration passed 1/1 with 38 unrelated cases skipped when Alchemy simulation and diagnostics were disabled; this confirms the configureRole route can pass without external trace diagnostics."
+          ],
+          "limitation": "Aggregate is not accepted: deployed ProposalFacet.queue and proposal/APLA packet evidence are absent; RightsFacet.getRightsGroup needs a valid fixture or explicit disposition; governance proof remains unresolved; no contract deployment or live Base Sepolia transaction occurred."
         }
       ],
       "deliveredCommit": null,
@@ -2747,6 +2764,22 @@
             "0x3ddfe3a9e040f3515a2235d1aaea38994b399fbdbd5ea1742156fe07229da031"
           ],
           "limitation": "Disposable local fork only. Default-branch accepted evidence remains 109/260. Founder-sunset writes were rolled back, so those two keys remain open until a separate isolated proof can preserve their receipts."
+        },
+        {
+          "sourceCommit": "455d4102cbe4939a3a1096a19ffdfd49f12a5820",
+          "artifact": "verify-local-fork-indexer-output.json",
+          "artifactSha256": "0a31670b98f7684b5f9347df45f3ed9e24a5a5a3bb62f75f0131d7b658e0a2b6",
+          "aggregateArtifact": "output/api-release-local-fork-assurance-2026-12-18-run4.json",
+          "aggregateArtifactSha256": "500090e07cecddd66c7f6fd9a2d509c727914a1a49efd4f657a6a72137e2a6a7",
+          "marketplaceArtifact": ".runtime/local-fork-proofs/marketplace-purchase.json",
+          "marketplaceArtifactSha256": "dc6371c692bcd6c0508cb872aa393be1618254453b048d3bc34dba79383254b2",
+          "result": "Run 4 event-indexer ingestion and replay passed: cumulative evidence is 4,157 receipts, 140/260 durable method keys, 6,305 raw events and 4,211 projections. The run ingested 56 transaction hashes across five artifacts and covered 47 method keys in that batch, but added no new cumulative method key beyond 140. Default-delivered proof remains 109/260.",
+          "checks": [
+            "PostgreSQL ingestion and idempotent replay passed for the 56 run-specific transaction hashes.",
+            "Cumulative durable method proof: 140/260 (120 without evidence); default branch: 109/260 (151 not delivered).",
+            "The previously open AccessControlFacet.setRecoveryActive and AccessControlFacet.emergencyForceAdd keys now have durable receipts and remain included in the cumulative 140."
+          ],
+          "limitation": "Run 4 increased receipts but did not advance the unique-method count. Local disposable-fork evidence is not default-branch delivery or production deployment certification."
         }
       ],
       "deliveredCommit": null,
@@ -6796,12 +6829,28 @@
             "TypeScript, Vercel entrypoint types, lint, build, disposable PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
           ],
           "limitation": "Subsequent marketplace deadline/expired-fixture and read-fixture decoupling edits are not covered by this run and require a new exact-head CI result."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "sourceCommit": "455d4102cbe4939a3a1096a19ffdfd49f12a5820",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/62",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50265606400",
+          "ciConclusion": "success",
+          "ciArtifactId": 17212767905,
+          "ciCoverageSummarySha256": "9da8818caa5b06f016a63a8f7c4ba5733145e3593f7daa8f7d42c5a347a0e035",
+          "result": "Exact-head API Quality CI passed on 455d410, including regression, measured coverage, API surface, actor boundaries, red team, indexer assurance and evidence preservation. The downloaded coverage-summary artifact reports 100% lines, statements, functions and branches. The local-fork aggregate run 4 on the same source remains failed with the API-04 gaps recorded above.",
+          "checks": [
+            "Run: https://github.com/chefbc2k/api-layer/actions/runs/50265606400",
+            "Coverage artifact: 100% lines (6,832/6,832), statements (7,360/7,360), functions (1,648/1,648), branches (6,353/6,353).",
+            "CI artifact id 17212767905; coverage-summary SHA-256 9da8818caa5b06f016a63a8f7c4ba5733145e3593f7daa8f7d42c5a347a0e035."
+          ],
+          "limitation": "CI verifies the open PR head, not default-branch delivery. API-04 through API-07, C19/C20, PRIV-ROLLOUT, and retained DELIVERY-01 passengers remain unaccepted."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "API release coordinator and deployment/security owners",
-        "action": "Keep API-08 open until upstream release requirements are accepted and delivered: API-04 deployed ProposalFacet.queue correction, identified/reviewed proposal packet and clean 446/446 read aggregate; API-05 has 140/260 locally proven methods (120 without durable method proof) and 109/260 on default (151 not delivered); API-06 deployed treasury-role/approval and beneficiary-payout proof; API-07 the two authorized fixture-backed Base Sepolia workflows; C19/C20/PRIV-ROLLOUT deployment, security, and owner-scoped privacy acceptance; and DELIVERY-01 retained-passenger review/default delivery. PR #62 exact-head API Quality CI 50250939963 passed on 6d9a882; the later founder-sunset snapshot-isolation patch is not yet covered and needs fresh exact-head CI. CONTRACTS PR #189/#190/#191 remain unmerged with failing/unavailable hosted checks and no deployment evidence."
+        "action": "Keep API-08 open until upstream release requirements are accepted and delivered: API-04 corrected deployed ProposalFacet.queue, identified/reviewed proposal/APLA packet, and clean 446/446 read aggregate (latest run 4 passed 444/446 and marketplace proof but retains queue, RightsFacet.getRightsGroup, governance, and configureRole gaps); API-05 has 140/260 locally proven methods (120 without durable proof) and 109/260 on default (151 not delivered); API-06 deployed treasury-role/approval and beneficiary-payout proof; API-07 the two authorized fixture-backed Base Sepolia workflows; C19/C20/PRIV-ROLLOUT deployment, security and owner-scoped privacy acceptance; and DELIVERY-01 retained-passenger review/default delivery. Exact-head API Quality CI 50265606400 passed on 455d410 with 100% measured line, statement, function and branch coverage, but local-fork aggregate run 4 failed. CONTRACTS PRs #189/#190/#191 remain unmerged and undeployed."
       }
     },
     {
