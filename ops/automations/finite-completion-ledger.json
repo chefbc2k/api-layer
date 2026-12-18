@@ -10944,6 +10944,21 @@
           "defaultBranchCiHeadCommit": "c894c240111edfd713d54e5115a36f6b8e1603d4",
           "defaultBranchCiConclusion": "success",
           "result": "PR #57 merged the retained frozen-commit recheck to default. Exact PR-head API Quality CI and exact merged-commit API Quality CI passed. DELIVERY-01 remains in progress because the three unavailable uncommitted passengers still need recovery/export and review."
+        },
+        {
+          "observedOn": "2026-12-18",
+          "recordType": "frozen_record_disposition",
+          "record": 68,
+          "branch": "codex/red-team-harness-20261113",
+          "sourceCommit": "86f58fab72a93abe524dfbc7810c75ec06e51238",
+          "worktreePath": "/Users/chef/.codex/worktrees/red-team-harness-20261113",
+          "artifact": "output/delivery-01-record-68-redteam-disposition-2026-12-18.json",
+          "result": "Reviewed the two dirty documentation files (10 added lines; no code/test payload). They are historical automation notes that explicitly lacked fresh validation. Their revalidation recommendation is superseded by default-master API Quality CI 50371725237 (test:redteam and coverage:check passed) plus current-source local-fork run6, which re-exposed the still-open queue/governance blockers. The frozen commit is already an ancestor of default; preserve this disposition and do not copy obsolete run instructions. This is a candidate-branch disposition pending PR #75 delivery, not final default-branch closure.",
+          "checks": [
+            "Default CI: https://github.com/chefbc2k/api-layer/actions/runs/50371725237.",
+            "Current local fork artifact: output/api-release-local-fork-assurance-2026-12-18-run6.json (11/13 stages, failed as recorded).",
+            "The separate three missing-payload records remain open."
+          ]
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
