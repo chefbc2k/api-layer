@@ -1401,17 +1401,11 @@
         "localAcceptedMethods": 147,
         "mountedMethods": 260,
         "openMethodKeys": [
-          "AccessControlFacet.executeFounderSunset",
-          "AccessControlFacet.scheduleFounderSunset",
           "AccessControlFacet.setPaused",
           "DiamondCutFacet.diamondCut",
           "EchoScoreFacetV3.batchUpdateScores",
-          "EchoScoreFacetV3.pauseEchoScoreV3",
           "EchoScoreFacetV3.setEchoScoreOracleV3",
-          "EchoScoreFacetV3.setOracleFutureDriftConfig",
           "EchoScoreFacetV3.setOracleQuorumSigners",
-          "EchoScoreFacetV3.setOracleStalenessConfig",
-          "EchoScoreFacetV3.unpauseEchoScoreV3",
           "EchoScoreFacetV3.updateScore",
           "EmergencyFacet.approveRecovery",
           "EmergencyFacet.completeRecovery",
@@ -1493,7 +1487,6 @@
           "TimewaveGiftFacet.releaseTwaveVestingFor",
           "TimewaveGiftFacet.revokeTwaveVesting",
           "TimewaveGiftFacet.transferTwaveVesting",
-          "TokenSupplyFacet.burnFrom",
           "TokenSupplyFacet.initializeToken",
           "UpgradeControllerFacet.approveUpgrade",
           "UpgradeControllerFacet.executeUpgrade",
@@ -1525,10 +1518,11 @@
         "defaultAcceptedMethods": 147,
         "inventoryReconciliationRequired": false,
         "reconciledAgainst": {
-          "sourceCommit": "18d30a7d2288340ee9f4a28ee0610744693eaaf0",
+          "sourceCommit": "6be227faf9cf080a081dac484cd68f3d91624fe3",
           "catalog": "packages/client/src/index.ts#getAllWriteInvariantDefinitions",
           "proofArtifact": "verify-local-fork-indexer-output.json",
-          "proofArtifactSha256": "46d02b58f3702c8fbc2b325d5687f2b636d236d5f6e8337cb8f5feb04adfb576"
+          "proofArtifactSha256": "eee35b5f16a7230651a4d911fb8a4591da5bd4b88e059a97cbbba0aa64d363e4",
+          "postMergeCi": "https://github.com/chefbc2k/api-layer/actions/runs/50486027112"
         }
       },
       "evidence": [
@@ -3416,7 +3410,7 @@
             "status": "provisional_fail_closed_exclusion"
           }
         ],
-        "countInterpretation": "Reconciled snapshot (2026-12-17): the local cumulative candidate has durable exact-method receipt/indexer evidence for 136/260 frozen keys, leaving 124 candidate keys open; only 108/260 have been delivered with durable proof to the default branch, leaving 152 frozen keys not yet accepted on default. The 124 local open keys include the legacy ProposalFacet overload and provisional AccessControlFacet.setPaused route exclusion, so 122 mounted HTTP writes still lack exact-method proof in the local candidate. Separately, 260/260 is static write-invariant registry coverage, not runtime method proof. The frozen 260-key denominator is unchanged."
+        "countInterpretation": "Reconciled on 2026-12-19 against current default commit 6be227faf9cf080a081dac484cd68f3d91624fe3 and cumulative proof artifact verify-local-fork-indexer-output.json: 147/260 frozen write methods have distinct durable receipts, leaving 113 keys without receipts. The 113 consist of 111 mounted HTTP write keys and two reviewed/exclusion-policy keys. Code coverage and static invariant inventory do not count as per-method transaction proof."
       }
     },
     {
