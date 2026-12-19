@@ -1402,11 +1402,8 @@
       ],
       "acceptance": "Reconcile and deliver stronger proof artifact, then full exact-method execution/post-state/PostgreSQL/replay evidence for every fixed mounted key; contract-only exceptions need explicit reviewed policy.",
       "baseline": {
-        "localAcceptedMethods": 140,
-        "mountedMethods": 260,
+        "localAcceptedMethods": 143,
         "openMethodKeys": [
-          "AccessControlFacet.executeFounderSunset",
-          "AccessControlFacet.scheduleFounderSunset",
           "AccessControlFacet.setPaused",
           "DiamondCutFacet.diamondCut",
           "EchoScoreFacetV3.batchUpdateScores",
@@ -1497,7 +1494,6 @@
           "TimewaveGiftFacet.releaseTwaveVestingFor",
           "TimewaveGiftFacet.revokeTwaveVesting",
           "TimewaveGiftFacet.transferTwaveVesting",
-          "TokenSupplyFacet.burnFrom",
           "TokenSupplyFacet.initializeToken",
           "UpgradeControllerFacet.approveUpgrade",
           "UpgradeControllerFacet.executeUpgrade",
@@ -1526,13 +1522,24 @@
           "VoiceLicenseFacet.updateLicenseTerms",
           "VoiceLicenseFacet.withdrawLicenseRevenue"
         ],
-        "defaultAcceptedMethods": 109,
+        "defaultAcceptedMethods": 143,
         "inventoryReconciliationRequired": false,
         "reconciledAgainst": {
-          "sourceCommit": "18d30a7d2288340ee9f4a28ee0610744693eaaf0",
+          "sourceCommit": "2b5e60830e7e651e871e25af03796c4068a648f2",
           "catalog": "packages/client/src/index.ts#getAllWriteInvariantDefinitions",
-          "proofArtifact": "verify-local-fork-indexer-output.json",
-          "proofArtifactSha256": "46d02b58f3702c8fbc2b325d5687f2b636d236d5f6e8337cb8f5feb04adfb576"
+          "proofArtifact": "output/api05-method-proof-gap-map-2026-12-18.json",
+          "proofArtifactSha256": "47149d9381b42dab7b4b638ccd530e7f7094385702e48462edf5c7f197f668f7",
+          "sourceUrl": "https://github.com/chefbc2k/api-layer/commit/2b5e60830e7e651e871e25af03796c4068a648f2",
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/blob/2b5e60830e7e651e871e25af03796c4068a648f2/output/api05-method-proof-gap-map-2026-12-18.json"
+        },
+        "staticWriteInvariantMethods": 260,
+        "mountedHttpWriteMethods": 258,
+        "reviewedNoRouteExceptions": 2,
+        "missingDurableMethodKeys": 117,
+        "methodProofGapCategories": {
+          "mounted_unproven": 115,
+          "provisional_fail_closed_exclusion": 1,
+          "reviewed_policy_exception": 1
         }
       },
       "evidence": [
