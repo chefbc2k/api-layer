@@ -1,0 +1,47 @@
+{
+  "observedOn": "2026-12-19",
+  "purpose": "Record read-only local Foundry spot checks of the open contract PR source relevant to API-06; no source edits, role grants, deployments, or transactions were performed.",
+  "foundryVersion": "1.5.1-stable",
+  "checks": [
+    {
+      "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+      "sourceCommit": "e849571a28c003cf73be215f72e9d956bf85df7f",
+      "worktree": "/Users/chef/.codex/worktrees/api06-approval-observability/CONTRACTS",
+      "command": "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol --match-test 'test_TreasurySignerRoleUsesSupportedAdminChain|test_TreasuryWithdrawal_MultisigApproval' -vv",
+      "result": "passed: 3 tests, 0 failed, 0 skipped",
+      "tests": [
+        "test_TreasurySignerRoleUsesSupportedAdminChain",
+        "test_TreasuryWithdrawal_MultisigApproval",
+        "test_TreasuryWithdrawal_MultisigApprovalsResetAfterExecution"
+      ],
+      "scopeLimit": "Local Foundry source test only; does not prove deployed role grants or live approval observability."
+    },
+    {
+      "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+      "sourceCommit": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
+      "worktree": "/Users/chef/.codex/worktrees/api06-vesting-payout/CONTRACTS",
+      "command": "forge test --match-path test/foundry/token/vesting/VestingEdgeCaseTest.t.sol --match-test test_StandardRelease_CreditsBeneficiaryAndConservesSupply -vv",
+      "result": "passed: 1 test, 0 failed, 0 skipped",
+      "tests": [
+        "test_StandardRelease_CreditsBeneficiaryAndConservesSupply"
+      ],
+      "scopeLimit": "Local Foundry source test only; does not prove beneficiary payout on the deployed contract."
+    }
+  ],
+  "hostedChecks": {
+    "pullRequests": {
+      "189": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49935428834",
+      "190": "https://github.com/chefbc2k/CONTRACTS/actions/runs/50281603119",
+      "191": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287740",
+      "192": "https://github.com/chefbc2k/CONTRACTS/actions/runs/50314402369"
+    },
+    "observedState": "All remain open/draft; Foundry, Slither, and Aderyn checks fail; Halmos is skipped."
+  },
+  "apiReleaseCi": {
+    "pullRequest": "https://github.com/chefbc2k/api-layer/pull/79",
+    "run": "https://github.com/chefbc2k/api-layer/actions/runs/50427352888",
+    "headCommit": "4ea128ae4b19794acce90cc51a1eec0a6fa44be5",
+    "observedState": "In progress at actions/setup-node; repository tests and coverage have not run yet."
+  },
+  "deploymentStatus": "No testnet or production write, contract upgrade, funding transfer, or role grant was performed."
+}
