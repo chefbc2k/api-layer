@@ -6,25 +6,26 @@
   "releaseCandidateCommit": "8d821fc4a152f8109afdfd25157c9fd12c9c30e2",
   "percentagePolicy": "Only evidence-accepted items count; nested fixed method/project criteria retain their original denominators. Ticket closure is not product acceptance. Do not average heterogeneous criteria into production readiness.",
   "currentProgressSnapshot": {
-    "observedOn": "2026-12-18",
+    "observedOn": "2026-12-19",
     "acceptedTopLevelItems": 4,
     "totalTopLevelItems": 14,
     "acceptanceCompletionPercent": 28.6,
     "metricsAreDistinct": {
       "writeInvariantInventory": "260/260 catalogued write methods have static write invariants inventoried/reviewed; this does not mean 260 methods were fixed or individually proven at runtime.",
       "durableMethodReceipts": "143/260 distinct write methods have durable receipt-backed runtime evidence delivered on current default (55.0%). The 2026-12-18 gap map lists 115 mounted unproven routes, 1 provisional fail-closed exclusion, and 1 reviewed policy exception. The Dec 19 UTC local-fork rerun indexed 35 methods, all already in the 143 credited set; it adds zero new default-delivered method proofs, so 117 remain uncredited.",
-      "codeCoverage": "Code coverage remains separate from method receipts and deployed behavior. PR #75 exact-head CI 50411219947 and PR #76 exact-head CI 50414817954 passed; PR #76 merge commit 3beda309c7c98948dba80ce02f3541a91d18fab7 passed default CI 50416015306. Do not present the earlier 100% coverage baseline as current method-level or deployment acceptance."
+      "codeCoverage": "PR #79 exact head 32e5905953f69eff9398ae74e71aedd5140d0f7e passed API Quality CI 50435252196; its coverage artifact reports 100% lines (6888/6888), statements (7422/7422), functions (1654/1654), and branches (6393/6393), SHA-256 ee28c4f59c339700fd32df30fa2e2f92eb402ac9dc395940daf917de371ad4e8. PR #79 remains draft, so this is candidate-only coverage evidence, not default-branch acceptance or method-level/deployed proof. The latest current-default local fork recheck still has two marketplace InsufficientAllowance failures and an underfunded staking proof skip."
     },
     "scopeNote": "Top-level acceptance completion is a checklist progress measure, not production readiness. Expanded user criteria are tracked under existing top-level items; they remain additional acceptance conditions within those items. Current snapshot: 4/14 accepted = 28.6%.",
     "expandedScope": {
-      "recordedOn": "2026-12-18",
+      "recordedOn": "2026-12-19",
       "userRequested": "Review and disposition all 83 frozen records, prioritizing the 31 originally reported candidates (later reconciled to 34 candidates); review the proposal packet and currently used contract interface for APLA readability/correctness, make needed changes and verify redeployment; implement/deploy treasury rule changes if needed and prove roles, approval observability, beneficiary payout/credit and beneficiary best-practice evidence; create and fund the required actors/accounts; after prerequisites, explicitly opt in and run the two approved RPC7/Base Sepolia workflows; then complete authorized API privacy rollout, migration/grants verification, rollback readiness and security-advisory disposition.",
-      "tracking": "Tracked under existing API-04/05/06/07/08, DELIVERY-01, C19/C20, PRIV-ROLLOUT and COORD-01. No top-level denominator change. DELIVERY-01 inventory is 83 frozen records; previously reconciled 34 candidate dispositions and the PR #75/#76 disposition/evidence changes are merged. Three retained uncommitted payloads remain unavailable and open. The Dec 19 UTC local-fork report is now attached as evidence; it adds no new method keys beyond the 143 already credited. No item is accepted solely from request, static inventory, code coverage, local draft or source tests.",
+      "tracking": "Tracked under existing API-04/05/06/07/08, DELIVERY-01, C19/C20, PRIV-ROLLOUT and COORD-01. No top-level denominator change. DELIVERY-01 inventory is 83 frozen records; previously reconciled 34 candidate dispositions and the PR #75/#76 disposition/evidence changes are merged. Three retained uncommitted payloads remain unavailable and open. The Dec 19 UTC local-fork report is now attached as evidence; it adds no new method keys beyond the 143 already credited. No item is accepted solely from request, static inventory, code coverage, local draft or source tests. On Dec 19, a focused current-default loopback rerun reproduced the two marketplace allowance failures and confirmed the staking receipt case skips for insufficient USPK funding; see output/api-release-focused-fork-recheck-2026-12-19.json (SHA-256 2a10f0b61b0836c6534442199d633d52014d1e86d5d8a18aa96e7214d3999d6d).",
       "sequence": [
         "The 83-record frozen inventory has merged dispositions/evidence through PR #75 (merge 88d377f; CI 50411219947 and post-merge CI 50412889582) and PR #76 (merge 3beda30; CI 50414817954 and post-merge CI 50416015306). Three unavailable payloads remain open; DELIVERY-01 stays in progress.",
         "Contract owners must restore hosted checks and complete review of the approved APLA packet. CONTRACTS PRs #189–#192 remain open/draft with failed hosted checks. The readable #189 runbook is operational guidance, not an approved APLA packet. The local-fork run still returns HTTP 500 for ProposalFacet.queue; payment distribution returns InsufficientAllowance and staking fundRewardPool returns InsufficientBalance. No contract upgrade was deployed.",
         "Provide approved direct RPC, explicit opt-in, correct token configuration, funded distinct actors and allowances; then run the two authorized fixture-backed Base Sepolia workflows and record receipts, post-state, indexer and replay evidence.",
-        "With deployed API revision, approved owner-scoped identities, migration/grants attestation, rollback target and security disposition, verify privacy rollout and close C19/C20/PRIV-ROLLOUT and coordinator acceptance."
+        "With deployed API revision, approved owner-scoped identities, migration/grants attestation, rollback target and security disposition, verify privacy rollout and close C19/C20/PRIV-ROLLOUT and coordinator acceptance.",
+        "A focused current-default fork rerun on 01e84b99 reproduced InsufficientAllowance() in both marketplace receipt cases; the staking receipt case skipped because founder USPK balance was below the fixture budget. No live transaction was sent. A loopback read also confirmed the current fork payment token is 18-decimal MOCK, so it cannot satisfy canonical Base Sepolia USDC acceptance."
       ],
       "etaPolicy": "No defensible calendar completion date can be calculated at the current measured rate: acceptance history has no stable throughput denominator, and critical-path dependencies are external and currently unresolved (contract owner decisions/deployment, RPC and funding, provider sandbox, production deployment/security attestations, and three missing frozen payloads). Earliest useful reforecast is when contract deployment/evidence, approved RPC plus funded actors, and the deployment/security owner package are all supplied. Until then, report progress by acceptance evidence and keep the goal active; do not convert elapsed time or coverage percentages into a speculative completion date."
     }
@@ -7741,6 +7742,18 @@
           "ciRunId": 50405013508,
           "ciConclusion": "success",
           "result": "Exact-head API Quality CI passed on PR #75 commit f2ab0d8. This verifies the release-ledger clarification on vesting test scopes and preserves current acceptance at 4/14 (28.6%); contract deployment, method receipts, and external rollout prerequisites remain open."
+        },
+        {
+          "sourceCommit": "01e84b99d3e4fe0be5903d20e41df726e80c3b59",
+          "artifact": "output/api-release-focused-fork-recheck-2026-12-19.json",
+          "artifactSha256": "2a10f0b61b0836c6534442199d633d52014d1e86d5d8a18aa96e7214d3999d6d",
+          "result": "Focused current-default loopback-fork rerun confirms two marketplace receipt cases fail with InsufficientAllowance() after fixture approval; the staking lifecycle case skips because founder USPK funding is below the required fixture budget. This is current-source evidence of unresolved API/contract/funding acceptance, not a live-network result.",
+          "checks": [
+            "API_LAYER_RUN_CONTRACT_INTEGRATION=1; RPC forced to http://127.0.0.1:8548, chain 84532.",
+            "Two marketplace tests failed; one selected staking test skipped; 36 unrelated integration cases were deselected/skipped.",
+            "Read-only token inspection found the fork payment token is MOCK with 18 decimals, not canonical Base Sepolia USDC.",
+            "No live transaction was sent; the contract integration tests restored their local receipt snapshots."
+          ]
         }
       ],
       "deliveredCommit": null,

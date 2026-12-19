@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-19T03:28:47Z",
+  "sourceCommit": "01e84b99d3e4fe0be5903d20e41df726e80c3b59",
+  "network": {
+    "mode": "loopback-anvil-fork",
+    "rpcUrl": "http://127.0.0.1:8548",
+    "chainId": 84532,
+    "liveTransactionsSent": 0
+  },
+  "command": "API_LAYER_RUN_CONTRACT_INTEGRATION=1 RPC_URL=http://127.0.0.1:8548 CHAIN_ID=84532 pnpm exec vitest run packages/api/src/app.contract-integration.test.ts -t \"proves marketplace withdrawal token custody|proves payment-split liabilities|proves the funded staking reward\" --maxWorkers 1",
+  "result": {
+    "passed": 0,
+    "failed": 2,
+    "skipped": 1,
+    "otherUnselectedTestsSkipped": 36
+  },
+  "cases": [
+    {
+      "name": "marketplace withdrawal token custody, failed-call safety, rounding, and replay",
+      "result": "failed",
+      "detail": "PaymentFacet.distributePayment reverted with InsufficientAllowance() (selector 0x13be252b) after the fixture approved the buyer amount and asserted allowance >= amount."
+    },
+    {
+      "name": "payment-split liabilities and treasury sweeps conserve token custody",
+      "result": "failed",
+      "detail": "PaymentFacet.distributePayment reverted with InsufficientAllowance() (selector 0x13be252b) after fixture approval."
+    },
+    {
+      "name": "funded staking reward, claim, and unstake receipt lifecycle",
+      "result": "skipped",
+      "detail": "Founder USPK balance 848357720712; minimum needed 6048010000000000. No reward-pool transaction was submitted."
+    }
+  ],
+  "followUpReadOnlyFinding": {
+    "paymentToken": "0xf976bb0f0a4091d41B149AE6D4Cda8cac232b2F2",
+    "symbol": "MOCK",
+    "decimals": 18,
+    "codePresent": true,
+    "implication": "This fork is configured with an 18-decimal mock payment token, so it does not provide canonical Base Sepolia USDC acceptance evidence."
+  },
+  "limitation": "This focused rerun confirms the failures on current API source in the loopback fork. It does not identify the underlying deployed-contract/token allowance discrepancy, fix the contract, or provide live-network evidence. The test harness restored its receipt snapshot in each completed case."
+}
