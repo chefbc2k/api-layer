@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T20:22:57.981Z",
+  "generatedAt": "2026-12-19T11:28:12.746Z",
   "summary": "proven working",
   "totals": {
-    "artifactTransactionHashes": 4395,
-    "includedArtifacts": 11,
+    "artifactTransactionHashes": 4397,
+    "includedArtifacts": 12,
     "skippedArtifacts": 0,
-    "indexedReceipts": 4395,
-    "provenWriteMethods": 143,
+    "indexedReceipts": 4397,
+    "provenWriteMethods": 145,
     "catalogWriteMethods": 260,
-    "remainingWriteMethods": 117,
-    "rawEvents": 6666,
+    "remainingWriteMethods": 115,
+    "rawEvents": 6668,
     "projectionRows": 4436
   },
   "reports": {
@@ -39290,6 +39290,134 @@
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
             ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "EchoScoreFacetV3.pauseEchoScoreV3": {
+      "routes": [
+        "POST /v1/staking/commands/pause-echo-score-v3"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "EchoScoreFacetV3.pauseEchoScoreV3",
+          "affectedFacet": "EchoScoreFacetV3",
+          "methodSignature": "pauseEchoScoreV3()",
+          "txHash": "0x8cf506d8adf940bf3b65b07dd4d3a388e94107b8a3ef58ca311b918c7e6577d5",
+          "blockNumber": 73788207,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "1",
+              "logIndex": 0,
+              "eventKey": "EchoScoreFacetV3.Paused(address)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "1"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73788207",
+                  "block_hash": "0x2fcbfb13576ab3aa9afb5992f336ee84aa480c78e12181fe2a25f67d2add30dc"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/echo-score-pause-receipts.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "EchoScoreFacetV3.unpauseEchoScoreV3": {
+      "routes": [
+        "POST /v1/staking/commands/unpause-echo-score-v3"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "EchoScoreFacetV3.unpauseEchoScoreV3",
+          "affectedFacet": "EchoScoreFacetV3",
+          "methodSignature": "unpauseEchoScoreV3()",
+          "txHash": "0xb0cc0b5751a8753dc6c02e0f09cb6194816df5a1075e45320e8d0f04603b9c0e",
+          "blockNumber": 73788208,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "2",
+              "logIndex": 0,
+              "eventKey": "EchoScoreFacetV3.Unpaused(address)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "2"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73788208",
+                  "block_hash": "0x15705d255fe9302060f1735463d71828d0475746589f521b91c0c8fd987bb665"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/echo-score-pause-receipts.json"
+            ],
+            "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
         }

@@ -96,11 +96,21 @@ describe("actor negative-path coverage", () => {
     const report = buildActorNegativePathReport(policy, surface, reviewed, "2026-08-03T00:00:00.000Z");
     const roleGated = report.methods.filter((method) => method.requiredActor.kind === "role");
 
-    expect(roleGated).toHaveLength(140);
-    expect(report.totals.roleLifecycleCaseCount).toBe(2_940);
+    expect(roleGated).toHaveLength(138);
+    expect(report.totals.roleLifecycleCaseCount).toBe(2_898);
     for (const method of roleGated) {
       expect(method.roleLifecycleDenials).toEqual(["stale-role", "revoked-role", "expired-validity-window"]);
       expect(method.actors.every((actor) => actor.contractDenials.includes("missing-required-role"))).toBe(true);
+    }
+  });
+
+  it("models configured EchoScore oracle methods as address-gated rather than role-gated", () => {
+    const report = buildActorNegativePathReport(policy, surface, reviewed, "2026-08-03T00:00:00.000Z");
+    for (const methodKey of ["EchoScoreFacetV3.batchUpdateScores", "EchoScoreFacetV3.updateScore"]) {
+      const method = report.methods.find((candidate) => candidate.method === methodKey);
+      expect(method?.requiredActor).toMatchObject({ kind: "configured-address", roles: [] });
+      expect(method?.actors.every((actor) => actor.contractDenials.includes("wrong-configured-address"))).toBe(true);
+      expect(method?.roleLifecycleDenials).toEqual([]);
     }
   });
 

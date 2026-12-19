@@ -373,7 +373,7 @@ async function runProof(
       return [methodKey, {
         routes: [`${endpoint.httpMethod} ${endpoint.path}`],
         actors: ["local-fork-fixture"],
-        executionResult: "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+        executionResult: "receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
         evidence: methodResults.map((result) => ({
           localFork: true,
           methodKey: result.methodKey,

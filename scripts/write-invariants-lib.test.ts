@@ -222,6 +222,30 @@ describe("write invariant metadata", () => {
     expect(output.indexerExpectations.events).toContain("EmergencyFacet.EmergencyStateChanged");
   });
 
+  it("derives EchoScore admin and configured-oracle actors with the paused-state readback", async () => {
+    const currentRegistry = await readJson<AbiRegistry>(path.join(generatedManifestDir, "abi-method-registry.json"));
+    const currentReviewed = await readJson<ReviewedWriteInvariantFile>(path.resolve("reviewed", "reviewed-write-invariants.json"));
+    const adminMethods = ["pauseEchoScoreV3", "unpauseEchoScoreV3", "setEchoScoreOracleV3", "setOracleFutureDriftConfig", "setOracleQuorumSigners", "setOracleStalenessConfig"];
+    for (const methodName of adminMethods) {
+      const key = `EchoScoreFacetV3.${methodName}`;
+      const derived = deriveWriteInvariant(key, currentRegistry.methods[key]!, currentRegistry);
+      expect(derived.requiredActor).toMatchObject({ kind: "role", roles: ["PLATFORM_ADMIN_ROLE"] });
+      expect(currentReviewed.methods[key]?.requiredActor.roles).toEqual(["PLATFORM_ADMIN_ROLE"]);
+      if (methodName === "pauseEchoScoreV3" || methodName === "unpauseEchoScoreV3") {
+        expect(derived.postStateReadbacks.checks).toEqual([
+          expect.objectContaining({ method: "EchoScoreFacetV3.isEchoScorePausedV3" }),
+        ]);
+      }
+    }
+
+    for (const methodName of ["batchUpdateScores", "updateScore"]) {
+      const key = `EchoScoreFacetV3.${methodName}`;
+      const derived = deriveWriteInvariant(key, currentRegistry.methods[key]!, currentRegistry);
+      expect(derived.requiredActor).toMatchObject({ kind: "configured-address", roles: [] });
+      expect(derived.requiredActor.description).toContain("EchoScoreStorageV3.getOracleAddress()");
+    }
+  });
+
   it("derives AccessControl recovery writes from their contract roles and event behavior", async () => {
     const currentRegistry = await readJson<AbiRegistry>(path.join(generatedManifestDir, "abi-method-registry.json"));
     const currentReviewed = await readJson<ReviewedWriteInvariantFile>(path.resolve("reviewed", "reviewed-write-invariants.json"));

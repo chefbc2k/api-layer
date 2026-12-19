@@ -90,6 +90,8 @@ function contractDenialsFor(kind: WriteInvariant["requiredActor"]["kind"]): stri
   switch (kind) {
     case "role":
       return ["missing-required-role"];
+    case "configured-address":
+      return ["wrong-configured-address"];
     case "owner-or-approved":
       return ["not-owner-or-approved"];
     case "pending-owner":
