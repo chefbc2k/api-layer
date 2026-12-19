@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-19T11:25:20.924Z",
+  "summary": "proven working",
+  "status": "proven working",
+  "network": {
+    "chainId": 84532,
+    "mode": "local-fork"
+  },
+  "rolledBackReceiptObservations": 0,
+  "transactionHashes": [
+    "0x8cf506d8adf940bf3b65b07dd4d3a388e94107b8a3ef58ca311b918c7e6577d5",
+    "0xb0cc0b5751a8753dc6c02e0f09cb6194816df5a1075e45320e8d0f04603b9c0e"
+  ],
+  "methodEvidence": [
+    {
+      "methodKey": "EchoScoreFacetV3.pauseEchoScoreV3",
+      "txHash": "0x8cf506d8adf940bf3b65b07dd4d3a388e94107b8a3ef58ca311b918c7e6577d5",
+      "blockNumber": 73788207,
+      "actor": "0x3605020bb497c0ad07635E9ca0021Ba60f1244a2",
+      "expectedEvent": "Paused",
+      "observedEventNames": [
+        "Paused"
+      ],
+      "postState": {
+        "isEchoScorePausedV3": true
+      },
+      "runMode": "local-fork"
+    },
+    {
+      "methodKey": "EchoScoreFacetV3.unpauseEchoScoreV3",
+      "txHash": "0xb0cc0b5751a8753dc6c02e0f09cb6194816df5a1075e45320e8d0f04603b9c0e",
+      "blockNumber": 73788208,
+      "actor": "0x3605020bb497c0ad07635E9ca0021Ba60f1244a2",
+      "expectedEvent": "Unpaused",
+      "observedEventNames": [
+        "Unpaused"
+      ],
+      "postState": {
+        "isEchoScorePausedV3": false
+      },
+      "runMode": "local-fork"
+    }
+  ]
+}

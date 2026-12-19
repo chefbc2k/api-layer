@@ -600,6 +600,7 @@ describeLive("HTTP API contract integration", () => {
   const confirmedTransactionHashes = new Set<string>();
   let rolledBackReceiptObservations = 0;
   let directSetPausedEvidence: Record<string, unknown> | null = null;
+  const echoScoreMethodEvidence: Array<Record<string, unknown>> = [];
 
   async function captureReceiptSnapshot() {
     return {
@@ -1042,7 +1043,11 @@ describeLive("HTTP API contract integration", () => {
         },
         rolledBackReceiptObservations,
         transactionHashes: [...confirmedTransactionHashes].sort((left, right) => left.localeCompare(right)),
-        ...(directSetPausedEvidence ? { methodEvidence: [directSetPausedEvidence] } : {}),
+        ...(
+          directSetPausedEvidence || echoScoreMethodEvidence.length > 0
+            ? { methodEvidence: [...(directSetPausedEvidence ? [directSetPausedEvidence] : []), ...echoScoreMethodEvidence] }
+            : {}
+        ),
       }, null, 2)}\n`);
     }
     server?.close();
@@ -6872,6 +6877,97 @@ describeLive("HTTP API contract integration", () => {
     expect(restoredWithdrawalLimit[0]).toBe(originalWithdrawalLimit[0]);
     expect(restoredWithdrawalLimit[1]).toBe(originalWithdrawalLimit[1]);
     expect(restoredWithdrawalLimit[2]).toBe(originalWithdrawalLimit[2]);
+  }, 180_000);
+
+  it("proves EchoScore pause and unpause receipts, events, and state readback through HTTP on a local fork", async (ctx) => {
+    if (!isLoopbackRpcUrl(activeRpcUrl)) {
+      ctx.skip();
+      return;
+    }
+
+    const adminRole = id("PLATFORM_ADMIN_ROLE");
+    const candidateActors = [
+      { address: founderAddress, apiKey: "founder-key", signerId: "founder" },
+      { address: licensingOwnerAddress, apiKey: "licensing-owner-key", signerId: "licensingOwner" },
+    ];
+    const actor = await (async () => {
+      for (const candidate of candidateActors) {
+        if (await accessControl.hasRole(adminRole, candidate.address)) return candidate;
+      }
+      return undefined;
+    })();
+    expect(actor, "a configured integration signer must hold PLATFORM_ADMIN_ROLE").toBeDefined();
+    if (!actor) return;
+    await ensureNativeBalance(actor.address, ethers.parseEther("0.0002"));
+
+    const echoScore = new Contract(diamondAddress, facetRegistry.EchoScoreFacetV3.abi, provider);
+    const initiallyPaused = Boolean(await echoScore.getFunction("isEchoScorePausedV3")());
+
+    const submitTransition = async (args: {
+      methodKey: "EchoScoreFacetV3.pauseEchoScoreV3" | "EchoScoreFacetV3.unpauseEchoScoreV3";
+      route: string;
+      expectedPaused: boolean;
+      expectedEvent: "Paused" | "Unpaused";
+    }) => {
+      const response = await apiCall(port, "POST", args.route, { apiKey: actor.apiKey });
+      expect(response.status, JSON.stringify(response.payload)).toBe(202);
+      const txHash = extractTxHash(response.payload);
+      await expectReceipt(txHash);
+
+      const receipt = await provider.getTransactionReceipt(txHash);
+      expect(receipt?.status).toBe(1);
+      const eventNames = (receipt?.logs ?? []).flatMap((log) => {
+        try {
+          const parsed = echoScore.interface.parseLog(log);
+          return parsed ? [parsed.name] : [];
+        } catch {
+          return [];
+        }
+      });
+      expect(eventNames).toContain(args.expectedEvent);
+
+      const readback = Boolean(await echoScore.getFunction("isEchoScorePausedV3")());
+      expect(readback).toBe(args.expectedPaused);
+      echoScoreMethodEvidence.push({
+        methodKey: args.methodKey,
+        txHash,
+        blockNumber: receipt?.blockNumber,
+        actor: actor.address,
+        expectedEvent: args.expectedEvent,
+        observedEventNames: eventNames,
+        postState: { isEchoScorePausedV3: readback },
+        runMode: "local-fork",
+      });
+    };
+
+    if (initiallyPaused) {
+      await submitTransition({
+        methodKey: "EchoScoreFacetV3.unpauseEchoScoreV3",
+        route: "/v1/staking/commands/unpause-echo-score-v3",
+        expectedPaused: false,
+        expectedEvent: "Unpaused",
+      });
+      await submitTransition({
+        methodKey: "EchoScoreFacetV3.pauseEchoScoreV3",
+        route: "/v1/staking/commands/pause-echo-score-v3",
+        expectedPaused: true,
+        expectedEvent: "Paused",
+      });
+    } else {
+      await submitTransition({
+        methodKey: "EchoScoreFacetV3.pauseEchoScoreV3",
+        route: "/v1/staking/commands/pause-echo-score-v3",
+        expectedPaused: true,
+        expectedEvent: "Paused",
+      });
+      await submitTransition({
+        methodKey: "EchoScoreFacetV3.unpauseEchoScoreV3",
+        route: "/v1/staking/commands/unpause-echo-score-v3",
+        expectedPaused: false,
+        expectedEvent: "Unpaused",
+      });
+    }
+    expect(Boolean(await echoScore.getFunction("isEchoScorePausedV3")())).toBe(initiallyPaused);
   }, 180_000);
 
   it("proves voting-power setup, lock, and checkpoint receipts through HTTP", async (ctx) => {

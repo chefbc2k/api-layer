@@ -18,7 +18,7 @@ const roleByFacet: Record<string, string[]> = {
   BurnThresholdFacet: ["GOVERNANCE_ROLE", "BURNER_ROLE"],
   CommunityRewardsFacet: ["VESTING_MANAGER_ROLE", "GOVERNANCE_ROLE"],
   DiamondCutFacet: ["FOUNDER_ROLE", "GOVERNANCE_ROLE"],
-  EchoScoreFacetV3: ["CONFIGURED_ECHO_SCORE_ORACLE", "GOVERNANCE_ROLE"],
+  EchoScoreFacetV3: ["PLATFORM_ADMIN_ROLE"],
   EmergencyFacet: ["EMERGENCY_ADMIN_ROLE", "SECURITY_ADMIN_ROLE", "RECOVERY_APPROVER_ROLE"],
   EmergencyWithdrawalFacet: ["EMERGENCY_ADMIN_ROLE", "TREASURY_SIGNER_ROLE"],
   GovernorFacet: ["GOVERNANCE_ROLE", "TIMELOCK_ROLE"],
@@ -184,6 +184,8 @@ const readbackOverrides: Record<string, string[]> = {
   "StakingFacet.executeUnstake": ["StakingFacet.getUnstakeRequest", "StakingFacet.getStakeInfo"],
   "StakingFacet.requestUnstake": ["StakingFacet.getUnstakeRequest"],
   "StakingFacet.stake": ["StakingFacet.getStakeInfo"],
+  "EchoScoreFacetV3.pauseEchoScoreV3": ["EchoScoreFacetV3.isEchoScorePausedV3"],
+  "EchoScoreFacetV3.unpauseEchoScoreV3": ["EchoScoreFacetV3.isEchoScorePausedV3"],
   "TokenSupplyFacet.approve": ["TokenSupplyFacet.allowance"],
   "TokenSupplyFacet.burn": ["TokenSupplyFacet.balanceOf", "TokenSupplyFacet.totalSupply"],
   "TokenSupplyFacet.burnFrom": ["TokenSupplyFacet.balanceOf", "TokenSupplyFacet.totalSupply"],
@@ -268,6 +270,13 @@ function actorFor(method: AbiMethod): WriteInvariant["requiredActor"] {
       kind: "role",
       roles: ["FOUNDER_ROLE", "TIMELOCK_ROLE"],
       description: "Before founder sunset, the signer must hold FOUNDER_ROLE; after founder sunset, the signer must hold TIMELOCK_ROLE.",
+    };
+  }
+  if (method.facetName === "EchoScoreFacetV3" && ["batchUpdateScores", "updateScore"].includes(method.methodName)) {
+    return {
+      kind: "configured-address",
+      roles: [],
+      description: "The signer address must equal EchoScoreStorageV3.getOracleAddress(); this is configured-address equality, not an AccessControl role.",
     };
   }
   if (method.methodName === "onERC721Received") {

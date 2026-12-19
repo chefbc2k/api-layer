@@ -2018,17 +2018,14 @@
     "EchoScoreFacetV3.batchUpdateScores": {
       "abiSignature": "batchUpdateScores((bytes32,(uint256,uint256,uint256,uint256,uint256,uint256),(uint256,uint256,uint256,uint256,uint256,uint256),(uint256,uint256,uint256),(uint256,uint256,uint256,bool,bool),(uint256,uint256,uint256,uint256,uint256,uint256),uint256,uint256,bytes)[])",
       "requiredActor": {
-        "kind": "role",
-        "roles": [
-          "CONFIGURED_ECHO_SCORE_ORACLE",
-          "GOVERNANCE_ROLE"
-        ],
-        "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+        "kind": "configured-address",
+        "roles": [],
+        "description": "The signer address must equal EchoScoreStorageV3.getOracleAddress(); this is configured-address equality, not an AccessControl role."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+          "description": "The signer address must equal EchoScoreStorageV3.getOracleAddress(); this is configured-address equality, not an AccessControl role."
         },
         {
           "kind": "argument",
@@ -2087,15 +2084,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "CONFIGURED_ECHO_SCORE_ORACLE",
-          "GOVERNANCE_ROLE"
+          "PLATFORM_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+        "description": "The signer must hold PLATFORM_ADMIN_ROLE on the Diamond; EchoScoreFacetV3 uses the onlyAdmin guard."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+          "description": "The signer must hold PLATFORM_ADMIN_ROLE on the Diamond; EchoScoreFacetV3 uses the onlyAdmin guard."
         }
       ],
       "postStateReadbacks": {
@@ -2103,7 +2099,7 @@
         "checks": [
           {
             "method": "EchoScoreFacetV3.isEchoScorePausedV3",
-            "assertion": "EchoScoreFacetV3.isEchoScorePausedV3 reflects the receipt-confirmed EchoScoreFacetV3.pauseEchoScoreV3 transition for the affected identifiers and actor."
+            "assertion": "EchoScoreFacetV3.isEchoScorePausedV3 is true after the receipt-confirmed EchoScoreFacetV3.pauseEchoScoreV3 transition."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
@@ -2144,15 +2140,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "CONFIGURED_ECHO_SCORE_ORACLE",
-          "GOVERNANCE_ROLE"
+          "PLATFORM_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+        "description": "The signer must hold PLATFORM_ADMIN_ROLE on the Diamond; EchoScoreFacetV3 uses the onlyAdmin guard."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+          "description": "The signer must hold PLATFORM_ADMIN_ROLE on the Diamond; EchoScoreFacetV3 uses the onlyAdmin guard."
         },
         {
           "kind": "argument",
@@ -2217,15 +2212,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "CONFIGURED_ECHO_SCORE_ORACLE",
-          "GOVERNANCE_ROLE"
+          "PLATFORM_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+        "description": "The signer must hold PLATFORM_ADMIN_ROLE on the Diamond; EchoScoreFacetV3 uses the onlyAdmin guard."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+          "description": "The signer must hold PLATFORM_ADMIN_ROLE on the Diamond; EchoScoreFacetV3 uses the onlyAdmin guard."
         },
         {
           "kind": "argument",
@@ -2284,15 +2278,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "CONFIGURED_ECHO_SCORE_ORACLE",
-          "GOVERNANCE_ROLE"
+          "PLATFORM_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+        "description": "The signer must hold PLATFORM_ADMIN_ROLE on the Diamond; EchoScoreFacetV3 uses the onlyAdmin guard."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+          "description": "The signer must hold PLATFORM_ADMIN_ROLE on the Diamond; EchoScoreFacetV3 uses the onlyAdmin guard."
         },
         {
           "kind": "argument",
@@ -2360,15 +2353,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "CONFIGURED_ECHO_SCORE_ORACLE",
-          "GOVERNANCE_ROLE"
+          "PLATFORM_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+        "description": "The signer must hold PLATFORM_ADMIN_ROLE on the Diamond; EchoScoreFacetV3 uses the onlyAdmin guard."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+          "description": "The signer must hold PLATFORM_ADMIN_ROLE on the Diamond; EchoScoreFacetV3 uses the onlyAdmin guard."
         },
         {
           "kind": "argument",
@@ -2427,23 +2419,22 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "CONFIGURED_ECHO_SCORE_ORACLE",
-          "GOVERNANCE_ROLE"
+          "PLATFORM_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+        "description": "The signer must hold PLATFORM_ADMIN_ROLE on the Diamond; EchoScoreFacetV3 uses the onlyAdmin guard."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+          "description": "The signer must hold PLATFORM_ADMIN_ROLE on the Diamond; EchoScoreFacetV3 uses the onlyAdmin guard."
         }
       ],
       "postStateReadbacks": {
         "mode": "required",
         "checks": [
           {
-            "method": "EchoScoreFacetV3.getEchoScoreOracleV3",
-            "assertion": "EchoScoreFacetV3.getEchoScoreOracleV3 reflects the receipt-confirmed EchoScoreFacetV3.unpauseEchoScoreV3 transition for the affected identifiers and actor."
+            "method": "EchoScoreFacetV3.isEchoScorePausedV3",
+            "assertion": "EchoScoreFacetV3.isEchoScorePausedV3 is false after the receipt-confirmed EchoScoreFacetV3.unpauseEchoScoreV3 transition."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
@@ -2482,17 +2473,14 @@
     "EchoScoreFacetV3.updateScore": {
       "abiSignature": "updateScore((bytes32,(uint256,uint256,uint256,uint256,uint256,uint256),(uint256,uint256,uint256,uint256,uint256,uint256),(uint256,uint256,uint256),(uint256,uint256,uint256,bool,bool),(uint256,uint256,uint256,uint256,uint256,uint256),uint256,uint256,bytes))",
       "requiredActor": {
-        "kind": "role",
-        "roles": [
-          "CONFIGURED_ECHO_SCORE_ORACLE",
-          "GOVERNANCE_ROLE"
-        ],
-        "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+        "kind": "configured-address",
+        "roles": [],
+        "description": "The signer address must equal EchoScoreStorageV3.getOracleAddress(); this is configured-address equality, not an AccessControl role."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable CONFIGURED_ECHO_SCORE_ORACLE or GOVERNANCE_ROLE privilege for EchoScoreFacetV3."
+          "description": "The signer address must equal EchoScoreStorageV3.getOracleAddress(); this is configured-address equality, not an AccessControl role."
         },
         {
           "kind": "protocol-state",
