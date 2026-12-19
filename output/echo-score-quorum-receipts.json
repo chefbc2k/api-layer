@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-19T19:00:06.177Z",
+  "summary": "proven working",
+  "status": "proven working",
+  "network": {
+    "chainId": 84532,
+    "mode": "local-fork"
+  },
+  "rolledBackReceiptObservations": 0,
+  "transactionHashes": [
+    "0x00a36814a5107970960cfaae940aef2021e25d7d51119475597af6083c64e966",
+    "0x85310c951bba5949de3036f3910516fd519d467087e1e68c45d49ee4e084c1a4"
+  ],
+  "methodEvidence": [
+    {
+      "methodKey": "EchoScoreFacetV3.setOracleQuorumSigners",
+      "txHash": "0x00a36814a5107970960cfaae940aef2021e25d7d51119475597af6083c64e966",
+      "blockNumber": 73921854,
+      "actor": "0x3605020bb497c0ad07635E9ca0021Ba60f1244a2",
+      "expectedEvent": "OracleQuorumConfigUpdated",
+      "observedEventNames": [
+        "OracleQuorumConfigUpdated"
+      ],
+      "postState": {
+        "getOracleQuorumSigners": {
+          "signers": [
+            "0x4776eacbd39882c4c97ea92a57c89cea47196d85"
+          ],
+          "threshold": "1"
+        }
+      },
+      "runMode": "local-fork"
+    },
+    {
+      "methodKey": "EchoScoreFacetV3.setOracleQuorumSigners",
+      "txHash": "0x85310c951bba5949de3036f3910516fd519d467087e1e68c45d49ee4e084c1a4",
+      "blockNumber": 73921855,
+      "actor": "0x3605020bb497c0ad07635E9ca0021Ba60f1244a2",
+      "expectedEvent": "OracleQuorumConfigUpdated",
+      "observedEventNames": [
+        "OracleQuorumConfigUpdated"
+      ],
+      "postState": {
+        "getOracleQuorumSigners": {
+          "signers": [
+            "0x5f403778e226f49a9446792cb470a30b9fc885ed",
+            "0x276d8504239a02907ba5e7dd42eeb5a651274bcd",
+            "0x0c14d2fbd9cf0a537a8e8fc38e8da005d00a1709",
+            "0x433ec7884c9f191e357e32d6331832f44de0fcd0",
+            "0x38715ab647049a755810b2eecf29ee79ccc649be"
+          ],
+          "threshold": "3"
+        }
+      },
+      "runMode": "local-fork"
+    }
+  ]
+}
