@@ -2738,7 +2738,10 @@ describe("base sepolia operator setup helpers", () => {
     );
   });
 
-  it("retains a blocked fixture artifact when the fallback listing has no successful receipt", async () => {
+  it.each([
+    { kind: "Error", failure: new Error("fallback receipt timed out") },
+    { kind: "non-Error", failure: "fallback receipt timed out" },
+  ])("retains a blocked fixture artifact when fallback receipt polling fails with $kind", async ({ failure }) => {
     const apiCallFn = vi.fn()
       .mockResolvedValueOnce({ status: 200, payload: true })
       .mockResolvedValueOnce({ status: 202, payload: { txHash: "0xreverted-cancel" } })
@@ -2750,7 +2753,7 @@ describe("base sepolia operator setup helpers", () => {
     };
     const waitForReceiptFn = vi.fn()
       .mockRejectedValueOnce("transaction reverted: 0xreverted-cancel")
-      .mockRejectedValueOnce(new Error("fallback receipt timed out"));
+      .mockRejectedValueOnce(failure);
 
     const result = await prepareAgedListingFixture({
       candidateVoiceHashes: ["0xexpired-active", "0xunlisted"],
