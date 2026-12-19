@@ -7747,13 +7747,23 @@
           "sourceCommit": "01e84b99d3e4fe0be5903d20e41df726e80c3b59",
           "artifact": "output/api-release-focused-fork-recheck-2026-12-19.json",
           "artifactSha256": "2a10f0b61b0836c6534442199d633d52014d1e86d5d8a18aa96e7214d3999d6d",
-          "result": "Focused current-default loopback-fork rerun confirms two marketplace receipt cases fail with InsufficientAllowance() after fixture approval; the staking lifecycle case skips because founder USPK funding is below the required fixture budget. This is current-source evidence of unresolved API/contract/funding acceptance, not a live-network result.",
+          "result": "The focused current-default loopback-fork recheck was delivered by PR #80; exact-head API Quality CI and post-merge default CI both passed. Two marketplace receipt cases still fail with InsufficientAllowance() after fixture approval, and the staking lifecycle case skips because founder USPK funding is below the required fixture budget. This is current-source evidence of unresolved API/contract/funding acceptance, not a live-network result.",
           "checks": [
             "API_LAYER_RUN_CONTRACT_INTEGRATION=1; RPC forced to http://127.0.0.1:8548, chain 84532.",
             "Two marketplace tests failed; one selected staking test skipped; 36 unrelated integration cases were deselected/skipped.",
             "Read-only token inspection found the fork payment token is MOCK with 18 decimals, not canonical Base Sepolia USDC.",
             "No live transaction was sent; the contract integration tests restored their local receipt snapshots."
-          ]
+          ],
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/80",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50438395631",
+          "ciRunId": 50438395631,
+          "ciConclusion": "success",
+          "ciHeadCommit": "faada4c8d02793ce5a8d62ea1ecf4dc8880b1ee4",
+          "defaultMergeCommit": "628cea2bb81f44704e4ce15cb7886c84eb20fb53",
+          "defaultBranchCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/50439411159",
+          "defaultBranchCiRunId": 50439411159,
+          "defaultBranchCiHeadCommit": "628cea2bb81f44704e4ce15cb7886c84eb20fb53",
+          "defaultBranchCiConclusion": "success"
         }
       ],
       "deliveredCommit": null,
