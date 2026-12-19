@@ -942,6 +942,12 @@ describeLive("HTTP API contract integration", () => {
         roles: ["service"],
         allowGasless: false,
       },
+      "echo-oracle-key": {
+        label: "echo-oracle",
+        signerId: "echoOracle",
+        roles: ["service"],
+        allowGasless: false,
+      },
       "transferee-key": {
         label: "transferee",
         signerId: "transferee",
@@ -958,6 +964,7 @@ describeLive("HTTP API contract integration", () => {
     process.env.API_LAYER_SIGNER_MAP_JSON = JSON.stringify({
       founder: founderPrivateKey,
       licensingOwner: licensingOwnerPrivateKey,
+      echoOracle: repoEnv.ORACLE_SIGNER_PRIVATE_KEY_0 ?? repoEnv.ORACLE_WALLET_PRIVATE_KEY ?? licensingOwnerPrivateKey,
       licensee: licenseePrivateKey,
       transferee: transfereePrivateKey,
       outsider: outsiderPrivateKey,
@@ -7231,6 +7238,120 @@ describeLive("HTTP API contract integration", () => {
       }
     }
     expect(await readConfig()).toEqual(original);
+  }, 180_000);
+
+  it("proves EchoScore batch score update receipt through HTTP", async (ctx) => {
+    if (!isLoopbackRpcUrl(activeRpcUrl)) {
+      ctx.skip();
+      return;
+    }
+
+    const configuredOracleKey = repoEnv.ORACLE_SIGNER_PRIVATE_KEY_0 ?? repoEnv.ORACLE_WALLET_PRIVATE_KEY;
+    const configuredSignerKeys = [
+      repoEnv.ORACLE_SIGNER_PRIVATE_KEY_0,
+      repoEnv.ORACLE_SIGNER_PRIVATE_KEY_1,
+      repoEnv.ORACLE_SIGNER_PRIVATE_KEY_2,
+      repoEnv.ORACLE_SIGNER_PRIVATE_KEY_3,
+      repoEnv.ORACLE_SIGNER_PRIVATE_KEY_4,
+      repoEnv.ORACLE_WALLET_PRIVATE_KEY,
+    ].filter((key): key is string => typeof key === "string" && key.length > 0);
+    expect(configuredOracleKey, "an integration oracle signing key is required").toBeDefined();
+    if (!configuredOracleKey) return;
+    const oracleWallet = new Wallet(configuredOracleKey, provider);
+    await ensureNativeBalance(oracleWallet.address, ethers.parseEther("0.02"));
+    const echoScore = new Contract(diamondAddress, facetRegistry.EchoScoreFacetV3.abi, provider);
+    const originalOracle = String(await echoScore.getFunction("getEchoScoreOracleV3")());
+    expect(originalOracle.toLowerCase()).toBe(oracleWallet.address.toLowerCase());
+    const [activeSignersRaw, activeThresholdRaw] = await echoScore.getFunction("getOracleQuorumSigners")();
+    const activeSigners = activeSignersRaw as string[];
+    const activeThreshold = BigInt(activeThresholdRaw);
+    const signingWallets = configuredSignerKeys
+      .map((key) => new Wallet(key))
+      .filter((wallet, index, all) => all.findIndex((candidate) => candidate.address.toLowerCase() === wallet.address.toLowerCase()) === index)
+      .filter((wallet) => activeSigners.some((signer) => signer.toLowerCase() === wallet.address.toLowerCase()))
+      .sort((left, right) => activeSigners.findIndex((signer) => signer.toLowerCase() === left.address.toLowerCase()) - activeSigners.findIndex((signer) => signer.toLowerCase() === right.address.toLowerCase()));
+    if (activeThreshold > 0n) {
+      expect(signingWallets.length).toBeGreaterThanOrEqual(Number(activeThreshold));
+    }
+
+    const voiceHash = id(`api-layer-batch-score-${Date.now()}-${Math.random()}`);
+    const timestamp = BigInt((await provider.getBlock("latest"))!.timestamp);
+    const update = {
+      voiceHash,
+      qualityData: { completenessPercentage: "80", sampleRate: "44100", speechDuration: "300", hnr: "7500", jitterLocal: "2000", shimmerLocal: "2500" },
+      engagementData: { viewCount: "1000", likeCount: "100", playCount: "500", ratingAverage: "400", ratingCount: "20", assetAge: "15" },
+      governanceData: { proposalsCreated: "2", proposalsActiveOrSuccess: "1", votesCast: "25" },
+      contributionData: { datasetCount: "1", totalAssetCount: "20", totalDuration: "10000", hasCommercialDataset: false, hasHighQualityDataset: false },
+      marketplaceData: { datasetSalesCount: "5", datasetSalesVolume: ethers.parseEther("0.1").toString(), assetSalesCount: "10", assetSalesVolume: ethers.parseEther("0.05").toString(), royaltiesRealized: ethers.parseEther("0.01").toString(), royaltyPaymentsCount: "3" },
+      nonce: "0",
+      timestamp: timestamp.toString(),
+      signature: "0x",
+    };
+    const nonce = 0n;
+    const coder = ethers.AbiCoder.defaultAbiCoder();
+    const packedHash = (types: string[], values: unknown[]) => ethers.keccak256(coder.encode(types, values));
+    const structHashes = [
+      packedHash(Array(6).fill("uint256"), Object.values(update.qualityData)),
+      packedHash(Array(6).fill("uint256"), Object.values(update.engagementData)),
+      packedHash(Array(3).fill("uint256"), Object.values(update.governanceData)),
+      packedHash(["uint256", "uint256", "uint256", "bool", "bool"], Object.values(update.contributionData)),
+      packedHash(Array(6).fill("uint256"), Object.values(update.marketplaceData)),
+    ];
+    const messageHash = ethers.keccak256(coder.encode(
+      ["bytes32", "bytes32", "bytes32", "bytes32", "bytes32", "bytes32", "uint256", "uint256"],
+      [voiceHash, ...structHashes, nonce, timestamp],
+    ));
+    const signersToUse = activeThreshold > 0n ? signingWallets.slice(0, Number(activeThreshold)) : [oracleWallet];
+    const signatureParts = await Promise.all(signersToUse.map((wallet) => wallet.signMessage(ethers.getBytes(messageHash))));
+    update.signature = `0x${signatureParts.map((signature) => signature.slice(2)).join("")}`;
+
+    const before = await echoScore.getFunction("getReputation")(voiceHash);
+    const response = await apiCall(port, "POST", "/v1/staking/commands/batch-update-scores", {
+      apiKey: "echo-oracle-key",
+      body: { updates: [update] },
+    });
+    expect(response.status, JSON.stringify(response.payload)).toBe(202);
+    const txHash = extractTxHash(response.payload);
+    await expectReceipt(txHash);
+    const receipt = await provider.getTransactionReceipt(txHash);
+    expect(receipt?.status).toBe(1);
+    const eventNames = (receipt?.logs ?? []).flatMap((log) => {
+      try {
+        const parsed = echoScore.interface.parseLog(log);
+        return parsed ? [parsed.name] : [];
+      } catch {
+        return [];
+      }
+    });
+    expect(eventNames).toContain("ScoresUpdated");
+    const batchEvent = (receipt?.logs ?? []).flatMap((log) => {
+      try {
+        const parsed = echoScore.interface.parseLog(log);
+        return parsed?.name === "ScoresUpdated" ? [parsed] : [];
+      } catch {
+        return [];
+      }
+    })[0];
+    expect(batchEvent?.args[1]).toBe(1n);
+    const after = await echoScore.getFunction("getReputation")(voiceHash);
+    expect(BigInt(after.totalReputation)).toBeGreaterThan(BigInt(before.totalReputation));
+    expect(BigInt(after.updateCount)).toBe(1n);
+    echoScoreMethodEvidence.push({
+      methodKey: "EchoScoreFacetV3.batchUpdateScores",
+      txHash,
+      blockNumber: receipt?.blockNumber,
+      actor: oracleWallet.address,
+      expectedEvent: "ScoresUpdated",
+      observedEventNames: eventNames,
+      postState: {
+        voiceHash,
+        reputation: normalize(after),
+        updateCount: BigInt(after.updateCount).toString(),
+        nonceAdvanced: true,
+        batchSize: "1",
+      },
+      runMode: "local-fork",
+    });
   }, 180_000);
 
   it("proves voting-power setup, lock, and checkpoint receipts through HTTP", async (ctx) => {
