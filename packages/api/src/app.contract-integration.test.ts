@@ -7153,6 +7153,86 @@ describeLive("HTTP API contract integration", () => {
     );
   }, 180_000);
 
+  it("proves EchoScore quorum signer receipt and restoration through HTTP", async (ctx) => {
+    if (!isLoopbackRpcUrl(activeRpcUrl)) {
+      ctx.skip();
+      return;
+    }
+
+    const adminRole = id("PLATFORM_ADMIN_ROLE");
+    const candidateActors = [
+      { address: founderAddress, apiKey: "founder-key" },
+      { address: licensingOwnerAddress, apiKey: "licensing-owner-key" },
+    ];
+    const actor = await (async () => {
+      for (const candidate of candidateActors) {
+        if (await accessControl.hasRole(adminRole, candidate.address)) return candidate;
+      }
+      return undefined;
+    })();
+    expect(actor, "a configured integration signer must hold PLATFORM_ADMIN_ROLE").toBeDefined();
+    if (!actor) return;
+    await ensureNativeBalance(actor.address, ethers.parseEther("0.0002"));
+
+    const echoScore = new Contract(diamondAddress, facetRegistry.EchoScoreFacetV3.abi, provider);
+    const readConfig = async () => {
+      const [signers, threshold] = await echoScore.getFunction("getOracleQuorumSigners")();
+      return { signers: (signers as string[]).map((signer) => signer.toLowerCase()), threshold: BigInt(threshold) };
+    };
+    const original = await readConfig();
+    expect(original.signers.length).toBeGreaterThan(0);
+    expect(original.threshold).toBeGreaterThan(0n);
+    expect(original.threshold).toBeLessThanOrEqual(BigInt(original.signers.length));
+    const candidateSigner = [outsiderWallet.address, licenseeWallet.address, licensingOwnerAddress, founderAddress]
+      .find((candidate) => !original.signers.includes(candidate.toLowerCase()));
+    expect(candidateSigner, "a fixture signer distinct from the deployed quorum is required").toBeDefined();
+    if (!candidateSigner) return;
+
+    const submitConfig = async (signers: string[], threshold: bigint) => {
+      const response = await apiCall(port, "PATCH", "/v1/staking/commands/set-oracle-quorum-signers", {
+        apiKey: actor.apiKey,
+        body: { signers, threshold: threshold.toString() },
+      });
+      expect(response.status, JSON.stringify(response.payload)).toBe(202);
+      const txHash = extractTxHash(response.payload);
+      await expectReceipt(txHash);
+      const receipt = await provider.getTransactionReceipt(txHash);
+      expect(receipt?.status).toBe(1);
+      const eventNames = (receipt?.logs ?? []).flatMap((log) => {
+        try {
+          const parsed = echoScore.interface.parseLog(log);
+          return parsed ? [parsed.name] : [];
+        } catch {
+          return [];
+        }
+      });
+      expect(eventNames).toContain("OracleQuorumConfigUpdated");
+      const readback = await readConfig();
+      expect(readback.signers).toEqual(signers.map((signer) => signer.toLowerCase()));
+      expect(readback.threshold).toBe(threshold);
+      echoScoreMethodEvidence.push({
+        methodKey: "EchoScoreFacetV3.setOracleQuorumSigners",
+        txHash,
+        blockNumber: receipt?.blockNumber,
+        actor: actor.address,
+        expectedEvent: "OracleQuorumConfigUpdated",
+        observedEventNames: eventNames,
+        postState: { getOracleQuorumSigners: { signers: readback.signers, threshold: readback.threshold.toString() } },
+        runMode: "local-fork",
+      });
+    };
+
+    try {
+      await submitConfig([candidateSigner], 1n);
+    } finally {
+      const current = await readConfig();
+      if (current.threshold !== original.threshold || current.signers.join(",") !== original.signers.join(",")) {
+        await submitConfig(original.signers, original.threshold);
+      }
+    }
+    expect(await readConfig()).toEqual(original);
+  }, 180_000);
+
   it("proves voting-power setup, lock, and checkpoint receipts through HTTP", async (ctx) => {
     if (!isLoopbackRpcUrl(activeRpcUrl)) {
       ctx.skip();
