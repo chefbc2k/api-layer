@@ -1381,16 +1381,20 @@
           "limitation": "This confirms the external CI billing blocker, not a code-level pass or deployment. The corrected deployed ProposalFacet.queue read and approved APLA packet are still outstanding."
         },
         {
-          "sourceCommit": "4926d2821ffeaaa51e88c394bd7c3b497e97fdd8",
+          "sourceCommit": "8a2c97a40742655678dbf19e6cc4bf3d85677a43",
           "artifact": "output/api04-fee-allocation-apla-review-2026-12-18.json",
           "url": "https://github.com/chefbc2k/api-layer/blob/4926d2821ffeaaa51e88c394bd7c3b497e97fdd8/output/api04-fee-allocation-apla-review-2026-12-18.json",
           "result": "Read-only comparison against CONTRACTS Main at dda484e found material reconciliation gaps between the lite paper and checked-in deployment defaults/PaymentFacet allocation behavior: deployment defaults set timewaveGift=0 (not the paper's 5% gifts), and staking is capped by the platformFee balance after buyback, so the advertised 30% staking plus 40% buyback cannot both be funded at the documented defaults. The local completion summary itself still lists review/refinement and final verification as next steps. No approved APLA packet/approval or deployed fee configuration was established.",
           "checks": [
             "Verified GitHub blob SHA for each reviewed CONTRACTS file equals the local tracked file blob SHA at the inspected checkout, and cited the exact CONTRACTS default-branch commit.",
             "Checked DeployPaymentFacet.s.sol fee defaults against PaymentFacet.sol calculations/distribution and USPEAKS_LITE_PAPER.md allocations.",
-            "No CONTRACTS edit, chain transaction, or deployment was performed."
+            "No CONTRACTS edit, chain transaction, or deployment was performed.",
+            "Exact-head API quality CI 50446934852 passed on PR #83 head 8a2c97a40742655678dbf19e6cc4bf3d85677a43: dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
           ],
-          "limitation": "Checked-in defaults are not proof of current deployed settings. The packet is not accepted until the contract/economic owner resolves the allocation and an authorized reviewer approves the version intended for APLA. API-04 also still needs the corrected deployed ProposalFacet.queue and passing aggregate proof."
+          "limitation": "Checked-in defaults are not proof of current deployed settings. The packet is not accepted until the contract/economic owner resolves the allocation and an authorized reviewer approves the version intended for APLA. API-04 also still needs the corrected deployed ProposalFacet.queue and passing aggregate proof.",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50446934852",
+          "ciRunId": 50446934852,
+          "ciConclusion": "success"
         }
       ],
       "deliveredCommit": null,
