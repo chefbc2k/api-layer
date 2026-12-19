@@ -2750,7 +2750,7 @@ describe("base sepolia operator setup helpers", () => {
     };
     const waitForReceiptFn = vi.fn()
       .mockRejectedValueOnce("transaction reverted: 0xreverted-cancel")
-      .mockRejectedValueOnce("transaction reverted: 0xreverted-listing");
+      .mockRejectedValueOnce(new Error("fallback receipt timed out"));
 
     const result = await prepareAgedListingFixture({
       candidateVoiceHashes: ["0xexpired-active", "0xunlisted"],
@@ -2776,7 +2776,7 @@ describe("base sepolia operator setup helpers", () => {
       activeListing: false,
       purchaseReadiness: "unverified",
       status: "blocked",
-      reason: "fallback listing did not produce a successful receipt: transaction reverted: 0xreverted-listing",
+      reason: "fallback listing did not produce a successful receipt: fallback receipt timed out",
       listing: {
         submission: { status: 202, payload: { txHash: "0xreverted-listing" } },
         readback: { status: 200, payload: { isActive: false } },
@@ -3775,6 +3775,38 @@ describe("base sepolia operator setup helpers", () => {
     });
     expect(waitForReceiptFn).toHaveBeenCalledWith(8787, "0xreverted");
     expect(retryApiReadFn).not.toHaveBeenCalled();
+  });
+
+  it("stringifies non-Error cancellation receipt failures", async () => {
+    const apiCallFn = vi.fn()
+      .mockResolvedValueOnce({ status: 200, payload: true })
+      .mockResolvedValueOnce({
+        status: 200,
+        payload: { isActive: true, createdAt: "0", expiresAt: "10" },
+      })
+      .mockResolvedValueOnce({ status: 202, payload: { txHash: "0xreverted" } });
+    const waitForReceiptFn = vi.fn().mockRejectedValue("receipt timed out");
+
+    const result = await prepareAgedListingFixture({
+      candidateVoiceHashes: ["0xexpired"],
+      voiceAsset: {
+        getVoiceAsset: vi.fn().mockResolvedValue({ createdAt: "0" }),
+        getTokenId: vi.fn().mockResolvedValue(46n),
+      },
+      sellerAddress: "0xseller",
+      diamondAddress: "0xdiamond",
+      port: 8787,
+      latestTimestamp: 100_000n,
+      apiCallFn: apiCallFn as any,
+      waitForReceiptFn,
+    });
+
+    expect(result).toMatchObject({
+      tokenId: "46",
+      status: "blocked",
+      reason: "listing remains active in readback, but its expiration time has already passed; accepted cancel-listing did not clear the expired listing: receipt timed out",
+    });
+    expect(waitForReceiptFn).toHaveBeenCalledWith(8787, "0xreverted");
   });
 
   it("returns the default blocked fixture when no aged asset is eligible", async () => {
