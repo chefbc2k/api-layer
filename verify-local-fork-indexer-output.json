@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T15:21:28.185Z",
+  "generatedAt": "2026-12-19T19:00:17.638Z",
   "summary": "proven working",
   "totals": {
-    "artifactTransactionHashes": 4403,
-    "includedArtifacts": 14,
+    "artifactTransactionHashes": 4405,
+    "includedArtifacts": 15,
     "skippedArtifacts": 0,
-    "indexedReceipts": 4403,
-    "provenWriteMethods": 148,
+    "indexedReceipts": 4405,
+    "provenWriteMethods": 149,
     "catalogWriteMethods": 260,
-    "remainingWriteMethods": 112,
-    "rawEvents": 6674,
+    "remainingWriteMethods": 111,
+    "rawEvents": 6676,
     "projectionRows": 4436
   },
   "reports": {
@@ -39580,6 +39580,120 @@
           "source": {
             "workflowArtifacts": [
               "output/echo-score-admin-config-receipts.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "EchoScoreFacetV3.setOracleQuorumSigners": {
+      "routes": [
+        "PATCH /v1/staking/commands/set-oracle-quorum-signers"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "EchoScoreFacetV3.setOracleQuorumSigners",
+          "affectedFacet": "EchoScoreFacetV3",
+          "methodSignature": "setOracleQuorumSigners(address[],uint256)",
+          "txHash": "0x00a36814a5107970960cfaae940aef2021e25d7d51119475597af6083c64e966",
+          "blockNumber": 73921854,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "1",
+              "logIndex": 0,
+              "eventKey": "EchoScoreFacetV3.OracleQuorumConfigUpdated(address[],uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "1"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73921854",
+                  "block_hash": "0xd3702d163cd411cc34b90732f73e77bc0173d18c8141e61b96d98a4524242e51"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/echo-score-quorum-receipts.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "EchoScoreFacetV3.setOracleQuorumSigners",
+          "affectedFacet": "EchoScoreFacetV3",
+          "methodSignature": "setOracleQuorumSigners(address[],uint256)",
+          "txHash": "0x85310c951bba5949de3036f3910516fd519d467087e1e68c45d49ee4e084c1a4",
+          "blockNumber": 73921855,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "2",
+              "logIndex": 0,
+              "eventKey": "EchoScoreFacetV3.OracleQuorumConfigUpdated(address[],uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "2"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73921855",
+                  "block_hash": "0x0568a2df11cc469ba29bb6a6fce3b347dd58ad67f38485a9db92b4685031d31d"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/echo-score-quorum-receipts.json"
             ],
             "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
