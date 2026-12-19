@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-18",
+  "reviewScope": "Read-only source/document review. No CONTRACTS files or deployments were changed.",
+  "apiLedgerBase": "c363cf37cd0c6390f3f68c4dbd43242bc9d95a97",
+  "contractsDefaultBranch": {
+    "ref": "Main",
+    "commit": "dda484e5568db61fa96bd10e6837614b7aa9bd1c"
+  },
+  "sourceVerification": [
+    {
+      "path": "contracts/marketplace/facets/PaymentFacet.sol",
+      "blobSha": "0094340612b564c7feab44ccb0b0f32023553c6f",
+      "url": "https://github.com/chefbc2k/CONTRACTS/blob/dda484e5568db61fa96bd10e6837614b7aa9bd1c/contracts/marketplace/facets/PaymentFacet.sol"
+    },
+    {
+      "path": "scripts/deployment/facets/market/DeployPaymentFacet.s.sol",
+      "blobSha": "6e9177c70d4208c532ae2a3e156bc56f1e5b3ee3",
+      "url": "https://github.com/chefbc2k/CONTRACTS/blob/dda484e5568db61fa96bd10e6837614b7aa9bd1c/scripts/deployment/facets/market/DeployPaymentFacet.s.sol"
+    },
+    {
+      "path": "docs/LBP_Launch_Materials/USPEAKS_LITE_PAPER.md",
+      "blobSha": "e2669241ac0d65ab7e6ea5ee9ab1f4ec4c6a242e",
+      "url": "https://github.com/chefbc2k/CONTRACTS/blob/dda484e5568db61fa96bd10e6837614b7aa9bd1c/docs/LBP_Launch_Materials/USPEAKS_LITE_PAPER.md"
+    }
+  ],
+  "findings": [
+    {
+      "id": "APLA-FEE-SPLIT-01",
+      "severity": "release-blocking-until-owner-decision",
+      "evidence": "The deployment script configures platformFee=500 bps, unionShare=100 bps, devFund=250 bps, and timewaveGift=0 bps. The lite paper instead presents DAO/union 1%, development 2.5%, platform gifts 5%, and an operations remainder inside the 8.5% fee. Therefore the paper's 5% platform-gift allocation is not represented by the checked-in deployment defaults; either the approved paper or the approved deployment configuration must be reconciled.",
+      "codeReferences": [
+        "PaymentFacet.sol fee computation and split: 718-726, 815-824",
+        "DeployPaymentFacet.s.sol defaults: 55-61"
+      ],
+      "paperReferences": [
+        "USPEAKS_LITE_PAPER.md:235-243, 250-262, 468-475"
+      ],
+      "dispositionRequired": "Contract/economic owner and proposal approver to choose the authoritative 8.5% fee allocation, then update the packet or reviewed contract configuration and verify against the deployed target. Checked-in defaults do not prove deployed configuration."
+    },
+    {
+      "id": "APLA-FEE-SPLIT-02",
+      "severity": "release-blocking-until-owner-decision",
+      "evidence": "The code computes buyback as a share of total platform fees but subtracts it from the platformFee component and reverts if that component cannot cover it (PaymentFacet.sol:728-736). Staking is then computed from total platform fees but capped to the remaining platformFee component (803-812). With checked-in defaults (5% platformFee, 8.5% total), a 40% buyback consumes 3.4% of sale, leaving 1.6% available for staking, below the paper's 30%-of-total-fees target (2.55% of sale).",
+      "codeReferences": [
+        "PaymentFacet.sol:728-736, 803-812",
+        "DeployPaymentFacet.s.sol:55-61"
+      ],
+      "paperReferences": [
+        "USPEAKS_LITE_PAPER.md:257-262, 473-475"
+      ],
+      "dispositionRequired": "Economic/contract owner to confirm whether simultaneous advertised rates are intended, then correct code or disclose the cap/priority in the approved packet and prove the selected behavior."
+    },
+    {
+      "id": "APLA-APPROVAL-01",
+      "severity": "acceptance-evidence-missing",
+      "evidence": "The local document LITEPAPER_COMPLETION_SUMMARY.md labels the lite paper complete but lists review/refinement and final verification as next steps; it also lists visual assets and standalone executive/tokenomics documents as pending. No approved APLA packet or approval/deployment record is in this source set.",
+      "dispositionRequired": "Provide the approved packet/version and reviewer authorization; confirm if this lite paper is intended to be the APLA packet."
+    },
+    {
+      "id": "API-04-QUEUE-01",
+      "severity": "open-existing-contract-blocker",
+      "evidence": "API acceptance ledger reports the local-fork ProposalFacet.queue safe-read still returns HTTP 500; corrected deployment and queue rerun remain absent.",
+      "dispositionRequired": "Keep API-04 waiting_dependency until approved contract fix is deployed and aggregate fork proof is green."
+    }
+  ],
+  "executionBoundary": "No contract source, live target, RPC setting, account, or deployment was modified. Contract defaults are not presented as confirmed on-chain configuration."
+}
