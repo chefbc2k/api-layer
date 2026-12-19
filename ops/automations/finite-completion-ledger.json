@@ -19,12 +19,13 @@
     "expandedScope": {
       "recordedOn": "2026-12-19",
       "userRequested": "Review and disposition all 83 frozen records, prioritizing the 31 originally reported candidates (later reconciled to 34 candidates); review the proposal packet and currently used contract interface for APLA readability/correctness, make needed changes and verify redeployment; implement/deploy treasury rule changes if needed and prove roles, approval observability, beneficiary payout/credit and beneficiary best-practice evidence; create and fund the required actors/accounts; after prerequisites, explicitly opt in and run the two approved RPC7/Base Sepolia workflows; then complete authorized API privacy rollout, migration/grants verification, rollback readiness and security-advisory disposition.",
-      "tracking": "Tracked under existing API-04/05/06/07/08, DELIVERY-01, C19/C20, PRIV-ROLLOUT and COORD-01. No top-level denominator change. DELIVERY-01 inventory is 83 frozen records; previously reconciled 34 candidate dispositions and the PR #75/#76 disposition/evidence changes are merged. Three retained uncommitted payloads remain unavailable and open. The Dec 19 UTC local-fork report is now attached as evidence; it adds no new method keys beyond the 143 already credited. No item is accepted solely from request, static inventory, code coverage, local draft or source tests. PR #78 (merge 01e84b9) corrected local-fork staking test funding and passed exact-head CI 50422444157 and post-merge CI 50423509911; the focused run produced 10 disposable-fork receipts but adds no API write-method key and does not resolve deployed staking funding.",
+      "tracking": "Tracked under existing API-04/05/06/07/08, DELIVERY-01, C19/C20, PRIV-ROLLOUT and COORD-01. No top-level denominator change. DELIVERY-01 inventory is 83 frozen records; previously reconciled 34 candidate dispositions and the PR #75/#76 disposition/evidence changes are merged. Three retained uncommitted payloads remain unavailable and open. The Dec 19 UTC local-fork report is now attached as evidence; it adds no new method keys beyond the 143 already credited. No item is accepted solely from request, static inventory, code coverage, local draft or source tests. PR #78 (merge 01e84b9) corrected local-fork staking test funding and passed exact-head CI 50422444157 and post-merge CI 50423509911; the focused run produced 10 disposable-fork receipts but adds no API write-method key and does not resolve deployed staking funding. The Dec 19 internal APLA draft revision and targeted PR #190/#191 Foundry reruns are recorded under API-04/API-06; these add no top-level acceptance and no deployed proof.",
       "sequence": [
         "The 83-record frozen inventory has merged dispositions/evidence through PR #75 (merge 88d377f; CI 50411219947 and post-merge CI 50412889582) and PR #76 (merge 3beda30; CI 50414817954 and post-merge CI 50416015306). Three unavailable payloads remain open; DELIVERY-01 stays in progress.",
         "Contract owners must restore successful hosted checks and complete review of an approved APLA packet. CONTRACTS PRs #189–#192 remain open/draft with failed Foundry/Slither/Aderyn checks and skipped Halmos. The local CONTRACTS folder contains the light paper and ProposalFacet upgrade runbook, but no approved APLA packet. The recorded Dec 16 read-only deployed-facet comparison shows the current default implementation, not PR #189, is deployed; a Dec 19 direct public-RPC refresh returned HTTP 403 for block/code/call reads. The local-fork queue HTTP 500 and payment allowance gap remain; PR #78 only fixed the local staking test fixture and does not demonstrate a deployed contract change.",
         "Provide approved direct RPC, explicit opt-in, correct token configuration, funded distinct actors and allowances; then run the two authorized fixture-backed Base Sepolia workflows and record receipts, post-state, indexer and replay evidence.",
-        "With deployed API revision, approved owner-scoped identities, migration/grants attestation, rollback target and security disposition, verify privacy rollout and close C19/C20/PRIV-ROLLOUT and coordinator acceptance."
+        "With deployed API revision, approved owner-scoped identities, migration/grants attestation, rollback target and security disposition, verify privacy rollout and close C19/C20/PRIV-ROLLOUT and coordinator acceptance.",
+        "On Dec 19, revised the local APLA review draft to correct claim qualifiers and fee arithmetic, and reran focused PR #190/#191 Foundry tests (3/3 and 1/1 passed). The document remains an unapproved internal draft, and the contract checks/deployment prerequisites are unresolved."
       ],
       "etaPolicy": "No defensible calendar completion date is available. The method receipt count moved from the earlier 125 checkpoint to 143/260, but the interval is not a measured completed-throughput window and the remaining 117 keys have mixed actor, fixture, and external contract dependencies. Recent API PRs improved proof and CI without changing the accepted top-level count (4/14). Reforecast after the contract deployment/evidence, approved RPC and funded actors, and deployment/security package are supplied and the next distinct proof batch is accepted."
     }
@@ -1368,12 +1369,27 @@
             "Read-only eth_blockNumber, eth_getCode and eth_call requests to https://sepolia.base.org each returned HTTP 403; no transaction or signature was attempted."
           ],
           "limitation": "The last successful on-chain codehash comparison remains the Dec 16 artifact; corrected deployment, approved APLA packet, RPC access, owner review and deployed transaction evidence remain absent."
+        },
+        {
+          "sourceCommit": "d6119ab",
+          "url": "https://github.com/chefbc2k/api-layer/commit/d6119ab",
+          "artifact": "proposal-review/USPEAKS_LITE_PAPER_APLA_REVIEW_DRAFT_2026-12-19.md",
+          "artifactSha256": "1e177d2212cd37beffbd76b59a91682aa4003b953b15f86f10bcf7d2bd9cd21c",
+          "reviewStatusArtifact": "proposal-review/REVIEW_STATUS_2026-12-19.md",
+          "reviewStatusSha256": "19601d230f5624729e9482077fd3d0380fa76417842d8d097b3cd4ebc382597e",
+          "result": "Created a revised internal APLA review draft that distinguishes proposed from verified claims, corrects the $100 payout diagram to avoid double-counting, cites UNESCO for the language statistic, and flags unresolved fee, tokenomics, collaborator, royalty, PPTX, and contact-link issues. This is a local review draft, not an approved APLA packet or a contract deployment artifact.",
+          "checks": [
+            "Markdown fenced blocks balanced; no trailing whitespace.",
+            "Source deck remains unreadable; connected Drive update previously failed with ACCESS_TOKEN_SCOPE_INSUFFICIENT.",
+            "Contract PRs #189–#192 remain open/draft with failing hosted Foundry/security checks; no deployment is verified."
+          ],
+          "limitation": "Owner-approved economics and packet, readable source deck, Drive update scope, legal/compliance approval, official links, passing contract checks, and deployment evidence are still required before distribution or contract acceptance."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "CONTRACTS release owner",
-        "action": "The CONTRACTS release owner must restore hosted CI capacity, complete and approve the APLA/proposal packet, and merge PR #189 only after hosted Foundry/security checks pass. Its readable docs/UPGRADE_PROPOSAL_FACET.md is an operational runbook, not the required approved packet. The local-fork safe-read sweep still returns HTTP 500 for ProposalFacet.queue; the corrected facet has not been deployed. Then deploy through the authorized Base Sepolia upgrade path, record exact deployed ABI/revision and transaction/block evidence, and rerun the aggregate."
+        "action": "The CONTRACTS owner must restore successful hosted checks and approve the corrected ProposalFacet source/upgrade. The local Lite Paper review draft is not an approved APLA packet: the owner must approve its fee waterfall/tokenomics and supply the readable source deck, official links, and required legal/compliance review. Drive update scope is insufficient for source-document edits. The API proof still returns HTTP 500 for ProposalFacet.queue; the corrected facet is not deployed. After source and packet approval, deploy only through the authorized Base Sepolia upgrade path, record ABI/revision and transaction/block evidence, then rerun the aggregate."
       },
       "handoffNote": "Standalone tooling buildout job paused as consolidated. Required actual guarded-fork/full-runner release evidence remains OPEN here; deterministic CI does not claim that evidence."
     },
@@ -4214,6 +4230,21 @@
             "No testnet funding, treasury role grant, or contract write was performed.",
             "No beneficiary payout proof was added by this test-only change."
           ]
+        },
+        {
+          "sourceCommit": "e849571a28c003cf73be215f72e9d956bf85df7f",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "additionalSourceCommit": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
+          "additionalUrl": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "artifact": "output/apla-contract-pr-local-checks-2026-12-19.json",
+          "artifactSha256": "15e96ebaf6a7503d93d0c2fe77045679f915d540d230cbe9282c34c6ae7a42a2",
+          "result": "On Dec 19, reran focused source-level Foundry checks against exact PR heads: three PR #190 treasury signer/multisig tests and one PR #191 beneficiary-credit/supply-conservation regression passed. Hosted Foundry, Slither, and Aderyn checks remain failed and Halmos skipped; the deployed treasury role, approval observability, and beneficiary payout remain unverified.",
+          "checks": [
+            "PR #190: forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol --match-test test_TreasurySignerRoleUsesSupportedAdminChain|test_TreasuryWithdrawal_MultisigApproval -vv; 3 passed.",
+            "PR #191: forge test --match-path test/foundry/token/vesting/VestingEdgeCaseTest.t.sol --match-test test_StandardRelease_CreditsBeneficiaryAndConservesSupply -vv; 1 passed.",
+            "No contract source edit, deployed role grant, funding transfer, upgrade, or chain transaction occurred."
+          ],
+          "limitation": "Local source tests do not prove the corresponding deployed behavior or provision the required authorized/funded actors."
         }
       ],
       "deliveredCommit": null,
