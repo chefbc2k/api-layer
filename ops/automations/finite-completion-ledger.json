@@ -13,13 +13,13 @@
     "metricsAreDistinct": {
       "writeInvariantInventory": "260/260 catalogued write methods have static write invariants inventoried/reviewed; this does not mean 260 methods were fixed or individually proven at runtime.",
       "durableMethodReceipts": "143/260 distinct write methods have durable receipt-backed runtime evidence delivered on current default (55.0%). The 2026-12-18 gap map lists 115 mounted unproven routes, 1 provisional fail-closed exclusion, and 1 reviewed policy exception. The Dec 19 UTC local-fork rerun indexed 35 methods, all already in the 143 credited set; it adds zero new default-delivered method proofs, so 117 remain uncredited.",
-      "codeCoverage": "The latest completed API quality run for PR #78 reports 99.97% lines (6886/6888), 99.95% statements (7419/7422), 99.93% functions (1653/1654), and 99.93% branches (6389/6393); exact-head run 50422444157 and post-merge run 50423509911 both passed. Code coverage remains separate from method receipts and deployed behavior."
+      "codeCoverage": "Latest exact-head API quality CI for PR #79 passed on candidate df23e6619a25f69965142f878a164efd8959c496 (run 50432957161): 100% lines (6888/6888), statements (7422/7422), functions (1654/1654), and branches (6393/6393). Preserved coverage summary SHA-256 ee28c4f59c339700fd32df30fa2e2f92eb402ac9dc395940daf917de371ad4e8; hosted artifact 17286978131. Candidate evidence only until default delivery. Coverage is distinct from per-method receipts and deployed behavior."
     },
-    "scopeNote": "Top-level acceptance completion is a checklist progress measure, not production readiness. Expanded user criteria are tracked under existing top-level items; they remain additional acceptance conditions within those items. Current snapshot: 4/14 accepted = 28.6%.",
+    "scopeNote": "Top-level acceptance completion is a checklist progress measure, not production readiness. The expanded user requirements are tracked under existing items, so the denominator remains 14. Current snapshot: 4/14 accepted = 28.6%.",
     "expandedScope": {
       "recordedOn": "2026-12-19",
-      "userRequested": "Review and disposition all 83 frozen records, prioritizing the 31 originally reported candidates (later reconciled to 34 candidates); review the proposal packet and currently used contract interface for APLA readability/correctness, make needed changes and verify redeployment; implement/deploy treasury rule changes if needed and prove roles, approval observability, beneficiary payout/credit and beneficiary best-practice evidence; create and fund the required actors/accounts; after prerequisites, explicitly opt in and run the two approved RPC7/Base Sepolia workflows; then complete authorized API privacy rollout, migration/grants verification, rollback readiness and security-advisory disposition.",
-      "tracking": "Tracked under existing API-04/05/06/07/08, DELIVERY-01, C19/C20, PRIV-ROLLOUT and COORD-01. No top-level denominator change. DELIVERY-01 inventory is 83 frozen records; previously reconciled 34 candidate dispositions and the PR #75/#76 disposition/evidence changes are merged. Three retained uncommitted payloads remain unavailable and open. The Dec 19 UTC local-fork report is now attached as evidence; it adds no new method keys beyond the 143 already credited. No item is accepted solely from request, static inventory, code coverage, local draft or source tests. PR #78 (merge 01e84b9) corrected local-fork staking test funding and passed exact-head CI 50422444157 and post-merge CI 50423509911; the focused run produced 10 disposable-fork receipts but adds no API write-method key and does not resolve deployed staking funding. The Dec 19 internal APLA draft revision and targeted PR #190/#191 Foundry reruns are recorded under API-04/API-06; these add no top-level acceptance and no deployed proof.",
+      "userRequested": "Review and disposition all 83 frozen worktree records, prioritizing the 31 originally reported candidates (reconciled to 34); review the APLA proposal packet and deployed contract interface, make approved changes and verify deployment; implement/deploy treasury changes if needed and prove roles, approval observability, beneficiary payout/credit and beneficiary best-practice evidence; create and fund the required actors/accounts; then explicitly opt in and run the two approved RPC7/Base Sepolia workflows; complete the authorized API privacy rollout with migration/grants verification, rollback readiness and security-advisory disposition.",
+      "tracking": "Tracked under API-04/05/06/07/08, DELIVERY-01, C19/C20, PRIV-ROLLOUT and COORD-01; no top-level denominator change. The frozen inventory is 83 worktree rows: 80 have evidence-backed dispositions and three retained payloads remain unavailable/open. All 134 historical branch rows have dispositions; the 34 candidate-pending branches were delivered to default by PR #16. PRs #75/#76 delivered further dispositions/evidence. The current exact-head PR #79 API quality run 50432957161 passed with 100% lines/statements/functions/branches; its coverage artifact is linked under API-08, but this candidate is not default-delivered yet. Durable runtime method receipts remain 143/260 (55.0%); 117 are uncredited, comprising 115 mounted proof gaps and two HTTP exclusions with policy tests but no receipts. The local APLA document is an unapproved internal review draft, not an active proposal packet or deployment artifact. The deployed ProposalFacet still matches old default queue-expiry behavior, and the PR #189 fix is not deployed. CONTRACTS PRs #189–#192 remain open/draft with hosted checks failing; local PR #190/#191 Foundry tests passed 3/3 and 1/1 but do not establish deployed evidence. No approved Base Sepolia RPC/token/signing configuration or funded actors/allowances are available in this environment, so zero live workflows have been run. Privacy deployment/origin, identities, current grants attestation, rollback target and security disposition remain external prerequisites.",
       "sequence": [
         "The 83-record frozen inventory has merged dispositions/evidence through PR #75 (merge 88d377f; CI 50411219947 and post-merge CI 50412889582) and PR #76 (merge 3beda30; CI 50414817954 and post-merge CI 50416015306). Three unavailable payloads remain open; DELIVERY-01 stays in progress.",
         "Contract owners must restore successful hosted checks and complete review of an approved APLA packet. CONTRACTS PRs #189–#192 remain open/draft with failed Foundry/Slither/Aderyn checks and skipped Halmos. The local CONTRACTS folder contains the light paper and ProposalFacet upgrade runbook, but no approved APLA packet. The recorded Dec 16 read-only deployed-facet comparison shows the current default implementation, not PR #189, is deployed; a Dec 19 direct public-RPC refresh returned HTTP 403 for block/code/call reads. The local-fork queue HTTP 500 and payment allowance gap remain; PR #78 only fixed the local staking test fixture and does not demonstrate a deployed contract change.",
@@ -27,7 +27,7 @@
         "With deployed API revision, approved owner-scoped identities, migration/grants attestation, rollback target and security disposition, verify privacy rollout and close C19/C20/PRIV-ROLLOUT and coordinator acceptance.",
         "On Dec 19, revised the local APLA review draft to correct claim qualifiers and fee arithmetic, and reran focused PR #190/#191 Foundry tests (3/3 and 1/1 passed). The document remains an unapproved internal draft, and the contract checks/deployment prerequisites are unresolved."
       ],
-      "etaPolicy": "No defensible calendar completion date is available. The method receipt count moved from the earlier 125 checkpoint to 143/260, but the interval is not a measured completed-throughput window and the remaining 117 keys have mixed actor, fixture, and external contract dependencies. Recent API PRs improved proof and CI without changing the accepted top-level count (4/14). Reforecast after the contract deployment/evidence, approved RPC and funded actors, and deployment/security package are supplied and the next distinct proof batch is accepted."
+      "etaPolicy": "The earlier method receipt checkpoint was 125 and the current default count is 143, a gain of 18. If that interval was roughly two weeks, the arithmetic rate is at most about 9 distinct methods/week; 117 remaining would require roughly 13 weeks or more of uninterrupted proof work at that rate. The interval is not validated as a measured throughput window, so this is a conditional planning estimate, not a committed forecast. The end-to-end timetable is unbounded until the APLA/contract, approved RPC/token/actors/funding, and privacy/security owner prerequisites are delivered; reforecast after those inputs and the next distinct proof batch are accepted."
     }
   },
   "allowedItemStatuses": [
@@ -7835,6 +7835,37 @@
             "Post-merge default CI 50423509911 passed on merge commit 01e84b99d3e4fe0be5903d20e41df726e80c3b59.",
             "Code coverage and API method receipts remain distinct acceptance measures."
           ]
+        },
+        {
+          "sourceCommit": "df23e6619a25f69965142f878a164efd8959c496",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/79",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50432957161",
+          "ciRunId": 50432957161,
+          "ciConclusion": "success",
+          "ciHeadCommit": "df23e6619a25f69965142f878a164efd8959c496",
+          "hostedArtifactId": 17286978131,
+          "hostedArtifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/50432957161/artifacts/17286978131",
+          "artifact": "coverage/coverage-summary.json",
+          "hostedRawSummarySha256": "ee28c4f59c339700fd32df30fa2e2f92eb402ac9dc395940daf917de371ad4e8",
+          "coveragePercent": {
+            "lines": 100,
+            "statements": 100,
+            "functions": 100,
+            "branches": 100
+          },
+          "coverageCounts": {
+            "lines": "6888/6888",
+            "statements": "7422/7422",
+            "functions": "1654/1654",
+            "branches": "6393/6393"
+          },
+          "result": "Exact-head API quality CI passed every configured gate on PR #79 candidate df23e6619a25f69965142f878a164efd8959c496. The hosted artifact reports 100% lines, statements, functions and branches. The focused operator setup suite passed 114/114 locally; scripts/base-sepolia-operator-setup.ts also reports 369/369 branch outcomes in the hosted artifact.",
+          "checks": [
+            "Exact-head API quality workflow 50432957161 succeeded.",
+            "Focused command: pnpm exec vitest run scripts/base-sepolia-operator-setup.test.ts --maxWorkers 1; 114/114 passed.",
+            "Hosted coverage summary SHA-256 matches the recorded artifact digest input."
+          ],
+          "limitation": "Candidate evidence only until default delivery. Code coverage does not establish the 117 uncredited exact-method receipts or deployed contract/API acceptance; API-08 remains open."
         }
       ],
       "deliveredCommit": null,
