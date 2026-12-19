@@ -7079,6 +7079,80 @@ describeLive("HTTP API contract integration", () => {
     expect(BigInt((await echoScore.getFunction("getOracleStalenessConfig")())[0])).toBe(originalStaleness);
   }, 180_000);
 
+  it("proves EchoScore oracle rotation receipt and restoration through HTTP", async (ctx) => {
+    if (!isLoopbackRpcUrl(activeRpcUrl)) {
+      ctx.skip();
+      return;
+    }
+
+    const adminRole = id("PLATFORM_ADMIN_ROLE");
+    const candidateActors = [
+      { address: founderAddress, apiKey: "founder-key" },
+      { address: licensingOwnerAddress, apiKey: "licensing-owner-key" },
+    ];
+    const actor = await (async () => {
+      for (const candidate of candidateActors) {
+        if (await accessControl.hasRole(adminRole, candidate.address)) return candidate;
+      }
+      return undefined;
+    })();
+    expect(actor, "a configured integration signer must hold PLATFORM_ADMIN_ROLE").toBeDefined();
+    if (!actor) return;
+    await ensureNativeBalance(actor.address, ethers.parseEther("0.0002"));
+
+    const echoScore = new Contract(diamondAddress, facetRegistry.EchoScoreFacetV3.abi, provider);
+    const originalOracle = String(await echoScore.getFunction("getEchoScoreOracleV3")());
+    const newOracle = [outsiderWallet.address, licenseeWallet.address, licensingOwnerAddress, founderAddress]
+      .find((candidate) => candidate.toLowerCase() !== originalOracle.toLowerCase());
+    expect(newOracle, "a fixture oracle address different from the deployed fixture oracle is required").toBeDefined();
+    if (!newOracle) return;
+
+    const submitOracle = async (target: string) => {
+      const response = await apiCall(port, "PATCH", "/v1/staking/commands/set-echo-score-oracle-v3", {
+        apiKey: actor.apiKey,
+        body: { newOracle: target },
+      });
+      expect(response.status, JSON.stringify(response.payload)).toBe(202);
+      const txHash = extractTxHash(response.payload);
+      await expectReceipt(txHash);
+      const receipt = await provider.getTransactionReceipt(txHash);
+      expect(receipt?.status).toBe(1);
+      const eventNames = (receipt?.logs ?? []).flatMap((log) => {
+        try {
+          const parsed = echoScore.interface.parseLog(log);
+          return parsed ? [parsed.name] : [];
+        } catch {
+          return [];
+        }
+      });
+      expect(eventNames).toContain("OracleUpdated");
+      const readback = String(await echoScore.getFunction("getEchoScoreOracleV3")());
+      expect(readback.toLowerCase()).toBe(target.toLowerCase());
+      echoScoreMethodEvidence.push({
+        methodKey: "EchoScoreFacetV3.setEchoScoreOracleV3",
+        txHash,
+        blockNumber: receipt?.blockNumber,
+        actor: actor.address,
+        expectedEvent: "OracleUpdated",
+        observedEventNames: eventNames,
+        postState: { getEchoScoreOracleV3: readback },
+        runMode: "local-fork",
+      });
+    };
+
+    try {
+      await submitOracle(newOracle);
+    } finally {
+      const currentOracle = String(await echoScore.getFunction("getEchoScoreOracleV3")());
+      if (currentOracle.toLowerCase() !== originalOracle.toLowerCase()) {
+        await submitOracle(originalOracle);
+      }
+    }
+    expect(String(await echoScore.getFunction("getEchoScoreOracleV3")()).toLowerCase()).toBe(
+      originalOracle.toLowerCase(),
+    );
+  }, 180_000);
+
   it("proves voting-power setup, lock, and checkpoint receipts through HTTP", async (ctx) => {
     if (!isLoopbackRpcUrl(activeRpcUrl)) {
       ctx.skip();
