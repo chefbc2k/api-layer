@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-19T00:59:21.433Z",
+  "summary": "proven working",
+  "status": "proven working",
+  "network": {
+    "chainId": 84532,
+    "mode": "local-fork"
+  },
+  "rolledBackReceiptObservations": 0,
+  "transactionHashes": [
+    "0x15db66b4a4eca805afaada7d1d8c3e48be218a12f83702edbee2185fea38c777",
+    "0x344ab7274e493b4247651883a0ddd21959fd8d67325a15c158ffc565d2037b9f",
+    "0x402114cd46186301c064428dd035bc190116dea283f91dcf86bc3cba5e993010",
+    "0x48c60a70976165f27df699958cc8620a31134b0261bd77d13551758ee0679d43",
+    "0x52a0e7a4b8a95e3feb30c3631bdad90b72439d0e90c3159989f0baf76af2acdd",
+    "0x5d3c758c61ee4a431351a25a129a728300d619606562610d69ab79f1479590c2",
+    "0x94911bb2c1483f3d60ab1c352011667246578eee200af801f79f098616eb553f",
+    "0xd6fb542865b1cb405b5e30101dee1fe5b9fa847a6e02a894df88716a64e6ff70",
+    "0xf01f6f4c978831eb9fb17ae238d3526ecd2d15ecf2a31929e466035815284c24",
+    "0xf0facd3bb458a949902049b76f86438edeecd13d427293f1e6a3acac7e709c52"
+  ]
+}

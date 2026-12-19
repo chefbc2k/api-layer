@@ -2300,9 +2300,16 @@ describe("base sepolia operator setup helpers", () => {
     })).resolves.toEqual(["0xvoice-a"]);
   });
 
-  it("prepares a purchase-ready aged listing fixture from an existing active listing", async () => {
+  it("waits for a delayed loopback receipt before returning an existing purchase-ready listing", async () => {
+    vi.useFakeTimers();
+    const provider = {
+      getTransactionReceipt: vi.fn()
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce({ status: 1 }),
+    };
     const apiCallFn = vi.fn()
-      .mockResolvedValueOnce({ status: 200, payload: true })
+      .mockResolvedValueOnce({ status: 200, payload: false })
+      .mockResolvedValueOnce({ status: 202, payload: { txHash: "0xapprove" } })
       .mockResolvedValueOnce({
         status: 200,
         payload: {
@@ -2311,7 +2318,7 @@ describe("base sepolia operator setup helpers", () => {
         },
       });
 
-    const result = await prepareAgedListingFixture({
+    const resultPromise = prepareAgedListingFixture({
       candidateVoiceHashes: ["0xvoice-ready"],
       voiceAsset: {
         getVoiceAsset: vi.fn().mockResolvedValue({ createdAt: "0" }),
@@ -2321,8 +2328,12 @@ describe("base sepolia operator setup helpers", () => {
       diamondAddress: "0xdiamond",
       port: 8787,
       latestTimestamp: 100_000n,
+      rpcUrl: "http://127.0.0.1:8548",
+      provider: provider as any,
       apiCallFn: apiCallFn as any,
     });
+    await vi.runAllTimersAsync();
+    const result = await resultPromise;
 
     expect(result).toMatchObject({
       voiceHash: "0xvoice-ready",
@@ -2342,6 +2353,33 @@ describe("base sepolia operator setup helpers", () => {
         },
       },
     });
+    expect(provider.getTransactionReceipt).toHaveBeenCalledTimes(2);
+  });
+
+  it("reports a loopback receipt timeout when the transaction never becomes visible", async () => {
+    vi.useFakeTimers();
+    const provider = { getTransactionReceipt: vi.fn().mockResolvedValue(null) };
+    const promise = prepareAgedListingFixture({
+      candidateVoiceHashes: ["0xvoice-ready"],
+      voiceAsset: {
+        getVoiceAsset: vi.fn().mockResolvedValue({ createdAt: "0" }),
+        getTokenId: vi.fn().mockResolvedValue(11n),
+      },
+      sellerAddress: "0xseller",
+      diamondAddress: "0xdiamond",
+      port: 8787,
+      latestTimestamp: 100_000n,
+      rpcUrl: "http://127.0.0.1:8548",
+      provider: provider as any,
+      apiCallFn: vi.fn()
+        .mockResolvedValueOnce({ status: 200, payload: false })
+        .mockResolvedValueOnce({ status: 202, payload: { txHash: "0xnever-mined" } }) as any,
+    });
+    const timeoutExpectation = expect(promise).rejects.toThrow("timed out waiting for local-fork receipt 0xnever-mined");
+    await vi.runAllTimersAsync();
+
+    await timeoutExpectation;
+    expect(provider.getTransactionReceipt).toHaveBeenCalledTimes(20);
   });
 
   it("reads seller approval once and prioritizes the oldest aged listing candidate", async () => {
@@ -2679,9 +2717,9 @@ describe("base sepolia operator setup helpers", () => {
       port: 8787,
       latestTimestamp: 100_000n,
       rpcUrl: "http://127.0.0.1:8548",
-      provider: provider as any,
       marketplace,
       apiCallFn: apiCallFn as any,
+      provider: provider as any,
     });
 
     expect(result).toMatchObject({
@@ -2700,7 +2738,10 @@ describe("base sepolia operator setup helpers", () => {
     );
   });
 
-  it("retains a blocked fixture artifact when the fallback listing has no successful receipt", async () => {
+  it.each([
+    { kind: "Error", failure: new Error("fallback receipt timed out") },
+    { kind: "non-Error", failure: "fallback receipt timed out" },
+  ])("retains a blocked fixture artifact when fallback receipt polling fails with $kind", async ({ failure }) => {
     const apiCallFn = vi.fn()
       .mockResolvedValueOnce({ status: 200, payload: true })
       .mockResolvedValueOnce({ status: 202, payload: { txHash: "0xreverted-cancel" } })
@@ -2710,11 +2751,9 @@ describe("base sepolia operator setup helpers", () => {
         ? [11n, "0xseller", 1000n, 0n, 10n, 10n, 50n, true] as const
         : [10n, "0xseller", 1000n, 0n, 10n, 10n, 0n, false] as const),
     };
-    const provider = {
-      getTransactionReceipt: vi.fn()
-        .mockResolvedValueOnce({ status: 0 })
-        .mockResolvedValueOnce({ status: 0 }),
-    };
+    const waitForReceiptFn = vi.fn()
+      .mockRejectedValueOnce("transaction reverted: 0xreverted-cancel")
+      .mockRejectedValueOnce(failure);
 
     const result = await prepareAgedListingFixture({
       candidateVoiceHashes: ["0xexpired-active", "0xunlisted"],
@@ -2729,9 +2768,9 @@ describe("base sepolia operator setup helpers", () => {
       port: 8787,
       latestTimestamp: 100_000n,
       rpcUrl: "http://127.0.0.1:8548",
-      provider: provider as any,
       marketplace,
       apiCallFn: apiCallFn as any,
+      waitForReceiptFn: waitForReceiptFn as any,
     });
 
     expect(result).toMatchObject({
@@ -2740,14 +2779,14 @@ describe("base sepolia operator setup helpers", () => {
       activeListing: false,
       purchaseReadiness: "unverified",
       status: "blocked",
-      reason: "fallback listing did not produce a successful receipt: transaction reverted: 0xreverted-listing",
+      reason: "fallback listing did not produce a successful receipt: fallback receipt timed out",
       listing: {
         submission: { status: 202, payload: { txHash: "0xreverted-listing" } },
         readback: { status: 200, payload: { isActive: false } },
       },
     });
-    expect(provider.getTransactionReceipt).toHaveBeenNthCalledWith(1, "0xreverted-cancel");
-    expect(provider.getTransactionReceipt).toHaveBeenNthCalledWith(2, "0xreverted-listing");
+    expect(waitForReceiptFn).toHaveBeenNthCalledWith(1, 8787, "0xreverted-cancel");
+    expect(waitForReceiptFn).toHaveBeenNthCalledWith(2, 8787, "0xreverted-listing");
   });
 
   it("falls back early without time travel when the listing is not loopback-eligible", async () => {
@@ -3447,6 +3486,7 @@ describe("base sepolia operator setup helpers", () => {
         }),
       });
     vi.stubGlobal("fetch", fetchMock);
+    const provider = { getTransactionReceipt: vi.fn() };
 
     try {
       const result = await prepareAgedListingFixture({
@@ -3459,6 +3499,7 @@ describe("base sepolia operator setup helpers", () => {
         diamondAddress: "0xdiamond",
         port: 8787,
         latestTimestamp: 100_000n,
+        provider: provider as any,
       });
 
       expect(result).toMatchObject({
@@ -3481,6 +3522,7 @@ describe("base sepolia operator setup helpers", () => {
         "http://127.0.0.1:8787/v1/transactions/0xlist",
         expect.objectContaining({ method: "GET" }),
       );
+      expect(provider.getTransactionReceipt).not.toHaveBeenCalled();
     } finally {
       vi.unstubAllGlobals();
     }
@@ -3736,6 +3778,38 @@ describe("base sepolia operator setup helpers", () => {
     });
     expect(waitForReceiptFn).toHaveBeenCalledWith(8787, "0xreverted");
     expect(retryApiReadFn).not.toHaveBeenCalled();
+  });
+
+  it("stringifies non-Error cancellation receipt failures", async () => {
+    const apiCallFn = vi.fn()
+      .mockResolvedValueOnce({ status: 200, payload: true })
+      .mockResolvedValueOnce({
+        status: 200,
+        payload: { isActive: true, createdAt: "0", expiresAt: "10" },
+      })
+      .mockResolvedValueOnce({ status: 202, payload: { txHash: "0xreverted" } });
+    const waitForReceiptFn = vi.fn().mockRejectedValue("receipt timed out");
+
+    const result = await prepareAgedListingFixture({
+      candidateVoiceHashes: ["0xexpired"],
+      voiceAsset: {
+        getVoiceAsset: vi.fn().mockResolvedValue({ createdAt: "0" }),
+        getTokenId: vi.fn().mockResolvedValue(46n),
+      },
+      sellerAddress: "0xseller",
+      diamondAddress: "0xdiamond",
+      port: 8787,
+      latestTimestamp: 100_000n,
+      apiCallFn: apiCallFn as any,
+      waitForReceiptFn,
+    });
+
+    expect(result).toMatchObject({
+      tokenId: "46",
+      status: "blocked",
+      reason: "listing remains active in readback, but its expiration time has already passed; accepted cancel-listing did not clear the expired listing: receipt timed out",
+    });
+    expect(waitForReceiptFn).toHaveBeenCalledWith(8787, "0xreverted");
   });
 
   it("returns the default blocked fixture when no aged asset is eligible", async () => {
