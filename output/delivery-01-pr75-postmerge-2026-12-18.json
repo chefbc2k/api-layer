@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-18",
+  "pullRequest": "https://github.com/chefbc2k/api-layer/pull/75",
+  "candidateHead": "d6874dc26b34fa1b26e9694db23de0528cb04217",
+  "candidateCiRun": {
+    "id": 50411219947,
+    "url": "https://github.com/chefbc2k/api-layer/actions/runs/50411219947",
+    "conclusion": "success",
+    "checks": [
+      "dependency audit",
+      "generated-source bootstrap",
+      "TypeScript",
+      "Vercel entrypoint types",
+      "lint",
+      "build",
+      "disposable PostgreSQL and native-USDC fork",
+      "regression",
+      "coverage",
+      "API surface",
+      "actor boundaries",
+      "red team",
+      "indexer assurance",
+      "preserve measured evidence"
+    ]
+  },
+  "mergeCommit": "88d377f681bfe19e6a06cea5b12461886ccac6ec",
+  "postMergeCiRun": {
+    "id": 50412889582,
+    "url": "https://github.com/chefbc2k/api-layer/actions/runs/50412889582",
+    "headCommit": "88d377f681bfe19e6a06cea5b12461886ccac6ec",
+    "conclusion": "success"
+  },
+  "deliveredDispositions": [
+    1,
+    68,
+    79
+  ],
+  "acceptanceEffect": "PR #75 was merged to default after all candidate gates passed; default exact-head CI also passed. Its reviewed assurance-fixture changes and frozen-record dispositions are now delivered. DELIVERY-01 remains in progress because three frozen dirty/unreadable payloads are unavailable and require restore/export/review. This does not close API-04/05/06/07/08, C19/C20, or PRIV-ROLLOUT.",
+  "methodProofEffect": "No new durable API-05 method receipt is claimed from this PR or its CI; static inventory, code coverage and CI pass do not substitute for the exact receipt/post-state/PostgreSQL/replay bundle.",
+  "defaultBranchAtVerification": "origin/master at 88d377f681bfe19e6a06cea5b12461886ccac6ec"
+}
