@@ -12,14 +12,14 @@
     "acceptanceCompletionPercent": 28.6,
     "metricsAreDistinct": {
       "writeInvariantInventory": "260/260 catalogued write methods have static write invariants inventoried/reviewed; this does not mean 260 methods were fixed or individually proven at runtime.",
-      "durableMethodReceipts": "143/260 distinct write methods have durable receipt-backed runtime evidence delivered on current default (55.0%). A Dec 19 isolated local-fork run additionally proved EchoScoreFacetV3.pauseEchoScoreV3 and unpauseEchoScoreV3 with receipts, expected events, paused-state readbacks, PostgreSQL ingestion and idempotent replay; this raises the cumulative local aggregate to 145 methods but does not change default credit or the remaining 117 default methods until source/evidence delivery is accepted.",
+      "durableMethodReceipts": "145/260 distinct write methods now have durable receipt-backed runtime evidence delivered on current default (55.8%). The Dec 19 local-fork/API and PostgreSQL replay proof added EchoScoreFacetV3.pauseEchoScoreV3 and unpauseEchoScoreV3 in PR #84 (merge b3ad013; exact-head API Quality CI 50481878631 passed). 115 methods remain uncredited on default: 113 mounted routes, 1 provisional fail-closed exclusion, and 1 reviewed policy exception.",
       "codeCoverage": "PR #79 exact head 32e5905953f69eff9398ae74e71aedd5140d0f7e passed API Quality CI 50435252196; its coverage artifact reports 100% lines (6888/6888), statements (7422/7422), functions (1654/1654), and branches (6393/6393), SHA-256 ee28c4f59c339700fd32df30fa2e2f92eb402ac9dc395940daf917de371ad4e8. PR #79 remains draft, so this is candidate-only coverage evidence, not default-branch acceptance or method-level/deployed proof. The latest current-default local fork recheck still has two marketplace InsufficientAllowance failures and an underfunded staking proof skip."
     },
     "scopeNote": "Top-level acceptance completion is a checklist progress measure, not production readiness. Expanded user criteria are tracked under existing top-level items; they remain additional acceptance conditions within those items. Current snapshot: 4/14 accepted = 28.6%.",
     "expandedScope": {
       "recordedOn": "2026-12-19",
       "userRequested": "Review and disposition all 83 frozen records, prioritizing the 31 originally reported candidates (later reconciled to 34 candidates); review the proposal packet and currently used contract interface for APLA readability/correctness, make needed changes and verify redeployment; implement/deploy treasury rule changes if needed and prove roles, approval observability, beneficiary payout/credit and beneficiary best-practice evidence; create and fund the required actors/accounts; after prerequisites, explicitly opt in and run the two approved RPC7/Base Sepolia workflows; then complete authorized API privacy rollout, migration/grants verification, rollback readiness and security-advisory disposition.",
-      "tracking": "Tracked under existing API-04/05/06/07/08, DELIVERY-01, C19/C20, PRIV-ROLLOUT and COORD-01. No top-level denominator change. DELIVERY-01 inventory is 83 frozen records; previously reconciled 34 candidate dispositions and the PR #75/#76 disposition/evidence changes are merged. Three retained uncommitted payloads remain unavailable and open. The Dec 19 UTC local-fork report is now attached as evidence; it adds no new method keys beyond the 143 already credited. No item is accepted solely from request, static inventory, code coverage, local draft or source tests. On Dec 19, a focused current-default loopback rerun reproduced the two marketplace allowance failures and confirmed the staking receipt case skips for insufficient USPK funding; see output/api-release-focused-fork-recheck-2026-12-19.json (SHA-256 2a10f0b61b0836c6534442199d633d52014d1e86d5d8a18aa96e7214d3999d6d). A Dec 19 isolated local-fork run now has receipt/event/state and PostgreSQL replay evidence for EchoScore pause/unpause; local aggregate is 145 methods while default credit stays 143/260 pending delivery.",
+      "tracking": "Tracked under existing API-04/05/06/07/08, DELIVERY-01, C19/C20, PRIV-ROLLOUT and COORD-01. No top-level denominator change. DELIVERY-01 inventory is 83 frozen records; previously reconciled 34 candidate dispositions and the PR #75/#76 disposition/evidence changes are merged. Three retained uncommitted payloads remain unavailable and open. The Dec 19 UTC local-fork report is now attached as evidence; it adds no new method keys beyond the 143 already credited. No item is accepted solely from request, static inventory, code coverage, local draft or source tests. On Dec 19, a focused current-default loopback rerun reproduced the two marketplace allowance failures and confirmed the staking receipt case skips for insufficient USPK funding; see output/api-release-focused-fork-recheck-2026-12-19.json (SHA-256 2a10f0b61b0836c6534442199d633d52014d1e86d5d8a18aa96e7214d3999d6d). PR #84 merged the EchoScore pause/unpause receipt, event, state, PostgreSQL and replay evidence to default at b3ad013 after exact-head API Quality CI 50481878631 passed; default credit is now 145/260 with 115 remaining.",
       "sequence": [
         "The 83-record frozen inventory has merged dispositions/evidence through PR #75 (merge 88d377f; CI 50411219947 and post-merge CI 50412889582) and PR #76 (merge 3beda30; CI 50414817954 and post-merge CI 50416015306). Three unavailable payloads remain open; DELIVERY-01 stays in progress.",
         "Contract owners must restore hosted checks and complete review of the approved APLA packet. CONTRACTS PRs #189–#192 remain open/draft with failed hosted checks. The readable #189 runbook is operational guidance, not an approved APLA packet. The local-fork run still returns HTTP 500 for ProposalFacet.queue; payment distribution returns InsufficientAllowance and staking fundRewardPool returns InsufficientBalance. No contract upgrade was deployed.",
@@ -3347,14 +3347,22 @@
           "receiptArtifactSha256": "3c3cd279f7f617c061f700aae07e9117b838c5d14c7de63098c585231da03dba",
           "indexerArtifact": "verify-local-fork-indexer-output.json",
           "indexerArtifactSha256": "42ad57e1e0ef88e864d1d1c5e1fdbe03338580d291a5e7e41773e176f1ddde29",
-          "result": "Two EchoScore methods now have local receipt, event, PostgreSQL raw-event, and idempotent-replay evidence. This is not default-branch credit: durable default remains 143/260 until source and artifacts are delivered and accepted.",
+          "result": "Two EchoScore methods have receipt, event, state-readback, PostgreSQL raw-event, and idempotent-replay evidence. PR #84 delivered these proofs to current default at merge commit b3ad013 after exact-head API Quality CI passed; default method credit is now 145/260.",
           "checks": [
             "Focused invariant, actor-negative-path and execution-context suites: 114/114 passed; API TypeScript project typecheck passed.",
             "EchoScoreFacetV3.pauseEchoScoreV3 and unpauseEchoScoreV3 each returned a successful HTTP transaction receipt and the expected Paused/Unpaused event; isEchoScorePausedV3 readbacks matched and the original state was restored.",
             "Local-fork indexer proof consumed 2 receipts, proved 2 distinct write methods, persisted 2 raw_events, and replayed idempotently in disposable PostgreSQL; no projection rows are expected for these raw-event-only methods.",
-            "The cumulative local proof aggregate increased from 143 to 145 distinct methods (remaining 115); default-delivered accepted methods remain 143/260.",
-            "No Base Sepolia transactions were sent; test used isolated Anvil on 127.0.0.1:8550."
-          ]
+            "At local proof time before PR #84 was merged, the cumulative local aggregate was 145 while default-delivered proof remained 143/260.",
+            "No Base Sepolia transactions were sent; test used isolated Anvil on 127.0.0.1:8550.",
+            "PR #84 merged to current default as b3ad013a772e9e17107d7620e19567be8e705e37; tree equals tested PR head f2c7fd36230ede0410f8813c31ca3fed9d63053e.",
+            "Exact-head API Quality workflow 50481878631 passed all configured gates."
+          ],
+          "deliveredCommit": "b3ad013a772e9e17107d7620e19567be8e705e37",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/84",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50481878631",
+          "ciConclusion": "success",
+          "postMergeCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/50482920807",
+          "postMergeCiStatus": "in_progress at ledger update time"
         }
       ],
       "deliveredCommit": null,
