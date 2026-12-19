@@ -6970,6 +6970,115 @@ describeLive("HTTP API contract integration", () => {
     expect(Boolean(await echoScore.getFunction("isEchoScorePausedV3")())).toBe(initiallyPaused);
   }, 180_000);
 
+  it("proves EchoScore oracle drift and staleness configuration receipts and restoration through HTTP", async (ctx) => {
+    if (!isLoopbackRpcUrl(activeRpcUrl)) {
+      ctx.skip();
+      return;
+    }
+
+    const adminRole = id("PLATFORM_ADMIN_ROLE");
+    const candidateActors = [
+      { address: founderAddress, apiKey: "founder-key" },
+      { address: licensingOwnerAddress, apiKey: "licensing-owner-key" },
+    ];
+    const actor = await (async () => {
+      for (const candidate of candidateActors) {
+        if (await accessControl.hasRole(adminRole, candidate.address)) return candidate;
+      }
+      return undefined;
+    })();
+    expect(actor, "a configured integration signer must hold PLATFORM_ADMIN_ROLE").toBeDefined();
+    if (!actor) return;
+    await ensureNativeBalance(actor.address, ethers.parseEther("0.0002"));
+
+    const echoScore = new Contract(diamondAddress, facetRegistry.EchoScoreFacetV3.abi, provider);
+    const submitConfig = async (args: {
+      methodKey: "EchoScoreFacetV3.setOracleFutureDriftConfig" | "EchoScoreFacetV3.setOracleStalenessConfig";
+      route: string;
+      field: "maxFutureSeconds" | "maxAgeSeconds";
+      expectedEvent: "OracleFutureDriftConfigUpdated" | "OracleStalenessConfigUpdated";
+      value: bigint;
+      readValue: () => Promise<bigint>;
+    }) => {
+      const response = await apiCall(port, "PATCH", args.route, {
+        apiKey: actor.apiKey,
+        body: { [args.field]: args.value.toString() },
+      });
+      expect(response.status, JSON.stringify(response.payload)).toBe(202);
+      const txHash = extractTxHash(response.payload);
+      await expectReceipt(txHash);
+      const receipt = await provider.getTransactionReceipt(txHash);
+      expect(receipt?.status).toBe(1);
+      const eventNames = (receipt?.logs ?? []).flatMap((log) => {
+        try {
+          const parsed = echoScore.interface.parseLog(log);
+          return parsed ? [parsed.name] : [];
+        } catch {
+          return [];
+        }
+      });
+      expect(eventNames).toContain(args.expectedEvent);
+      const readback = await args.readValue();
+      expect(readback).toBe(args.value);
+      echoScoreMethodEvidence.push({
+        methodKey: args.methodKey,
+        txHash,
+        blockNumber: receipt?.blockNumber,
+        actor: actor.address,
+        expectedEvent: args.expectedEvent,
+        observedEventNames: eventNames,
+        postState: { [args.field]: readback.toString() },
+        runMode: "local-fork",
+      });
+    };
+
+    const originalFutureDrift = BigInt(await echoScore.getFunction("getOracleFutureDriftConfig")());
+    const originalStalenessConfig = await echoScore.getFunction("getOracleStalenessConfig")();
+    const originalStaleness = BigInt(originalStalenessConfig[0]);
+    expect(originalFutureDrift).toBeGreaterThan(0n);
+    expect(originalStaleness).toBeGreaterThan(0n);
+    expect(originalFutureDrift).toBeLessThan(BigInt(Number.MAX_SAFE_INTEGER));
+    expect(originalStaleness).toBeLessThan(BigInt(Number.MAX_SAFE_INTEGER));
+
+    const changedFutureDrift = originalFutureDrift > 1n ? originalFutureDrift - 1n : 2n;
+    await submitConfig({
+      methodKey: "EchoScoreFacetV3.setOracleFutureDriftConfig",
+      route: "/v1/staking/commands/set-oracle-future-drift-config",
+      field: "maxFutureSeconds",
+      expectedEvent: "OracleFutureDriftConfigUpdated",
+      value: changedFutureDrift,
+      readValue: async () => BigInt(await echoScore.getFunction("getOracleFutureDriftConfig")()),
+    });
+    await submitConfig({
+      methodKey: "EchoScoreFacetV3.setOracleFutureDriftConfig",
+      route: "/v1/staking/commands/set-oracle-future-drift-config",
+      field: "maxFutureSeconds",
+      expectedEvent: "OracleFutureDriftConfigUpdated",
+      value: originalFutureDrift,
+      readValue: async () => BigInt(await echoScore.getFunction("getOracleFutureDriftConfig")()),
+    });
+
+    const changedStaleness = originalStaleness > 1n ? originalStaleness - 1n : 2n;
+    await submitConfig({
+      methodKey: "EchoScoreFacetV3.setOracleStalenessConfig",
+      route: "/v1/staking/commands/set-oracle-staleness-config",
+      field: "maxAgeSeconds",
+      expectedEvent: "OracleStalenessConfigUpdated",
+      value: changedStaleness,
+      readValue: async () => BigInt((await echoScore.getFunction("getOracleStalenessConfig")())[0]),
+    });
+    await submitConfig({
+      methodKey: "EchoScoreFacetV3.setOracleStalenessConfig",
+      route: "/v1/staking/commands/set-oracle-staleness-config",
+      field: "maxAgeSeconds",
+      expectedEvent: "OracleStalenessConfigUpdated",
+      value: originalStaleness,
+      readValue: async () => BigInt((await echoScore.getFunction("getOracleStalenessConfig")())[0]),
+    });
+    expect(BigInt(await echoScore.getFunction("getOracleFutureDriftConfig")())).toBe(originalFutureDrift);
+    expect(BigInt((await echoScore.getFunction("getOracleStalenessConfig")())[0])).toBe(originalStaleness);
+  }, 180_000);
+
   it("proves voting-power setup, lock, and checkpoint receipts through HTTP", async (ctx) => {
     if (!isLoopbackRpcUrl(activeRpcUrl)) {
       ctx.skip();
