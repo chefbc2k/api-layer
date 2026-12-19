@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-19T11:47:45.803Z",
+  "summary": "proven working",
+  "status": "proven working",
+  "network": {
+    "chainId": 84532,
+    "mode": "local-fork"
+  },
+  "rolledBackReceiptObservations": 0,
+  "transactionHashes": [
+    "0x27a4259fcc8750cb48cba58a550dd3a6dc54482ebf1336524ce6624d88aa6b89",
+    "0x455aa0291344866757f84c8d709ee18194ad08bda75c361e4ea2d208755d5b5d",
+    "0x584e4ea59fa8443367f03693b2748c424f799215c12b48752ebab12d33d63424",
+    "0xe27bdc22d7fbd61d645bfe130b08330d265a75596f20eadde44f315d3aeaccb6"
+  ],
+  "methodEvidence": [
+    {
+      "methodKey": "EchoScoreFacetV3.setOracleFutureDriftConfig",
+      "txHash": "0x27a4259fcc8750cb48cba58a550dd3a6dc54482ebf1336524ce6624d88aa6b89",
+      "blockNumber": 73794847,
+      "actor": "0x3605020bb497c0ad07635E9ca0021Ba60f1244a2",
+      "expectedEvent": "OracleFutureDriftConfigUpdated",
+      "observedEventNames": [
+        "OracleFutureDriftConfigUpdated"
+      ],
+      "postState": {
+        "maxFutureSeconds": "299"
+      },
+      "runMode": "local-fork"
+    },
+    {
+      "methodKey": "EchoScoreFacetV3.setOracleFutureDriftConfig",
+      "txHash": "0x584e4ea59fa8443367f03693b2748c424f799215c12b48752ebab12d33d63424",
+      "blockNumber": 73794848,
+      "actor": "0x3605020bb497c0ad07635E9ca0021Ba60f1244a2",
+      "expectedEvent": "OracleFutureDriftConfigUpdated",
+      "observedEventNames": [
+        "OracleFutureDriftConfigUpdated"
+      ],
+      "postState": {
+        "maxFutureSeconds": "300"
+      },
+      "runMode": "local-fork"
+    },
+    {
+      "methodKey": "EchoScoreFacetV3.setOracleStalenessConfig",
+      "txHash": "0xe27bdc22d7fbd61d645bfe130b08330d265a75596f20eadde44f315d3aeaccb6",
+      "blockNumber": 73794849,
+      "actor": "0x3605020bb497c0ad07635E9ca0021Ba60f1244a2",
+      "expectedEvent": "OracleStalenessConfigUpdated",
+      "observedEventNames": [
+        "OracleStalenessConfigUpdated"
+      ],
+      "postState": {
+        "maxAgeSeconds": "86399"
+      },
+      "runMode": "local-fork"
+    },
+    {
+      "methodKey": "EchoScoreFacetV3.setOracleStalenessConfig",
+      "txHash": "0x455aa0291344866757f84c8d709ee18194ad08bda75c361e4ea2d208755d5b5d",
+      "blockNumber": 73794850,
+      "actor": "0x3605020bb497c0ad07635E9ca0021Ba60f1244a2",
+      "expectedEvent": "OracleStalenessConfigUpdated",
+      "observedEventNames": [
+        "OracleStalenessConfigUpdated"
+      ],
+      "postState": {
+        "maxAgeSeconds": "86400"
+      },
+      "runMode": "local-fork"
+    }
+  ]
+}
