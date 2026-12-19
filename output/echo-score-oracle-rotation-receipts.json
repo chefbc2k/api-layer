@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-19T15:21:13.909Z",
+  "summary": "proven working",
+  "status": "proven working",
+  "network": {
+    "chainId": 84532,
+    "mode": "local-fork"
+  },
+  "rolledBackReceiptObservations": 0,
+  "transactionHashes": [
+    "0x1d578e9d1274ac989b3f58f254982f5a384b7d8ab800bca87b9a9be1c30d9b54",
+    "0xafe05ae1c156f8856096f402f0ff0a8f4d6f234aff131e137abfc2836171cbbd"
+  ],
+  "methodEvidence": [
+    {
+      "methodKey": "EchoScoreFacetV3.setEchoScoreOracleV3",
+      "txHash": "0xafe05ae1c156f8856096f402f0ff0a8f4d6f234aff131e137abfc2836171cbbd",
+      "blockNumber": 73858940,
+      "actor": "0x3605020bb497c0ad07635E9ca0021Ba60f1244a2",
+      "expectedEvent": "OracleUpdated",
+      "observedEventNames": [
+        "OracleUpdated"
+      ],
+      "postState": {
+        "getEchoScoreOracleV3": "0x1921790BbD7Bd5A23260dF6dD65a49365ccfd00a"
+      },
+      "runMode": "local-fork"
+    },
+    {
+      "methodKey": "EchoScoreFacetV3.setEchoScoreOracleV3",
+      "txHash": "0x1d578e9d1274ac989b3f58f254982f5a384b7d8ab800bca87b9a9be1c30d9b54",
+      "blockNumber": 73858941,
+      "actor": "0x3605020bb497c0ad07635E9ca0021Ba60f1244a2",
+      "expectedEvent": "OracleUpdated",
+      "observedEventNames": [
+        "OracleUpdated"
+      ],
+      "postState": {
+        "getEchoScoreOracleV3": "0x5f403778E226F49A9446792cb470A30b9fC885ED"
+      },
+      "runMode": "local-fork"
+    }
+  ]
+}

@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T11:47:57.910Z",
+  "generatedAt": "2026-12-19T15:21:28.185Z",
   "summary": "proven working",
   "totals": {
-    "artifactTransactionHashes": 4401,
-    "includedArtifacts": 13,
+    "artifactTransactionHashes": 4403,
+    "includedArtifacts": 14,
     "skippedArtifacts": 0,
-    "indexedReceipts": 4401,
-    "provenWriteMethods": 147,
+    "indexedReceipts": 4403,
+    "provenWriteMethods": 148,
     "catalogWriteMethods": 260,
-    "remainingWriteMethods": 113,
-    "rawEvents": 6672,
+    "remainingWriteMethods": 112,
+    "rawEvents": 6674,
     "projectionRows": 4436
   },
   "reports": {
@@ -39352,6 +39352,120 @@
           "source": {
             "workflowArtifacts": [
               "output/echo-score-pause-receipts.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "EchoScoreFacetV3.setEchoScoreOracleV3": {
+      "routes": [
+        "PATCH /v1/staking/commands/set-echo-score-oracle-v3"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "EchoScoreFacetV3.setEchoScoreOracleV3",
+          "affectedFacet": "EchoScoreFacetV3",
+          "methodSignature": "setEchoScoreOracleV3(address)",
+          "txHash": "0x1d578e9d1274ac989b3f58f254982f5a384b7d8ab800bca87b9a9be1c30d9b54",
+          "blockNumber": 73858941,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "2",
+              "logIndex": 0,
+              "eventKey": "EchoScoreFacetV3.OracleUpdated(address,address)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "2"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73858941",
+                  "block_hash": "0xb7916813391b409b07c4442c362594b83211992ed3c5c14be2a1da86fe8d9d32"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/echo-score-oracle-rotation-receipts.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "EchoScoreFacetV3.setEchoScoreOracleV3",
+          "affectedFacet": "EchoScoreFacetV3",
+          "methodSignature": "setEchoScoreOracleV3(address)",
+          "txHash": "0xafe05ae1c156f8856096f402f0ff0a8f4d6f234aff131e137abfc2836171cbbd",
+          "blockNumber": 73858940,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "1",
+              "logIndex": 0,
+              "eventKey": "EchoScoreFacetV3.OracleUpdated(address,address)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "1"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73858940",
+                  "block_hash": "0x624057cc78b99a64d54079d3850775eb71b4aae3c4043401ec7e356f7177d193"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/echo-score-oracle-rotation-receipts.json"
             ],
             "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
