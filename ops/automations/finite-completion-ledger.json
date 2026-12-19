@@ -1356,6 +1356,29 @@
           "artifact": "https://docs.google.com/document/d/1IMctmIvb5Fu-fJSSpflgZw2MWJaPA9Gl/edit?usp=drivesdk&ouid=115408181430031592425&rtpof=true&sd=true",
           "result": "Connected Drive search found and read USPEAKS_LITE_PAPER.md (version 1.0, dated January 2026; updated March 3, 2026). Separate searches for “APLA” and “proposal packet” returned no matching approval packet. CONTRACTS PR #189 contains a readable ProposalFacet upgrade runbook, but it is not the populated/owner-approved APLA packet or deployment approval.",
           "limitation": "The lite paper is not treated as an APLA packet or contract deployment evidence; no document was edited and no contract was deployed."
+        },
+        {
+          "sourceCommit": "b8db9ceff0840e97d8e59b5c314ce7690d7bd527",
+          "observedOn": "2026-12-18",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "externalHeadCommit": "5daf06f11937c516d0b85c18f5d34404fd9c8b72",
+          "contractChecks": [
+            {
+              "runId": 49935428834,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49935428834",
+              "job": "Run Foundry Tests",
+              "conclusion": "failure"
+            },
+            {
+              "runId": 49935428661,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49935428661",
+              "job": "Security",
+              "conclusion": "failure"
+            }
+          ],
+          "result": "Current read-only check: CONTRACTS PR #189 remains open/draft at 5daf06f. Both hosted checks failed before executing steps; GitHub check-run annotations state the job was not started because recent account payments failed or the spending limit needs to be increased. No hosted contract test or deployment evidence was produced.",
+          "limitation": "This confirms the external CI billing blocker, not a code-level pass or deployment. The corrected deployed ProposalFacet.queue read and approved APLA packet are still outstanding."
         }
       ],
       "deliveredCommit": null,
@@ -4168,6 +4191,75 @@
             "Staking selector 0xf4d678b8 maps to InsufficientBalance().",
             "No live/testnet funding, treasury role grant, or contract write was performed."
           ]
+        },
+        {
+          "sourceCommit": "b8db9ceff0840e97d8e59b5c314ce7690d7bd527",
+          "observedOn": "2026-12-18",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "externalHeadCommit": "e849571a28c003cf73be215f72e9d956bf85df7f",
+          "contractChecks": [
+            {
+              "runId": 50281603119,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/50281603119",
+              "job": "Run Foundry Tests",
+              "conclusion": "failure"
+            },
+            {
+              "runId": 50281603136,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/50281603136",
+              "job": "Security",
+              "conclusion": "failure"
+            }
+          ],
+          "result": "PR #190 remains open/draft at the recorded head. Foundry and security jobs failed before executing steps; annotations identify failed account payments or insufficient Actions spending limit.",
+          "limitation": "No hosted contract tests or deployed treasury-role/approval evidence were produced."
+        },
+        {
+          "sourceCommit": "b8db9ceff0840e97d8e59b5c314ce7690d7bd527",
+          "observedOn": "2026-12-18",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "externalHeadCommit": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
+          "contractChecks": [
+            {
+              "runId": 49689287740,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287740",
+              "job": "Run Foundry Tests",
+              "conclusion": "failure"
+            },
+            {
+              "runId": 49689287775,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287775",
+              "job": "Security",
+              "conclusion": "failure"
+            }
+          ],
+          "result": "PR #191 remains open/draft at the recorded head. Foundry and security jobs failed before executing steps; annotations identify failed account payments or insufficient Actions spending limit.",
+          "limitation": "Local Foundry evidence does not establish deployed beneficiary payout or supply-conservation behavior."
+        },
+        {
+          "sourceCommit": "b8db9ceff0840e97d8e59b5c314ce7690d7bd527",
+          "observedOn": "2026-12-18",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/192",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/192",
+          "externalHeadCommit": "03558b42146fa190527593aeca88bb3aab12881f",
+          "contractChecks": [
+            {
+              "runId": 50314402369,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/50314402369",
+              "job": "Run Foundry Tests",
+              "conclusion": "failure"
+            },
+            {
+              "runId": 50314402391,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/50314402391",
+              "job": "Security",
+              "conclusion": "failure"
+            }
+          ],
+          "result": "PR #192 remains open/draft at the recorded head. Foundry and security jobs failed before executing steps; annotations identify failed account payments or insufficient Actions spending limit.",
+          "limitation": "This is a blocker/status refresh only; no hosted test or deployed gas-limit evidence was produced."
         }
       ],
       "deliveredCommit": null,
@@ -7764,6 +7856,20 @@
           "defaultBranchCiRunId": 50439411159,
           "defaultBranchCiHeadCommit": "628cea2bb81f44704e4ce15cb7886c84eb20fb53",
           "defaultBranchCiConclusion": "success"
+        },
+        {
+          "sourceCommit": "b8db9ceff0840e97d8e59b5c314ce7690d7bd527",
+          "observedOn": "2026-12-18",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/81",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50441443220",
+          "ciRunId": 50441443220,
+          "ciConclusion": "success",
+          "result": "PR #81 is merged to default master as b8db9ce. Post-merge API Quality CI passed all configured gates, including regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation. This ledger-delivery check does not change release acceptance.",
+          "checks": [
+            "Default branch head: b8db9ceff0840e97d8e59b5c314ce7690d7bd527",
+            "Workflow: API quality",
+            "Conclusion: success"
+          ]
         }
       ],
       "deliveredCommit": null,
