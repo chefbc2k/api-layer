@@ -1379,12 +1379,24 @@
           ],
           "result": "Current read-only check: CONTRACTS PR #189 remains open/draft at 5daf06f. Both hosted checks failed before executing steps; GitHub check-run annotations state the job was not started because recent account payments failed or the spending limit needs to be increased. No hosted contract test or deployment evidence was produced.",
           "limitation": "This confirms the external CI billing blocker, not a code-level pass or deployment. The corrected deployed ProposalFacet.queue read and approved APLA packet are still outstanding."
+        },
+        {
+          "sourceCommit": "4926d2821ffeaaa51e88c394bd7c3b497e97fdd8",
+          "artifact": "output/api04-fee-allocation-apla-review-2026-12-18.json",
+          "url": "https://github.com/chefbc2k/api-layer/blob/4926d2821ffeaaa51e88c394bd7c3b497e97fdd8/output/api04-fee-allocation-apla-review-2026-12-18.json",
+          "result": "Read-only comparison against CONTRACTS Main at dda484e found material reconciliation gaps between the lite paper and checked-in deployment defaults/PaymentFacet allocation behavior: deployment defaults set timewaveGift=0 (not the paper's 5% gifts), and staking is capped by the platformFee balance after buyback, so the advertised 30% staking plus 40% buyback cannot both be funded at the documented defaults. The local completion summary itself still lists review/refinement and final verification as next steps. No approved APLA packet/approval or deployed fee configuration was established.",
+          "checks": [
+            "Verified GitHub blob SHA for each reviewed CONTRACTS file equals the local tracked file blob SHA at the inspected checkout, and cited the exact CONTRACTS default-branch commit.",
+            "Checked DeployPaymentFacet.s.sol fee defaults against PaymentFacet.sol calculations/distribution and USPEAKS_LITE_PAPER.md allocations.",
+            "No CONTRACTS edit, chain transaction, or deployment was performed."
+          ],
+          "limitation": "Checked-in defaults are not proof of current deployed settings. The packet is not accepted until the contract/economic owner resolves the allocation and an authorized reviewer approves the version intended for APLA. API-04 also still needs the corrected deployed ProposalFacet.queue and passing aggregate proof."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "CONTRACTS release owner",
-        "action": "The CONTRACTS release owner must restore hosted CI capacity, complete and approve the APLA/proposal packet, and merge PR #189 only after hosted Foundry/security checks pass. Its readable docs/UPGRADE_PROPOSAL_FACET.md is an operational runbook, not the required approved packet. The local-fork safe-read sweep still returns HTTP 500 for ProposalFacet.queue; the corrected facet has not been deployed. Then deploy through the authorized Base Sepolia upgrade path, record exact deployed ABI/revision and transaction/block evidence, and rerun the aggregate."
+        "action": "The CONTRACTS release owner must restore hosted CI capacity, complete and approve the APLA/proposal packet, and merge PR #189 only after hosted Foundry/security checks pass. Its readable docs/UPGRADE_PROPOSAL_FACET.md is an operational runbook, not the required approved packet. The local-fork safe-read sweep still returns HTTP 500 for ProposalFacet.queue; the corrected facet has not been deployed. Then deploy through the authorized Base Sepolia upgrade path, record exact deployed ABI/revision and transaction/block evidence, and rerun the aggregate. Additional blocker from the 2026-12-18 APLA fee review: contract/economic owner and proposal approver must reconcile the 5% gift claim with checked-in deployment defaults (timewaveGift=0), decide how staking and buyback priorities/caps are represented, identify the approved APLA packet version, and provide approval evidence. The checked-in configuration does not establish the live deployed values."
       },
       "handoffNote": "Standalone tooling buildout job paused as consolidated. Required actual guarded-fork/full-runner release evidence remains OPEN here; deterministic CI does not claim that evidence."
     },
