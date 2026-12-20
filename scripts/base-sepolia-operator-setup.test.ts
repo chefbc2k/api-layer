@@ -31,6 +31,8 @@ import {
   setApiLayerActorEnvironment,
   toJsonValue,
   waitForReceipt,
+  waitForLoopbackReceipt,
+  usesLoopbackProviderReceipt,
 } from "./base-sepolia-operator-setup.js";
 
 describe("base sepolia operator setup helpers", () => {
@@ -90,6 +92,24 @@ describe("base sepolia operator setup helpers", () => {
 
     await expect(resultPromise).resolves.toEqual({ ready: true });
     expect(read).toHaveBeenCalledTimes(2);
+  });
+
+  it("times out when a local-fork transaction receipt never appears", async () => {
+    vi.useFakeTimers();
+    const getTransactionReceipt = vi.fn().mockResolvedValue(null);
+    const pending = waitForLoopbackReceipt({ getTransactionReceipt } as any, "0xmissing");
+    const rejection = expect(pending).rejects.toThrow("timed out waiting for local-fork receipt 0xmissing");
+    await vi.advanceTimersByTimeAsync(10_000);
+
+    await rejection;
+    expect(getTransactionReceipt).toHaveBeenCalledTimes(20);
+  });
+
+  it("selects local receipt polling only for a supplied loopback provider", () => {
+    expect(usesLoopbackProviderReceipt({}, "http://127.0.0.1:8548")).toBe(true);
+    expect(usesLoopbackProviderReceipt({}, "https://base-sepolia.example")).toBe(false);
+    expect(usesLoopbackProviderReceipt(undefined, "http://127.0.0.1:8548")).toBe(false);
+    expect(usesLoopbackProviderReceipt({}, undefined)).toBe(false);
   });
 
   it("uses the default attempt budget when attempts are omitted", async () => {
@@ -2750,6 +2770,46 @@ describe("base sepolia operator setup helpers", () => {
     expect(provider.getTransactionReceipt).toHaveBeenNthCalledWith(2, "0xreverted-listing");
   });
 
+  it("stringifies non-Error fallback receipt failures", async () => {
+    const apiCallFn = vi.fn()
+      .mockResolvedValueOnce({ status: 200, payload: true })
+      .mockResolvedValueOnce({ status: 202, payload: { txHash: "0xreverted-cancel" } })
+      .mockResolvedValueOnce({ status: 202, payload: { txHash: "0xrejected-listing" } });
+    const marketplace = {
+      getListing: vi.fn(async (tokenId: bigint) => tokenId === 11n
+        ? [11n, "0xseller", 1000n, 0n, 10n, 10n, 50n, true] as const
+        : [10n, "0xseller", 1000n, 0n, 10n, 10n, 0n, false] as const),
+    };
+    const provider = {
+      getTransactionReceipt: vi.fn()
+        .mockResolvedValueOnce({ status: 0 })
+        .mockRejectedValueOnce("receipt service unavailable"),
+    };
+
+    const result = await prepareAgedListingFixture({
+      candidateVoiceHashes: ["0xexpired-active", "0xunlisted"],
+      voiceAsset: {
+        getVoiceAsset: vi.fn(async (voiceHash: string) => ({ createdAt: voiceHash === "0xexpired-active" ? "0" : "1" })),
+        getTokenId: vi.fn(async (voiceHash: string) => (voiceHash === "0xexpired-active" ? 11n : 10n)),
+      },
+      sellerAddress: "0xseller",
+      diamondAddress: "0xdiamond",
+      port: 8787,
+      latestTimestamp: 100_000n,
+      rpcUrl: "http://127.0.0.1:8548",
+      provider: provider as any,
+      marketplace,
+      apiCallFn: apiCallFn as any,
+    });
+
+    expect(result).toMatchObject({
+      voiceHash: "0xunlisted",
+      status: "blocked",
+      reason: "fallback listing did not produce a successful receipt: receipt service unavailable",
+    });
+    expect(provider.getTransactionReceipt).toHaveBeenNthCalledWith(2, "0xrejected-listing");
+  });
+
   it("falls back early without time travel when the listing is not loopback-eligible", async () => {
     await expect(advanceLocalForkPastMarketplaceTradingLock({
       provider: {
@@ -3736,6 +3796,41 @@ describe("base sepolia operator setup helpers", () => {
     });
     expect(waitForReceiptFn).toHaveBeenCalledWith(8787, "0xreverted");
     expect(retryApiReadFn).not.toHaveBeenCalled();
+  });
+
+  it("uses the API receipt path for a provider configured with a non-loopback RPC", async () => {
+    const apiCallFn = vi.fn()
+      .mockResolvedValueOnce({ status: 200, payload: true })
+      .mockResolvedValueOnce({ status: 200, payload: { isActive: true, createdAt: "0", expiresAt: "10" } })
+      .mockResolvedValueOnce({ status: 202, payload: { txHash: "0xremote-cancel" } })
+      .mockResolvedValueOnce({ status: 200, payload: { receipt: { status: "1" } } });
+    const provider = { getTransactionReceipt: vi.fn() };
+    const retryApiReadFn = vi.fn().mockRejectedValue("listing read unavailable");
+    const fetchMock = vi.fn().mockResolvedValue({
+      status: 200,
+      json: vi.fn().mockResolvedValue({ receipt: { status: "1" } }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const result = await prepareAgedListingFixture({
+      candidateVoiceHashes: ["0xexpired"],
+      voiceAsset: {
+        getVoiceAsset: vi.fn().mockResolvedValue({ createdAt: "0" }),
+        getTokenId: vi.fn().mockResolvedValue(45n),
+      },
+      sellerAddress: "0xseller",
+      diamondAddress: "0xdiamond",
+      port: 8787,
+      latestTimestamp: 100_000n,
+      rpcUrl: "https://base-sepolia.example",
+      provider: provider as any,
+      apiCallFn: apiCallFn as any,
+      retryApiReadFn: retryApiReadFn as any,
+    });
+
+    expect(result.reason).toContain("accepted cancel-listing did not clear the expired listing: listing read unavailable");
+    expect(fetchMock).toHaveBeenCalledWith("http://127.0.0.1:8787/v1/transactions/0xremote-cancel", expect.objectContaining({ method: "GET" }));
+    expect(provider.getTransactionReceipt).not.toHaveBeenCalled();
   });
 
   it("returns the default blocked fixture when no aged asset is eligible", async () => {

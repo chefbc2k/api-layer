@@ -160,7 +160,7 @@ export async function waitForReceipt(port: number, txHash: string): Promise<void
   throw new Error(`timed out waiting for receipt ${txHash}`);
 }
 
-async function waitForLoopbackReceipt(provider: JsonRpcProvider, txHash: string): Promise<void> {
+export async function waitForLoopbackReceipt(provider: JsonRpcProvider, txHash: string): Promise<void> {
   for (let attempt = 0; attempt < 20; attempt += 1) {
     const receipt = await provider.getTransactionReceipt(txHash);
     if (receipt) {
@@ -172,6 +172,10 @@ async function waitForLoopbackReceipt(provider: JsonRpcProvider, txHash: string)
     await new Promise((resolve) => setTimeout(resolve, 500));
   }
   throw new Error(`timed out waiting for local-fork receipt ${txHash}`);
+}
+
+export function usesLoopbackProviderReceipt(provider: unknown, rpcUrl: string | undefined): boolean {
+  return Boolean(provider) && isLoopbackRpcUrl(rpcUrl ?? "");
 }
 
 export async function retryApiRead<T>(
@@ -847,7 +851,7 @@ export async function prepareAgedListingFixture(args: {
 }): Promise<AgedListingFixture> {
   const callApi = args.apiCallFn ?? apiCall;
   const waitReceipt = args.waitForReceiptFn ?? (async (port: number, txHash: string) => {
-    if (args.provider && isLoopbackRpcUrl(args.rpcUrl ?? "")) {
+    if (usesLoopbackProviderReceipt(args.provider, args.rpcUrl)) {
       await waitForLoopbackReceipt(args.provider, txHash);
       return;
     }
