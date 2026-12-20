@@ -5861,6 +5861,72 @@ describeLive("HTTP API contract integration", () => {
     }
   }, 180_000);
 
+  it("proves recovery start and approval receipts through mounted HTTP routes on a local fork", async (ctx) => {
+    if (!isLoopbackRpcUrl(activeRpcUrl)) {
+      ctx.skip();
+      return;
+    }
+    if (await skipWhenFundingBlocked(ctx, "recovery start and approval proof", [
+      { address: founderAddress, minimumWei: ethers.parseEther("0.00001") },
+    ])) return;
+
+    const report = await apiCall(port, "POST", "/v1/emergency/admin/report-incident", {
+      apiKey: "control-plane-proof-a-key",
+      body: { incidentType: "0", description: `API-05 recovery proof ${Date.now()}` },
+    });
+    expect(report.status, JSON.stringify(report.payload)).toBe(202);
+    const reportHash = extractTxHash(report.payload);
+    await expectReceipt(reportHash);
+    const reportReceipt = await provider.getTransactionReceipt(reportHash);
+    expect(reportReceipt?.status).toBe(1);
+    const incidentLog = reportReceipt!.logs
+      .map((log) => {
+        try { return emergencyFacet.interface.parseLog(log); } catch { return null; }
+      })
+      .find((event) => event?.name === "IncidentReported");
+    expect(incidentLog).toBeDefined();
+    const incidentId = String(incidentLog!.args.incidentId);
+
+    const start = await apiCall(port, "POST", "/v1/emergency/admin/start-recovery", {
+      apiKey: "control-plane-proof-a-key",
+      body: { incidentId, steps: ["0x"] },
+    });
+    expect(start.status, JSON.stringify(start.payload)).toBe(202);
+    const startHash = extractTxHash(start.payload);
+    await expectReceipt(startHash);
+    const startReceipt = await provider.getTransactionReceipt(startHash);
+    expect(startReceipt?.status).toBe(1);
+    expect(startReceipt!.logs.some((log) => {
+      try { return emergencyFacet.interface.parseLog(log)?.name === "RecoveryStarted"; } catch { return false; }
+    })).toBe(true);
+    const planBeforeApproval = await emergencyFacet.getRecoveryPlan(incidentId);
+    expect(planBeforeApproval[0]).toEqual(["0x"]);
+
+    const recoveryApproverRole = id("RECOVERY_APPROVER_ROLE");
+    if (!(await accessControl.hasRole(recoveryApproverRole, founderAddress))) {
+      const grantApprover = await apiCall(port, "POST", "/v1/access-control/admin/grant-role", {
+        apiKey: "control-plane-proof-a-key",
+        body: { role: recoveryApproverRole, account: founderAddress, expiryTime: "0" },
+      });
+      expect(grantApprover.status, JSON.stringify(grantApprover.payload)).toBe(202);
+      const grantHash = extractTxHash(grantApprover.payload);
+      await expectReceipt(grantHash);
+      expect(await accessControl.hasRole(recoveryApproverRole, founderAddress)).toBe(true);
+    }
+
+    const approve = await apiCall(port, "POST", "/v1/emergency/admin/approve-recovery", {
+      apiKey: "control-plane-proof-b-key",
+      body: { incidentId },
+    });
+    expect(approve.status, JSON.stringify(approve.payload)).toBe(202);
+    const approveHash = extractTxHash(approve.payload);
+    await expectReceipt(approveHash);
+    const approveReceipt = await provider.getTransactionReceipt(approveHash);
+    expect(approveReceipt?.status).toBe(1);
+    const planAfterApproval = await emergencyFacet.getRecoveryPlan(incidentId);
+    expect(planAfterApproval[4]).toBe(planBeforeApproval[4] + 1n);
+  }, 180_000);
+
   it("runs the transfer-rights workflow and persists ownership state", async (ctx) => {
     if (await skipWhenFundingBlocked(ctx, "transfer-rights workflow", [
       { address: founderAddress, minimumWei: ethers.parseEther("0.000008") },
