@@ -13,7 +13,7 @@
     "metricsAreDistinct": {
       "writeInvariantInventory": "260/260 catalogued write methods have static write invariants inventoried/reviewed. This is not 260 runtime-fixed or individually proven methods.",
       "durableMethodReceipts": "151/260 distinct write methods have durable receipt/event/PostgreSQL/replay evidence delivered and post-merge verified on current default (58.1%); 109 exact keys remain. EmergencyFacet.startRecovery and approveRecovery have provisional local receipt/state evidence from merged PR #94 but are not counted because local PostgreSQL/replay failed to initialize with No space left on device.",
-      "codeCoverage": "Exact-head API Quality run 50566207300 succeeded on PR #95 commit 8c6d679; artifact 17342130418, zip SHA-256 fa384d9e2127f1cc6856e25514b513e5b4df65054074ae46fbc9675bf653dc6f. Measured 6888/6888 lines (100%), 7422/7422 statements (100%), 1654/1654 functions (100%), and 6392/6393 branches (99.98%). One branch remains at the local receipt provider selector; a helper/test follow-up is pushed in progress and needs a fresh exact-head measurement. Coverage remains distinct from durable per-method proof."
+      "codeCoverage": "Latest exact-head API Quality CI 50567550100 passed on PR #95 commit 50ec691. Canonical artifact 17341834875 (zip SHA-256 f33a322ea3b9132984f694dbe7def399992518e9398813c6dd6ed6fe12df2274) confirms 6889/6889 lines, 7423/7423 statements, 1655/1655 functions, and 6393/6393 branches (100% each), with zero uncovered raw counters. The frozen source coverage criterion is met on this commit; durable method receipt/event/PostgreSQL/replay proof is a separate measure."
     },
     "scopeNote": "Top-level acceptance completion is a checklist progress measure, not production readiness. Expanded user criteria are tracked under existing top-level items; they remain additional acceptance conditions within those items. Current snapshot: 4/14 accepted = 28.6%.",
     "expandedScope": {
@@ -8287,6 +8287,36 @@
             "API-05 remains 151/260 durable method receipts; source coverage does not supply missing receipt/PostgreSQL/replay evidence."
           ],
           "nextAction": "A follow-up on this PR extracts the provider/RPC predicate into usesLoopbackProviderReceipt and tests both outcomes. Local Vitest could not start after the follow-up edit because the machine again returned ENOSPC before test collection; targeted ESLint passed. A new exact-head workflow is required to verify that the final branch closes."
+        },
+        {
+          "observedOn": "2026-12-20",
+          "sourceCommit": "50ec691aba9599d4c5a366e71800d5f9885ab6ac",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/95",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50567550100",
+          "ciRunId": 50567550100,
+          "ciConclusion": "success",
+          "artifactId": 17341834875,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/50567550100/artifacts/17341834875",
+          "artifactZipSha256": "f33a322ea3b9132984f694dbe7def399992518e9398813c6dd6ed6fe12df2274",
+          "coveragePercent": {
+            "lines": 100,
+            "statements": 100,
+            "functions": 100,
+            "branches": 100
+          },
+          "coverageCounts": {
+            "lines": "6889/6889",
+            "statements": "7423/7423",
+            "functions": "1655/1655",
+            "branches": "6393/6393"
+          },
+          "result": "Exact-head API Quality CI passed all configured gates and the canonical coverage artifact was downloaded and inspected. The frozen source coverage criterion is now met on commit 50ec691: all lines, statements, functions, and branches are covered with zero uncovered raw counters.",
+          "checks": [
+            "Coverage stage passed 811 tests across 49 files.",
+            "The raw final coverage artifact has zero uncovered statement, function, or branch counters.",
+            "TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
+          ],
+          "limitation": "This closes only the source coverage criterion. API-08 remains open on API-04/05/06/07, C19/C20/PRIV-ROLLOUT, and DELIVERY-01. API-05 remains 151/260 durable method receipts."
         }
       ],
       "deliveredCommit": null,
