@@ -19,7 +19,7 @@
     "expandedScope": {
       "recordedOn": "2026-12-19",
       "userRequested": "Review and disposition all 83 frozen records, prioritizing the 31 originally reported candidates (later reconciled to 34 candidates); review the proposal packet and currently used contract interface for APLA readability/correctness, make needed changes and verify redeployment; implement/deploy treasury rule changes if needed and prove roles, approval observability, beneficiary payout/credit and beneficiary best-practice evidence; create and fund the required actors/accounts; after prerequisites, explicitly opt in and run the two approved RPC7/Base Sepolia workflows; then complete authorized API privacy rollout, migration/grants verification, rollback readiness and security-advisory disposition.",
-      "tracking": "Tracked under API-04/05/06/07/08, DELIVERY-01, C19/C20, PRIV-ROLLOUT and COORD-01. No top-level denominator change. DELIVERY-01 has 83 frozen worktree records: 21 delivered, 51 superseded, 11 retained user-work records; three payloads unavailable. Historical 31 candidate-pending records were reconciled to 34. The 260/260 figure is static write-invariant inventory; coverage measures source locations; neither means per-method receipt proof. PRs #90 and #91 are merged with exact-head and post-merge CI passing. PR #93 merged updateScore; exact-head CI 50560554393 and post-merge default CI 50561444865 passed. Default now has 151/260 durable method proofs and 109 exact keys remaining.",
+      "tracking": "Tracked under API-04/05/06/07/08, DELIVERY-01, C19/C20, PRIV-ROLLOUT and COORD-01. No top-level denominator change. DELIVERY-01 has 83 frozen worktree records: 21 delivered, 51 superseded, 11 retained user-work records; three payloads unavailable. Historical 31 candidate-pending records were reconciled to 34. The 260/260 figure is static write-invariant inventory; coverage measures source locations; neither means per-method receipt proof. PRs #90 and #91 are merged with exact-head and post-merge CI passing. PR #93 merged updateScore; exact-head CI 50560554393 and post-merge default CI 50561444865 passed. Default now has 151/260 durable method proofs and 109 exact keys remaining. The next API-05 candidate locally proved EmergencyFacet.startRecovery and EmergencyFacet.approveRecovery receipt/state transitions on the isolated fork; the 151/260 durable count is unchanged until PostgreSQL and replay verification succeeds.",
       "sequence": [
         "The 83-record frozen inventory has merged dispositions/evidence through PR #75 (merge 88d377f; CI 50411219947 and post-merge CI 50412889582) and PR #76 (merge 3beda30; CI 50414817954 and post-merge CI 50416015306). The historical 31 pending candidate count was later reconciled to 34; do not equate historical label counts with verified unique passengers. Three unavailable payloads remain open; DELIVERY-01 stays in progress.",
         "Contract owners must restore hosted checks and complete review of the approved APLA packet. CONTRACTS PRs #189–#192 remain open/draft with failed hosted checks. The readable #189 runbook is operational guidance, not an approved APLA packet. The local-fork run still returns HTTP 500 for ProposalFacet.queue; payment distribution returns InsufficientAllowance and staking fundRewardPool returns InsufficientBalance. No contract upgrade was deployed.",
@@ -3602,6 +3602,23 @@
           "postMergeCi": "https://github.com/chefbc2k/api-layer/actions/runs/50561444865",
           "postMergeCiConclusion": "success",
           "limitation": "Proof used an isolated local Anvil fork; no Base Sepolia transaction, live deployment, or production acceptance is claimed."
+        },
+        {
+          "observedOn": "2026-12-20",
+          "sourceBranch": "codex/api05-next-method-20261220",
+          "methodKeys": [
+            "EmergencyFacet.startRecovery",
+            "EmergencyFacet.approveRecovery"
+          ],
+          "runMode": "isolated-local-fork",
+          "receiptArtifact": "output/api05-recovery-receipts-2026-12-20.json",
+          "receiptArtifactSha256": "74a1ed175f32a47ed5e5910e3e11a0f2c2fd2c8b88d396c5aa3e6a41416421e1",
+          "result": "Focused local-fork integration passed. The mounted report-incident route created a unique incident; mounted start-recovery returned a status-1 receipt with RecoveryStarted and readback confirmed the configured step. The founder was granted RECOVERY_APPROVER_ROLE on the isolated fork; mounted approve-recovery returned a status-1 receipt and getRecoveryPlan approvalCount advanced by one. Receipt artifact contains the report, start, and approve transaction hashes.",
+          "checks": [
+            "API_LAYER_RUN_CONTRACT_INTEGRATION=1 vitest run packages/api/src/app.contract-integration.test.ts -t \"proves recovery start and approval receipts\" --maxWorkers 1 passed 1 test (45 skipped).",
+            "Receipt transaction target is the configured local-fork diamond at chain 84532; no live-network write was sent."
+          ],
+          "limitation": "Not counted toward durableMethodReceipts yet. PostgreSQL persistence and idempotent replay remain unverified because the local indexer assurance could not initialize PostgreSQL: disk was full (initdb failed with No space left on device). Re-run indexer receipt assurance after reclaiming workspace disk and confirm both method keys before incrementing API-05."
         }
       ],
       "deliveredCommit": null,
