@@ -13,7 +13,7 @@
     "metricsAreDistinct": {
       "writeInvariantInventory": "260/260 catalogued write methods have static write invariants inventoried/reviewed. This is not 260 runtime-fixed or individually proven methods.",
       "durableMethodReceipts": "151/260 distinct write methods have durable receipt/event/PostgreSQL/replay evidence delivered and post-merge verified on current default (58.1%); 109 exact keys remain. EmergencyFacet.startRecovery and approveRecovery have provisional local receipt/state evidence from merged PR #94 but are not counted because local PostgreSQL/replay failed to initialize with No space left on device.",
-      "codeCoverage": "Coverage remains a separate source-location metric. PR #94 post-merge API Quality run 50564561928 was still in progress at Coverage on 2026-12-20; no result from that run is claimed here. Earlier exact measured artifacts remain valid only for their cited source commits."
+      "codeCoverage": "Latest post-merge default API Quality run 50564561928 succeeded; artifact 17340568675, zip SHA-256 6bf2c81d591da2728f34c2845c3daca06123d9e8d1052487daa09a642355a792. Measured 6886/6888 lines (99.97%), 7419/7422 statements (99.95%), 1653/1654 functions (99.93%), 6389/6393 branches (99.93%). The frozen 100% threshold remains unmet. Remaining counters are isolated to scripts/base-sepolia-operator-setup.ts. Source coverage is separate from per-method durable receipt/event/PostgreSQL/replay proof."
     },
     "scopeNote": "Top-level acceptance completion is a checklist progress measure, not production readiness. Expanded user criteria are tracked under existing top-level items; they remain additional acceptance conditions within those items. Current snapshot: 4/14 accepted = 28.6%.",
     "expandedScope": {
@@ -8227,6 +8227,36 @@
           "ciStatus": "in_progress",
           "result": "PR #94 merged as b52c966. At observation, post-merge default API Quality CI had completed dependency audit, generated source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, and regression successfully; Coverage was in progress and later gates pending. No new coverage percentage is recorded until the run and artifact complete.",
           "metricsClarification": "260/260 is static write-invariant inventory, not 260 runtime-fixed methods. Durable method receipts remain 151/260 (58.1%) with 109 exact method keys outstanding. Coverage is an independent source-location metric; it cannot substitute for method receipt/event/PostgreSQL/replay evidence. Top-level release acceptance remains 4/14 (28.6%)."
+        },
+        {
+          "observedOn": "2026-12-20",
+          "sourceCommit": "b52c9661f40dea4e2b3ad6327b5f805ea25e6ce2",
+          "url": "https://github.com/chefbc2k/api-layer/actions/runs/50564561928",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50564561928",
+          "ciRunId": 50564561928,
+          "ciConclusion": "success",
+          "artifactId": 17340568675,
+          "artifactUrl": "https://github.com/chefbc2k/api-layer/actions/runs/50564561928/artifacts/17340568675",
+          "artifactZipSha256": "6bf2c81d591da2728f34c2845c3daca06123d9e8d1052487daa09a642355a792",
+          "coveragePercent": {
+            "lines": 99.97,
+            "statements": 99.95,
+            "functions": 99.93,
+            "branches": 99.93
+          },
+          "coverageCounts": {
+            "lines": "6886/6888",
+            "statements": "7419/7422",
+            "functions": "1653/1654",
+            "branches": "6389/6393"
+          },
+          "result": "Post-merge default API Quality CI passed every configured gate. Canonical coverage artifact id 17340568675 was downloaded and inspected. Coverage is very high but does not meet the frozen 100% API-08 threshold: two lines, three statements, one function, and four branch counters remain uncovered.",
+          "uncoveredSource": "All uncovered counters are in scripts/base-sepolia-operator-setup.ts: local receipt wait timeout (function and lines 172/174), provider/non-loopback short-circuit at line 850, and non-Error error-string branches at lines 1002 and 1053.",
+          "checks": [
+            "Dependency audit, pinned codegen, TypeScript, Vercel types, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation passed.",
+            "The 99.97/99.95/99.93/99.93 percentages are not equivalent to 100% and do not substitute for API-05 exact method receipts."
+          ],
+          "limitation": "API-08 remains open pending coverage closure and all other release dependencies; API-05 remains 151/260 durable method receipts."
         }
       ],
       "deliveredCommit": null,
