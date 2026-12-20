@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T22:45:40.692Z",
+  "generatedAt": "2026-12-20T00:35:36.118Z",
   "summary": "proven working",
   "totals": {
-    "artifactTransactionHashes": 4406,
-    "includedArtifacts": 16,
+    "artifactTransactionHashes": 4407,
+    "includedArtifacts": 17,
     "skippedArtifacts": 0,
-    "indexedReceipts": 4406,
-    "provenWriteMethods": 150,
+    "indexedReceipts": 4407,
+    "provenWriteMethods": 151,
     "catalogWriteMethods": 260,
-    "remainingWriteMethods": 110,
-    "rawEvents": 6677,
+    "remainingWriteMethods": 109,
+    "rawEvents": 6678,
     "projectionRows": 4436
   },
   "reports": {
@@ -39936,6 +39936,70 @@
           "source": {
             "workflowArtifacts": [
               "output/echo-score-pause-receipts.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "EchoScoreFacetV3.updateScore": {
+      "routes": [
+        "PATCH /v1/staking/commands/update-score"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "EchoScoreFacetV3.updateScore",
+          "affectedFacet": "EchoScoreFacetV3",
+          "methodSignature": "updateScore((bytes32,(uint256,uint256,uint256,uint256,uint256,uint256),(uint256,uint256,uint256,uint256,uint256,uint256),(uint256,uint256,uint256),(uint256,uint256,uint256,bool,bool),(uint256,uint256,uint256,uint256,uint256,uint256),uint256,uint256,bytes))",
+          "txHash": "0xe780f12d9bde60ba5dc6424f409f9127c1d9ee977265d79f4c81cd36dfc9d9ab",
+          "blockNumber": 73298677,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "1",
+              "logIndex": 0,
+              "eventKey": "EchoScoreFacetV3.ReputationUpdated(bytes32,uint256,uint256,uint256,uint256,uint256,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "1"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73298677",
+                  "block_hash": "0xaebc058ad583a23f2624e69bbddff3bb82f0f56bc976e4c024eae891a764eb73"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/echo-score-single-receipts.json"
             ],
             "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"

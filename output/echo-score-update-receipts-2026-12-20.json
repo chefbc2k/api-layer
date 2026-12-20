@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-20T00:33:43.655Z",
+  "summary": "proven working",
+  "status": "proven working",
+  "network": {
+    "chainId": 84532,
+    "mode": "local-fork"
+  },
+  "rolledBackReceiptObservations": 0,
+  "transactionHashes": [
+    "0xe780f12d9bde60ba5dc6424f409f9127c1d9ee977265d79f4c81cd36dfc9d9ab"
+  ],
+  "methodEvidence": [
+    {
+      "methodKey": "EchoScoreFacetV3.updateScore",
+      "txHash": "0xe780f12d9bde60ba5dc6424f409f9127c1d9ee977265d79f4c81cd36dfc9d9ab",
+      "blockNumber": 73298677,
+      "actor": "0x5f403778E226F49A9446792cb470A30b9fC885ED",
+      "expectedEvent": "ReputationUpdated",
+      "observedEventNames": [
+        "ReputationUpdated"
+      ],
+      "postState": {
+        "voiceHash": "0xd75676ab0ae18e629a44dd1141d1ad43ccd2870e1a60e964600bd7f90a148f50",
+        "reputation": [
+          "4060",
+          "638",
+          "1823",
+          "2200",
+          "6113",
+          "11700",
+          "1799008349",
+          "1"
+        ],
+        "updateCount": "1",
+        "nonceAdvanced": true
+      },
+      "runMode": "local-fork"
+    }
+  ]
+}
