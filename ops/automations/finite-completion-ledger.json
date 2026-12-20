@@ -11,15 +11,15 @@
     "totalTopLevelItems": 14,
     "acceptanceCompletionPercent": 28.6,
     "metricsAreDistinct": {
-      "writeInvariantInventory": "260/260 catalogued write methods have static write invariants inventoried/reviewed. This completes the inventory and invariant definitions; it does not mean 260 methods were fixed, runtime-executed, or individually proven.",
-      "durableMethodReceipts": "151/260 distinct write methods have durable receipt/event/PostgreSQL/replay evidence delivered and post-merge verified on current default (58.1%); 109 exact keys remain. EchoScoreFacetV3.updateScore is delivered by PR #93 and post-merge default CI 50561444865 passed all gates. 260/260 is the static write-invariant inventory, not individually runtime-proven methods.",
-      "codeCoverage": "PR #79 candidate exact-head CI 50435252196 reported 100% lines (6888/6888), statements (7422/7422), functions (1654/1654), and branches (6393/6393), artifact SHA-256 ee28c4f59c339700fd32df30fa2e2f92eb402ac9dc395940daf917de371ad4e8. The latest default-branch API Quality CI 50552105446 also passed its Coverage gate. Source coverage is separate from per-method receipt/event/PostgreSQL/replay proof and does not establish deployed contract or privacy acceptance."
+      "writeInvariantInventory": "260/260 catalogued write methods have static write invariants inventoried/reviewed. This is not 260 runtime-fixed or individually proven methods.",
+      "durableMethodReceipts": "151/260 distinct write methods have durable receipt/event/PostgreSQL/replay evidence delivered and post-merge verified on current default (58.1%); 109 exact keys remain. EmergencyFacet.startRecovery and approveRecovery have provisional local receipt/state evidence from merged PR #94 but are not counted because local PostgreSQL/replay failed to initialize with No space left on device.",
+      "codeCoverage": "Coverage remains a separate source-location metric. PR #94 post-merge API Quality run 50564561928 was still in progress at Coverage on 2026-12-20; no result from that run is claimed here. Earlier exact measured artifacts remain valid only for their cited source commits."
     },
     "scopeNote": "Top-level acceptance completion is a checklist progress measure, not production readiness. Expanded user criteria are tracked under existing top-level items; they remain additional acceptance conditions within those items. Current snapshot: 4/14 accepted = 28.6%.",
     "expandedScope": {
       "recordedOn": "2026-12-19",
       "userRequested": "Review and disposition all 83 frozen records, prioritizing the 31 originally reported candidates (later reconciled to 34 candidates); review the proposal packet and currently used contract interface for APLA readability/correctness, make needed changes and verify redeployment; implement/deploy treasury rule changes if needed and prove roles, approval observability, beneficiary payout/credit and beneficiary best-practice evidence; create and fund the required actors/accounts; after prerequisites, explicitly opt in and run the two approved RPC7/Base Sepolia workflows; then complete authorized API privacy rollout, migration/grants verification, rollback readiness and security-advisory disposition.",
-      "tracking": "Tracked under API-04/05/06/07/08, DELIVERY-01, C19/C20, PRIV-ROLLOUT and COORD-01. No top-level denominator change. DELIVERY-01 has 83 frozen worktree records: 21 delivered, 51 superseded, 11 retained user-work records; three payloads unavailable. Historical 31 candidate-pending records were reconciled to 34. The 260/260 figure is static write-invariant inventory; coverage measures source locations; neither means per-method receipt proof. PRs #90 and #91 are merged with exact-head and post-merge CI passing. PR #93 merged updateScore; exact-head CI 50560554393 and post-merge default CI 50561444865 passed. Default now has 151/260 durable method proofs and 109 exact keys remaining. The next API-05 candidate locally proved EmergencyFacet.startRecovery and EmergencyFacet.approveRecovery receipt/state transitions on the isolated fork; the 151/260 durable count is unchanged until PostgreSQL and replay verification succeeds.",
+      "tracking": "Tracked under API-04/05/06/07/08, DELIVERY-01, C19/C20, PRIV-ROLLOUT and COORD-01. No top-level denominator change. DELIVERY-01 has 83 frozen worktree records: 21 delivered, 51 superseded, 11 retained user-work records; three payloads unavailable. Historical 31 candidate-pending records were reconciled to 34. The 260/260 figure is static write-invariant inventory; coverage measures source locations; neither means per-method receipt proof. PRs #90 and #91 are merged with exact-head and post-merge CI passing. PR #93 merged updateScore; exact-head CI 50560554393 and post-merge default CI 50561444865 passed. Default now has 151/260 durable method proofs and 109 exact keys remaining. The next API-05 candidate locally proved EmergencyFacet.startRecovery and EmergencyFacet.approveRecovery receipt/state transitions on the isolated fork; the 151/260 durable count is unchanged until PostgreSQL and replay verification succeeds. PR #94 merged as b52c966 with provisional local-fork receipts for EmergencyFacet.startRecovery/approveRecovery; PostgreSQL/replay failed to initialize because the local disk had only ~142 MiB free, so durable method count remains 151/260. Fresh exact-head local Foundry suites pass PR #189 56/56, #190 39/39, #191 36/36, and #192 12/12; hosted contract checks remain blocked by repository account billing/spending limits and no deployment acceptance is claimed.",
       "sequence": [
         "The 83-record frozen inventory has merged dispositions/evidence through PR #75 (merge 88d377f; CI 50411219947 and post-merge CI 50412889582) and PR #76 (merge 3beda30; CI 50414817954 and post-merge CI 50416015306). The historical 31 pending candidate count was later reconciled to 34; do not equate historical label counts with verified unique passengers. Three unavailable payloads remain open; DELIVERY-01 stays in progress.",
         "Contract owners must restore hosted checks and complete review of the approved APLA packet. CONTRACTS PRs #189–#192 remain open/draft with failed hosted checks. The readable #189 runbook is operational guidance, not an approved APLA packet. The local-fork run still returns HTTP 500 for ProposalFacet.queue; payment distribution returns InsufficientAllowance and staking fundRewardPool returns InsufficientBalance. No contract upgrade was deployed.",
@@ -27,8 +27,8 @@
         "With deployed API revision, approved owner-scoped identities, migration/grants attestation, rollback target and security disposition, verify privacy rollout and close C19/C20/PRIV-ROLLOUT and coordinator acceptance.",
         "A focused current-default fork rerun on 01e84b99 reproduced InsufficientAllowance() in both marketplace receipt cases; the staking receipt case skipped because founder USPK balance was below the fixture budget. No live transaction was sent. A loopback read also confirmed the current fork payment token is 18-decimal MOCK, so it cannot satisfy canonical Base Sepolia USDC acceptance."
       ],
-      "rateAndEstimate": "Release acceptance remains 4/14 top-level items = 28.6%. API-05 is 151/260 on default (58.1%), with 109 exact keys open. At the recent 1-3 methods per session, 109 open methods imply roughly 36-109 similar sessions for API-05 alone if locally provable. This is not a calendar ETA; contract deployment, approved RPC/funded actors, and privacy/security acceptance have no committed delivery dates.",
-      "etaPolicy": "Keep the goal active and report accepted checklist progress, method receipts, code coverage, and static inventory as separate measures. Reforecast when external prerequisites have named owners and delivery dates; do not extrapolate a completion date from elapsed time or one local proof run."
+      "rateAndEstimate": "Acceptance remains 4/14 top-level items = 28.6%; method receipts remain 151/260, 109 exact keys open. Recent delivery rate is not a defensible calendar basis: some local receipt candidates take multiple sessions and database replay is currently blocked by ~142 MiB available disk; contract hosted CI is blocked by account billing/spending-limit status; APLA/deployment, funded test identities/RPC, privacy/security owner inputs, and three retained payloads lack confirmed dates. Use dependency-based estimates only after owners and prerequisites provide dates; current overall completion ETA is not responsibly estimable.",
+      "etaPolicy": "Keep the goal active and report accepted checklist progress, method receipts, coverage, and static invariant inventory separately. Restore local disk capacity and contract hosted CI billing first. Reforecast once external owners provide dates for packet/deployment, funded actors/RPC, privacy/security evidence, and frozen-payload recovery. Do not infer completion from elapsed time or source-level tests."
     }
   },
   "allowedItemStatuses": [
@@ -1380,6 +1380,28 @@
           ],
           "result": "Current read-only check: CONTRACTS PR #189 remains open/draft at 5daf06f. Both hosted checks failed before executing steps; GitHub check-run annotations state the job was not started because recent account payments failed or the spending limit needs to be increased. No hosted contract test or deployment evidence was produced.",
           "limitation": "This confirms the external CI billing blocker, not a code-level pass or deployment. The corrected deployed ProposalFacet.queue read and approved APLA packet are still outstanding."
+        },
+        {
+          "observedOn": "2026-12-20",
+          "externalHeadCommit": "5daf06f11937c516d0b85c18f5d34404fd9c8b72",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "localTestCommand": "forge test --match-path test/foundry/governance/ProposalFacet.t.sol -j 1",
+          "localTestResult": "passed: 56 tests, 0 failed, exact PR head in isolated worktree",
+          "contractChecks": [
+            {
+              "runId": 49935428834,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49935428834",
+              "conclusion": "failure",
+              "detail": "Hosted Foundry job blocked before test execution by account billing/spending limit."
+            },
+            {
+              "runId": 49935428661,
+              "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49935428661",
+              "conclusion": "failure",
+              "detail": "Hosted security job blocked before execution by account billing/spending limit."
+            }
+          ],
+          "result": "Fresh local ProposalFacet suite passes 56/56 on PR #189 source. This does not close API-04: hosted checks, owner review, approved proposal/APLA packet, authorized deployment transaction and corrected deployed ProposalFacet.queue read remain outstanding."
         }
       ],
       "deliveredCommit": null,
@@ -3619,6 +3641,26 @@
             "Receipt transaction target is the configured local-fork diamond at chain 84532; no live-network write was sent."
           ],
           "limitation": "Not counted toward durableMethodReceipts yet. PostgreSQL persistence and idempotent replay remain unverified because the local indexer assurance could not initialize PostgreSQL: disk was full (initdb failed with No space left on device). Re-run indexer receipt assurance after reclaiming workspace disk and confirm both method keys before incrementing API-05."
+        },
+        {
+          "observedOn": "2026-12-20",
+          "sourceBranch": "codex/api05-next-method-20261220",
+          "sourceCommit": "b52c9661f40dea4e2b3ad6327b5f805ea25e6ce2",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/94",
+          "methodKeys": [
+            "EmergencyFacet.startRecovery",
+            "EmergencyFacet.approveRecovery"
+          ],
+          "runMode": "isolated-local-fork",
+          "receiptArtifact": "output/api05-recovery-receipts-2026-12-20.json",
+          "receiptArtifactSha256": "74a1ed175f32a47ed5e5910e3e11a0f2c2fd2c8b88d396c5aa3e6a41416421e1",
+          "result": "PR #94 merged to default as b52c966. The local-fork integration produced status-1 receipts and confirmed RecoveryStarted, configured plan-step readback, and approvalCount increment for startRecovery and approveRecovery. The focused receipt test passed; method count remains 151/260 because durable PostgreSQL persistence and idempotent replay could not run: initdb failed with No space left on device.",
+          "checks": [
+            "Focused Vitest integration passed 1 test; 45 unrelated cases skipped.",
+            "Local fork chain 84532 only; no public network write.",
+            "Post-merge default API Quality run 50564561928 is still in progress at Coverage as of 2026-12-20; not yet accepted as a completed CI gate."
+          ],
+          "limitation": "Provisional local receipt/state evidence only. Do not increment durableMethodReceipts until PostgreSQL and replay pass for both exact method keys."
         }
       ],
       "deliveredCommit": null,
@@ -4541,6 +4583,30 @@
           ],
           "result": "PR #192 remains open/draft at the recorded head. Foundry and security jobs failed before executing steps; annotations identify failed account payments or insufficient Actions spending limit.",
           "limitation": "This is a blocker/status refresh only; no hosted test or deployed gas-limit evidence was produced."
+        },
+        {
+          "observedOn": "2026-12-20",
+          "localContractTests": [
+            {
+              "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+              "externalHeadCommit": "e849571a28c003cf73be215f72e9d956bf85df7f",
+              "command": "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol -j 1",
+              "result": "passed: 39 tests, 0 failed"
+            },
+            {
+              "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+              "externalHeadCommit": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
+              "command": "forge test --match-path test/foundry/token/vesting/VestingEdgeCaseTest.t.sol -j 1",
+              "result": "passed: 36 tests, 0 failed"
+            },
+            {
+              "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/192",
+              "externalHeadCommit": "03558b42146fa190527593aeca88bb3aab12881f",
+              "command": "forge test --match-path test/foundry/governance/GovernorFacetTest.t.sol -j 1",
+              "result": "passed: 12 tests, 0 failed"
+            }
+          ],
+          "result": "Three focused local Foundry suites pass on exact PR heads: treasury/payment compatibility 39/39, vesting payout edges 36/36, governor gas observability 12/12. Source-level evidence only; respective hosted Foundry/security checks remain failed due billing/spending limit, and no PR is reviewed, merged, or deployed. Treasury role grants, deployed approval observability, beneficiary payout/supply conservation, and best-practice proof remain open."
         }
       ],
       "deliveredCommit": null,
@@ -8151,6 +8217,16 @@
             "Workflow: API quality",
             "Conclusion: success"
           ]
+        },
+        {
+          "observedOn": "2026-12-20",
+          "sourceCommit": "b52c9661f40dea4e2b3ad6327b5f805ea25e6ce2",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/94",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/50564561928",
+          "ciRunId": 50564561928,
+          "ciStatus": "in_progress",
+          "result": "PR #94 merged as b52c966. At observation, post-merge default API Quality CI had completed dependency audit, generated source bootstrap, TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, and regression successfully; Coverage was in progress and later gates pending. No new coverage percentage is recorded until the run and artifact complete.",
+          "metricsClarification": "260/260 is static write-invariant inventory, not 260 runtime-fixed methods. Durable method receipts remain 151/260 (58.1%) with 109 exact method keys outstanding. Coverage is an independent source-location metric; it cannot substitute for method receipt/event/PostgreSQL/replay evidence. Top-level release acceptance remains 4/14 (28.6%)."
         }
       ],
       "deliveredCommit": null,
