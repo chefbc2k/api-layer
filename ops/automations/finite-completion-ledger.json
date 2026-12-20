@@ -13,7 +13,7 @@
     "metricsAreDistinct": {
       "writeInvariantInventory": "260/260 catalogued write methods have static write invariants inventoried/reviewed. This is not 260 runtime-fixed or individually proven methods.",
       "durableMethodReceipts": "151/260 distinct write methods have durable receipt/event/PostgreSQL/replay evidence delivered and post-merge verified on current default (58.1%); 109 exact keys remain. EmergencyFacet.startRecovery and approveRecovery have provisional local receipt/state evidence from merged PR #94 but are not counted because local PostgreSQL/replay failed to initialize with No space left on device.",
-      "codeCoverage": "Latest exact-head API Quality CI 50567550100 passed on PR #95 commit 50ec691. Canonical artifact 17341834875 (zip SHA-256 f33a322ea3b9132984f694dbe7def399992518e9398813c6dd6ed6fe12df2274) confirms 6889/6889 lines, 7423/7423 statements, 1655/1655 functions, and 6393/6393 branches (100% each), with zero uncovered raw counters. The frozen source coverage criterion is met on this commit; durable method receipt/event/PostgreSQL/replay proof is a separate measure."
+      "codeCoverage": "Latest exact-head API Quality CI 50567550100 passed on PR #95 commit 50ec691. Canonical artifact 17341834875 (zip SHA-256 f33a322ea3b9132984f694dbe7def399992518e9398813c6dd6ed6fe12df2274) confirms 6889/6889 lines, 7423/7423 statements, 1655/1655 functions, and 6393/6393 branches (100% each), with zero uncovered raw counters. The frozen source coverage criterion is met on this commit; durable method receipt/event/PostgreSQL/replay proof is a separate measure. Post-merge delivery: PR #95 merge commit de75ee20c9a22feff6a98eb456438d1e58b3a436; exact-head CI 50568872021 and default CI 50569874629 passed."
     },
     "scopeNote": "Top-level acceptance completion is a checklist progress measure, not production readiness. Expanded user criteria are tracked under existing top-level items; they remain additional acceptance conditions within those items. Current snapshot: 4/14 accepted = 28.6%.",
     "expandedScope": {
@@ -8317,6 +8317,20 @@
             "TypeScript, Vercel types, lint, build, disposable PostgreSQL/native-USDC fork, regression, API surface, actor boundaries, red team, indexer assurance, and evidence preservation all passed."
           ],
           "limitation": "This closes only the source coverage criterion. API-08 remains open on API-04/05/06/07, C19/C20/PRIV-ROLLOUT, and DELIVERY-01. API-05 remains 151/260 durable method receipts."
+        },
+        {
+          "observedOn": "2026-12-20",
+          "sourceCommit": "de75ee20c9a22feff6a98eb456438d1e58b3a436",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/95",
+          "exactHeadCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/50568872021",
+          "exactHeadCiConclusion": "success",
+          "postMergeCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/50569874629",
+          "postMergeCiConclusion": "success",
+          "result": "PR #95 merged as de75ee2. The exact-head API Quality workflow 50568872021 and post-merge default-branch workflow 50569874629 both passed all configured gates. The coverage requirement is already verified at 100% in the exact-head artifact from source commit 50ec691; this entry records default delivery and post-merge CI.",
+          "checks": [
+            "Default branch post-merge API Quality passed dependency audit, codegen, TypeScript, lint, build, PostgreSQL/native-USDC fork, regression, coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation."
+          ],
+          "limitation": "Overall API-08 remains open on API-04/05/06/07, C19/C20/PRIV-ROLLOUT, and DELIVERY-01; durable method receipts remain 151/260."
         }
       ],
       "deliveredCommit": null,
