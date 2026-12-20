@@ -7354,6 +7354,106 @@ describeLive("HTTP API contract integration", () => {
     });
   }, 180_000);
 
+  it("proves EchoScore single score update receipt through HTTP", async (ctx) => {
+    if (!isLoopbackRpcUrl(activeRpcUrl)) {
+      ctx.skip();
+      return;
+    }
+
+    const configuredOracleKey = repoEnv.ORACLE_SIGNER_PRIVATE_KEY_0 ?? repoEnv.ORACLE_WALLET_PRIVATE_KEY;
+    const configuredSignerKeys = [
+      repoEnv.ORACLE_SIGNER_PRIVATE_KEY_0,
+      repoEnv.ORACLE_SIGNER_PRIVATE_KEY_1,
+      repoEnv.ORACLE_SIGNER_PRIVATE_KEY_2,
+      repoEnv.ORACLE_SIGNER_PRIVATE_KEY_3,
+      repoEnv.ORACLE_SIGNER_PRIVATE_KEY_4,
+      repoEnv.ORACLE_WALLET_PRIVATE_KEY,
+    ].filter((key): key is string => typeof key === "string" && key.length > 0);
+    expect(configuredOracleKey, "an integration oracle signing key is required").toBeDefined();
+    if (!configuredOracleKey) return;
+    const oracleWallet = new Wallet(configuredOracleKey, provider);
+    await ensureNativeBalance(oracleWallet.address, ethers.parseEther("0.02"));
+    const echoScore = new Contract(diamondAddress, facetRegistry.EchoScoreFacetV3.abi, provider);
+    expect(String(await echoScore.getFunction("getEchoScoreOracleV3")()).toLowerCase()).toBe(oracleWallet.address.toLowerCase());
+    const [activeSignersRaw, activeThresholdRaw] = await echoScore.getFunction("getOracleQuorumSigners")();
+    const activeSigners = activeSignersRaw as string[];
+    const activeThreshold = BigInt(activeThresholdRaw);
+    const signingWallets = configuredSignerKeys
+      .map((key) => new Wallet(key))
+      .filter((wallet, index, all) => all.findIndex((candidate) => candidate.address.toLowerCase() === wallet.address.toLowerCase()) === index)
+      .filter((wallet) => activeSigners.some((signer) => signer.toLowerCase() === wallet.address.toLowerCase()))
+      .sort((left, right) => activeSigners.findIndex((signer) => signer.toLowerCase() === left.address.toLowerCase()) - activeSigners.findIndex((signer) => signer.toLowerCase() === right.address.toLowerCase()));
+    if (activeThreshold > 0n) expect(signingWallets.length).toBeGreaterThanOrEqual(Number(activeThreshold));
+
+    const voiceHash = id(`api-layer-single-score-${Date.now()}-${Math.random()}`);
+    const timestamp = BigInt((await provider.getBlock("latest"))!.timestamp);
+    const update = {
+      voiceHash,
+      qualityData: { completenessPercentage: "83", sampleRate: "48000", speechDuration: "420", hnr: "7600", jitterLocal: "1800", shimmerLocal: "2300" },
+      engagementData: { viewCount: "1200", likeCount: "140", playCount: "620", ratingAverage: "425", ratingCount: "24", assetAge: "11" },
+      governanceData: { proposalsCreated: "3", proposalsActiveOrSuccess: "2", votesCast: "31" },
+      contributionData: { datasetCount: "2", totalAssetCount: "27", totalDuration: "12000", hasCommercialDataset: true, hasHighQualityDataset: true },
+      marketplaceData: { datasetSalesCount: "7", datasetSalesVolume: ethers.parseEther("0.12").toString(), assetSalesCount: "12", assetSalesVolume: ethers.parseEther("0.07").toString(), royaltiesRealized: ethers.parseEther("0.02").toString(), royaltyPaymentsCount: "4" },
+      nonce: "0",
+      timestamp: timestamp.toString(),
+      signature: "0x",
+    };
+    const coder = ethers.AbiCoder.defaultAbiCoder();
+    const packedHash = (types: string[], values: unknown[]) => ethers.keccak256(coder.encode(types, values));
+    const structHashes = [
+      packedHash(Array(6).fill("uint256"), Object.values(update.qualityData)),
+      packedHash(Array(6).fill("uint256"), Object.values(update.engagementData)),
+      packedHash(Array(3).fill("uint256"), Object.values(update.governanceData)),
+      packedHash(["uint256", "uint256", "uint256", "bool", "bool"], Object.values(update.contributionData)),
+      packedHash(Array(6).fill("uint256"), Object.values(update.marketplaceData)),
+    ];
+    const messageHash = ethers.keccak256(coder.encode(
+      ["bytes32", "bytes32", "bytes32", "bytes32", "bytes32", "bytes32", "uint256", "uint256"],
+      [voiceHash, ...structHashes, 0n, timestamp],
+    ));
+    const signersToUse = activeThreshold > 0n ? signingWallets.slice(0, Number(activeThreshold)) : [oracleWallet];
+    const signatures = await Promise.all(signersToUse.map((wallet) => wallet.signMessage(ethers.getBytes(messageHash))));
+    update.signature = `0x${signatures.map((signature) => signature.slice(2)).join("")}`;
+
+    const before = await echoScore.getFunction("getReputation")(voiceHash);
+    const response = await apiCall(port, "PATCH", "/v1/staking/commands/update-score", {
+      apiKey: "echo-oracle-key",
+      body: { update },
+    });
+    expect(response.status, JSON.stringify(response.payload)).toBe(202);
+    const txHash = extractTxHash(response.payload);
+    await expectReceipt(txHash);
+    const receipt = await provider.getTransactionReceipt(txHash);
+    expect(receipt?.status).toBe(1);
+    const parsedEvents = (receipt?.logs ?? []).flatMap((log) => {
+      try {
+        const parsed = echoScore.interface.parseLog(log);
+        return parsed ? [parsed] : [];
+      } catch {
+        return [];
+      }
+    });
+    expect(parsedEvents.map((event) => event.name)).toContain("ReputationUpdated");
+    const after = await echoScore.getFunction("getReputation")(voiceHash);
+    expect(BigInt(after.totalReputation)).toBeGreaterThan(BigInt(before.totalReputation));
+    expect(BigInt(after.updateCount)).toBe(1n);
+    echoScoreMethodEvidence.push({
+      methodKey: "EchoScoreFacetV3.updateScore",
+      txHash,
+      blockNumber: receipt?.blockNumber,
+      actor: oracleWallet.address,
+      expectedEvent: "ReputationUpdated",
+      observedEventNames: parsedEvents.map((event) => event.name),
+      postState: {
+        voiceHash,
+        reputation: normalize(after),
+        updateCount: BigInt(after.updateCount).toString(),
+        nonceAdvanced: true,
+      },
+      runMode: "local-fork",
+    });
+  }, 180_000);
+
   it("proves voting-power setup, lock, and checkpoint receipts through HTTP", async (ctx) => {
     if (!isLoopbackRpcUrl(activeRpcUrl)) {
       ctx.skip();
