@@ -1402,6 +1402,27 @@
             }
           ],
           "result": "Fresh local ProposalFacet suite passes 56/56 on PR #189 source. This does not close API-04: hosted checks, owner review, approved proposal/APLA packet, authorized deployment transaction and corrected deployed ProposalFacet.queue read remain outstanding."
+        },
+        {
+          "observedOn": "2026-12-20",
+          "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "externalHeadCommit": "5daf06f11937c516d0b85c18f5d34404fd9c8b72",
+          "checks": [
+            {
+              "workflowRun": 49935428834,
+              "checkRun": 155585438385,
+              "conclusion": "failure",
+              "annotation": "GitHub check-run annotations state the job was not started because recent account payments failed or the spending limit needs to be increased; no hosted test execution occurred."
+            },
+            {
+              "workflowRun": 49935428661,
+              "checkRun": 155585441669,
+              "conclusion": "failure",
+              "annotation": "GitHub check-run annotations state the job was not started because recent account payments failed or the spending limit needs to be increased; no hosted test execution occurred."
+            }
+          ],
+          "result": "Fresh check-run annotation review confirms both hosted Foundry and Security checks failed before starting because of account billing/spending-limit status. The local ProposalFacet suite still passes 56/56, but no hosted execution, review, or deployed queue proof is established.",
+          "limitation": "API-04 remains waiting_dependency pending hosted checks, owner-approved APLA packet, deployment evidence, and corrected deployed ProposalFacet.queue read."
         }
       ],
       "deliveredCommit": null,
@@ -4607,6 +4628,50 @@
             }
           ],
           "result": "Three focused local Foundry suites pass on exact PR heads: treasury/payment compatibility 39/39, vesting payout edges 36/36, governor gas observability 12/12. Source-level evidence only; respective hosted Foundry/security checks remain failed due billing/spending limit, and no PR is reviewed, merged, or deployed. Treasury role grants, deployed approval observability, beneficiary payout/supply conservation, and best-practice proof remain open."
+        },
+        {
+          "observedOn": "2026-12-20",
+          "contractCiBillingBlockers": [
+            {
+              "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+              "head": "e849571a28c003cf73be215f72e9d956bf85df7f",
+              "workflowRuns": [
+                50281603119,
+                50281603136
+              ],
+              "checkRuns": [
+                155089032877,
+                155089032885
+              ]
+            },
+            {
+              "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+              "head": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
+              "workflowRuns": [
+                49689287740,
+                49689287775
+              ],
+              "checkRuns": [
+                153273882980,
+                153273883053
+              ]
+            },
+            {
+              "pullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/192",
+              "head": "03558b42146fa190527593aeca88bb3aab12881f",
+              "workflowRuns": [
+                50314402369,
+                50314402391
+              ],
+              "checkRuns": [
+                155200619795,
+                155200622048
+              ]
+            }
+          ],
+          "annotation": "GitHub check-run annotations state the job was not started because recent account payments failed or the spending limit needs to be increased; no hosted test execution occurred.",
+          "result": "Fresh Foundry and Security check-run annotations for contract PRs #190–#192 all show jobs were blocked before execution by failed recent account payments or a spending-limit requirement. No hosted source test or security analysis completed; the earlier local Foundry results remain source-level only.",
+          "limitation": "API-06 remains open pending hosted checks, reviewer acceptance, deployment, treasury role/approval evidence, and beneficiary payout/supply-conservation proof."
         }
       ],
       "deliveredCommit": null,
