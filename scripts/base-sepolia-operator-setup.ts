@@ -174,6 +174,10 @@ export async function waitForLoopbackReceipt(provider: JsonRpcProvider, txHash: 
   throw new Error(`timed out waiting for local-fork receipt ${txHash}`);
 }
 
+export function usesLoopbackProviderReceipt(provider: unknown, rpcUrl: string | undefined): boolean {
+  return Boolean(provider) && isLoopbackRpcUrl(rpcUrl ?? "");
+}
+
 export async function retryApiRead<T>(
   read: () => Promise<T>,
   condition: (value: T) => boolean,
@@ -847,7 +851,7 @@ export async function prepareAgedListingFixture(args: {
 }): Promise<AgedListingFixture> {
   const callApi = args.apiCallFn ?? apiCall;
   const waitReceipt = args.waitForReceiptFn ?? (async (port: number, txHash: string) => {
-    if (args.provider && isLoopbackRpcUrl(args.rpcUrl ?? "")) {
+    if (usesLoopbackProviderReceipt(args.provider, args.rpcUrl)) {
       await waitForLoopbackReceipt(args.provider, txHash);
       return;
     }

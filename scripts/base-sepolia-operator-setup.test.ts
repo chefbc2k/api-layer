@@ -32,6 +32,7 @@ import {
   toJsonValue,
   waitForReceipt,
   waitForLoopbackReceipt,
+  usesLoopbackProviderReceipt,
 } from "./base-sepolia-operator-setup.js";
 
 describe("base sepolia operator setup helpers", () => {
@@ -102,6 +103,13 @@ describe("base sepolia operator setup helpers", () => {
 
     await rejection;
     expect(getTransactionReceipt).toHaveBeenCalledTimes(20);
+  });
+
+  it("selects local receipt polling only for a supplied loopback provider", () => {
+    expect(usesLoopbackProviderReceipt({}, "http://127.0.0.1:8548")).toBe(true);
+    expect(usesLoopbackProviderReceipt({}, "https://base-sepolia.example")).toBe(false);
+    expect(usesLoopbackProviderReceipt(undefined, "http://127.0.0.1:8548")).toBe(false);
+    expect(usesLoopbackProviderReceipt({}, undefined)).toBe(false);
   });
 
   it("uses the default attempt budget when attempts are omitted", async () => {
