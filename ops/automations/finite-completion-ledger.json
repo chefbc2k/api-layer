@@ -1421,14 +1421,26 @@
             "PR metadata updated 2026-12-16T23:49:59Z; current read confirmed same head and draft status.",
             "Foundry check-run 155585438385; run https://github.com/chefbc2k/CONTRACTS/actions/runs/49935428834."
           ]
+        },
+        {
+          "sourceCommit": "de5427318e929c2d79595ecc2dfecfaa14099dbf",
+          "artifact": "output/contracts-current-pr-local-validation-2026-12-22.json",
+          "contractCommit": "5daf06f11937c516d0b85c18f5d34404fd9c8b72",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+          "result": "On current CONTRACTS PR #189 head, the isolated Foundry ProposalFacet suite passed 56/56, including the block-based queue expiry regression. The PR remains open/draft; hosted Foundry and Security checks failed. This is source-level evidence only; deployment and deployed queue behavior remain unverified.",
+          "checks": [
+            "forge test --match-path test/foundry/governance/ProposalFacet.t.sol -vv: 56 passed, 0 failed, 0 skipped",
+            "Current #189 head 5daf06f11937c516d0b85c18f5d34404fd9c8b72"
+          ]
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "CONTRACTS release owner",
-        "action": "The CONTRACTS release owner must restore hosted CI capacity, complete and approve the APLA/proposal packet, and merge PR #189 only after hosted Foundry/security checks pass. Its readable docs/UPGRADE_PROPOSAL_FACET.md is an operational runbook, not the required approved packet. The local-fork safe-read sweep still returns HTTP 500 for ProposalFacet.queue; the corrected facet has not been deployed. Then deploy through the authorized Base Sepolia upgrade path, record exact deployed ABI/revision and transaction/block evidence, and rerun the aggregate. A local USpeaks Lite Paper review draft now exists under proposal-review/ and corrects unsupported claims; review the draft and owner-approve it, reconcile its fee waterfall, resolve the Drive permission failure, inspect/update the PPTX, and provide an approved packet hash before distribution/deployment."
+        "action": "The current CONTRACTS PR #189 head passes its focused local Foundry suite 56/56, including the block-based expiry regression. The PR remains open/draft; its latest hosted Foundry and Security workflows failed, and the connector cannot retrieve their old logs, so the cause is unconfirmed. The release owner must restore/repair hosted checks, approve the APLA/proposal packet, and merge only after hosted checks pass. The local-fork safe-read sweep still returned HTTP 500 for ProposalFacet.queue; no corrected contract deployment is evidenced. Then deploy through the authorized Base Sepolia upgrade path, record deployed ABI/revision and transaction/block evidence, and rerun the aggregate. The local Lite Paper review draft remains unapproved; the fee waterfall, Drive permission failure, and unread PPTX review remain open."
       },
-      "handoffNote": "Standalone tooling buildout job paused as consolidated. Required actual guarded-fork/full-runner release evidence remains OPEN here; deterministic CI does not claim that evidence."
+      "handoffNote": "Standalone tooling buildout job paused as consolidated. Required actual guarded-fork/full-runner release evidence remains OPEN here; deterministic CI does not claim that evidence.",
+      "completionNote": "Current CONTRACTS PR #189 head passes its local ProposalFacet suite 56/56. The PR is open/draft and latest hosted Foundry/Security checks failed; packet approval, merge, deployment and deployed queue proof remain open."
     },
     {
       "id": "API-05",
@@ -4634,13 +4646,36 @@
             "PR #190 run https://github.com/chefbc2k/CONTRACTS/actions/runs/50281603119; #191 run https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287740; #192 run https://github.com/chefbc2k/CONTRACTS/actions/runs/50314402369.",
             "These are external status checks on exact current PR heads, not source test results."
           ]
+        },
+        {
+          "sourceCommit": "de5427318e929c2d79595ecc2dfecfaa14099dbf",
+          "artifact": "output/contracts-current-pr-local-validation-2026-12-22.json",
+          "contractCommit": "e849571a28c003cf73be215f72e9d956bf85df7f",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/190",
+          "result": "Isolated Foundry validation passed 39/39 on current CONTRACTS PR #190 head. Payment approval observability and supported role-admin regression suite. PR remains open/draft; hosted Foundry and Security checks failed. No deployment or live-chain evidence.",
+          "checks": [
+            "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol -vv: 39 passed, 0 failed, 0 skipped",
+            "Current #190 head e849571a28c003cf73be215f72e9d956bf85df7f"
+          ]
+        },
+        {
+          "sourceCommit": "de5427318e929c2d79595ecc2dfecfaa14099dbf",
+          "artifact": "output/contracts-current-pr-local-validation-2026-12-22.json",
+          "contractCommit": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "result": "Isolated Foundry validation passed 1/1 on current CONTRACTS PR #191 head. Standard vesting beneficiary credit and supply-conservation regression. PR remains open/draft; hosted Foundry and Security checks failed. No deployment or live-chain evidence.",
+          "checks": [
+            "forge test --match-path test/foundry/token/vesting/VestingEdgeCaseTest.t.sol --match-test test_StandardRelease_CreditsBeneficiaryAndConservesSupply -vv: 1 passed, 0 failed, 0 skipped",
+            "Current #191 head 97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd"
+          ]
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "Contract release owner and deployed treasury role admin",
-        "action": "Restore GitHub Actions account billing/spending-limit capacity and rerun hosted checks for CONTRACTS PR #190 (treasury approval/role rules and PaymentFacet upgrade path) and PR #191 (beneficiary payout fix). Then merge and deploy the reviewed PaymentFacet/VestingFacet upgrades, regenerate and mount the ABIs, provision the supported TREASURY_SIGNER_ROLE via the authorized role-admin path, and provide deployed approval observability and vesting beneficiary-credit/supply-conservation evidence. No deployed changes or role grants are currently evidenced."
-      }
+        "action": "Current CONTRACTS PR #190 and #191 heads pass the focused local PaymentFacet suite (39/39) and beneficiary-credit/supply-conservation regression (1/1), respectively. Both PRs remain open/draft; their latest hosted Foundry and Security workflows failed, and the connector cannot retrieve their old logs, so the cause is unconfirmed. Restore/repair hosted checks and merge only after required checks pass. Then deploy the reviewed PaymentFacet/VestingFacet upgrades, regenerate/mount the ABIs, provision TREASURY_SIGNER_ROLE through the supported role-admin path, and provide deployed approval observability and beneficiary-credit/supply-conservation evidence. No deployed changes or role grants are evidenced."
+      },
+      "completionNote": "Current CONTRACTS PR #190 passes 39/39 local PaymentFacet tests and #191 passes the 1/1 beneficiary-credit regression. Hosted checks, merge/deployment, role provisioning, deployed approval observability and beneficiary payout proof remain required."
     },
     {
       "id": "API-07",
