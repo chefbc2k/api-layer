@@ -5868,12 +5868,12 @@ describeLive("HTTP API contract integration", () => {
     }
   }, 180_000);
 
-  it("proves recovery start and approval receipts through mounted HTTP routes on a local fork", async (ctx) => {
+  it("proves recovery lifecycle receipts through mounted HTTP routes on a local fork", async (ctx) => {
     if (!isLoopbackRpcUrl(activeRpcUrl)) {
       ctx.skip();
       return;
     }
-    if (await skipWhenFundingBlocked(ctx, "recovery start and approval proof", [
+    if (await skipWhenFundingBlocked(ctx, "recovery lifecycle proof", [
       { address: founderAddress, minimumWei: ethers.parseEther("0.00001") },
     ])) return;
 
@@ -5894,9 +5894,10 @@ describeLive("HTTP API contract integration", () => {
     expect(incidentLog).toBeDefined();
     const incidentId = String(incidentLog!.args.incidentId);
 
+    const harmlessRecoveryRead = emergencyFacet.interface.encodeFunctionData("getEmergencyState");
     const start = await apiCall(port, "POST", "/v1/emergency/admin/start-recovery", {
       apiKey: "control-plane-proof-a-key",
-      body: { incidentId, steps: ["0x"] },
+      body: { incidentId, steps: [harmlessRecoveryRead] },
     });
     expect(start.status, JSON.stringify(start.payload)).toBe(202);
     const startHash = extractTxHash(start.payload);
@@ -5907,7 +5908,7 @@ describeLive("HTTP API contract integration", () => {
       try { return emergencyFacet.interface.parseLog(log)?.name === "RecoveryStarted"; } catch { return false; }
     })).toBe(true);
     const planBeforeApproval = await emergencyFacet.getRecoveryPlan(incidentId);
-    expect(planBeforeApproval[0]).toEqual(["0x"]);
+    expect(planBeforeApproval[0]).toEqual([harmlessRecoveryRead]);
     emergencyMethodEvidence.push({
       methodKey: "EmergencyFacet.startRecovery",
       transactionHash: startHash,
@@ -5947,6 +5948,81 @@ describeLive("HTTP API contract integration", () => {
       receiptStatus: approveReceipt?.status,
       approvalCountBefore: planBeforeApproval[4].toString(),
       approvalCountAfter: planAfterApproval[4].toString(),
+    });
+
+    // Recovery execution is time-locked. This suite is restricted to a disposable
+    // Base Sepolia fork, so advance only the local fork clock before executing the
+    // read-only delegatecall encoded above.
+    await provider.send("evm_increaseTime", [30 * 24 * 60 * 60]);
+    await provider.send("evm_mine", []);
+    const executeStep = await apiCall(port, "POST", "/v1/emergency/admin/execute-recovery-step", {
+      apiKey: "control-plane-proof-a-key",
+      body: { incidentId, stepIndex: "0" },
+    });
+    expect(executeStep.status, JSON.stringify(executeStep.payload)).toBe(202);
+    const executeStepHash = extractTxHash(executeStep.payload);
+    await expectReceipt(executeStepHash);
+    const executeStepReceipt = await provider.getTransactionReceipt(executeStepHash);
+    expect(executeStepReceipt?.status).toBe(1);
+    expect(executeStepReceipt!.logs.some((log) => {
+      try {
+        const event = emergencyFacet.interface.parseLog(log);
+        return event?.name === "RecoveryStepExecuted" &&
+          event.args.incidentId === BigInt(incidentId) &&
+          event.args.stepIndex === 0n &&
+          event.args.success === true;
+      } catch {
+        return false;
+      }
+    })).toBe(true);
+    const planAfterStep = await emergencyFacet.getRecoveryPlan(incidentId);
+    expect(planAfterStep[5]).toHaveLength(1);
+    const emergencyStateAfterStep = await emergencyFacet.getEmergencyState();
+    expect(planAfterStep[5][0]).toBe(
+      emergencyFacet.interface.encodeFunctionResult("getEmergencyState", [emergencyStateAfterStep]),
+    );
+    emergencyMethodEvidence.push({
+      methodKey: "EmergencyFacet.executeRecoveryStep",
+      transactionHash: executeStepHash,
+      incidentId,
+      stepIndex: 0,
+      receiptStatus: executeStepReceipt?.status,
+      eventObserved: true,
+      resultCountAfter: planAfterStep[5].length,
+      readOnlyActionResultVerified: true,
+    });
+
+    const complete = await apiCall(port, "POST", "/v1/emergency/admin/complete-recovery", {
+      apiKey: "control-plane-proof-a-key",
+      body: { incidentId },
+    });
+    expect(complete.status, JSON.stringify(complete.payload)).toBe(202);
+    const completeHash = extractTxHash(complete.payload);
+    await expectReceipt(completeHash);
+    const completeReceipt = await provider.getTransactionReceipt(completeHash);
+    expect(completeReceipt?.status).toBe(1);
+    expect(completeReceipt!.logs.some((log) => {
+      try {
+        const event = emergencyFacet.interface.parseLog(log);
+        return event?.name === "RecoveryCompleted" &&
+          event.args.incidentId === BigInt(incidentId) &&
+          event.args.success === true;
+      } catch {
+        return false;
+      }
+    })).toBe(true);
+    const planAfterCompletion = await emergencyFacet.getRecoveryPlan(incidentId);
+    expect(planAfterCompletion[3]).toBeGreaterThan(0n);
+    const incidentAfterCompletion = await emergencyFacet.getIncident(incidentId);
+    expect(incidentAfterCompletion.resolved).toBe(true);
+    emergencyMethodEvidence.push({
+      methodKey: "EmergencyFacet.completeRecovery",
+      transactionHash: completeHash,
+      incidentId,
+      receiptStatus: completeReceipt?.status,
+      eventObserved: true,
+      completionTime: planAfterCompletion[3].toString(),
+      incidentResolved: incidentAfterCompletion.resolved,
     });
   }, 180_000);
 
