@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-22T12:56:18.990Z",
+  "summary": "proven working",
+  "status": "proven working",
+  "network": {
+    "chainId": 84532,
+    "mode": "local-fork"
+  },
+  "rolledBackReceiptObservations": 0,
+  "transactionHashes": [
+    "0x3b4ed87cc718926d54313313ad7e9888f30c870b3217f8fdf3c2b39380e549dd",
+    "0x8db0b12b7a16a90dfaa3a547d01e39895d8350979db732aa6faad85db3796e1a",
+    "0xac57c703a0f31826affba1ac6d5090c0b08438bba1290d0d8f826e01bacfc14c",
+    "0xbada255d8f884ee3e0c9008a1492a53fe9c80ca77c432612d68413b98721963f",
+    "0xffec9094c63224fdb60db7cf3ae717b04462e9d46c05fad639e5154666dd44b4"
+  ],
+  "methodEvidence": [
+    {
+      "methodKey": "EmergencyFacet.startRecovery",
+      "transactionHash": "0x8db0b12b7a16a90dfaa3a547d01e39895d8350979db732aa6faad85db3796e1a",
+      "incidentId": "6",
+      "receiptStatus": 1,
+      "eventObserved": true,
+      "planSteps": [
+        "0x2ac09708"
+      ]
+    },
+    {
+      "methodKey": "EmergencyFacet.approveRecovery",
+      "transactionHash": "0xac57c703a0f31826affba1ac6d5090c0b08438bba1290d0d8f826e01bacfc14c",
+      "incidentId": "6",
+      "receiptStatus": 1,
+      "approvalCountBefore": "0",
+      "approvalCountAfter": "1"
+    },
+    {
+      "methodKey": "EmergencyFacet.executeRecoveryStep",
+      "transactionHash": "0xbada255d8f884ee3e0c9008a1492a53fe9c80ca77c432612d68413b98721963f",
+      "incidentId": "6",
+      "stepIndex": 0,
+      "receiptStatus": 1,
+      "eventObserved": true,
+      "resultCountAfter": 1,
+      "readOnlyActionResultVerified": true
+    },
+    {
+      "methodKey": "EmergencyFacet.completeRecovery",
+      "transactionHash": "0x3b4ed87cc718926d54313313ad7e9888f30c870b3217f8fdf3c2b39380e549dd",
+      "incidentId": "6",
+      "receiptStatus": 1,
+      "eventObserved": true,
+      "completionTime": "1803128178",
+      "incidentResolved": true
+    }
+  ]
+}
