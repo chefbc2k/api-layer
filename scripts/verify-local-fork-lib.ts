@@ -24,6 +24,7 @@ export type ProofStage = {
   requiredArtifactSummary?: string;
   requiredArtifactStatus?: string;
   requiredArtifactStatusPath?: string;
+  requiredMethodKeys?: string[];
   retainArtifactOnFailure?: boolean;
 };
 
@@ -370,7 +371,7 @@ export function buildLocalForkProofPlan(): ProofStage[] {
     },
     {
       id: "access-control-indexer-proof",
-      description: "record the reachable AccessControl receipt batch and isolate the deployed setPaused self-call blocker",
+      description: "record reachable AccessControl receipts and require direct setPaused method evidence",
       command: "env",
       args: [
         `API_LAYER_CONTRACT_RECEIPT_ARTIFACT=${path.join(PROOF_DIR, "access-control-indexer-receipts.json")}`,
@@ -379,12 +380,14 @@ export function buildLocalForkProofPlan(): ProofStage[] {
         "run",
         "packages/api/src/app.contract-integration.test.ts",
         "-t",
-        "proves four reachable AccessControl writes and isolates the setPaused contract blocker",
+        "proves reachable AccessControl writes, direct setPaused receipts, and the excluded HTTP route",
         "--maxWorkers",
         "1",
       ],
       destructive: true,
       artifactPath: path.join(PROOF_DIR, "access-control-indexer-receipts.json"),
+      requiredArtifactSummary: "proven working",
+      requiredMethodKeys: ["AccessControlFacet.setPaused"],
       maxAttempts: 2,
     },
     {
@@ -497,7 +500,7 @@ export async function runProofStages(args: {
         }
       }
       commandResult = await execute(stage, args.env);
-      if (commandResult.exitCode === 0 && (stage.requiredArtifactSummary || stage.requiredArtifactStatus)) {
+      if (commandResult.exitCode === 0 && (stage.requiredArtifactSummary || stage.requiredArtifactStatus || stage.requiredMethodKeys?.length)) {
         const attemptArtifact = await readOptionalJson(stage.artifactPath);
         const record = attemptArtifact && typeof attemptArtifact === "object"
           ? (attemptArtifact as Record<string, unknown>).summary
@@ -505,11 +508,20 @@ export async function runProofStages(args: {
         const status = getArtifactPathValue(attemptArtifact, stage.requiredArtifactStatusPath ?? "status");
         const summaryMatches = !stage.requiredArtifactSummary || record === stage.requiredArtifactSummary;
         const statusMatches = !stage.requiredArtifactStatus || status === stage.requiredArtifactStatus;
-        if (!summaryMatches || !statusMatches) {
+        const methodEvidence = attemptArtifact && typeof attemptArtifact === "object"
+          ? (attemptArtifact as Record<string, unknown>).methodEvidence
+          : null;
+        const evidencedMethodKeys = Array.isArray(methodEvidence)
+          ? methodEvidence.flatMap((entry) => entry && typeof entry === "object" && typeof (entry as Record<string, unknown>).methodKey === "string"
+            ? [(entry as Record<string, unknown>).methodKey as string]
+            : [])
+          : [];
+        const missingMethodKeys = (stage.requiredMethodKeys ?? []).filter((methodKey) => !evidencedMethodKeys.includes(methodKey));
+        if (!summaryMatches || !statusMatches || missingMethodKeys.length > 0) {
           commandResult = {
             ...commandResult,
             exitCode: 1,
-            stderr: `${commandResult.stderr}\nproof artifact status/summary was ${JSON.stringify({ status, summary: record })}; expected ${JSON.stringify({ status: stage.requiredArtifactStatus, summary: stage.requiredArtifactSummary, statusPath: stage.requiredArtifactStatusPath ?? "status" })}`.trim(),
+            stderr: `${commandResult.stderr}\nproof artifact validation was ${JSON.stringify({ status, summary: record, evidencedMethodKeys, missingMethodKeys })}; expected ${JSON.stringify({ status: stage.requiredArtifactStatus, summary: stage.requiredArtifactSummary, statusPath: stage.requiredArtifactStatusPath ?? "status", requiredMethodKeys: stage.requiredMethodKeys ?? [] })}`.trim(),
           };
         }
       }
