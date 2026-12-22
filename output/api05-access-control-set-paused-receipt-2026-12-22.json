@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T18:33:53.232Z",
+  "generatedAt": "2026-12-22T19:54:33.664Z",
   "summary": "proven working",
   "status": "proven working",
   "network": {
@@ -9,11 +9,11 @@
   },
   "rolledBackReceiptObservations": 3,
   "transactionHashes": [
-    "0x0e78128ac6ba9204c62f89f31e8ed9a0929b3f641cd86e3f2285725620f58838",
-    "0x1927f64988d129ac4be1a0a097232b540febf324562adfeed16774b7a9775867",
-    "0x1bb69e5a08f89fb5b7cc70c1addb58c05054b896ab20f9d4ddd0f7111871c341",
-    "0x31448720060158db890bd5743fdab170e63e73e070a8f4d567f29b3cc0fcbe9e",
-    "0x6633e4b30b11701ce384166eaf32e86369f55599a7ec345e23243053680a263e"
+    "0x4c86060191062544652f9e7735041e61a36af8c3fd7496d79effe0767478563d",
+    "0x6b1fe275648bb634a982d87280b1bcec8b5364fe7afcba7089382dfc5af6c1da",
+    "0x92215264eaae970424df3be5025031083ffb41b36cab086381cc87dd6e7dcffb",
+    "0xdbfd0d6130688b3c0c674ff0b3b550f5efe40b7471ef7fab129142656b9816ba",
+    "0xe43fb9b839b33f7efe11e00fcb84d1d05edfe4e726c7765d7cdabfcd00315f75"
   ],
   "methodEvidence": [
     {
@@ -23,20 +23,17 @@
       "policy": "intentionally excluded from HTTP; direct contract calls only",
       "diamondEmergencyAdminRolePresentBefore": false,
       "emergencyAdminRoleGrantedOnlyOnLocalFork": true,
-      "emergencyRoleGrantTxHash": "0x1bb69e5a08f89fb5b7cc70c1addb58c05054b896ab20f9d4ddd0f7111871c341",
-      "pauseTxHash": "0x31448720060158db890bd5743fdab170e63e73e070a8f4d567f29b3cc0fcbe9e",
+      "emergencyStateBefore": "0",
+      "emergencyRoleGrantTxHash": "0xdbfd0d6130688b3c0c674ff0b3b550f5efe40b7471ef7fab129142656b9816ba",
+      "pauseTxHash": "0x4c86060191062544652f9e7735041e61a36af8c3fd7496d79effe0767478563d",
       "pauseReceiptStatus": 1,
       "pauseEventObserved": true,
-      "pausedState": "PAUSED",
-      "resumeTxHash": "0x1927f64988d129ac4be1a0a097232b540febf324562adfeed16774b7a9775867",
+      "pausedState": "LOCKED_DOWN",
+      "resumeTxHash": "0x92215264eaae970424df3be5025031083ffb41b36cab086381cc87dd6e7dcffb",
       "resumeReceiptStatus": 1,
       "resumeEventObserved": true,
       "finalState": "NORMAL",
       "receiptsPreservedForIndexer": true
     }
-  ],
-  "sourceCommit": "195e0021cce63faadc0d64b19707f65878808b6b",
-  "testCommand": "API_LAYER_RUN_CONTRACT_INTEGRATION=1 API_LAYER_AUTO_FORK=1 API_LAYER_PRESERVE_SET_PAUSED_RECEIPTS=1 RPC_URL=http://127.0.0.1:8549 API_LAYER_CONTRACT_RECEIPT_ARTIFACT=.runtime/local-fork-proofs/access-control-indexer-receipts-2026-12-22.json pnpm exec vitest run packages/api/src/app.contract-integration.test.ts -t 'proves reachable AccessControl writes, direct setPaused receipts, and the excluded HTTP route' --maxWorkers 1",
-  "testResult": "passed: 1 test, 45 skipped, fresh disposable Base Sepolia local fork at chainId 84532; pause and resume receipts succeeded and emitted EmergencyStateChanged with NORMAL final-state readback. No public-chain transaction was sent.",
-  "limitation": "This proves the direct AccessControlFacet.setPaused contract method and its receipt/events/state readback. Its HTTP route intentionally returns 404, and this artifact does not prove the required PostgreSQL projection or replay; it does not increase the accepted mounted-method count of 157/260."
+  ]
 }
