@@ -3744,6 +3744,26 @@
           "exactHeadCiConclusion": "success",
           "postMergeCi": "https://github.com/chefbc2k/api-layer/actions/runs/51057013026",
           "postMergeCiConclusion": "success"
+        },
+        {
+          "observedOn": "2026-12-22",
+          "sourceCommit": "169f57bde55e7c6600b6b9e5f6f62c9d3141a623",
+          "methodKeyCount": 105,
+          "provenMethodCount": 155,
+          "catalogMethodCount": 260,
+          "gapMapArtifact": "output/api05-method-proof-gap-map-2026-12-22.json",
+          "gapMapArtifactSha256": "9ab8fa0d8eb5d2ab56f5c83c6c21b5e57ebcbff5d9d938deafa4407da13718f7",
+          "cumulativeProofArtifact": "verify-local-fork-indexer-output.json",
+          "cumulativeProofArtifactSha256": "cabef9a7e973ff87a08edd801d2f23a232591c9d5d331fd2faaf5498677e483b",
+          "inventoryArtifact": "reviewed/reviewed-write-invariants.json",
+          "inventoryArtifactSha256": "0711963c852a7b879f60de696fc07f24d25ba317257c985588252b4b1632fa8e",
+          "result": "Reconciled the current cumulative local-fork proof report against the reviewed 260-key invariant inventory by exact method-key set difference. 155 keys have durable receipt/event/PostgreSQL/replay evidence; 105 exact keys remain. The 105 remaining methods are listed with reviewed actor, post-state, event, replay, safety and indexer expectations. This gap map adds no method acceptance and makes no deployed-production claim.",
+          "checks": [
+            "Exact key reconciliation: 155 proven + 105 remaining = 260 catalog entries, with no duplicate keys.",
+            "Actor-kind counts for the 105 gaps: role 55, owner-or-approved 19, self 14, contract 14, pending-owner 1, permissionless 2.",
+            "Gap artifact regenerated from tracked cumulative proof and inventory artifacts; no public-chain transaction was sent."
+          ],
+          "limitation": "The inventory and cumulative proof artifacts are local-fork/source evidence; final API-05 acceptance still requires the exact missing keys to be proven or individually dispositioned under reviewed policy and delivered on default."
         }
       ],
       "deliveredCommit": null,
