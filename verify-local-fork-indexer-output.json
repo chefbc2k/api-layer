@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T00:35:36.118Z",
+  "generatedAt": "2026-12-22T12:13:33.420Z",
   "summary": "proven working",
   "totals": {
-    "artifactTransactionHashes": 4407,
-    "includedArtifacts": 17,
+    "artifactTransactionHashes": 4415,
+    "includedArtifacts": 19,
     "skippedArtifacts": 0,
-    "indexedReceipts": 4407,
-    "provenWriteMethods": 151,
+    "indexedReceipts": 4415,
+    "provenWriteMethods": 153,
     "catalogWriteMethods": 260,
-    "remainingWriteMethods": 109,
-    "rawEvents": 6678,
-    "projectionRows": 4436
+    "remainingWriteMethods": 107,
+    "rawEvents": 6686,
+    "projectionRows": 4440
   },
   "reports": {
     "AccessControlFacet.configureRole": {
@@ -3157,7 +3157,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -5302,6 +5302,62 @@
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
             ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "AccessControlFacet.grantRole",
+          "affectedFacet": "AccessControlFacet",
+          "methodSignature": "grantRole(bytes32,address,uint256)",
+          "txHash": "0x5436ad41ef70773e3fb8f204ba217c75d3f323c491313e65c072dccca0483768",
+          "blockNumber": 75098109,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "3",
+              "logIndex": 0,
+              "eventKey": "AccessControlFacet.RoleGranted(bytes32,address,address,uint256)"
+            },
+            {
+              "rawEventId": "4",
+              "logIndex": 1,
+              "eventKey": "AccessControlFacet.SecurityAction(bytes32,address,uint8,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "3",
+                "4"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "75098109",
+                  "block_hash": "0x717a280cbdf2564f8acedb381dee7b1b05ce6781e7b3d3e924e0f4823f3cc909"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "../../../../../../tmp/api05-emergency-receipts-2026-12-22.json"
+            ],
+            "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
         },
@@ -8202,6 +8258,62 @@
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
             ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "AccessControlFacet.grantRole",
+          "affectedFacet": "AccessControlFacet",
+          "methodSignature": "grantRole(bytes32,address,uint256)",
+          "txHash": "0xb8811e33f5fcde0c470319015ee73bbe2d4c43d855ffbef49789509f959fd934",
+          "blockNumber": 75098663,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "3",
+              "logIndex": 0,
+              "eventKey": "AccessControlFacet.RoleGranted(bytes32,address,address,uint256)"
+            },
+            {
+              "rawEventId": "4",
+              "logIndex": 1,
+              "eventKey": "AccessControlFacet.SecurityAction(bytes32,address,uint8,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "3",
+                "4"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "75098663",
+                  "block_hash": "0x54e6ee1694fd35995aeae9a87813f031155c51185b7a0feb7b3c7c925464d79e"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/api05-emergency-recovery-receipts-2026-12-22.json"
+            ],
+            "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
         },
@@ -40010,6 +40122,104 @@
       "classification": "proven working",
       "result": "proven working"
     },
+    "EmergencyFacet.approveRecovery": {
+      "routes": [
+        "POST /v1/emergency/admin/approve-recovery"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "EmergencyFacet.approveRecovery",
+          "affectedFacet": "EmergencyFacet",
+          "methodSignature": "approveRecovery(uint256)",
+          "txHash": "0xae52397eb6b28fe6a7e334f7dffd1735ed34dd017f6237e6886900e9a66ca8bc",
+          "blockNumber": 75098110,
+          "receipt": {
+            "status": 1,
+            "logCount": 0
+          },
+          "decodedEvents": [],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 0,
+              "rowIds": []
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "75098110",
+                  "block_hash": "0x1221aa5ffd1951bf67a27379240a2405c01798b039beb31dda3c894e54a8a7c1"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "../../../../../../tmp/api05-emergency-receipts-2026-12-22.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "EmergencyFacet.approveRecovery",
+          "affectedFacet": "EmergencyFacet",
+          "methodSignature": "approveRecovery(uint256)",
+          "txHash": "0xf0023dd5d2f1665f8aed7f2c4bfa62784ed2ce158484309054d3ca4edcbc57e4",
+          "blockNumber": 75098664,
+          "receipt": {
+            "status": 1,
+            "logCount": 0
+          },
+          "decodedEvents": [],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 0,
+              "rowIds": []
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "75098664",
+                  "block_hash": "0xcc24784181a86ebebee1edee748053e179e5986938586d3b0b2a3827a2d25cec"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/api05-emergency-recovery-receipts-2026-12-22.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
     "EmergencyFacet.emergencyResume": {
       "routes": [
         "POST /v1/emergency/admin/emergency-resume"
@@ -45126,7 +45336,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -45448,6 +45658,67 @@
           "methodKey": "EmergencyFacet.reportIncident",
           "affectedFacet": "EmergencyFacet",
           "methodSignature": "reportIncident(uint8,string)",
+          "txHash": "0xabfd908d4867146ef3bb0b00572c87d573a98e09058deb56cb4a94ffbdb53351",
+          "blockNumber": 75098661,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "1",
+              "logIndex": 0,
+              "eventKey": "EmergencyFacet.IncidentReported(uint256,uint8,address,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "1"
+              ]
+            },
+            "projections": [
+              {
+                "table": "emergency_incidents",
+                "rowCount": 1,
+                "rowIds": [
+                  "1"
+                ],
+                "sourceRawEventIds": [
+                  "1"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "75098661",
+                  "block_hash": "0x6add58e0bcf3d371b5306d49329d88fa7ed2ea061c9daba0938b1bf54d31a11e"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/api05-emergency-recovery-receipts-2026-12-22.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "EmergencyFacet.reportIncident",
+          "affectedFacet": "EmergencyFacet",
+          "methodSignature": "reportIncident(uint8,string)",
           "txHash": "0xb215a18467789fbd237d738e6a1719c7842a8918e79883484c1933b7200a7250",
           "blockNumber": 47149790,
           "receipt": {
@@ -45503,6 +45774,67 @@
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
             ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "EmergencyFacet.reportIncident",
+          "affectedFacet": "EmergencyFacet",
+          "methodSignature": "reportIncident(uint8,string)",
+          "txHash": "0xcbd79be23765d5b52818ac1cee4a887e116509222b46301ccdf9d6559b775d3c",
+          "blockNumber": 75098107,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "1",
+              "logIndex": 0,
+              "eventKey": "EmergencyFacet.IncidentReported(uint256,uint8,address,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "1"
+              ]
+            },
+            "projections": [
+              {
+                "table": "emergency_incidents",
+                "rowCount": 1,
+                "rowIds": [
+                  "1"
+                ],
+                "sourceRawEventIds": [
+                  "1"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "75098107",
+                  "block_hash": "0x960343e692fbdd29740b5eaaa5cc5018fe9d0a8a728a831578ad3f98af67fba5"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "../../../../../../tmp/api05-emergency-receipts-2026-12-22.json"
+            ],
+            "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
         }
@@ -48151,6 +48483,142 @@
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
             ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "EmergencyFacet.startRecovery": {
+      "routes": [
+        "POST /v1/emergency/admin/start-recovery"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "EmergencyFacet.startRecovery",
+          "affectedFacet": "EmergencyFacet",
+          "methodSignature": "startRecovery(uint256,bytes[])",
+          "txHash": "0x21ee1d331b730efe2c88331b386f0a97b1109fa21fa48bd35a9ebbecdfa6eb09",
+          "blockNumber": 75098108,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "2",
+              "logIndex": 0,
+              "eventKey": "EmergencyFacet.RecoveryStarted(uint256,uint256,bytes[])"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "2"
+              ]
+            },
+            "projections": [
+              {
+                "table": "emergency_incidents",
+                "rowCount": 1,
+                "rowIds": [
+                  "2"
+                ],
+                "sourceRawEventIds": [
+                  "2"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "75098108",
+                  "block_hash": "0x156ca227b7b000b845cbb7193261b494aab79f013904b9cf68f1232b1c93258c"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "../../../../../../tmp/api05-emergency-receipts-2026-12-22.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "EmergencyFacet.startRecovery",
+          "affectedFacet": "EmergencyFacet",
+          "methodSignature": "startRecovery(uint256,bytes[])",
+          "txHash": "0x8f9eb16dc045371e530889085abf02931626951b0da51cb099fefdbf0d338843",
+          "blockNumber": 75098662,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "2",
+              "logIndex": 0,
+              "eventKey": "EmergencyFacet.RecoveryStarted(uint256,uint256,bytes[])"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "2"
+              ]
+            },
+            "projections": [
+              {
+                "table": "emergency_incidents",
+                "rowCount": 1,
+                "rowIds": [
+                  "2"
+                ],
+                "sourceRawEventIds": [
+                  "2"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "75098662",
+                  "block_hash": "0xf42cd16e79f7056cdc670e142e0a66d8c0f20c4713ba9524f1918c3a616b3eb3"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/api05-emergency-recovery-receipts-2026-12-22.json"
+            ],
+            "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
         }
