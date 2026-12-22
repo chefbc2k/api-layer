@@ -1456,12 +1456,30 @@
             "Post-merge API Quality workflow 51044379173 completed successfully.",
             "No acceptance status or method-proof count changed."
           ]
+        },
+        {
+          "observedOn": "2026-12-22",
+          "sourceCommit": "b34c6680a847f86df8cfb1509ea8644fabea9068",
+          "artifact": "docs/LBP_Launch_Materials/USPEAKS_LITE_PAPER.md",
+          "status": "owner_review_candidate_delivered_postmerge_ci_passed",
+          "result": "PR #113 merged an owner-review Lite Paper candidate. It distinguishes design from deployed behavior, corrects gross-sales/fee-pool arithmetic, withdraws the unsupported net-deflation claim, frames unsourced market gaps as team assessments requiring citations, and cites UNESCO for the language-risk projection. The document remains unapproved and explicitly barred from external distribution or deployment use pending owner reconciliation and approval.",
+          "checks": [
+            "Exact-head API Quality CI run 51122069652 passed all configured gates on PR #113 head a3ca319f3144f0ecab08d6d04fa2696b7de1595f.",
+            "Markdown review confirmed balanced code fences and all 12 table-of-contents anchors resolve; git diff --check passed.",
+            "Post-merge API Quality CI run 51125134681 passed all configured gates on merge commit b34c6680a847f86df8cfb1509ea8644fabea9068."
+          ],
+          "pr": "https://github.com/chefbc2k/api-layer/pull/113",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/51122069652",
+          "postMergeCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/51125134681",
+          "limitation": "No document-owner or contract-owner approval is recorded. The fee waterfall is unresolved, contract PRs #189\u2013#192 remain open with hosted checks blocked before start by GitHub billing/spending-limit status, and no packet was deployed to a contract.",
+          "postMergeCiConclusion": "success",
+          "postMergeCiRunId": 51125134681
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "CONTRACTS release owner",
-        "action": "PR #189 head 5daf06f11937c516d0b85c18f5d34404fd9c8b72 passes the current local ProposalFacet Foundry suite 56/56, including the block-based expiry-window regression. Its hosted Foundry, Slither, and Aderyn jobs did not start because GitHub reports failed recent account payments or an insufficient spending limit (annotations on runs 49935428834 and 49935428661). The repository owner must restore billing/spending capacity, rerun hosted checks, approve the APLA/proposal packet, and merge only after checks pass. The local-fork safe-read still returned HTTP 500 for ProposalFacet.queue; no corrected deployment is evidenced. The Lite Paper draft is unapproved and its fee waterfall is unreconciled."
+        "action": "PR #189 head 5daf06f11937c516d0b85c18f5d34404fd9c8b72 passes the current local ProposalFacet Foundry suite 56/56, including the block-based expiry-window regression. Its hosted Foundry, Slither, and Aderyn jobs did not start because GitHub reports failed recent account payments or an insufficient spending limit; the repository owner must restore billing/spending capacity and rerun hosted checks. The API fork safe-read still returned HTTP 500 for ProposalFacet.queue; no corrected deployment is evidenced. The tracked Lite Paper now includes an owner-review candidate in PR #113, merged as b34c6680a847f86df8cfb1509ea8644fabea9068; it is not approved for APLA or deployment, and its internal fee waterfall remains unreconciled."
       },
       "handoffNote": "Standalone tooling buildout job paused as consolidated. Required actual guarded-fork/full-runner release evidence remains OPEN here; deterministic CI does not claim that evidence.",
       "completionNote": "Current CONTRACTS PR #189 head passes its local ProposalFacet suite 56/56. The PR is open/draft and latest hosted Foundry/Security checks failed; packet approval, merge, deployment and deployed queue proof remain open."
@@ -8546,12 +8564,30 @@
             "All post-run cleanup actions"
           ],
           "limitation": "This run proves configured source/API gates only. API-08 remains open pending API-04/05/06/07, C19/C20, PRIV-ROLLOUT and DELIVERY-01 acceptance, including deployed contract/APLA evidence, funded RPC workflows, and privacy/security rollout."
+        },
+        {
+          "observedOn": "2026-12-22",
+          "sourceCommit": "b34c6680a847f86df8cfb1509ea8644fabea9068",
+          "artifact": "docs/LBP_Launch_Materials/USPEAKS_LITE_PAPER.md",
+          "status": "owner_review_candidate_delivered_postmerge_ci_passed",
+          "result": "PR #113 merged an owner-review Lite Paper candidate. It distinguishes design from deployed behavior, corrects gross-sales/fee-pool arithmetic, withdraws the unsupported net-deflation claim, frames unsourced market gaps as team assessments requiring citations, and cites UNESCO for the language-risk projection. The document remains unapproved and explicitly barred from external distribution or deployment use pending owner reconciliation and approval.",
+          "checks": [
+            "Exact-head API Quality CI run 51122069652 passed all configured gates on PR #113 head a3ca319f3144f0ecab08d6d04fa2696b7de1595f.",
+            "Markdown review confirmed balanced code fences and all 12 table-of-contents anchors resolve; git diff --check passed.",
+            "Post-merge API Quality CI run 51125134681 passed all configured gates on merge commit b34c6680a847f86df8cfb1509ea8644fabea9068."
+          ],
+          "pr": "https://github.com/chefbc2k/api-layer/pull/113",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/51122069652",
+          "postMergeCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/51125134681",
+          "limitation": "No document-owner or contract-owner approval is recorded. The fee waterfall is unresolved, contract PRs #189\u2013#192 remain open with hosted checks blocked before start by GitHub billing/spending-limit status, and no packet was deployed to a contract.",
+          "postMergeCiConclusion": "success",
+          "postMergeCiRunId": 51125134681
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "API release coordinator and deployment/security owners",
-        "action": "Keep API-08 open pending corrected deployed ProposalFacet.queue and approved APLA packet (API-04); default-delivered method receipts (153/260 accepted); deployed treasury role/approval observability and beneficiary payout proof (API-06); two authorized Base Sepolia workflows with approved RPC, correct token config, funded actors and allowance (API-07); C19/C20/PRIV-ROLLOUT acceptance; and the three unavailable frozen payloads. Contract PRs #189\u2013#192 remain draft/open; fresh local suites pass PR #189 56/56 and PR #191 133/133, but all hosted Foundry/Security jobs failed to start under the verified GitHub account-billing/spending-limit error. API Quality run 51108820806 passed all configured gates on PR #111 head 4ddb2a053fe3de75c31be57301e383ebb18485de. Merge and post-merge CI remain pending."
+        "action": "Keep API-08 open pending corrected deployed ProposalFacet.queue and an approved APLA packet (API-04); 157/260 default-delivered durable method proofs (API-05); deployed treasury role/approval observability and beneficiary payout proof (API-06); two authorized Base Sepolia workflows with approved RPC, correct token config, funded actors and allowance (API-07); C19/C20/PRIV-ROLLOUT acceptance; and the three unavailable frozen payloads. The Lite Paper owner-review candidate PR #113 merged as b34c6680a847f86df8cfb1509ea8644fabea9068 after exact-head API Quality CI 51122069652 passed; post-merge CI 51125134681 is pending. The packet remains unapproved and undeployed, and the fee waterfall remains unreconciled. Contract PRs #189\u2013#192 remain draft/open; hosted contract checks still fail before job start under the repository account-billing/spending-limit error."
       }
     },
     {
