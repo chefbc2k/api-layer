@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildWriteSelectorMap,
   collectTransactionHashes,
+  describeProvenMethodSurface,
   defaultReceiptProofArtifactProducers,
   evaluateReceiptExpectation,
   indexedEventKeys,
@@ -15,6 +16,22 @@ import {
 } from "./indexer-receipt-proof-lib.js";
 
 describe("local-fork receipt-to-indexer proof", () => {
+  it("describes contract-only writes without inventing HTTP routes", () => {
+    expect(describeProvenMethodSurface(undefined)).toEqual({
+      routes: [],
+      surface: "contract-only",
+      executionResult: "Contract-only method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed; no HTTP route is exposed",
+    });
+  });
+
+  it("retains the exact route for HTTP-mounted writes", () => {
+    expect(describeProvenMethodSurface({ httpMethod: "POST", path: "/v1/example" })).toEqual({
+      routes: ["POST /v1/example"],
+      surface: "http-mounted",
+      executionResult: "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
+    });
+  });
+
   it("includes the AccessControl receipt batch in durable proof inputs", () => {
     expect(defaultReceiptProofArtifactProducers["access-control-indexer-receipts.json"])
       .toBe("packages/api/src/app.contract-integration.test.ts");

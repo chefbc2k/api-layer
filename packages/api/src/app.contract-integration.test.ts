@@ -8175,6 +8175,7 @@ describeLive("HTTP API contract integration", () => {
     let resumeTxHash: string | null = null;
     let pauseEventObserved = false;
     let resumeEventObserved = false;
+    let pausedStateEvidence: "PAUSED" | "LOCKED_DOWN" = "PAUSED";
     const preserveSetPausedReceipts = process.env.API_LAYER_PRESERVE_SET_PAUSED_RECEIPTS === "1";
     const pauseSnapshot = await captureReceiptSnapshot();
     try {
@@ -8200,30 +8201,41 @@ describeLive("HTTP API contract integration", () => {
       const pauseReceipt = await pauseTx.wait();
       expect(pauseReceipt?.status).toBe(1);
       await expectReceipt(pauseTx.hash);
-      expect(await emergencyFacet.getEmergencyState()).toBe(1n);
-      pauseEventObserved = pauseReceipt?.logs.some((log) => {
+      const stateAfterPause = await emergencyFacet.getEmergencyState();
+      expect([1n, 2n]).toContain(stateAfterPause);
+      pausedStateEvidence = stateAfterPause === 1n ? "PAUSED" : "LOCKED_DOWN";
+      const pauseEvents = pauseReceipt?.logs.flatMap((log) => {
         try {
-          return emergencyFacet.interface.parseLog(log)?.name === "EmergencyStateChanged";
+          const parsed = emergencyFacet.interface.parseLog(log);
+          return parsed?.name === "EmergencyStateChanged" ? [parsed] : [];
         } catch {
-          return false;
+          return [];
         }
-      }) ?? false;
-      expect(pauseEventObserved).toBe(true);
+      }) ?? [];
+      expect(pauseEvents).toHaveLength(1);
+      expect(BigInt(pauseEvents[0]!.args.previousState)).toBe(emergencyStateBefore);
+      expect(BigInt(pauseEvents[0]!.args.newState)).toBe(stateAfterPause);
+      pauseEventObserved = true;
 
       const resumeTx = await accessControl.connect(founderWallet).setPaused(false);
       resumeTxHash = resumeTx.hash;
       const resumeReceipt = await resumeTx.wait();
       expect(resumeReceipt?.status).toBe(1);
       await expectReceipt(resumeTx.hash);
-      expect(await emergencyFacet.getEmergencyState()).toBe(0n);
-      resumeEventObserved = resumeReceipt?.logs.some((log) => {
+      const stateAfterResume = await emergencyFacet.getEmergencyState();
+      expect(stateAfterResume).toBe(0n);
+      const resumeEvents = resumeReceipt?.logs.flatMap((log) => {
         try {
-          return emergencyFacet.interface.parseLog(log)?.name === "EmergencyStateChanged";
+          const parsed = emergencyFacet.interface.parseLog(log);
+          return parsed?.name === "EmergencyStateChanged" ? [parsed] : [];
         } catch {
-          return false;
+          return [];
         }
-      }) ?? false;
-      expect(resumeEventObserved).toBe(true);
+      }) ?? [];
+      expect(resumeEvents).toHaveLength(1);
+      expect(BigInt(resumeEvents[0]!.args.previousState)).toBe(stateAfterPause);
+      expect(BigInt(resumeEvents[0]!.args.newState)).toBe(stateAfterResume);
+      resumeEventObserved = true;
     } catch (error) {
       const restored = await restoreReceiptSnapshot(pauseSnapshot);
       if (!restored) {
@@ -8239,11 +8251,12 @@ describeLive("HTTP API contract integration", () => {
       policy: "intentionally excluded from HTTP; direct contract calls only",
       diamondEmergencyAdminRolePresentBefore: diamondEmergencyRoleBefore,
       emergencyAdminRoleGrantedOnlyOnLocalFork: !diamondEmergencyRoleBefore,
+      emergencyStateBefore: emergencyStateBefore.toString(),
       emergencyRoleGrantTxHash: preserveSetPausedReceipts ? emergencyRoleGrantTxHash : null,
       pauseTxHash: preserveSetPausedReceipts ? pauseTxHash : null,
       pauseReceiptStatus: 1,
       pauseEventObserved,
-      pausedState: "PAUSED",
+      pausedState: pausedStateEvidence,
       resumeTxHash: preserveSetPausedReceipts ? resumeTxHash : null,
       resumeReceiptStatus: 1,
       resumeEventObserved,

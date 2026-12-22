@@ -375,6 +375,7 @@ export function buildLocalForkProofPlan(): ProofStage[] {
       command: "env",
       args: [
         `API_LAYER_CONTRACT_RECEIPT_ARTIFACT=${path.join(PROOF_DIR, "access-control-indexer-receipts.json")}`,
+        "API_LAYER_PRESERVE_SET_PAUSED_RECEIPTS=1",
         "pnpm",
         "vitest",
         "run",
