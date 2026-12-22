@@ -1,0 +1,35 @@
+{
+  "observedOn": "2026-12-22",
+  "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+  "contractHeadCommit": "4170ad61c39714c924a18d60b2a31c6d91b99971",
+  "change": "Added a ProposalFacet regression that changes the timelock minimum delay after proposal creation and verifies queue() follows the current delay before prQueue(). No production contract logic changed.",
+  "localValidation": {
+    "command": "forge test --match-path test/foundry/governance/ProposalFacet.t.sol -vv",
+    "result": "57 passed, 0 failed, 0 skipped",
+    "formatCommand": "forge fmt --check contracts/governance/dao/ProposalFacet.sol test/foundry/governance/ProposalFacet.t.sol",
+    "formatResult": "passed",
+    "diffCheck": "git diff --check passed"
+  },
+  "hostedValidation": [
+    {
+      "runId": 51169213501,
+      "job": "Run Foundry Tests",
+      "conclusion": "failure",
+      "started": false,
+      "annotation": "The job was not started because recent account payments have failed or the spending limit needs to be increased."
+    },
+    {
+      "runId": 51169213747,
+      "job": "Security: Slither Analysis and Aderyn Analysis",
+      "conclusion": "failure",
+      "started": false,
+      "annotation": "The jobs were not started because recent account payments have failed or the spending limit needs to be increased."
+    },
+    {
+      "runId": 51169213747,
+      "job": "Halmos Symbolic Testing",
+      "conclusion": "skipped"
+    }
+  ],
+  "releaseDisposition": "API-04 remains waiting_dependency. Local source tests do not prove hosted contract acceptance, deployment, corrected deployed ProposalFacet.queue behavior, or a clean API-04 fork rerun."
+}
