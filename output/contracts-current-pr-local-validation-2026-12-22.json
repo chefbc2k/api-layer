@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-12-22",
+  "scope": "Local source and regression validation of current CONTRACTS PR heads related to API-04/API-06. No deployment or live-chain transaction was performed.",
+  "results": [
+    {
+      "acceptance": "API-04",
+      "contractRepository": "chefbc2k/CONTRACTS",
+      "pullRequest": 189,
+      "contractCommit": "5daf06f11937c516d0b85c18f5d34404fd9c8b72",
+      "command": "forge test --match-path test/foundry/governance/ProposalFacet.t.sol -vv",
+      "result": "passed",
+      "testsPassed": 56,
+      "testsFailed": 0,
+      "testsSkipped": 0,
+      "worktree": "/Users/chef/.codex/worktrees/api-contracts-proposal-20261222/CONTRACTS",
+      "notes": "Includes QueueViewFunction_UsesBlockBasedExpiryWindow. Confirms the source fix locally; does not prove deployed ProposalFacet.queue behavior."
+    },
+    {
+      "acceptance": "API-06",
+      "contractRepository": "chefbc2k/CONTRACTS",
+      "pullRequest": 190,
+      "contractCommit": "e849571a28c003cf73be215f72e9d956bf85df7f",
+      "command": "forge test --match-path test/foundry/marketplace/PaymentFacetBranchCoverage.t.sol -vv",
+      "result": "passed",
+      "testsPassed": 39,
+      "testsFailed": 0,
+      "testsSkipped": 0,
+      "worktree": "/Users/chef/.codex/worktrees/api-contracts-proposal-20261222/CONTRACTS",
+      "notes": "Includes treasury multisig approval, supported signer-role admin chain, approval reset after execution, and reward-token fee-guard tests."
+    },
+    {
+      "acceptance": "API-06",
+      "contractRepository": "chefbc2k/CONTRACTS",
+      "pullRequest": 191,
+      "contractCommit": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
+      "command": "forge test --match-path test/foundry/token/vesting/VestingEdgeCaseTest.t.sol --match-test test_StandardRelease_CreditsBeneficiaryAndConservesSupply -vv",
+      "result": "passed",
+      "testsPassed": 1,
+      "testsFailed": 0,
+      "testsSkipped": 0,
+      "worktree": "/Users/chef/.codex/worktrees/api-contracts-proposal-20261222/CONTRACTS",
+      "notes": "Confirms standard release credits beneficiary liquid balance and conserves total supply."
+    }
+  ],
+  "hostedChecks": [
+    {
+      "pullRequest": 189,
+      "head": "5daf06f11937c516d0b85c18f5d34404fd9c8b72",
+      "checks": [
+        {
+          "name": "Foundry Tests",
+          "runId": 49935428834,
+          "conclusion": "failure",
+          "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49935428834"
+        },
+        {
+          "name": "Security",
+          "runId": 49935428661,
+          "conclusion": "failure",
+          "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49935428661"
+        }
+      ]
+    },
+    {
+      "pullRequest": 190,
+      "head": "e849571a28c003cf73be215f72e9d956bf85df7f",
+      "checks": [
+        {
+          "name": "Foundry Tests",
+          "runId": 50281603119,
+          "conclusion": "failure",
+          "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/50281603119"
+        },
+        {
+          "name": "Security",
+          "runId": 50281603136,
+          "conclusion": "failure",
+          "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/50281603136"
+        }
+      ]
+    },
+    {
+      "pullRequest": 191,
+      "head": "97ac45bbfd1d802a34dbf20c83f7fac88e7f86bd",
+      "checks": [
+        {
+          "name": "Foundry Tests",
+          "runId": 49689287740,
+          "conclusion": "failure",
+          "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287740"
+        },
+        {
+          "name": "Security",
+          "runId": 49689287775,
+          "conclusion": "failure",
+          "url": "https://github.com/chefbc2k/CONTRACTS/actions/runs/49689287775"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "GitHub-hosted logs are unavailable for these historical failing runs in this connector (404); this update records the failing conclusions but does not infer their root cause.",
+    "All three pull requests remain open drafts. No approved APLA packet, deployed contract revision, transaction/block evidence, role grant, or beneficiary deployment evidence was obtained."
+  ]
+}
