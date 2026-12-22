@@ -22,7 +22,7 @@
 8. [Use Cases](#8-use-cases)
 9. [Visualizations](#9-visualizations)
 10. [Conclusion](#10-conclusion)
-11. [Risks & Disclaimers](#11-risks-disclaimers)
+11. [Risks and Disclaimers](#11-risks-and-disclaimers)
 12. [For More Information](#12-for-more-information)
 
 ---
@@ -75,7 +75,7 @@ USpeaks proposes a **Liquidity Bootstrapping Pool (LBP)** to support price disco
 
 ### Voice Market Inefficiencies
 
-The digital voice economy suffers from fundamental structural problems that limit creator value and cultural preservation:
+The following statements describe the project team’s assessment of market gaps; they are not independently substantiated in this draft. Add approved sources or qualify/remove each claim before external distribution. The document does not establish that these conditions hold across the full market:
 
 #### Fragmented Ownership Models
 
@@ -87,7 +87,7 @@ The digital voice economy suffers from fundamental structural problems that limi
 
 #### Cultural Preservation Crisis
 
-- **3,000+ languages at risk of extinction by 2100** (UNESCO)
+- UNESCO has reported a prediction that roughly half of the world’s spoken languages could vanish or be on the brink of extinction by 2100 ([UNESCO](https://www.unesco.org/en/articles/digital-future-indigenous-languages-insights-partnerships-forum)). This is a global projection, not a USpeaks outcome.
 - Oral traditions disappearing with elder generations
 - No economic incentive to preserve endangered languages
 - Limited access to diverse voice datasets for AI training
@@ -971,7 +971,7 @@ USpeaks proposes infrastructure for voice asset ownership and licensing, with cr
 
 ---
 
-## 11. Risks & Disclaimers
+## 11. Risks and Disclaimers
 
 This section outlines material risks associated with the USpeaks platform and USPK token. Participants should carefully consider these factors before engaging with the platform.
 
@@ -990,6 +990,8 @@ This section outlines material risks associated with the USpeaks platform and US
 **Technical Risk.** The platform depends on the Base network (Ethereum L2), IPFS, and oracle services. Disruptions to these underlying systems could affect platform availability and functionality.
 
 ---
+
+## 12. For More Information
 
 **For More Information**:
 - Technical documentation: Add a verified URL before external distribution.
