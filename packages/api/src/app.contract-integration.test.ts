@@ -8196,7 +8196,14 @@ describeLive("HTTP API contract integration", () => {
         expect(await accessControl.hasRole(emergencyAdminRole, diamondAddress)).toBe(true);
       }
 
-      const pauseTx = await accessControl.connect(founderWallet).setPaused(true);
+      // The role grant above is submitted by the API's signer. Bypass ethers'
+      // short-lived transaction-count cache when this separate Wallet sends
+      // from the same account, then pin the nonce explicitly.
+      const pauseNonce = Number(BigInt(await provider.send(
+        "eth_getTransactionCount",
+        [founderAddress, "pending"],
+      )));
+      const pauseTx = await accessControl.connect(founderWallet).setPaused(true, { nonce: pauseNonce });
       pauseTxHash = pauseTx.hash;
       const pauseReceipt = await pauseTx.wait();
       expect(pauseReceipt?.status).toBe(1);
@@ -8217,7 +8224,11 @@ describeLive("HTTP API contract integration", () => {
       expect(BigInt(pauseEvents[0]!.args.newState)).toBe(stateAfterPause);
       pauseEventObserved = true;
 
-      const resumeTx = await accessControl.connect(founderWallet).setPaused(false);
+      const resumeNonce = Number(BigInt(await provider.send(
+        "eth_getTransactionCount",
+        [founderAddress, "pending"],
+      )));
+      const resumeTx = await accessControl.connect(founderWallet).setPaused(false, { nonce: resumeNonce });
       resumeTxHash = resumeTx.hash;
       const resumeReceipt = await resumeTx.wait();
       expect(resumeReceipt?.status).toBe(1);
