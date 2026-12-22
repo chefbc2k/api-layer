@@ -1461,17 +1461,19 @@
           "observedOn": "2026-12-22",
           "sourceCommit": "b34c6680a847f86df8cfb1509ea8644fabea9068",
           "artifact": "docs/LBP_Launch_Materials/USPEAKS_LITE_PAPER.md",
-          "status": "owner_review_candidate_delivered_postmerge_ci_pending",
+          "status": "owner_review_candidate_delivered_postmerge_ci_passed",
           "result": "PR #113 merged an owner-review Lite Paper candidate. It distinguishes design from deployed behavior, corrects gross-sales/fee-pool arithmetic, withdraws the unsupported net-deflation claim, frames unsourced market gaps as team assessments requiring citations, and cites UNESCO for the language-risk projection. The document remains unapproved and explicitly barred from external distribution or deployment use pending owner reconciliation and approval.",
           "checks": [
             "Exact-head API Quality CI run 51122069652 passed all configured gates on PR #113 head a3ca319f3144f0ecab08d6d04fa2696b7de1595f.",
             "Markdown review confirmed balanced code fences and all 12 table-of-contents anchors resolve; git diff --check passed.",
-            "Post-merge API Quality CI run 51125134681 is pending on merge commit b34c6680a847f86df8cfb1509ea8644fabea9068."
+            "Post-merge API Quality CI run 51125134681 passed all configured gates on merge commit b34c6680a847f86df8cfb1509ea8644fabea9068."
           ],
           "pr": "https://github.com/chefbc2k/api-layer/pull/113",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/51122069652",
           "postMergeCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/51125134681",
-          "limitation": "No document-owner or contract-owner approval is recorded. The fee waterfall is unresolved, contract PRs #189\u2013#192 remain open with hosted checks blocked before start by GitHub billing/spending-limit status, and no packet was deployed to a contract."
+          "limitation": "No document-owner or contract-owner approval is recorded. The fee waterfall is unresolved, contract PRs #189\u2013#192 remain open with hosted checks blocked before start by GitHub billing/spending-limit status, and no packet was deployed to a contract.",
+          "postMergeCiConclusion": "success",
+          "postMergeCiRunId": 51125134681
         }
       ],
       "deliveredCommit": null,
@@ -8567,17 +8569,19 @@
           "observedOn": "2026-12-22",
           "sourceCommit": "b34c6680a847f86df8cfb1509ea8644fabea9068",
           "artifact": "docs/LBP_Launch_Materials/USPEAKS_LITE_PAPER.md",
-          "status": "owner_review_candidate_delivered_postmerge_ci_pending",
+          "status": "owner_review_candidate_delivered_postmerge_ci_passed",
           "result": "PR #113 merged an owner-review Lite Paper candidate. It distinguishes design from deployed behavior, corrects gross-sales/fee-pool arithmetic, withdraws the unsupported net-deflation claim, frames unsourced market gaps as team assessments requiring citations, and cites UNESCO for the language-risk projection. The document remains unapproved and explicitly barred from external distribution or deployment use pending owner reconciliation and approval.",
           "checks": [
             "Exact-head API Quality CI run 51122069652 passed all configured gates on PR #113 head a3ca319f3144f0ecab08d6d04fa2696b7de1595f.",
             "Markdown review confirmed balanced code fences and all 12 table-of-contents anchors resolve; git diff --check passed.",
-            "Post-merge API Quality CI run 51125134681 is pending on merge commit b34c6680a847f86df8cfb1509ea8644fabea9068."
+            "Post-merge API Quality CI run 51125134681 passed all configured gates on merge commit b34c6680a847f86df8cfb1509ea8644fabea9068."
           ],
           "pr": "https://github.com/chefbc2k/api-layer/pull/113",
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/51122069652",
           "postMergeCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/51125134681",
-          "limitation": "No document-owner or contract-owner approval is recorded. The fee waterfall is unresolved, contract PRs #189\u2013#192 remain open with hosted checks blocked before start by GitHub billing/spending-limit status, and no packet was deployed to a contract."
+          "limitation": "No document-owner or contract-owner approval is recorded. The fee waterfall is unresolved, contract PRs #189\u2013#192 remain open with hosted checks blocked before start by GitHub billing/spending-limit status, and no packet was deployed to a contract.",
+          "postMergeCiConclusion": "success",
+          "postMergeCiRunId": 51125134681
         }
       ],
       "deliveredCommit": null,
