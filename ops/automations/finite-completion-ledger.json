@@ -1712,7 +1712,7 @@
           "VoiceLicenseFacet.updateLicenseTerms",
           "VoiceLicenseFacet.withdrawLicenseRevenue"
         ],
-        "countInterpretation": "Current default is 150/260 distinct durable receipt-proven write methods; 110 exact keys remain. This candidate adds EchoScoreFacetV3.updateScore for 151/260 cumulative local evidence and 109 candidate-open keys. Counts are distinct method keys, not transaction count, static invariant inventory, or code coverage."
+        "countInterpretation": "Current default is 157/260 distinct durable receipt-proven write methods; 103 exact keys remain. Counts are distinct method keys, not transaction count, static invariant inventory, or code coverage."
       },
       "evidence": [
         {
@@ -3773,7 +3773,7 @@
         {
           "observedOn": "2026-12-22",
           "sourceCommit": "d684a51206128ca14abce12ffa1801bb27c3bd35",
-          "status": "local_candidate_pending_exact_head_ci_and_default_delivery",
+          "status": "default_accepted_postmerge_ci",
           "methodKeyCount": 103,
           "provenMethodCount": 157,
           "catalogMethodCount": 260,
@@ -3783,15 +3783,20 @@
           "cumulativeProofArtifactSha256": "427fc874efc6202153933b6db83b1fdddda8bbe9dad6d99b54e9c90102c79d57",
           "methodReceiptArtifact": "output/api05-emergency-withdrawal-receipts-2026-12-22.json",
           "methodReceiptArtifactSha256": "4d7fe1b3ca780da5d2c0815d8d5cd6308324175da7d95e08f4b77f69822d6938",
-          "result": "On an isolated local Base Sepolia fork, the existing HTTP emergency-withdrawal workflow produced successful request and approval receipts. The request receipt decoded EmergencyWithdrawalRequested with exact requestId/token/amount/recipient readbacks. The event-indexer proof persisted expected emergency_withdrawals projections and block journals for both EmergencyWithdrawalFacet.requestEmergencyWithdrawal and EmergencyWithdrawalFacet.approveEmergencyWithdrawal, then replayed ingestion idempotently with unchanged database state. Durable candidate method evidence is 157/260 (103 remaining), including two newly evidenced distinct methods; default acceptance remains 155/260 until exact-head CI and merge delivery.",
+          "result": "On an isolated local Base Sepolia fork, the emergency-withdrawal request and approval produced successful receipts, exact request readbacks, expected PostgreSQL projections and block journals, and idempotent replay. The cumulative durable proof is 157/260 (103 exact keys remain). The proof artifacts were delivered to default in merge commit 962d45c02e0ab39c8d95c2536175cdcd91ee0cb2 and verified by post-merge API Quality CI run 51113185040.",
           "checks": [
             "Targeted contract integration: pnpm exec vitest run packages/api/src/app.contract-integration.test.ts -t \"proves funded emergency withdrawal custody and execution replay safety on an isolated fork\" --maxWorkers 1; 1 passed, 45 skipped.",
             "Focused indexer proof library tests: 17 passed.",
             "TypeScript: pnpm exec tsc --noEmit passed.",
             "Local PostgreSQL event-indexer proof: 3 receipts, 6 raw events, 4 projection rows, zero skipped artifacts; two distinct new emergency-withdrawal methods persisted and replayed idempotently.",
-            "No public-chain transaction was sent."
+            "No public-chain transaction was sent.",
+            "Default delivery verified: merge commit 962d45c02e0ab39c8d95c2536175cdcd91ee0cb2 is current default; post-merge API Quality CI run 51113185040 passed all configured gates, including indexer assurance and measured-evidence preservation."
           ],
-          "limitation": "This is local-fork candidate evidence. API-05 acceptance and default cumulative count remain unchanged until the exact source passes required CI and is delivered to default."
+          "limitation": "Evidence is local-fork/source-level and does not prove deployed-contract or public-chain behavior. API-05 remains in_progress with 103 exact method keys unresolved.",
+          "defaultDeliveryCommit": "962d45c02e0ab39c8d95c2536175cdcd91ee0cb2",
+          "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/51113185040",
+          "ciRunId": 51113185040,
+          "ciConclusion": "success"
         }
       ],
       "deliveredCommit": null,
