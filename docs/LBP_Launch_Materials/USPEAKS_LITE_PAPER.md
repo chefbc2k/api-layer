@@ -1,10 +1,12 @@
 # USpeaks Lite Paper
 ## Decentralized Voice Asset Platform
 
-**Version:** 1.0  
-**Date:** January 2026  
-**Network:** Base (Ethereum L2)  
+**Version:** 1.1
+**Date:** December 22, 2026
+**Network:** Base (Ethereum L2)
 **Token:** USPK
+
+**Release status:** This is an owner-review draft, not an approved APLA packet or deployment specification. Release acceptance remains in progress, and current evidence does not verify every contract/API capability or setting described below. Treat token allocations, payout and fee splits, staking/buyback percentages, APY, LBP parameters, revenue projections, and security/automation features as assumptions unless supported by an approved current deployment and test evidence. Do not use this draft for external distribution or contract deployment until the contract and document owners reconcile the economics, approve the final wording, and verify the deployed configuration.
 
 ---
 
@@ -29,7 +31,7 @@
 
 ### A Decentralized Voice Asset Platform
 
-USpeaks is a decentralized voice asset platform designed to empower creators, preserve cultural heritage, and establish a transparent economy for digital voices through verifiable reputation and fair distribution. It combines NFT-based voice ownership, advanced vesting mechanisms, DAO governance, cultural impact measurement, and voice-specific security—all built on a modular, upgradeable architecture using the Diamond Standard (EIP-2535).
+USpeaks is a proposed voice asset platform intended to support creator ownership, cultural preservation, and digital voice monetization. The design describes NFT-based voice ownership, vesting, DAO governance, cultural impact measurement, and voice security using the Diamond Standard (EIP-2535). The feature descriptions below are not evidence that each capability is deployed, independently audited, or available to users.
 
 **Mission:** Empower voice asset owners with complete control over their digital voice identity while creating sustainable economic opportunities and preserving linguistic and cultural heritage for future generations.
 
@@ -39,18 +41,20 @@ USpeaks addresses three critical challenges in the voice economy:
 
 1. **Cultural Preservation**: Economic incentives for preserving endangered languages and oral traditions
 2. **Innovative Parameters**: Data-driven reputation system (Echo Score V3) replacing subjective valuation
-3. **Voice Monetization**: Secure ownership with 91.5% creator payout and automated revenue distribution
+3. **Voice Monetization**: A design target for creator ownership and revenue distribution; the 91.5% payout figure is subject to approved fee rules and deployed transaction evidence
 
 ### Platform Highlights
 
-- **91.5% Creator Payout**: Industry-leading revenue share with transparent fee structure
-- **8.5% Platform Fee**: Structured allocation supporting staking rewards, buyback & burn, DAO treasury, and platform operations
-- **Staking Rewards**: 30% of platform fees fund tiered APY rewards (15% down to 5%)
-- **Buyback & Burn**: 20-40% of platform fees create deflationary pressure (revenue-activated)
-- **Dataset Licensing**: Separate ERC721 license tokens for dataset access control
-- **Fair Launch**: Liquidity Bootstrapping Pool (LBP) ensures transparent price discovery
+- **Creator Payout Target**: 91.5% in the design model; current deployed settings require verification
+- **Platform Fee Target**: 8.5%, subject to approved contract configuration
+- **Staking Allocation Target**: 30% of platform fees, subject to reward-token compatibility and deployed configuration
+- **Buyback & Burn Design**: 20–40% of platform fees, conditional on approved revenue thresholds and deployment
+- **Dataset Licensing**: Separate ERC721 license tokens are part of the design; deployed availability requires verification
+- **Proposed LBP**: An illustrative configuration intended to support price discovery; market outcomes are not guaranteed
 
 ### Key Metrics
+
+The figures below are planning assumptions and targets, not verified live settings, commitments, or forecasts.
 
 - **Token Supply**: 42,000,000 USPK
 - **Base FDV Target**: $21,000,000
@@ -63,7 +67,7 @@ USpeaks addresses three critical challenges in the voice economy:
 
 ### Launch Strategy
 
-USpeaks launches via a **Liquidity Bootstrapping Pool (LBP)** to ensure fair price discovery without insider advantage. The 3-day LBP event (2.5M USPK / 250k USDC seed) allows market-driven price discovery, with weights shifting from 96:4 to 50:50 over 72 hours. This mechanism protects against front-running and ensures equitable token distribution.
+USpeaks proposes a **Liquidity Bootstrapping Pool (LBP)** to support price discovery. The three-day configuration below (2.5M USPK / 250k USDC seed) is illustrative. Actual price, proceeds, distribution, and resistance to front-running depend on final configuration, liquidity, and participant behavior; none is guaranteed.
 
 ---
 
@@ -119,7 +123,7 @@ The convergence of blockchain technology, NFT standards, and voice AI creates an
 
 ## 3. Solution Overview
 
-USpeaks addresses these challenges through an integrated three-pillar approach that combines cultural preservation, data-driven valuation, and sustainable monetization.
+The proposed design addresses these challenges through three pillars: cultural preservation, data-driven valuation, and monetization. This section describes goals and assumptions, not verified capabilities or outcomes.
 
 ### Pillar 1: Cultural Preservation
 
@@ -156,26 +160,26 @@ USpeaks addresses these challenges through an integrated three-pillar approach t
 
 ### Pillar 3: Voice Monetization
 
-**Goal**: Empower creators with secure ownership, automated royalty flows, and multiple revenue streams while maintaining full control over their voice assets.
+**Design goal**: Support creator ownership, revenue sharing, and multiple monetization models. Security, payout behavior, and user control depend on current code, approved configuration, and deployment evidence.
 
 **Implementation**:
 
 - **NFT-Based Ownership**: ERC721 voice assets with unique voice hashes and clear ownership rights
-- **91.5% Creator Payout**: Industry-leading revenue share with transparent fee structure
+- **Creator Payout Target**: 91.5% in the modeled design; current deployment and transaction behavior require verification
 - **Multiple Revenue Streams**:
   - Direct asset sales
   - Licensing (commercial, research, educational)
   - Dataset bundling (up to 1,000 assets)
   - Platform gifts (5% tracked allocation, manual claim/vesting)
-- **Automated Royalty Distribution**: 2.5-10% configurable royalties with basis point precision
-- **Collaborative Revenue Sharing**: Up to 10 collaborators per asset with precise revenue splits
-- **Legacy Planning**: Digital inheritance with beneficiary designation, guardian approvals, and timelocks
+- **Proposed Royalty Model**: 2.5–10% configurable royalties with basis-point precision; configuration and payout behavior require verification
+- **Proposed Collaborative Revenue Sharing**: Up to 10 collaborators per asset; limits and deployed behavior require verification
+- **Proposed Legacy Planning**: Digital inheritance with beneficiary designation, guardian approvals, and timelocks; deployed coverage requires verification
 
 **Impact**: Creates sustainable monetization models that reward creators fairly while building long-term value through multiple revenue streams and platform participation.
 
 ### Integrated Value Creation
 
-The three pillars work synergistically:
+The design expects these pillars to interact, but the outcomes below are hypotheses that require product, deployment, and usage evidence:
 
 - **Cultural preservation assets** earn higher Echo Scores through evidence-based contributions
 - **Higher Echo Scores** unlock additional monetization opportunities and platform benefits
@@ -188,9 +192,11 @@ This creates a virtuous cycle where cultural preservation, reputation building, 
 
 ## 4. Platform Mechanics
 
+*The mechanics below describe the proposed product and contract design. They do not confirm that a route, contract, role, fee, or operational control is live on the current deployment.*
+
 ### Voice Asset Lifecycle
 
-The USpeaks platform manages the complete lifecycle of voice assets from registration through monetization, licensing, and legacy transfer.
+The proposed platform design covers a voice asset lifecycle from registration through monetization, licensing, and legacy transfer. Availability of each step must be confirmed against the current deployed contracts and API.
 
 #### Registration & Metadata
 
@@ -200,7 +206,7 @@ The USpeaks platform manages the complete lifecycle of voice assets from registr
    - Linguistic attributes (language, dialect, region)
    - Cultural context (heritage, tradition, community)
    - Quality metrics (sample rate, clarity, duration)
-3. **Security Setup**: `WhisperBlockFacet` implements:
+3. **Security Setup**: The design assigns the following intended capabilities to `WhisperBlockFacet`; deployment and operational evidence must be confirmed:
    - Voice fingerprinting (spectral analysis, pitch patterns)
    - 256-bit encryption with automatic key rotation (90 days)
    - Time-limited access controls (up to 365 days)
@@ -208,17 +214,17 @@ The USpeaks platform manages the complete lifecycle of voice assets from registr
 
 #### Rights & Licensing
 
-4. **Rights Configuration**: `RightsFacet` enables:
+4. **Rights Configuration**: The design assigns the following intended capabilities to `RightsFacet`; deployed limits and behavior must be confirmed:
    - Up to 10 collaborators per asset
    - Revenue sharing with basis point precision
    - Up to 50 different usage rights per user
    - Configurable expiration controls
-5. **License Creation**: `VoiceLicenseFacet` supports:
+5. **License Creation**: The design describes the following intended `VoiceLicenseFacet` capabilities; deployed availability must be confirmed:
    - Predefined templates (commercial, research, educational)
    - Custom license terms
    - Pricing structures
    - Usage tracking
-6. **Dataset Licensing**: `VoiceDatasetLicense` contract:
+6. **Dataset Licensing**: The proposed `VoiceDatasetLicense` design includes:
    - Separate ERC721 license tokens for datasets
    - Mint licenses specifically for dataset access
    - License metadata: datasetId, expiration, terms hash
@@ -232,38 +238,27 @@ The USpeaks platform manages the complete lifecycle of voice assets from registr
    - State management (Listed, InDispute, Reserved)
    - Batch operations support
 8. **Purchase**: Buyer purchases asset → triggers payment distribution
-9. **Payment Distribution**: `PaymentFacet.distributePayment()` executes:
-   - Deducts 8.5% platform fee (sum of four components applied to sale price)
-   - DAO/Union Treasury: 1% of sale price
-   - Development Fund: 2.5% of sale price
-   - Platform Gifts: 5% of sale price (tracked, manual claim)
-   - Platform Operations: remainder of 8.5%
-   - From the total platform fees collected, allocates 30% to staking rewards
-   - From the total platform fees collected, allocates 20-40% to buyback & burn (if revenue targets met)
-   - Creator receives 91.5% immediately
+9. **Payment Distribution**: The economic model proposes a 91.5% creator payout target and an 8.5% platform fee target. The fee components and any staking/buyback deductions are not verified deployed settings and do not yet form a reconciled allocation waterfall; see the illustrative example below.
 10. **Transfer**: Asset ownership updated, escrow released
 
 ### Payment Distribution Flow
 
-**Example: $100 USDC Sale**
+**Illustrative example only; not a deployed payout quote**
+
+A $100 sale with an 8.5% fee target would leave $91.50 for the creator and $8.50 as the total platform fee before any internal allocation. The internal uses of that $8.50 are not shown as a reconciled waterfall here: the treasury/development/gifts targets already total 8.5% of the sale, while staking and buyback are also described as shares of the platform fee. Those figures may overlap or exceed the available fee pool. The contract and treasury owners must approve one consistent allocation model and verify it on the deployed contracts before this example is used externally.
+
+**Unreconciled component illustration (not additive):**
 
 ```
-Total Sale: $100.00 USDC
-├── Creator Payout: $91.50 (91.5%)
-└── Platform Fee: $8.50 (8.5% of sale)
-    ├── DAO/Union Treasury: $1.00 (1% of sale)
-    ├── Development Fund: $2.50 (2.5% of sale)
-    ├── Platform Gifts: $5.00 (5% of sale - tracked, manual claim)
-    ├── Staking Rewards: $2.55 (30% of $8.50 total platform fees)
-    ├── Buyback & Burn: $1.70-3.40 (20-40% of $8.50, if revenue targets met)
-    └── Platform Operations: Remainder after staking & buyback deductions
+Total Sale: $100.00 USDC (illustrative)
+├── Creator payout target: $91.50 (91.5%)
+└── Total platform fee target: $8.50 (8.5%)
+    └── Internal allocation: not specified here; requires owner-approved reconciliation
 ```
-
-> **How to read this breakdown:** The 8.5% platform fee is the sum of four components, each calculated as a percentage of the total sale price (DAO 1% + Dev Fund 2.5% + Platform Gifts 5% + Platform Operations remainder). Staking and buyback allocations are then drawn from the combined platform fee total, reducing the Platform Operations portion.
 
 ### Dataset Creation & Bundling
 
-**Capabilities**:
+**Proposed capabilities (deployment not verified)**:
 - Bundle up to 1,000 voice assets into cohesive datasets
 - Unified licensing terms across all bundled assets
 - Category system: Research, commercial, educational, custom
@@ -293,6 +288,8 @@ Total Sale: $100.00 USDC
 ---
 
 ## 5. Token Economics
+
+*Token allocations, APY, staking and buyback flows, revenue examples, and launch parameters in this section are modeled targets. They require approved tokenomics and current deployment evidence before external use.*
 
 ### Token Basics
 
@@ -339,14 +336,14 @@ Total Sale: $100.00 USDC
 
 **Total TGE Unlock**: 3.52% of supply (1.48M tokens) — **67% reduction from original plan**
 
-This reduction significantly improves market stability by reducing immediate selling pressure while maintaining fair distribution.
+This modeled reduction is intended to lower immediate unlocks. Its effects on market stability and distribution fairness are not established.
 
 ### Token Utility
 
 #### 1. Governance
 
 - **Token-Weighted Voting**: Base token balance determines voting power
-- **Role Multipliers**: 
+- **Role Multipliers**:
   - Founder: 3.0x
   - Board Member: 2.0x
   - Executive: 1.5x
@@ -364,15 +361,14 @@ This reduction significantly improves market stability by reducing immediate sel
 - Withdrawal cooldown period
 - Echo Score requirements for Sybil resistance
 
-**Reward Pool Funding**:
-- **30% of platform fees** automatically allocated to staking reward pool
-- Configurable range: 20-40% of platform fees
-- Continuous funding from marketplace activity
-- Supports sustainable long-term staking rewards
+**Reward Pool Funding (design targets)**:
+- Target allocation: 30% of platform fees, with a proposed 20–40% range; automatic allocation and deployed configuration are not verified
+- Continuous funding from marketplace activity is a target, not an observed result
+- Sustainable reward levels depend on approved rules, reward-token compatibility, revenue, and actual funding
 
 **Staking Allocation**: 15% of total supply (6.3M USPK) with individual vesting schedules of 12 months and overall emission targeting a 3-5 year distribution curve
 
-**Example**: With $75k monthly platform fees (8.5% of revenue), staking receives ~$1,912/month (30% of $6,375 platform fees), providing ongoing rewards for stakers beyond the initial allocation.
+**Illustrative arithmetic only**: If monthly gross sales were $75,000 and the 8.5% fee target applied, the total platform-fee pool would be $6,375. A 30% staking allocation target would be $1,912.50 before resolving overlap with other proposed fee uses. This is not a forecast, deployed setting, or promised reward.
 
 #### 3. Buyback & Burn
 
@@ -394,60 +390,40 @@ This reduction significantly improves market stability by reducing immediate sel
 - Consecutive months meeting target (configurable)
 - Governance-controlled parameters
 
-**Example**: With $75k monthly platform fees and 30% buyback allocation, ~$1,912/month accumulates for buybacks. When activated, this creates consistent buy pressure and permanent token removal.
+**Illustrative arithmetic only**: On $75,000 in monthly gross sales, an 8.5% fee target yields a $6,375 platform-fee pool; a 30% buyback allocation would be $1,912.50 if approved and activated. Staking and buyback targets may compete for the same pool. No buyback, token removal, or price effect is guaranteed.
 
 #### 4. Platform Fee Participation
 
-Token holders benefit from platform revenue through:
-- Staking rewards (30% of platform fees)
-- Buyback-driven scarcity (20-40% of platform fees)
-- Governance control over fee parameters
-- Value accrual as platform grows
+The design proposes staking and buyback allocations from a platform-fee pool, but the total uses have not been reconciled or verified on a current deployment. These proposals do not establish token-holder benefits, returns, scarcity, or value accrual.
 
 ### Economic Mechanisms
 
+*The following figures are unreconciled design scenarios, not approved funding schedules, observed results, or forecasts. Do not add the proposed internal allocations together: the current component targets already consume the full 8.5% fee target, while staking and buyback are also described as draws from that pool.*
+
 #### Staking Rewards Flow
 
-- **Initial Funding**: 6.3M USPK from allocation (15% of supply)
-- **Ongoing Funding**: 30% of platform fees (USDC converted to rewards)
-- **Annual Emission**: ~2M USPK in early years (+4.7% inflation)
-- **Emission Curve**: 3-5 year distribution
-- **Net Effect**: Inflationary in early years, transitions as buyback activates
+- Proposed initial allocation: 6.3M USPK (15% of modeled supply); approval and deployment are unverified
+- Proposed ongoing allocation: 30% of platform fees; conversion and reward-token compatibility are unverified
+- The earlier emission, inflation, and duration figures are unverified model assumptions and are not stated as expected outcomes here
 
 #### Buyback & Burn Flow
 
-- **Accumulation**: 20-40% of platform fees accumulate in USDC
-- **Activation**: Requires consecutive months meeting revenue target
-- **Execution**: Quarterly buyback via DEX, tokens burned permanently
-- **Annual Burn**: ~0.5M tokens in Year 1 (if revenue targets met)
-- **Net Effect**: Deflationary pressure increases as revenue grows
+- Proposed allocation: 20–40% of platform fees; approved basis, caps, activation, and deployment are unverified
+- No accumulation, execution schedule, annual burn, or net token-supply effect is asserted without owner-approved rules and current contract evidence
 
 #### Net Token Flow
 
-**Early Years (Year 1-2)**:
-- Staking emissions: +2M USPK/year
-- Buyback burns: -0.5M USPK/year
-- **Net: +1.5M USPK/year (inflationary)**
-
-**Mature Years (Year 3-5)**:
-- Staking emissions: Decreasing
-- Buyback burns: -2.5M USPK/year
-- **Net: Deflationary (as revenue grows)**
-
-**Long-Term (Year 5+)**:
-- Staking emissions: Minimal (allocation exhausted)
-- Buyback burns: -5M+ USPK/year
-- **Net: Strongly deflationary**
+No net inflation or deflation projection is included. The prior token-flow figures are withdrawn because they rely on unapproved emissions and buyback assumptions and an unreconciled fee allocation. Recalculate only after owners approve the token supply, reward source, fee waterfall, and buyback rules.
 
 ### LBP Launch Details
 
-**Configuration**:
+**Illustrative design targets only; not an approved or deployed configuration**:
 - **Allocation**: 2,500,000 USPK (~6% of supply)
 - **Quote Asset**: 250,000 USDC seed
 - **Duration**: 3 days (72 hours)
 - **Weights**: Start 96:4 (USPK:USDC) → End 50:50
 - **Price Target**: $0.50 base case
-- **Expected Raise**: $600k net USDC (Base Case)
+- **Illustrative Raise Scenario**: $600k net USDC (not a forecast or commitment)
 - **Post-LBP Float**: ~5.8% circulating supply
 
 **Price Discovery Curve**:
@@ -462,36 +438,23 @@ Token holders benefit from platform revenue through:
 
 ### Revenue Model
 
-**Platform Fee Structure**:
-- **Total Platform Fee**: 8.5% maximum
-- **Fee Components** (each applied to total sale price):
-  - DAO/Union Treasury: 1% of sale
-  - Development Fund: 2.5% of sale
-  - Platform Gifts: 5% of sale (tracked, manual claim)
-  - Platform Operations: remainder of 8.5%
+**Fee model status**: No owner-approved, internally consistent allocation waterfall is available. The proposed 1% treasury, 2.5% development, and 5% gifts targets sum to the full 8.5% sale-price fee target, leaving no operations remainder. Staking and buyback are separately described as allocations from that same fee pool. The figures overlap unless the owners approve a different basis and explicit priority/caps. Do not treat any of these descriptions as deployed rules.
 
-**Secondary Allocations** (drawn from the combined 8.5% platform fee total):
-- **Staking Rewards**: 30% of total platform fees (20-40% configurable)
-- **Buyback & Burn**: 20-40% of total platform fees (revenue-activated)
-
-**Base Assumptions**:
-- **Monthly Revenue**: $75,000 (Net Protocol Fees)
-- **Treasury Start**: $3,000,000 (60+ month runway)
-- **Monthly OpEx**: $50,000
-
-**Revenue Projections**:
-- **Base Case**: $75k/month = $900k/year platform fees
-- **Growth Case**: $375k/month = $4.5M/year platform fees
-- **Staking Funding**: $270k/year (Base) to $1.35M/year (Growth)
-- **Buyback Funding**: $180k-$360k/year (Base) to $900k-$1.8M/year (Growth)
+**Illustrative gross-sales arithmetic (not a forecast)**:
+- $75,000 monthly gross sales × 8.5% fee target = $6,375 monthly fee pool, or $76,500 annualized before internal allocations.
+- $375,000 monthly gross sales × 8.5% fee target = $31,875 monthly fee pool, or $382,500 annualized before internal allocations.
+- At a hypothetical 30% staking allocation, these pools imply $1,912.50 and $9,562.50 monthly respectively, before resolving overlap with other proposed uses.
+- Treasury balance, operating expenses, revenue, token emissions, and buyback capacity require owner-supplied evidence and an approved model; no runway or return is asserted here.
 
 ---
 
 ## 6. Governance
 
+*This section describes intended governance rules. Current contract behavior, role grants, voting parameters, timelock enforcement, and deployed proposal behavior remain subject to release verification.*
+
 ### DAO Structure
 
-USpeaks implements a sophisticated decentralized governance system with token-weighted voting, role-based multipliers, and comprehensive proposal management.
+The proposed governance design describes token-weighted voting, role-based multipliers, and proposal management. The active rules, role grants, and deployed proposal behavior require verification before they are presented as available capabilities.
 
 ### Governance Architecture
 
@@ -563,8 +526,8 @@ USpeaks implements a sophisticated decentralized governance system with token-we
 1. **Creation**: Requires proposal threshold (minimum token balance)
 2. **Voting Period**: Configurable duration per proposal type (typically 7 days)
 3. **Quorum Check**: Minimum participation required (varies by proposal type)
-4. **Timelock Queue**: Security delay between approval and execution (prevents rushed changes)
-5. **Execution**: Automated or manual execution after timelock expires
+4. **Timelock Queue**: Proposed security delay between approval and execution; timing and enforcement must be verified
+5. **Execution**: Proposed automated or manual execution after any configured timelock expires
 
 ### Advanced Features
 
@@ -578,14 +541,14 @@ USpeaks implements a sophisticated decentralized governance system with token-we
 
 ### Democratic Transition
 
-The platform supports gradual transition from centralized control to full DAO governance:
+The governance roadmap proposes a gradual transition from centralized control toward DAO governance:
 
 - **Initial State**: Founder/owner has elevated permissions for system setup
 - **Transition Path**: Roles can be gradually transferred to governance addresses
 - **Mature State**: Full DAO control over all parameters and treasury
 - **Voluntary Step-Down**: Founder can renounce roles and transfer ownership to DAO
 
-This intentional architecture allows for secure launch with trusted operators, while enabling full decentralization as the community matures.
+This is a proposed operating model. Its security properties and decentralization depend on implemented controls, approved role grants, and deployed governance processes.
 
 ---
 
@@ -593,11 +556,11 @@ This intentional architecture allows for secure launch with trusted operators, w
 
 ### Diamond Standard Architecture (EIP-2535)
 
-USpeaks is built on the Diamond Standard, providing unlimited upgradeability and modularity without the 24KB contract size limit.
+The contract design uses the Diamond Standard (EIP-2535) for selector-based facet modularity and upgrades. This does not mean upgrades are unlimited or remove code-size and operational constraints; deployed facets, cut permissions, audit results, and rollback procedures require verification.
 
 **Core Benefits**:
 - **Modularity**: 25+ specialized facets for different functionality
-- **Unlimited Size**: No 24KB contract size limit
+- **Facet Modularity**: Functions can be split across facets; each deployed facet and upgrade remains subject to chain, compiler, and operational constraints
 - **Upgradeability**: Individual facet upgrades without full redeployment
 - **Shared Storage**: All facets share unified state via Diamond Storage pattern
 - **Gas Efficiency**: Optimized storage patterns and function routing
@@ -614,7 +577,7 @@ USpeaks is built on the Diamond Standard, providing unlimited upgradeability and
 - `RightsFacet`: Granular permission controls
 - `LegacyFacet`: Digital inheritance planning
 - `WhisperBlockFacet`: Voice security and fingerprinting
-- `AuditTrailFacet`: Immutable logging
+- `AuditTrailFacet`: Intended audit logging; immutability and event coverage require deployed verification
 - `VoiceBundleMarketplaceFacet`: Dataset marketplace *(planned — not yet deployed)*
 
 #### Governance System (5+ facets)
@@ -648,12 +611,12 @@ USpeaks is built on the Diamond Standard, providing unlimited upgradeability and
 - **Access Control**: Time-limited access grants (up to 365 days) with automatic expiration
 - **Off-chain Entropy**: Additional randomness for enhanced key generation
 - **Key Refresh**: Automatic encryption key rotation every 90 days
-- **Audit Trails**: Immutable logging of all access and modifications
+- **Audit Trails**: Intended logging of access and modifications; completeness and immutability are not established by this paper
 
 #### Access Control
 - **Explicit Role Assignment**: No "God mode" - all revenue-critical functions require explicit role grants
 - **Role-Based Permissions**: Hierarchical permission system with term limits
-- **Multi-Signature Support**: Critical roles can require multiple signatures
+- **Multi-Signature Support**: Proposed control; deployed signer thresholds and enforcement must be verified
 - **Emergency Override**: Founder can override in emergency situations (with timelock)
 
 #### Emergency System
@@ -663,7 +626,7 @@ USpeaks is built on the Diamond Standard, providing unlimited upgradeability and
 - **Circuit Breakers**: Automatic system pause on anomaly detection
 
 #### MEV Protection
-- **Commit-Reveal Scheme**: High-value transactions use commit-reveal to prevent MEV attacks
+- **Commit-Reveal Scheme**: Proposed mitigation for selected transactions; coverage and effectiveness against MEV are not established
 - **Flashbots Integration**: Optional Flashbots relay suggestions for large transactions
 - **Deadline Protection**: Stale transaction protection via deadline parameters
 
@@ -672,12 +635,12 @@ USpeaks is built on the Diamond Standard, providing unlimited upgradeability and
 **Primary Network**: Base (Ethereum L2)
 - Low gas costs (~$0.01 per transaction)
 - Fast transaction finality
-- Ethereum security guarantees
+- Base inherits some security properties from Ethereum; this does not guarantee application, oracle, or bridge security
 - EVM compatibility
 
 **Storage**: IPFS for decentralized metadata storage
 
-**Oracle Services**: Price feeds for multi-currency support
+**Oracle Services**: Proposed price-feed integrations for multi-currency support; deployed feeds and failure handling require verification
 
 **Future Expansion**:
 - L2 deployment (Arbitrum, Optimism)
@@ -688,54 +651,41 @@ USpeaks is built on the Diamond Standard, providing unlimited upgradeability and
 ### Upgradeability
 
 - **Diamond Cuts**: Enable protocol evolution without full redeployment
-- **Community Governance**: Upgrade proposals require DAO approval
-- **Timelock Delays**: Security delays for all upgrades
+- **Community Governance**: Upgrade proposals are intended to require governance approval; deployed controls and current role assignments require verification
+- **Timelock Delays**: Proposed security delays; deployed enforcement and coverage require verification
 - **Backward Compatibility**: Maintained across upgrades
 
 ---
 
 ## 8. Use Cases
 
+*The people, transactions, balances, outcomes, and market conditions in these scenarios are hypothetical examples, not actual users or measured platform results.*
+
 ### Creator Scenarios
 
 #### Scenario 1: Voice Actor Monetization
 
-**Sarah, Professional Voice Actor**
+**Sarah, hypothetical professional voice actor**
 
 Sarah registers 10 voice samples on USpeaks, each with different character voices and accents. She lists commercial licenses at $500 each.
 
-**Results**:
-- 10 sales generate $5,000 total revenue
-- **Sarah receives $4,575 immediately** (91.5% of $5,000)
-- Platform fee: $425 (8.5% of $5,000)
-  - DAO treasury: $50 (1% of sale)
-  - Dev fund: $125 (2.5% of sale)
-  - Platform gifts: $250 (5% of sale — tracked for Sarah, manual claim)
-  - Staking rewards: $127.50 (30% of $425 total platform fees)
-  - Buyback accumulation: $85 (20% of $425 total platform fees, if revenue targets met)
-- Sarah's Echo Score increases through marketplace engagement
-- She stakes her USPK tokens, earning tiered APY rewards (15% down to 5%)
-- Platform gifts accumulate - Sarah can claim/vest them when ready (not automatic)
+**Illustrative model only (not a deployed quote)**:
+- If 10 hypothetical sales total $5,000, the 91.5% creator-payout target implies $4,575 before any verified transaction-specific deductions or rules.
+- The 8.5% fee target implies a $425 total platform-fee pool. No internal waterfall is approved: the proposed treasury/development/gifts targets already sum to $425, while staking/buyback are also proposed from that pool. These amounts must not be added together.
+- Echo Score outcomes, staking rewards/APY, gift balances, and claim/vesting behavior require their own approved deployed evidence.
 
-**Long-Term Value**:
-- Sarah builds reputation through Echo Score
-- Staking rewards provide ongoing income
-- Buyback-driven scarcity increases token value
-- Platform gifts available for future needs
+**Unverified possibilities**: Marketplace activity, reputation changes, staking rewards, buyback effects, and gift claims depend on implemented features, approved rules, and actual transactions; no income or token-value outcome is promised.
 
 #### Scenario 2: Endangered Language Preservation
 
-**Dr. Chen, Linguistic Researcher**
+**Dr. Chen, hypothetical linguistic researcher**
 
 Dr. Chen records 100 hours of Hokkien dialect (critically endangered language) from elderly native speakers. She creates a research dataset bundle with 1,000 voice assets.
 
-**Results**:
-- Dataset sells to university for $50,000
-- **Dr. Chen receives $45,750 immediately** (91.5%)
-- Cultural preservation bonus increases Echo Score
-- Assets preserved permanently on-chain
-- Future licensing revenue continues to flow
-- Dataset licensing enables controlled access for research
+**Hypothetical model only**:
+- If a dataset sale were modeled at $50,000
+- The 91.5% creator-payout target would imply $45,750 before transaction-specific rules, if the assumed $50,000 sale and target were both applicable; this is not a deployed payout quote.
+- Any score change, on-chain persistence, future licensing revenue, and dataset access controls require separate evidence and are not asserted by this example.
 
 **Impact**:
 - Language preserved for future generations
@@ -751,72 +701,44 @@ Dr. Chen records 100 hours of Hokkien dialect (critically endangered language) f
 
 TechCorp needs diverse voice data for speech recognition training. They purchase a dataset bundle: 500 voices, 20 languages, commercial AI training license.
 
-**Results**:
-- Pays $25,000 via USDC
-- Receives unified license for commercial AI training
-- Automated royalty distribution to all 500 creators
-- Dataset license token (ERC721) provides access control
-- Valid license checking ensures compliance
+**Hypothetical model only**:
+- The example assumes a $25,000 purchase and a 500-voice, 20-language dataset. It does not establish dataset availability, an executed license, automated royalty distribution, ERC721 access control, or compliance behavior; each requires current evidence.
 
-**Benefits**:
-- Ethically sourced training data
-- Properly compensated creators
-- Clear licensing terms
-- Ongoing royalty payments to contributors
+**Potential benefits, subject to verification**:
+- Ethical sourcing, creator compensation, license terms, and ongoing royalty behavior require evidence for any actual dataset and transaction.
 
 #### Scenario 4: Commercial Voice Licensing
 
-**MediaStudio, Documentary Production**
+**Hypothetical buyer scenario**
 
-MediaStudio needs celebrity voice for documentary narration. They purchase a 5-year commercial license for $10,000.
+MediaStudio, a fictional documentary production company,
+
+needs a hypothetical five-year commercial license for documentary narration, modeled at $10,000. The example does not establish that a celebrity voice or five-year license is available.
 
 **Results**:
-- Creator receives $9,150 immediately (91.5%)
-- Platform fee: $850 (8.5%)
-- License terms enforced on-chain
-- Usage tracked automatically
-- Royalty payments continue for license duration
+- The design targets imply $9,150 to the creator and an $850 total fee pool on a hypothetical $10,000 sale, subject to approved deployed rules; this is not a payout quote.
+- License enforcement, usage tracking, and royalty behavior require verification against an approved current deployment; the scenario does not establish those capabilities.
 
-### Investor Scenarios
+### Hypothetical Token Scenarios
 
 #### Scenario 5: Token Holder Participation
 
-**Alex, Early Investor**
+**Illustrative scenario only; not a forecast or offer**
 
-Alex buys 10,000 USPK in LBP at $0.50 average price ($5,000 investment). He stakes tokens for 12 months.
-
-**Results**:
-- Stakes 10,000 USPK (12% APY tier)
-- Earns 1,200 USPK in staking rewards over 12 months
-- Participates in governance (votes on fee structure proposal)
-- Delegates voting power to trusted community member
-- Benefits from buyback-driven scarcity (token value increases)
-
-**Value Accrual**:
-- Staking rewards: 12% APY
-- Governance participation: Influence over platform direction
-- Buyback impact: Token scarcity increases value
-- Platform growth: Revenue increases staking and buyback funding
+A hypothetical purchase and stake of 10,000 USPK at $0.50 per token would have an assumed $5,000 purchase value before fees. The example does not assert an available LBP, current price, staking tier, APY, reward amount, governance right, or future value. Any such terms depend on approved rules, contract deployment, and actual market conditions.
 
 #### Scenario 6: Long-Term Value Accrual
 
-**Platform Growth Scenario**
+**Illustrative projection only (not a forecast)**
 
-Platform reaches $375k monthly revenue (5x base case). Buyback mechanism fully activated.
+This scenario assumes $375k monthly gross sales (five times the illustrative $75k base case) and an activated buyback mechanism; it is arithmetic only, not a forecast. The allocation waterfall remains unreconciled, so the figures below must not be treated as a funding plan or expected outcome.
 
-**Results**:
-- Platform fees: $31,875/month (8.5% of $375k)
-- Staking funding: $9,562/month (30% of total platform fees)
-- Buyback funding: $6,375-$12,750/month (20-40% of total platform fees)
-- Annual buyback: ~$76k-$153k/year
-- Tokens burned: ~152k-306k USPK/year (at $0.50)
-- **Net deflation**: -0.7M USPK/year (buyback exceeds staking emissions)
+**Arithmetic illustration only**:
+- $375,000 hypothetical monthly gross sales × 8.5% fee target = $31,875 monthly platform-fee pool.
+- 30% of that pool is $9,562.50; 20–40% is $6,375–$12,750. These proposed uses overlap with other components and cannot be treated as additive.
+- The earlier token-burn and net-deflation outputs are withdrawn: they depended on an unreconciled fee waterfall, and the stated buyback amounts do not support the prior net-deflation claim.
 
-**Token Holder Benefits**:
-- Staking rewards increase (more funding)
-- Token scarcity increases (more buybacks)
-- Governance value increases (platform success)
-- Long-term value accrual through multiple mechanisms
+**Unverified outcomes**: Staking, buyback, governance, and token-price effects are conditional design hypotheses. No return, scarcity, or value accrual is guaranteed.
 
 ---
 
@@ -857,23 +779,13 @@ Platform reaches $375k monthly revenue (5x base case). Buyback mechanism fully a
 ### Payment Distribution Flow
 
 ```
-Sale: $100 USDC
+Illustrative $100 gross sale (targets only)
 │
-├─ Creator: $91.50 (91.5%)
-│
-└─ Platform Fee: $8.50 (8.5%)
-   │
-   ├─ Staking Rewards: $2.55 (30%)
-   │  └─→ StakingFacet.fundRewardPool()
-   │
-   ├─ Buyback & Burn: $1.70-3.40 (20-40%)
-   │  └─→ buybackAccumulatorUsdc (if revenue targets met)
-   │
-   └─ Remaining Fees: $4.25-2.55
-      ├─ Platform Operations: Variable
-      ├─ DAO/Union Treasury: $1.00 (1%)
-      ├─ Development Fund: $2.50 (2.5%)
-      └─ Platform Gifts: $5.00 (5% - tracked, manual claim)
+├─ Creator payout target: $91.50 (91.5%)
+└─ Total platform-fee target: $8.50 (8.5%)
+   └─ Internal allocation: unresolved; owner-approved fee rules and deployed evidence required
+
+Do not add the separately proposed staking, buyback, treasury, development, gifts, or operations figures until an approved waterfall reconciles their basis and caps.
 ```
 
 ### Token Economics Flow
@@ -1003,34 +915,25 @@ USpeaks represents a comprehensive solution for the decentralized voice economy,
 
 - **Cultural Preservation**: Economic incentives for preserving linguistic heritage
 - **Data-Driven Valuation**: Objective, transparent reputation system
-- **Sustainable Monetization**: 91.5% creator payout with multiple revenue streams
+- **Creator Monetization Target**: 91.5% modeled payout target and multiple proposed revenue streams; deployed rules and transaction results require verification
 - **Community Governance**: DAO structure with explicit role requirements
-- **Technical Excellence**: Diamond Standard architecture with unlimited upgradeability
+- **Technical design**: Diamond Standard architecture; upgrades remain subject to facet, chain, governance, and operational constraints
 
 ### Key Differentiators
 
-1. **Fair Launch**: LBP ensures transparent price discovery without insider advantage
+1. **Proposed LBP**: Intended to support price discovery; it cannot ensure fairness or eliminate insider advantage
 2. **Sustainable Economics**: Revenue-driven staking and buyback (not speculation-driven)
 3. **Cultural Impact**: An innovative platform designed to economically incentivize language preservation
-4. **Technical Excellence**: Diamond Standard architecture with rigorous testing and formal verification
-5. **Community Ownership**: DAO governance from day one, gradual decentralization
+4. **Technical design**: Diamond Standard architecture; testing, independent audit, and formal verification status must be stated from current evidence
+5. **Community Ownership**: A proposed governance roadmap; current role assignments and control require deployment verification
 
 ### Platform Status
 
-The following core systems are implemented and tested on-chain:
-- Voice asset management and trading
-- Dataset creation and licensing
-- Governance and DAO operations
-- Staking and reward distribution
-- Buyback and burn mechanisms
+Release acceptance remains in progress. Focused local Foundry suites pass on current contract PR source for proposal queue behavior (56 tests), treasury approval observability (39 tests), and vesting edge cases (36 tests) plus the beneficiary-credit/supply-conservation regression (1 test). Contract PRs #189–#192 remain open drafts. Local focused test results do not establish deployed behavior. The current hosted Foundry and security checks show failure before job start due to repository account billing/spending-limit status; no deployment verification has been recorded for those changes. Base Sepolia marketplace/governance workflows and production privacy rollout also remain unverified. Local tests do not establish deployed behavior, so this paper does not claim that all listed systems are live or fully tested on-chain.
 
 ### Launch Strategy
 
-The LBP launch ensures:
-- **Fair Distribution**: No insider advantage
-- **Price Discovery**: Market-driven valuation
-- **Liquidity Building**: Protocol-owned liquidity from day one
-- **Community Participation**: Open to all participants
+A proposed LBP is intended to support price discovery. Final pool funding, allocation, timing, contract configuration, and participant access must be verified before external distribution. Price, proceeds, liquidity, and distribution fairness depend on those choices and market participation; they are not guaranteed.
 
 ### Roadmap
 
@@ -1056,15 +959,15 @@ The LBP launch ensures:
 
 ### Join the Voice Revolution
 
-USpeaks is building the infrastructure for the future of voice—where creators are fairly compensated, cultures are preserved, and communities govern their own platforms.
+USpeaks proposes infrastructure for voice asset ownership and licensing, with creator compensation, cultural preservation, and community governance as goals subject to implementation and adoption.
 
-**Participate in the LBP**: Fair launch, transparent pricing, community-driven.
+**Proposed LBP**: Intended to support price discovery; fairness, transparency, and participant access depend on final design and execution.
 
-**Build on USpeaks**: Open protocol, comprehensive documentation, developer-friendly.
+**Build on USpeaks**: Developer access and documentation links must be verified before publication.
 
 **Preserve Culture**: Economic incentives for linguistic heritage preservation.
 
-**Govern Together**: DAO structure with explicit, transparent role requirements.
+**Govern Together**: Proposed DAO structure; role assignment and governance controls require deployment verification.
 
 ---
 
@@ -1072,29 +975,29 @@ USpeaks is building the infrastructure for the future of voice—where creators 
 
 This section outlines material risks associated with the USpeaks platform and USPK token. Participants should carefully consider these factors before engaging with the platform.
 
-**Forward-Looking Statements.** This document contains forward-looking statements regarding the platform's roadmap, projected revenue, token burn trajectories, and ecosystem growth. These projections are estimates based on current assumptions and are not guarantees of future performance. Actual results may differ materially.
+**Forward-Looking Statements.** This owner-review draft contains modeled scenarios and proposed roadmap items. They are assumptions, not forecasts or commitments; actual results may differ materially or not occur.
 
-**No Guarantee of Token Value.** USPK is a utility token designed for platform governance, staking, and participation. Nothing in this document constitutes financial advice or a guarantee of token value appreciation. The token price is determined by market forces and may fluctuate significantly.
+**No Guarantee of Token Value.** This document describes proposed token uses but makes no legal classification of USPK. It is not financial, investment, tax, or legal advice and does not guarantee token value or appreciation. Any token price may fluctuate and could fall to zero.
 
-**Governance-Controlled Parameters.** Fee structures, staking allocations, buyback percentages, and other economic parameters described in this document are subject to change through DAO governance proposals. Token holders should understand that these parameters may be modified by community vote.
+**Governance-Controlled Parameters.** Fee structures, staking allocations, buyback percentages, and other economic parameters are design proposals. Whether they can be changed through deployed governance, and which actors hold those permissions, requires current contract and role evidence.
 
-**Smart Contract Risk.** While USpeaks smart contracts have been designed with security best practices (explicit role assignment, MEV protection, emergency systems), all smart contracts carry inherent risks including potential vulnerabilities, upgrade risks, and interaction risks with external protocols.
+**Smart Contract Risk.** Smart contracts can contain vulnerabilities and may be affected by upgrades, permissions, external dependencies, or interactions with other protocols. This draft does not establish that the current implementation has specific security controls, MEV protection, an independent audit, or deployed emergency systems; verify each claim against current code, audit, and deployment evidence.
 
 **Regulatory Uncertainty.** The regulatory landscape for digital assets, tokens, and decentralized platforms is evolving across jurisdictions. USpeaks and USPK may be subject to varying regulatory requirements depending on your jurisdiction. Platform availability and token accessibility may be restricted in certain regions. Participants are responsible for understanding and complying with the laws and regulations applicable to them.
 
-**Market and Liquidity Risk.** Token liquidity depends on market participation. The LBP launch mechanism is designed for fair price discovery but does not guarantee sufficient post-launch liquidity. Revenue projections assume marketplace adoption that may not materialize as expected.
+**Market and Liquidity Risk.** Token liquidity depends on market participation. A proposed LBP may support price discovery, but it cannot guarantee fair distribution or sufficient post-launch liquidity. Revenue projections assume marketplace adoption that may not materialize as expected.
 
 **Technical Risk.** The platform depends on the Base network (Ethereum L2), IPFS, and oracle services. Disruptions to these underlying systems could affect platform availability and functionality.
 
 ---
 
 **For More Information**:
-- Technical Documentation: *Available on the USpeaks developer portal*
-- Platform Overview: *See the USpeaks website*
+- Technical documentation: Add a verified URL before external distribution.
+- Platform overview: Add a verified URL before external distribution.
 
 **Contact**:
-- General inquiries: *[Contact Link / Portal]*
+- General inquiries: Add an approved contact channel before external distribution.
 
 ---
 
-*This lite paper reflects the current codebase implementation as of January 2026. All specifications are subject to governance approval and may evolve through community proposals. This document does not constitute an offer of securities or solicitation of investment in any jurisdiction.*
+*This owner-review draft reflects design targets and available release evidence as of December 22, 2026. It is not an approved APLA packet, must not be externally distributed or used as a deployment specification, and does not establish that features are deployed or live. Have qualified counsel review applicable legal statements before publication.*
