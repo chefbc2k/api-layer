@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T15:28:13.247Z",
+  "generatedAt": "2026-12-22T19:29:05.454Z",
   "summary": "proven working",
   "totals": {
-    "artifactTransactionHashes": 4429,
+    "artifactTransactionHashes": 4462,
     "includedArtifacts": 21,
     "skippedArtifacts": 0,
-    "indexedReceipts": 4429,
+    "indexedReceipts": 4462,
     "provenWriteMethods": 157,
     "catalogWriteMethods": 260,
     "remainingWriteMethods": 103,
-    "rawEvents": 6702,
-    "projectionRows": 4452
+    "rawEvents": 6747,
+    "projectionRows": 4483
   },
   "reports": {
     "AccessControlFacet.configureRole": {
@@ -31007,7 +31007,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -33198,6 +33198,58 @@
           "methodKey": "DiamondCutFacet.setTrustedInitCodehash",
           "affectedFacet": "DiamondCutFacet",
           "methodSignature": "setTrustedInitCodehash(address,bytes32)",
+          "txHash": "0xbf3f31d300ff0e36644fdaf3eb3d06fa2ff51fbe2ed4428aca154ce6db309424",
+          "blockNumber": 51,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "3",
+              "logIndex": 0,
+              "eventKey": "DiamondCutFacet.TrustedInitCodehashSet(address,bytes32)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "3"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "51",
+                  "block_hash": "0xccc268a2f0cf77490424414bcb382ca8232adb95711e5db298ca7f0ed17da880"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/control-plane-admin-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "DiamondCutFacet.setTrustedInitCodehash",
+          "affectedFacet": "DiamondCutFacet",
+          "methodSignature": "setTrustedInitCodehash(address,bytes32)",
           "txHash": "0xbfa08fbe2404643da916be7317e70d7ba32161650837eb91d56b8ffd29fb9716",
           "blockNumber": 68300786,
           "receipt": {
@@ -33820,7 +33872,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "DiamondCutFacet.setTrustedInitContract": {
       "routes": [
@@ -33829,7 +33882,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -34801,6 +34854,58 @@
                 {
                   "block_number": "73291629",
                   "block_hash": "0x3b5a37e985c5d6ebdc99b4a1e4f6758d363a3af4cb8fc6a8c93a7e97890a1666"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/control-plane-admin-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "DiamondCutFacet.setTrustedInitContract",
+          "affectedFacet": "DiamondCutFacet",
+          "methodSignature": "setTrustedInitContract(address,bool)",
+          "txHash": "0x4d8d510e29eaa8a2b8f9d42185ff6272d3ad01924c1316692617a6cca3e728dd",
+          "blockNumber": 49,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "1",
+              "logIndex": 0,
+              "eventKey": "DiamondCutFacet.TrustedInitContractSet(address,bool)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "1"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "49",
+                  "block_hash": "0x3d1fd1e046ccd22266635395921b0ca7a91b290981c316e4d9633777614cecd7"
                 }
               ]
             }
@@ -36642,7 +36747,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "DiamondCutFacet.setTrustedInitSelector": {
       "routes": [
@@ -36651,7 +36757,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -39362,6 +39468,58 @@
           "methodKey": "DiamondCutFacet.setTrustedInitSelector",
           "affectedFacet": "DiamondCutFacet",
           "methodSignature": "setTrustedInitSelector(address,bytes4,bool)",
+          "txHash": "0xf543e475d65808ecb8b1205c8ed9c06e42e508fa9a474cd04f9b8fc0ac69ca0d",
+          "blockNumber": 50,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "2",
+              "logIndex": 0,
+              "eventKey": "DiamondCutFacet.TrustedInitSelectorSet(address,bytes4,bool)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "2"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "50",
+                  "block_hash": "0xeb44a3eadc482d6678a17839f7a5d89bac5bce77fefc18dfd87293d01358059b"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/control-plane-admin-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "DiamondCutFacet.setTrustedInitSelector",
+          "affectedFacet": "DiamondCutFacet",
+          "methodSignature": "setTrustedInitSelector(address,bytes4,bool)",
           "txHash": "0xfa146e525193087384af328dfb5d031b30fee0f4dce8e5f1151024004fd95d0c",
           "blockNumber": 73291768,
           "receipt": {
@@ -39464,7 +39622,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "EchoScoreFacetV3.batchUpdateScores": {
       "routes": [
@@ -48044,7 +48203,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -48072,6 +48231,50 @@
                 {
                   "block_number": "73291633",
                   "block_hash": "0xd9417d287fe93f50dd8a71cc89a5b063d24c71386bacf87f818f75b07aca3876"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/control-plane-admin-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "EmergencyFacet.setEmergencyTimeout",
+          "affectedFacet": "EmergencyFacet",
+          "methodSignature": "setEmergencyTimeout(uint256)",
+          "txHash": "0x2fb15705e1b3515ecba4ff2406c369db1bb4c97c92d056ad471841226c457654",
+          "blockNumber": 53,
+          "receipt": {
+            "status": 1,
+            "logCount": 0
+          },
+          "decodedEvents": [],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 0,
+              "rowIds": []
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "53",
+                  "block_hash": "0x078d6f8320b51d2e4d61420b64b6e5a32ac292a8f31d0960a404d483efbfce38"
                 }
               ]
             }
@@ -48533,7 +48736,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "EmergencyFacet.setResumeDelay": {
       "routes": [
@@ -48542,7 +48746,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -48570,6 +48774,50 @@
                 {
                   "block_number": "73291632",
                   "block_hash": "0xaa6195cf3a3f1556a89d67a41ac3041d6d801e349d6cf6734f5d1a3244b6d967"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/control-plane-admin-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "EmergencyFacet.setResumeDelay",
+          "affectedFacet": "EmergencyFacet",
+          "methodSignature": "setResumeDelay(uint256)",
+          "txHash": "0x37216bb4ad070ccdc063436c18df046f4d08a9e63806e7950456b57738755780",
+          "blockNumber": 52,
+          "receipt": {
+            "status": 1,
+            "logCount": 0
+          },
+          "decodedEvents": [],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 0,
+              "rowIds": []
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "52",
+                  "block_hash": "0xef0d8d2f409e2659e9a2c45df962ff25da979165c4deee9320273d646eba31cc"
                 }
               ]
             }
@@ -49031,7 +49279,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "EmergencyFacet.startRecovery": {
       "routes": [
@@ -51022,7 +51271,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -53234,6 +53483,69 @@
           "methodKey": "EmergencyWithdrawalFacet.setRecipientWhitelist",
           "affectedFacet": "EmergencyWithdrawalFacet",
           "methodSignature": "setRecipientWhitelist(address,bool)",
+          "txHash": "0x90b07a521827fc8e414c4847c14a015280fe3787e319a78016f305ee905bc0f3",
+          "blockNumber": 54,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "4",
+              "logIndex": 0,
+              "eventKey": "EmergencyWithdrawalFacet.RecipientWhitelisted(address,bool)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "4"
+              ]
+            },
+            "projections": [
+              {
+                "table": "emergency_withdrawals",
+                "rowCount": 1,
+                "rowIds": [
+                  "1"
+                ],
+                "sourceRawEventIds": [
+                  "4"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "54",
+                  "block_hash": "0x249d948e2804b8cda4a4fab6fba79f8bcd82bf7556b1e1ea827f1495081e3d96"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/control-plane-admin-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "EmergencyWithdrawalFacet.setRecipientWhitelist",
+          "affectedFacet": "EmergencyWithdrawalFacet",
+          "methodSignature": "setRecipientWhitelist(address,bool)",
           "txHash": "0x9a522094a8db605d7759183d008070d639625cc2ba78f744181e90042cd29e2f",
           "blockNumber": 63103825,
           "receipt": {
@@ -54429,7 +54741,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "EmergencyWithdrawalFacet.updateWithdrawalConfig": {
       "routes": [
@@ -54438,7 +54751,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -55012,6 +55325,69 @@
           "methodKey": "EmergencyWithdrawalFacet.updateWithdrawalConfig",
           "affectedFacet": "EmergencyWithdrawalFacet",
           "methodSignature": "updateWithdrawalConfig(uint256,uint256,uint256,bool,uint256)",
+          "txHash": "0xeabc3a69f1470c12c01c8409ca71748a5f12845471cee973656c87631a74e417",
+          "blockNumber": 55,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "5",
+              "logIndex": 0,
+              "eventKey": "EmergencyWithdrawalFacet.WithdrawalConfigUpdated(uint256,uint256,uint256,bool,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "5"
+              ]
+            },
+            "projections": [
+              {
+                "table": "emergency_withdrawals",
+                "rowCount": 1,
+                "rowIds": [
+                  "2"
+                ],
+                "sourceRawEventIds": [
+                  "5"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "55",
+                  "block_hash": "0x43238c035979e289e8781e289ad26b5ad0ec5d92f27c7d384969e5da3e15d208"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/control-plane-admin-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "EmergencyWithdrawalFacet.updateWithdrawalConfig",
+          "affectedFacet": "EmergencyWithdrawalFacet",
+          "methodSignature": "updateWithdrawalConfig(uint256,uint256,uint256,bool,uint256)",
           "txHash": "0xf026af7527c6a3f1eae704f34fffc85463d77859f24f10aa859734249e5750d2",
           "blockNumber": 72488901,
           "receipt": {
@@ -55136,7 +55512,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "MarketplaceFacet.cancelListing": {
       "routes": [
@@ -110034,7 +110411,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -110545,6 +110922,69 @@
           "methodKey": "UpgradeControllerFacet.setUpgradeControlEnforced",
           "affectedFacet": "UpgradeControllerFacet",
           "methodSignature": "setUpgradeControlEnforced(bool)",
+          "txHash": "0xcae5d2c7bdc4f35454f36871d934ed4f06d748484aea7c70232a710dc17c43da",
+          "blockNumber": 56,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "6",
+              "logIndex": 0,
+              "eventKey": "UpgradeControllerFacet.UpgradeControlEnforcementSet(bool)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "6"
+              ]
+            },
+            "projections": [
+              {
+                "table": "upgrade_requests",
+                "rowCount": 1,
+                "rowIds": [
+                  "1"
+                ],
+                "sourceRawEventIds": [
+                  "6"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "56",
+                  "block_hash": "0x5e2ae8089c03882823efadaeee1445a8c837b1c817cff108432ba6c81ee76105"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/control-plane-admin-receipts.json"
+            ],
+            "producers": [
+              "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "UpgradeControllerFacet.setUpgradeControlEnforced",
+          "affectedFacet": "UpgradeControllerFacet",
+          "methodSignature": "setUpgradeControlEnforced(bool)",
           "txHash": "0xd70304b08012a381186ef1abc95e4fa43b0c94ae23a2b0850c3d600c82ab7c76",
           "blockNumber": 68246992,
           "receipt": {
@@ -110732,7 +111172,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "VoiceAssetFacet.approveVoiceAsset": {
       "routes": [
@@ -120847,7 +121288,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -129161,6 +129602,77 @@
           "methodKey": "VoiceAssetFacet.registerVoiceAsset",
           "affectedFacet": "VoiceAssetFacet",
           "methodSignature": "registerVoiceAsset(string,uint256)",
+          "txHash": "0x261c83b04f9ca735eb12f5ccaebb65413dffd2f01e7e5b3200f7974bbefcade6",
+          "blockNumber": 60,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "11",
+              "logIndex": 0,
+              "eventKey": "VoiceAssetFacet.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "12",
+              "logIndex": 1,
+              "eventKey": "VoiceAssetFacet.VoiceAssetRegistered(bytes32,address,string,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "11",
+                "12"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_assets",
+                "rowCount": 2,
+                "rowIds": [
+                  "5",
+                  "6"
+                ],
+                "sourceRawEventIds": [
+                  "11",
+                  "12"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "60",
+                  "block_hash": "0xf46f7a296482996bc7babfe9c5970770fd8b41ee8605895131f6227c517de9cd"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceAssetFacet.registerVoiceAsset",
+          "affectedFacet": "VoiceAssetFacet",
+          "methodSignature": "registerVoiceAsset(string,uint256)",
           "txHash": "0x267586918a538c3da0a1887a417e5c4da0acaafdef5b769ef509e112966d0ee7",
           "blockNumber": 72308073,
           "receipt": {
@@ -136252,6 +136764,77 @@
             ],
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceAssetFacet.registerVoiceAsset",
+          "affectedFacet": "VoiceAssetFacet",
+          "methodSignature": "registerVoiceAsset(string,uint256)",
+          "txHash": "0x47465c68ce85e13b2e6222ae919db930db9d6daac08cec54a4dd89a199a71e6d",
+          "blockNumber": 58,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "7",
+              "logIndex": 0,
+              "eventKey": "VoiceAssetFacet.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "8",
+              "logIndex": 1,
+              "eventKey": "VoiceAssetFacet.VoiceAssetRegistered(bytes32,address,string,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "7",
+                "8"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_assets",
+                "rowCount": 2,
+                "rowIds": [
+                  "1",
+                  "2"
+                ],
+                "sourceRawEventIds": [
+                  "7",
+                  "8"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "58",
+                  "block_hash": "0xa822bb05972b1423d29befee735b6030cbd70d143fc55f22143f81377356208a"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
             ],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
@@ -156425,6 +157008,77 @@
           "methodKey": "VoiceAssetFacet.registerVoiceAsset",
           "affectedFacet": "VoiceAssetFacet",
           "methodSignature": "registerVoiceAsset(string,uint256)",
+          "txHash": "0xa97dd67ce313c21b76c4c8dc3522cc65c54a89e9d93dbb9ee8260dadd87b7314",
+          "blockNumber": 61,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "13",
+              "logIndex": 0,
+              "eventKey": "VoiceAssetFacet.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "14",
+              "logIndex": 1,
+              "eventKey": "VoiceAssetFacet.VoiceAssetRegistered(bytes32,address,string,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "13",
+                "14"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_assets",
+                "rowCount": 2,
+                "rowIds": [
+                  "7",
+                  "8"
+                ],
+                "sourceRawEventIds": [
+                  "13",
+                  "14"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "61",
+                  "block_hash": "0x94f7c125eefb027e1e68c80955ba1b9c9068b7e030ebe1e1fcf4d7eb5c5275d5"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceAssetFacet.registerVoiceAsset",
+          "affectedFacet": "VoiceAssetFacet",
+          "methodSignature": "registerVoiceAsset(string,uint256)",
           "txHash": "0xaa30de04fce180aba6ef8379779f83cd9dbc291544e31cc7c371c696e0e0bf30",
           "blockNumber": 63110497,
           "receipt": {
@@ -164141,6 +164795,77 @@
                 {
                   "block_number": "65839593",
                   "block_hash": "0x27c5db1fbaacce18f0454a1186c059506acd723406c7130518078d2650440136"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceAssetFacet.registerVoiceAsset",
+          "affectedFacet": "VoiceAssetFacet",
+          "methodSignature": "registerVoiceAsset(string,uint256)",
+          "txHash": "0xce90efd0168ddef7f537a343bbab055219415bffdbb3dc7427eff0163aa59a1f",
+          "blockNumber": 59,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "9",
+              "logIndex": 0,
+              "eventKey": "VoiceAssetFacet.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "10",
+              "logIndex": 1,
+              "eventKey": "VoiceAssetFacet.VoiceAssetRegistered(bytes32,address,string,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "9",
+                "10"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_assets",
+                "rowCount": 2,
+                "rowIds": [
+                  "3",
+                  "4"
+                ],
+                "sourceRawEventIds": [
+                  "9",
+                  "10"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "59",
+                  "block_hash": "0xf586560a40d0b703f377ed6d9202aee71634e9072c849fbf31c0fe31fd4586d4"
                 }
               ]
             }
@@ -173676,7 +174401,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "VoiceAssetFacet.revokeUser": {
       "routes": [
@@ -189309,7 +190035,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -189731,6 +190457,79 @@
                 {
                   "block_number": "73291653",
                   "block_hash": "0xced1bf6b5d767d6bec570376b795b09fd48fd354355d4633a27567cafdf047b2"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceDatasetFacet.appendAssets",
+          "affectedFacet": "VoiceDatasetFacet",
+          "methodSignature": "appendAssets(uint256,uint256[])",
+          "txHash": "0x226df744e0f8db05e279cd698d41108ef42f4649db424ef5d4f024b4bc9d7872",
+          "blockNumber": 63,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "18",
+              "logIndex": 0,
+              "eventKey": "VoiceDatasetFacet.AssetsAppended(uint256,uint256[])"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "18"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_dataset_members",
+                "rowCount": 1,
+                "rowIds": [
+                  "1"
+                ],
+                "sourceRawEventIds": [
+                  "18"
+                ]
+              },
+              {
+                "table": "voice_datasets",
+                "rowCount": 1,
+                "rowIds": [
+                  "4"
+                ],
+                "sourceRawEventIds": [
+                  "18"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "63",
+                  "block_hash": "0x2f23de5e6e61f9927a3b6c6061d94f991bd82ad10bbd478414d8c4212d24830b"
                 }
               ]
             }
@@ -191869,7 +192668,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "VoiceDatasetFacet.burnDataset": {
       "routes": [
@@ -191878,7 +192678,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -193775,6 +194575,69 @@
           "methodKey": "VoiceDatasetFacet.burnDataset",
           "affectedFacet": "VoiceDatasetFacet",
           "methodSignature": "burnDataset(uint256)",
+          "txHash": "0xf5fa46d3164417fffbb5ce046cbea945de4641fbf7548c7b12206e1108bcf3a6",
+          "blockNumber": 69,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "24",
+              "logIndex": 0,
+              "eventKey": "VoiceDatasetFacet.DatasetBurned(uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "24"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_datasets",
+                "rowCount": 1,
+                "rowIds": [
+                  "10"
+                ],
+                "sourceRawEventIds": [
+                  "24"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "69",
+                  "block_hash": "0x8d604208d2df94838927266658fdf6fcf83e4537d38491f411d6bc1bb5c41c6a"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceDatasetFacet.burnDataset",
+          "affectedFacet": "VoiceDatasetFacet",
+          "methodSignature": "burnDataset(uint256)",
           "txHash": "0xf85bebbb47b82983537d038e48887db317176bf760bd943f2df048f93bbb3c19",
           "blockNumber": 68174078,
           "receipt": {
@@ -193962,7 +194825,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "VoiceDatasetFacet.createDataset": {
       "routes": [
@@ -193971,7 +194835,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -202510,6 +203374,85 @@
           "methodKey": "VoiceDatasetFacet.createDataset",
           "affectedFacet": "VoiceDatasetFacet",
           "methodSignature": "createDataset(string,uint256[],uint256,string,uint96)",
+          "txHash": "0xef474c63c46bf05aea224be5518ef2f8adcb190822b3a22e356dbcaba6bdecbc",
+          "blockNumber": 62,
+          "receipt": {
+            "status": 1,
+            "logCount": 3
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "15",
+              "logIndex": 0,
+              "eventKey": "VoiceDatasetFacet.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "16",
+              "logIndex": 1,
+              "eventKey": "VoiceDatasetFacet.DatasetRoyaltyPayeeSet(uint256,address,address)"
+            },
+            {
+              "rawEventId": "17",
+              "logIndex": 2,
+              "eventKey": "VoiceDatasetFacet.DatasetCreated(uint256,address,string,uint256[],uint256,string,uint96)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 3,
+              "rowIds": [
+                "15",
+                "16",
+                "17"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_datasets",
+                "rowCount": 3,
+                "rowIds": [
+                  "1",
+                  "2",
+                  "3"
+                ],
+                "sourceRawEventIds": [
+                  "15",
+                  "16",
+                  "17"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "62",
+                  "block_hash": "0x9faa1feead8d2ce86ac7d92bad8250902307808d7058a6bf3fb79572653df365"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceDatasetFacet.createDataset",
+          "affectedFacet": "VoiceDatasetFacet",
+          "methodSignature": "createDataset(string,uint256[],uint256,string,uint96)",
           "txHash": "0xf041cb6cbe65a59d66f8928d01859da805a094feaab8694ec1395adf10fa4455",
           "blockNumber": 72337299,
           "receipt": {
@@ -203377,7 +204320,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "VoiceDatasetFacet.removeAsset": {
       "routes": [
@@ -203386,7 +204330,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -203895,6 +204839,79 @@
             ],
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceDatasetFacet.removeAsset",
+          "affectedFacet": "VoiceDatasetFacet",
+          "methodSignature": "removeAsset(uint256,uint256)",
+          "txHash": "0x22261603649f25d7a69c696f9ebfdfc6614a885199be264d4371cb6a8bfc0e05",
+          "blockNumber": 64,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "19",
+              "logIndex": 0,
+              "eventKey": "VoiceDatasetFacet.AssetRemoved(uint256,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "19"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_dataset_members",
+                "rowCount": 1,
+                "rowIds": [
+                  "2"
+                ],
+                "sourceRawEventIds": [
+                  "19"
+                ]
+              },
+              {
+                "table": "voice_datasets",
+                "rowCount": 1,
+                "rowIds": [
+                  "5"
+                ],
+                "sourceRawEventIds": [
+                  "19"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "64",
+                  "block_hash": "0x7e81fb253b6ef13ff5a26e4bda193966c5bfc578da69e197b4bfc4779e552915"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
             ],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
@@ -205946,7 +206963,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "VoiceDatasetFacet.setDatasetStatus": {
       "routes": [
@@ -205955,7 +206973,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -208104,6 +209122,69 @@
           "methodKey": "VoiceDatasetFacet.setDatasetStatus",
           "affectedFacet": "VoiceDatasetFacet",
           "methodSignature": "setDatasetStatus(uint256,bool)",
+          "txHash": "0xf4c2c952a6219e0f7eadf9c0b7c286455a2ef7854bc693c4993c615c828e5786",
+          "blockNumber": 68,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "23",
+              "logIndex": 0,
+              "eventKey": "VoiceDatasetFacet.DatasetStatusChanged(uint256,bool)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "23"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_datasets",
+                "rowCount": 1,
+                "rowIds": [
+                  "9"
+                ],
+                "sourceRawEventIds": [
+                  "23"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "68",
+                  "block_hash": "0x06d2c8015994b740a8726360961d1debcdc9d772e98ceb366ca2f006a06b21ff"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceDatasetFacet.setDatasetStatus",
+          "affectedFacet": "VoiceDatasetFacet",
+          "methodSignature": "setDatasetStatus(uint256,bool)",
           "txHash": "0xff7ca3441ff3d512acdcb9504b0c58f67990eb525c779ca80289904d8664dc2c",
           "blockNumber": 73291796,
           "receipt": {
@@ -208165,7 +209246,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "VoiceDatasetFacet.setLicense": {
       "routes": [
@@ -208174,7 +209256,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -209544,6 +210626,69 @@
                 {
                   "block_number": "72332035",
                   "block_hash": "0x19625003dd44c9acf43d4e021dfdffc774917d0c3ce09edf5bdd75870e1be939"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceDatasetFacet.setLicense",
+          "affectedFacet": "VoiceDatasetFacet",
+          "methodSignature": "setLicense(uint256,uint256)",
+          "txHash": "0x5facb947ec319982e09c0ead2af779df185c04b98d24e7848a96e02fc151b5a5",
+          "blockNumber": 65,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "20",
+              "logIndex": 0,
+              "eventKey": "VoiceDatasetFacet.LicenseChanged(uint256,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "20"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_datasets",
+                "rowCount": 1,
+                "rowIds": [
+                  "6"
+                ],
+                "sourceRawEventIds": [
+                  "20"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "65",
+                  "block_hash": "0xb7e5ed6d07e612f875b75583e90acb43ac28166fb4eda70a56f7b9bd916ae018"
                 }
               ]
             }
@@ -211896,7 +213041,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "VoiceDatasetFacet.setMaxAssetsPerDataset": {
       "routes": [
@@ -212183,7 +213329,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -214710,6 +215856,69 @@
           "methodKey": "VoiceDatasetFacet.setMetadata",
           "affectedFacet": "VoiceDatasetFacet",
           "methodSignature": "setMetadata(uint256,string)",
+          "txHash": "0xadd1371c706494653ff0053cc691d56090bbdb64dced91e341ac07f3d1add62e",
+          "blockNumber": 66,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "21",
+              "logIndex": 0,
+              "eventKey": "VoiceDatasetFacet.MetadataChanged(uint256,string)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "21"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_datasets",
+                "rowCount": 1,
+                "rowIds": [
+                  "7"
+                ],
+                "sourceRawEventIds": [
+                  "21"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "66",
+                  "block_hash": "0x3335d271d405b9d6831d97cc3b2d9bca24a9ca6fb0d81b2cd0b98cee330ce916"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceDatasetFacet.setMetadata",
+          "affectedFacet": "VoiceDatasetFacet",
+          "methodSignature": "setMetadata(uint256,string)",
           "txHash": "0xaf89f5df5760c8a000276294965d676395a9892b722faa36895f4c5c43ba2cbb",
           "blockNumber": 63071435,
           "receipt": {
@@ -215905,7 +217114,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "VoiceDatasetFacet.setRoyalty": {
       "routes": [
@@ -215914,7 +217124,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -216038,6 +217248,69 @@
             ],
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceDatasetFacet.setRoyalty",
+          "affectedFacet": "VoiceDatasetFacet",
+          "methodSignature": "setRoyalty(uint256,uint96)",
+          "txHash": "0x0bf1a5d5fc55217186734aad829ae9ff6f22b0467e2a67b66075a26361a3c4d8",
+          "blockNumber": 67,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "22",
+              "logIndex": 0,
+              "eventKey": "VoiceDatasetFacet.RoyaltySet(uint256,uint96)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "22"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_datasets",
+                "rowCount": 1,
+                "rowIds": [
+                  "8"
+                ],
+                "sourceRawEventIds": [
+                  "22"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "67",
+                  "block_hash": "0x67f3d88e48ea3025fffebbf50588559976780887ee8e1d8569cee7db75597148"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
             ],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
@@ -218124,7 +219397,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "VoiceLicenseFacet.createLicense": {
       "routes": [
@@ -218133,7 +219407,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -218180,6 +219454,69 @@
                 {
                   "block_number": "63024304",
                   "block_hash": "0x9fd8611f2c61da1ec8d77caf2f9ce5c74f730ac3f1d2b15343827d1c868931c1"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceLicenseFacet.createLicense",
+          "affectedFacet": "VoiceLicenseFacet",
+          "methodSignature": "createLicense(address,bytes32,(bytes32,uint256,uint256,uint256,bool,string[],string[]))",
+          "txHash": "0x07b34c2b55280f5ba51cd2f877ae70cb7660e32d669143419f343c075bbc55ed",
+          "blockNumber": 76,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "29",
+              "logIndex": 0,
+              "eventKey": "VoiceLicenseFacet.LicenseCreated(bytes32,address,bytes32,uint256,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "29"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_licenses",
+                "rowCount": 1,
+                "rowIds": [
+                  "1"
+                ],
+                "sourceRawEventIds": [
+                  "29"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "76",
+                  "block_hash": "0x3b31595bbe946f1cd08ec909a6c6d060936021b50cde8a8d658988420dfc375b"
                 }
               ]
             }
@@ -221855,7 +223192,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "VoiceLicenseFacet.recordLicensedUsage": {
       "routes": [
@@ -221864,7 +223202,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -224072,6 +225410,77 @@
           "methodKey": "VoiceLicenseFacet.recordLicensedUsage",
           "affectedFacet": "VoiceLicenseFacet",
           "methodSignature": "recordLicensedUsage(bytes32,bytes32)",
+          "txHash": "0x8806ec7e5119a5499e8cc977cd980201a4f49b32b36906770fbb0b49f4560ae8",
+          "blockNumber": 77,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "30",
+              "logIndex": 0,
+              "eventKey": "VoiceLicenseFacet.VoiceAssetUsed(bytes32,bytes32,address)"
+            },
+            {
+              "rawEventId": "31",
+              "logIndex": 1,
+              "eventKey": "VoiceLicenseFacet.LicenseUsed(bytes32,address,bytes32,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "30",
+                "31"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_licenses",
+                "rowCount": 2,
+                "rowIds": [
+                  "2",
+                  "3"
+                ],
+                "sourceRawEventIds": [
+                  "30",
+                  "31"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "77",
+                  "block_hash": "0xe76a38ab651dd965284bbf8d11f336f78df55044ee37859877c431503a188e6f"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceLicenseFacet.recordLicensedUsage",
+          "affectedFacet": "VoiceLicenseFacet",
+          "methodSignature": "recordLicensedUsage(bytes32,bytes32)",
           "txHash": "0x8824b6ee3def72bbb94430ab040b58efb1cbd74bc8f02cac7e1707664b72cb25",
           "blockNumber": 68801218,
           "receipt": {
@@ -226058,7 +227467,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "VoiceLicenseFacet.revokeLicense": {
       "routes": [
@@ -226067,7 +227477,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -228405,6 +229815,69 @@
           "methodKey": "VoiceLicenseFacet.revokeLicense",
           "affectedFacet": "VoiceLicenseFacet",
           "methodSignature": "revokeLicense(bytes32,bytes32,address,string)",
+          "txHash": "0x8e97c1389bbcfb0cb87d7412d4634c08db1b75b9e30bf38c1c36d755adeeab06",
+          "blockNumber": 78,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "32",
+              "logIndex": 0,
+              "eventKey": "VoiceLicenseFacet.LicenseRevoked(bytes32,bytes32,address,string)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "32"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_licenses",
+                "rowCount": 1,
+                "rowIds": [
+                  "4"
+                ],
+                "sourceRawEventIds": [
+                  "32"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "78",
+                  "block_hash": "0x10fc198530f7eb19cf1aa8cea8daabc35d903816d90a70fd96d22ffb510716ee"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceLicenseFacet.revokeLicense",
+          "affectedFacet": "VoiceLicenseFacet",
+          "methodSignature": "revokeLicense(bytes32,bytes32,address,string)",
           "txHash": "0x8ea1497eccb946be6bfcc04914fd2f27d6d942c15fe81b771084b400b2bd1337",
           "blockNumber": 63103959,
           "receipt": {
@@ -229789,7 +231262,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "VoiceLicenseTemplateFacet.createLicenseFromTemplate": {
       "routes": [
@@ -229798,7 +231272,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -231758,6 +233232,69 @@
           "methodKey": "VoiceLicenseTemplateFacet.createLicenseFromTemplate",
           "affectedFacet": "VoiceLicenseTemplateFacet",
           "methodSignature": "createLicenseFromTemplate(bytes32,bytes32,(bytes32,uint256,uint256,uint256,bool,string[],string[]))",
+          "txHash": "0x7c8df061409ec7a10538a26ec71de43c88539da7ce4d9b6b2bbee72d1ccd6888",
+          "blockNumber": 75,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "28",
+              "logIndex": 0,
+              "eventKey": "VoiceLicenseTemplateFacet.LicenseCreated(bytes32,address,bytes32,uint256,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "28"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_license_templates",
+                "rowCount": 1,
+                "rowIds": [
+                  "4"
+                ],
+                "sourceRawEventIds": [
+                  "28"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "75",
+                  "block_hash": "0x247437652a6cff915066276947b0fd7cea2366ccda94df61dd09b243cdeeb91c"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceLicenseTemplateFacet.createLicenseFromTemplate",
+          "affectedFacet": "VoiceLicenseTemplateFacet",
+          "methodSignature": "createLicenseFromTemplate(bytes32,bytes32,(bytes32,uint256,uint256,uint256,bool,string[],string[]))",
           "txHash": "0x7cbb507eea4003af7aee2e7334941a1c4a3216626c92765fb539c67a8d1a2482",
           "blockNumber": 72356492,
           "receipt": {
@@ -233520,7 +235057,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "VoiceLicenseTemplateFacet.createTemplate": {
       "routes": [
@@ -233529,7 +235067,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -235277,6 +236815,69 @@
                 {
                   "block_number": "73281387",
                   "block_hash": "0x2d7a31ba2512b85f12c313b810fd164cbb346c553aa9c26f77672acb28a2bc58"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceLicenseTemplateFacet.createTemplate",
+          "affectedFacet": "VoiceLicenseTemplateFacet",
+          "methodSignature": "createTemplate((address,bool,bool,uint256,uint256,uint256,uint256,uint256,string,string,string[],string[],(bytes32,uint256,uint256,uint256,bool,string[],string[])))",
+          "txHash": "0x343c2a1079ae86245a05194eaefce0328cc849b39aa714792babc60a9ee7e6ae",
+          "blockNumber": 71,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "25",
+              "logIndex": 0,
+              "eventKey": "VoiceLicenseTemplateFacet.TemplateUpdated(bytes32,address,string,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "25"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_license_templates",
+                "rowCount": 1,
+                "rowIds": [
+                  "1"
+                ],
+                "sourceRawEventIds": [
+                  "25"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "71",
+                  "block_hash": "0xca65125c26a352880a471e20665f2dbf4ec2279381f9cb922d318deb33ec5ddf"
                 }
               ]
             }
@@ -240527,7 +242128,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "VoiceLicenseTemplateFacet.setTemplateStatus": {
       "routes": [
@@ -240536,7 +242138,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -240646,6 +242248,69 @@
                 {
                   "block_number": "63103954",
                   "block_hash": "0x273c2b589cb9fc346ee6be975816d3f9ea06277fd171860dcfe49da1e0cad5e2"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceLicenseTemplateFacet.setTemplateStatus",
+          "affectedFacet": "VoiceLicenseTemplateFacet",
+          "methodSignature": "setTemplateStatus(bytes32,bool)",
+          "txHash": "0x050d882250d051c882dd02878960b2a116f776d9a61466c3d516058e983225b2",
+          "blockNumber": 73,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "27",
+              "logIndex": 0,
+              "eventKey": "VoiceLicenseTemplateFacet.TemplateUpdated(bytes32,address,string,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "27"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_license_templates",
+                "rowCount": 1,
+                "rowIds": [
+                  "3"
+                ],
+                "sourceRawEventIds": [
+                  "27"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "73",
+                  "block_hash": "0xf87c62d4c8d9ea20b65a369d7d8d04e01da73fce7cf50b62b0af97704bfc61fb"
                 }
               ]
             }
@@ -244258,7 +245923,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "VoiceLicenseTemplateFacet.updateTemplate": {
       "routes": [
@@ -244267,7 +245933,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -245525,6 +247191,69 @@
             ],
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "VoiceLicenseTemplateFacet.updateTemplate",
+          "affectedFacet": "VoiceLicenseTemplateFacet",
+          "methodSignature": "updateTemplate(bytes32,(address,bool,bool,uint256,uint256,uint256,uint256,uint256,string,string,string[],string[],(bytes32,uint256,uint256,uint256,bool,string[],string[])))",
+          "txHash": "0x4f6b87d44dcb95846c304ced79b48c4362e326e98f4ef5353bf03304548f556b",
+          "blockNumber": 72,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "26",
+              "logIndex": 0,
+              "eventKey": "VoiceLicenseTemplateFacet.TemplateUpdated(bytes32,address,string,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "26"
+              ]
+            },
+            "projections": [
+              {
+                "table": "voice_license_templates",
+                "rowCount": 1,
+                "rowIds": [
+                  "2"
+                ],
+                "sourceRawEventIds": [
+                  "26"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "72",
+                  "block_hash": "0xac26dea0b4fa153465a46f77da85df1a075b85d7d659311d05ef2dec4099537c"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
             ],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
@@ -247989,7 +249718,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "VoiceMetadataFacet.setAnalysisVersion": {
       "routes": [
@@ -259304,7 +261034,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -259984,6 +261714,64 @@
                 {
                   "block_number": "63081351",
                   "block_hash": "0xe611d20b78e2c96013d2091f6aae6d786aedd1e73f9d289ba536418e3549ce5c"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "WhisperBlockFacet.generateAndSetEncryptionKey",
+          "affectedFacet": "WhisperBlockFacet",
+          "methodSignature": "generateAndSetEncryptionKey(bytes32)",
+          "txHash": "0x448332214504a90cdeb3e86724e53520bf99e3b2fdceb6fd582e08ab84fa6902",
+          "blockNumber": 82,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "34",
+              "logIndex": 0,
+              "eventKey": "WhisperBlockFacet.KeyRotated(bytes32,uint256,uint256)"
+            },
+            {
+              "rawEventId": "35",
+              "logIndex": 1,
+              "eventKey": "WhisperBlockFacet.AuditEvent(bytes32,string,bytes32)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "34",
+                "35"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "82",
+                  "block_hash": "0xa9186bfc8d1fdec80e734ee222047ef1b8fcf46452c429978fc021fb14e73eb2"
                 }
               ]
             }
@@ -262731,7 +264519,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "WhisperBlockFacet.grantAccess": {
       "routes": [
@@ -262740,7 +264529,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -267097,6 +268886,64 @@
           "methodKey": "WhisperBlockFacet.grantAccess",
           "affectedFacet": "WhisperBlockFacet",
           "methodSignature": "grantAccess(bytes32,address,uint256)",
+          "txHash": "0xdec33bfb6125686cda824394fc4897af5ab3f8659506561e3bc66e3841b7d644",
+          "blockNumber": 83,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "36",
+              "logIndex": 0,
+              "eventKey": "WhisperBlockFacet.AccessGranted(bytes32,address,uint256)"
+            },
+            {
+              "rawEventId": "37",
+              "logIndex": 1,
+              "eventKey": "WhisperBlockFacet.AuditEvent(bytes32,string,bytes32)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "36",
+                "37"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "83",
+                  "block_hash": "0x0cf2874feb81c14cf1a629ed26ee51ee2de820f5739fe0b009a6dddbe28c01a2"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "WhisperBlockFacet.grantAccess",
+          "affectedFacet": "WhisperBlockFacet",
+          "methodSignature": "grantAccess(bytes32,address,uint256)",
           "txHash": "0xe2417220840a2896efc06002b7ec580aad1353716f6f8d471cc5f918efa5f522",
           "blockNumber": 63024311,
           "receipt": {
@@ -267675,7 +269522,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "WhisperBlockFacet.registerVoiceFingerprint": {
       "routes": [
@@ -267684,7 +269532,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -269866,6 +271714,58 @@
             ],
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "WhisperBlockFacet.registerVoiceFingerprint",
+          "affectedFacet": "WhisperBlockFacet",
+          "methodSignature": "registerVoiceFingerprint(bytes32,bytes)",
+          "txHash": "0x8b103a67f36e77b3cabf87e5b4b1c3af043af77293dc008154b5a8a155658f69",
+          "blockNumber": 81,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "33",
+              "logIndex": 0,
+              "eventKey": "WhisperBlockFacet.VoiceFingerprintUpdated(bytes32,bytes32)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "33"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "81",
+                  "block_hash": "0xdb225a9092f603a34276a93324d636da563b102b3a1c24433a35fb5fcec5f1d1"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
             ],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
@@ -272109,7 +274009,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "WhisperBlockFacet.revokeAccess": {
       "routes": [
@@ -272118,7 +274019,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -272334,6 +274235,64 @@
                 {
                   "block_number": "72332054",
                   "block_hash": "0xd6643169e13823f4f0de62d25b63221461c3138656289adf1fcd31631d15c689"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "WhisperBlockFacet.revokeAccess",
+          "affectedFacet": "WhisperBlockFacet",
+          "methodSignature": "revokeAccess(bytes32,address)",
+          "txHash": "0x1a13c20d5be2fc5b9f8724d62faa088ba8bc60e44892aa3c48d5da59654a18b5",
+          "blockNumber": 84,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "38",
+              "logIndex": 0,
+              "eventKey": "WhisperBlockFacet.AccessRevoked(bytes32,address,uint256)"
+            },
+            {
+              "rawEventId": "39",
+              "logIndex": 1,
+              "eventKey": "WhisperBlockFacet.AuditEvent(bytes32,string,bytes32)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "38",
+                "39"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "84",
+                  "block_hash": "0xb1ee931ecf4f5b4e3e3e19a377bca2cb07d73f5d711db3ddfda7557f7c3d9c14"
                 }
               ]
             }
@@ -275545,7 +277504,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "WhisperBlockFacet.setAuditEnabled": {
       "routes": [
@@ -275916,7 +277876,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -276668,6 +278628,64 @@
             ],
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "WhisperBlockFacet.setOffchainEntropy",
+          "affectedFacet": "WhisperBlockFacet",
+          "methodSignature": "setOffchainEntropy(bytes32,bytes32,address,bytes32,bytes)",
+          "txHash": "0x360df14ff159821900050f27c9afa2ce1bd6286b4e09affce4b22cb7fbce4d3a",
+          "blockNumber": 87,
+          "receipt": {
+            "status": 1,
+            "logCount": 2
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "44",
+              "logIndex": 0,
+              "eventKey": "WhisperBlockFacet.OffchainKeyGenerated(bytes32,bytes)"
+            },
+            {
+              "rawEventId": "45",
+              "logIndex": 1,
+              "eventKey": "WhisperBlockFacet.AuditEvent(bytes32,string,bytes32)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 2,
+              "rowIds": [
+                "44",
+                "45"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "87",
+                  "block_hash": "0x95f8b09ecca36789aa4b37462b2434d808b81ee6fa22d1b479ef903c0407b593"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
             ],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
@@ -279343,7 +281361,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     },
     "WhisperBlockFacet.setTrustedOracle": {
       "routes": [
@@ -280874,7 +282893,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -281488,6 +283507,76 @@
                 {
                   "block_number": "72349291",
                   "block_hash": "0x5622e5543453f9cfac393af8573d8a269bba7761372981b145d0d0cac575659a"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/layer1-remaining.json"
+            ],
+            "producers": [
+              "scripts/verify-layer1-remaining.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "WhisperBlockFacet.updateSystemParameters",
+          "affectedFacet": "WhisperBlockFacet",
+          "methodSignature": "updateSystemParameters(uint256,uint256,uint256)",
+          "txHash": "0xa0da67eea0bb776530304b7df0bdbfcd6f5bfa41d7cf1b4434b46b9a306d2234",
+          "blockNumber": 86,
+          "receipt": {
+            "status": 1,
+            "logCount": 4
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "40",
+              "logIndex": 0,
+              "eventKey": "WhisperBlockFacet.SecurityParametersUpdated(bytes32,uint256)"
+            },
+            {
+              "rawEventId": "41",
+              "logIndex": 1,
+              "eventKey": "WhisperBlockFacet.SecurityParametersUpdated(bytes32,uint256)"
+            },
+            {
+              "rawEventId": "42",
+              "logIndex": 2,
+              "eventKey": "WhisperBlockFacet.SecurityParametersUpdated(bytes32,uint256)"
+            },
+            {
+              "rawEventId": "43",
+              "logIndex": 3,
+              "eventKey": "WhisperBlockFacet.AuditEvent(bytes32,string,bytes32)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 4,
+              "rowIds": [
+                "40",
+                "41",
+                "42",
+                "43"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "86",
+                  "block_hash": "0x258ac8668d2d257e56f6b6ca89fb86c0669d11bb787c37d9e9a9289a2d44e654"
                 }
               ]
             }
@@ -282139,7 +284228,8 @@
       ],
       "finalClassification": "proven working",
       "classification": "proven working",
-      "result": "proven working"
+      "result": "proven working",
+      "surface": "http-mounted"
     }
   }
 }

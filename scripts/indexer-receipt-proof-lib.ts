@@ -45,6 +45,24 @@ export type PersistentMethodReport = Record<string, unknown> & {
 
 export type PersistentProofReports = Record<string, PersistentMethodReport>;
 
+export function describeProvenMethodSurface(endpoint: { httpMethod: string; path: string } | undefined): {
+  routes: string[];
+  surface: "http-mounted" | "contract-only";
+  executionResult: string;
+} {
+  return endpoint
+    ? {
+        routes: [`${endpoint.httpMethod} ${endpoint.path}`],
+        surface: "http-mounted",
+        executionResult: "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
+      }
+    : {
+        routes: [],
+        surface: "contract-only",
+        executionResult: "Contract-only method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed; no HTTP route is exposed",
+      };
+}
+
 export const defaultReceiptProofArtifactProducers: Record<string, string> = {
   "http-contract-receipts.json": "packages/api/src/app.contract-integration.test.ts",
   "api05-emergency-recovery-execution-receipts-2026-12-22.json": "packages/api/src/app.contract-integration.test.ts",

@@ -14,6 +14,7 @@ import { projectionTables } from "../packages/indexer/src/projections/tables.js"
 import {
   buildWriteSelectorMap,
   collectTransactionHashes,
+  describeProvenMethodSurface,
   defaultReceiptProofArtifactProducers,
   evaluateReceiptExpectation,
   mergePersistentProofReports,
@@ -366,14 +367,11 @@ async function runProof(
     };
     const reports = Object.fromEntries(provenMethodKeys.map((methodKey) => {
       const endpoint = httpRegistry.methods[methodKey];
-      if (!endpoint) {
-        throw new Error(`missing HTTP endpoint registry entry for proven write ${methodKey}`);
-      }
       const methodResults = results.filter((result) => result.methodKey === methodKey);
+      const surface = describeProvenMethodSurface(endpoint);
       return [methodKey, {
-        routes: [`${endpoint.httpMethod} ${endpoint.path}`],
+        ...surface,
         actors: ["local-fork-fixture"],
-        executionResult: "receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
         evidence: methodResults.map((result) => ({
           localFork: true,
           methodKey: result.methodKey,

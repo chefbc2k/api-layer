@@ -156,6 +156,7 @@ describe("local-fork proof planning and reporting", () => {
     expect(plan.find((stage) => stage.id === "provision-read-fixtures")?.requiredArtifactStatus).toBe("created");
     const accessControlProof = plan.find((stage) => stage.id === "access-control-indexer-proof");
     expect(accessControlProof?.args).toContain("proves reachable AccessControl writes, direct setPaused receipts, and the excluded HTTP route");
+    expect(accessControlProof?.args).toContain("API_LAYER_PRESERVE_SET_PAUSED_RECEIPTS=1");
     expect(accessControlProof?.requiredMethodKeys).toEqual(["AccessControlFacet.setPaused"]);
   });
 
