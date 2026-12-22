@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T12:58:17.465Z",
+  "generatedAt": "2026-12-22T15:28:13.247Z",
   "summary": "proven working",
   "totals": {
-    "artifactTransactionHashes": 4426,
-    "includedArtifacts": 20,
+    "artifactTransactionHashes": 4429,
+    "includedArtifacts": 21,
     "skippedArtifacts": 0,
-    "indexedReceipts": 4426,
-    "provenWriteMethods": 155,
+    "indexedReceipts": 4429,
+    "provenWriteMethods": 157,
     "catalogWriteMethods": 260,
-    "remainingWriteMethods": 105,
-    "rawEvents": 6696,
-    "projectionRows": 4448
+    "remainingWriteMethods": 103,
+    "rawEvents": 6702,
+    "projectionRows": 4452
   },
   "reports": {
     "AccessControlFacet.configureRole": {
@@ -50835,6 +50835,178 @@
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
             ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "EmergencyWithdrawalFacet.approveEmergencyWithdrawal": {
+      "routes": [
+        "POST /v1/emergency/admin/approve-emergency-withdrawal"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "EmergencyWithdrawalFacet.approveEmergencyWithdrawal",
+          "affectedFacet": "EmergencyWithdrawalFacet",
+          "methodSignature": "approveEmergencyWithdrawal(bytes32)",
+          "txHash": "0xf8884c268500b5a87c6a114242af4cd40038e670aefae0f98ab3a3c10ca2bb9a",
+          "blockNumber": 75110824,
+          "receipt": {
+            "status": 1,
+            "logCount": 4
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "3",
+              "logIndex": 0,
+              "eventKey": "EmergencyWithdrawalFacet.EmergencyWithdrawalApproved(bytes32,address)"
+            },
+            {
+              "rawEventId": "4",
+              "logIndex": 1,
+              "eventKey": "TokenSupplyFacet.Transfer(address,address,uint256)"
+            },
+            {
+              "rawEventId": "5",
+              "logIndex": 2,
+              "eventKey": "EmergencyWithdrawalFacet.EmergencyWithdrawal(address,address,uint256,uint256)"
+            },
+            {
+              "rawEventId": "6",
+              "logIndex": 3,
+              "eventKey": "EmergencyWithdrawalFacet.EmergencyWithdrawalExecuted(bytes32)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 4,
+              "rowIds": [
+                "3",
+                "4",
+                "5",
+                "6"
+              ]
+            },
+            "projections": [
+              {
+                "table": "emergency_withdrawals",
+                "rowCount": 3,
+                "rowIds": [
+                  "2",
+                  "3",
+                  "4"
+                ],
+                "sourceRawEventIds": [
+                  "3",
+                  "5",
+                  "6"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "75110824",
+                  "block_hash": "0x3c95621e450fc7f7a595aae1e3e3a6092026648e41a30ea3e4f3aa3ebe31e66b"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/api05-emergency-withdrawal-receipts-2026-12-22.json"
+            ],
+            "producers": [],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "EmergencyWithdrawalFacet.requestEmergencyWithdrawal": {
+      "routes": [
+        "POST /v1/emergency/admin/request-emergency-withdrawal"
+      ],
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "executionResult": "receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "EmergencyWithdrawalFacet.requestEmergencyWithdrawal",
+          "affectedFacet": "EmergencyWithdrawalFacet",
+          "methodSignature": "requestEmergencyWithdrawal(address,uint256,address)",
+          "txHash": "0xc264c10d4cc1fdc7e5f831d5bb25c784788f598bdcd589db9c34112887417d22",
+          "blockNumber": 75110823,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "2",
+              "logIndex": 0,
+              "eventKey": "EmergencyWithdrawalFacet.EmergencyWithdrawalRequested(bytes32,address,uint256,address,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "2"
+              ]
+            },
+            "projections": [
+              {
+                "table": "emergency_withdrawals",
+                "rowCount": 1,
+                "rowIds": [
+                  "1"
+                ],
+                "sourceRawEventIds": [
+                  "2"
+                ]
+              }
+            ],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "75110823",
+                  "block_hash": "0x8388cafde2d43e2e5a1c9460e1c6589f53d1f50e3069773c7147421be350fa49"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/api05-emergency-withdrawal-receipts-2026-12-22.json"
+            ],
+            "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
         }
@@ -103856,7 +104028,7 @@
       "actors": [
         "local-fork-fixture"
       ],
-      "executionResult": "receipt, decoded-event, PostgreSQL projection, and idempotent-replay proof passed",
+      "executionResult": "receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
       "evidence": [
         {
           "localFork": true,
@@ -104531,6 +104703,56 @@
             "producers": [
               "packages/api/src/app.contract-integration.test.ts"
             ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        },
+        {
+          "localFork": true,
+          "methodKey": "TokenSupplyFacet.transfer",
+          "affectedFacet": "TokenSupplyFacet",
+          "methodSignature": "transfer(address,uint256)",
+          "txHash": "0x2e1f481236ffe1c128bf4feae621408aa1f403d888ab1fab154c53619e3f1260",
+          "blockNumber": 75110821,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "1",
+              "logIndex": 0,
+              "eventKey": "TokenSupplyFacet.Transfer(address,address,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "1"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "75110821",
+                  "block_hash": "0xff8c935964ed60a6618d667af188d0b7e975d80429b7d75470e827c61c3659a1"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              "output/api05-emergency-withdrawal-receipts-2026-12-22.json"
+            ],
+            "producers": [],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }
         },

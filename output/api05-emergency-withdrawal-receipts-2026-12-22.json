@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-22T15:26:49.722Z",
+  "summary": "proven working",
+  "status": "proven working",
+  "network": {
+    "chainId": 84532,
+    "mode": "local-fork"
+  },
+  "rolledBackReceiptObservations": 0,
+  "transactionHashes": [
+    "0x2e1f481236ffe1c128bf4feae621408aa1f403d888ab1fab154c53619e3f1260",
+    "0xc264c10d4cc1fdc7e5f831d5bb25c784788f598bdcd589db9c34112887417d22",
+    "0xf8884c268500b5a87c6a114242af4cd40038e670aefae0f98ab3a3c10ca2bb9a"
+  ],
+  "methodEvidence": [
+    {
+      "methodKey": "EmergencyWithdrawalFacet.requestEmergencyWithdrawal",
+      "route": "POST /v1/workflows/emergency-withdrawal-sequence",
+      "transactionHash": "0xc264c10d4cc1fdc7e5f831d5bb25c784788f598bdcd589db9c34112887417d22",
+      "requestId": "0xb219a6c1d5592c963912cd6884e21a28eb462a72a2e7712ea3712c0dd8cddfdc",
+      "receiptStatus": 1,
+      "eventObserved": true,
+      "eventName": "EmergencyWithdrawalRequested",
+      "eventArguments": {
+        "requestId": "0xb219a6c1d5592c963912cd6884e21a28eb462a72a2e7712ea3712c0dd8cddfdc",
+        "token": "0xa14088AcbF0639EF1C3655768a3001E6B8DC9669",
+        "amount": "1",
+        "recipient": "0x040b894Bbbdc74B430fD96Fc6C9d1D3621A18A5D"
+      },
+      "withdrawalCompletedAfterApproval": true,
+      "exactCustodyAndRecipientDelta": true,
+      "replayRejectedWithoutEconomicSideEffects": true,
+      "localFork": true
+    }
+  ]
+}
