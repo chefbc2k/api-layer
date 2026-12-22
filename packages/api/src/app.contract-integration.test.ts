@@ -601,6 +601,7 @@ describeLive("HTTP API contract integration", () => {
   let rolledBackReceiptObservations = 0;
   let directSetPausedEvidence: Record<string, unknown> | null = null;
   const echoScoreMethodEvidence: Array<Record<string, unknown>> = [];
+  const emergencyMethodEvidence: Array<Record<string, unknown>> = [];
 
   async function captureReceiptSnapshot() {
     return {
@@ -1051,8 +1052,14 @@ describeLive("HTTP API contract integration", () => {
         rolledBackReceiptObservations,
         transactionHashes: [...confirmedTransactionHashes].sort((left, right) => left.localeCompare(right)),
         ...(
-          directSetPausedEvidence || echoScoreMethodEvidence.length > 0
-            ? { methodEvidence: [...(directSetPausedEvidence ? [directSetPausedEvidence] : []), ...echoScoreMethodEvidence] }
+          directSetPausedEvidence || echoScoreMethodEvidence.length > 0 || emergencyMethodEvidence.length > 0
+            ? {
+                methodEvidence: [
+                  ...(directSetPausedEvidence ? [directSetPausedEvidence] : []),
+                  ...echoScoreMethodEvidence,
+                  ...emergencyMethodEvidence,
+                ],
+              }
             : {}
         ),
       }, null, 2)}\n`);
@@ -5901,6 +5908,14 @@ describeLive("HTTP API contract integration", () => {
     })).toBe(true);
     const planBeforeApproval = await emergencyFacet.getRecoveryPlan(incidentId);
     expect(planBeforeApproval[0]).toEqual(["0x"]);
+    emergencyMethodEvidence.push({
+      methodKey: "EmergencyFacet.startRecovery",
+      transactionHash: startHash,
+      incidentId,
+      receiptStatus: startReceipt?.status,
+      eventObserved: true,
+      planSteps: planBeforeApproval[0],
+    });
 
     const recoveryApproverRole = id("RECOVERY_APPROVER_ROLE");
     if (!(await accessControl.hasRole(recoveryApproverRole, founderAddress))) {
@@ -5925,6 +5940,14 @@ describeLive("HTTP API contract integration", () => {
     expect(approveReceipt?.status).toBe(1);
     const planAfterApproval = await emergencyFacet.getRecoveryPlan(incidentId);
     expect(planAfterApproval[4]).toBe(planBeforeApproval[4] + 1n);
+    emergencyMethodEvidence.push({
+      methodKey: "EmergencyFacet.approveRecovery",
+      transactionHash: approveHash,
+      incidentId,
+      receiptStatus: approveReceipt?.status,
+      approvalCountBefore: planBeforeApproval[4].toString(),
+      approvalCountAfter: planAfterApproval[4].toString(),
+    });
   }, 180_000);
 
   it("runs the transfer-rights workflow and persists ownership state", async (ctx) => {

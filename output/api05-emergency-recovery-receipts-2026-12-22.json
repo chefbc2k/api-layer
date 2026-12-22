@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-22T12:13:31.256Z",
+  "summary": "proven working",
+  "status": "proven working",
+  "network": {
+    "chainId": 84532,
+    "mode": "local-fork"
+  },
+  "rolledBackReceiptObservations": 0,
+  "transactionHashes": [
+    "0x8f9eb16dc045371e530889085abf02931626951b0da51cb099fefdbf0d338843",
+    "0xabfd908d4867146ef3bb0b00572c87d573a98e09058deb56cb4a94ffbdb53351",
+    "0xb8811e33f5fcde0c470319015ee73bbe2d4c43d855ffbef49789509f959fd934",
+    "0xf0023dd5d2f1665f8aed7f2c4bfa62784ed2ce158484309054d3ca4edcbc57e4"
+  ],
+  "methodEvidence": [
+    {
+      "methodKey": "EmergencyFacet.startRecovery",
+      "transactionHash": "0x8f9eb16dc045371e530889085abf02931626951b0da51cb099fefdbf0d338843",
+      "incidentId": "5",
+      "receiptStatus": 1,
+      "eventObserved": true,
+      "planSteps": [
+        "0x"
+      ]
+    },
+    {
+      "methodKey": "EmergencyFacet.approveRecovery",
+      "transactionHash": "0xf0023dd5d2f1665f8aed7f2c4bfa62784ed2ce158484309054d3ca4edcbc57e4",
+      "incidentId": "5",
+      "receiptStatus": 1,
+      "approvalCountBefore": "0",
+      "approvalCountAfter": "1"
+    }
+  ]
+}
