@@ -3,9 +3,9 @@
   "generatedOn": "2026-12-22",
   "sourceEvidence": {
     "cumulativeProofReport": "verify-local-fork-indexer-output.json",
-    "cumulativeProofCommit": "169f57bde55e7c6600b6b9e5f6f62c9d3141a623",
-    "cumulativeProofSha256": "cabef9a7e973ff87a08edd801d2f23a232591c9d5d331fd2faaf5498677e483b",
-    "cumulativeProofGeneratedAt": "2026-12-22T12:58:17.465Z",
+    "cumulativeProofCommit": "d684a51206128ca14abce12ffa1801bb27c3bd35",
+    "cumulativeProofSha256": "427fc874efc6202153933b6db83b1fdddda8bbe9dad6d99b54e9c90102c79d57",
+    "cumulativeProofGeneratedAt": "2026-12-22T15:28:13.247Z",
     "reviewedInventory": "reviewed/reviewed-write-invariants.json",
     "reviewedInventoryCommit": "75e00520dadfd100a05f8aff1982cdb3e54822e1",
     "reviewedInventorySha256": "0711963c852a7b879f60de696fc07f24d25ba317257c985588252b4b1632fa8e",
@@ -14,27 +14,27 @@
   "reconciliation": {
     "rule": "remainingMethodKeys = keys(reviewed-write-invariants.methods) - keys(verify-local-fork-indexer-output.reports)",
     "durableProofAcceptance": "A method is proven only when receipt, decoded expected events, required post-state/balance effects, PostgreSQL persistence/projection, and idempotent replay evidence meet its reviewed invariant. This set difference alone does not prove a fix.",
-    "provenMethodCount": 155,
+    "provenMethodCount": 157,
     "catalogMethodCount": 260,
-    "remainingMethodCount": 105,
+    "remainingMethodCount": 103,
     "actorKindCounts": {
       "contract": 14,
       "owner-or-approved": 19,
       "pending-owner": 1,
       "permissionless": 2,
-      "role": 55,
-      "self": 14
+      "role": 54,
+      "self": 13
     },
     "cumulativeReceiptTotals": {
-      "artifactTransactionHashes": 4426,
-      "includedArtifacts": 20,
+      "artifactTransactionHashes": 4429,
+      "includedArtifacts": 21,
       "skippedArtifacts": 0,
-      "indexedReceipts": 4426,
-      "provenWriteMethods": 155,
+      "indexedReceipts": 4429,
+      "provenWriteMethods": 157,
       "catalogWriteMethods": 260,
-      "remainingWriteMethods": 105,
-      "rawEvents": 6696,
-      "projectionRows": 4448
+      "remainingWriteMethods": 103,
+      "rawEvents": 6702,
+      "projectionRows": 4452
     }
   },
   "remainingMethods": [
@@ -249,86 +249,6 @@
       }
     },
     {
-      "methodKey": "EmergencyWithdrawalFacet.approveEmergencyWithdrawal",
-      "abiSignature": "approveEmergencyWithdrawal(bytes32)",
-      "requiredActor": {
-        "kind": "self",
-        "roles": [],
-        "description": "The signer acts on its own allowance, entitlement, position, or beneficiary state."
-      },
-      "preconditions": [
-        {
-          "kind": "authorization",
-          "description": "The signer acts on its own allowance, entitlement, position, or beneficiary state."
-        },
-        {
-          "kind": "funding",
-          "description": "Required balances, allowances, escrow, caps, and protocol liquidity are sufficient before submission."
-        },
-        {
-          "kind": "protocol-state",
-          "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
-        }
-      ],
-      "postStateReadbacks": {
-        "mode": "required",
-        "checks": [
-          {
-            "method": "EmergencyWithdrawalFacet.getApprovalCount",
-            "assertion": "EmergencyWithdrawalFacet.getApprovalCount reflects the receipt-confirmed EmergencyWithdrawalFacet.approveEmergencyWithdrawal transition for the affected identifiers and actor."
-          }
-        ],
-        "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
-      },
-      "emittedEvents": {
-        "mode": "one-of",
-        "events": [
-          "EmergencyWithdrawalFacet.EmergencyEthWithdrawalApproved",
-          "EmergencyWithdrawalFacet.EmergencyWithdrawalApproved"
-        ],
-        "rationale": "The successful path must emit the applicable canonical event variant."
-      },
-      "balanceEffects": {
-        "mode": "tracked",
-        "effects": [
-          {
-            "asset": "erc20",
-            "direction": "unlock",
-            "accounts": [
-              "caller",
-              "affected owner or beneficiary",
-              "protocol custody/treasury when applicable"
-            ],
-            "assertion": "Pre/post balances and allowances reconcile exactly with receipt amounts, fees, burns, mints, custody, and protocol-accounting deltas; failed or replayed calls move no value."
-          }
-        ],
-        "rationale": "This method can change ownership, custody, allowance, entitlement, supply, or a withdrawable balance."
-      },
-      "replayConstraints": {
-        "mode": "unique-reference",
-        "keyFields": [
-          "requestId"
-        ],
-        "assertion": "The operation/reference identifier is consumed or advanced exactly once; duplicate submission cannot repeat side effects."
-      },
-      "liveNetworkSafety": {
-        "classification": "fork-only",
-        "requiresExplicitOptIn": true,
-        "rationale": "This privileged or protocol-wide mutation is destructive to shared state and is permitted only on an isolated fork by default."
-      },
-      "indexerExpectations": {
-        "mode": "required",
-        "events": [
-          "EmergencyWithdrawalFacet.EmergencyEthWithdrawalApproved",
-          "EmergencyWithdrawalFacet.EmergencyWithdrawalApproved"
-        ],
-        "projections": [
-          "emergency_withdrawals:current"
-        ],
-        "assertion": "Every expected log is decoded and projected once; duplicate ingestion is idempotent and the current/ledger projection matches post-state readbacks."
-      }
-    },
-    {
       "methodKey": "EmergencyWithdrawalFacet.executeWithdrawal",
       "abiSignature": "executeWithdrawal(bytes32)",
       "requiredActor": {
@@ -404,109 +324,6 @@
         "events": [
           "EmergencyWithdrawalFacet.EmergencyEthWithdrawalExecuted",
           "EmergencyWithdrawalFacet.EmergencyWithdrawalExecuted"
-        ],
-        "projections": [
-          "emergency_withdrawals:current"
-        ],
-        "assertion": "Every expected log is decoded and projected once; duplicate ingestion is idempotent and the current/ledger projection matches post-state readbacks."
-      }
-    },
-    {
-      "methodKey": "EmergencyWithdrawalFacet.requestEmergencyWithdrawal",
-      "abiSignature": "requestEmergencyWithdrawal(address,uint256,address)",
-      "requiredActor": {
-        "kind": "role",
-        "roles": [
-          "EMERGENCY_ADMIN_ROLE",
-          "TREASURY_SIGNER_ROLE"
-        ],
-        "description": "The signer must hold the applicable EMERGENCY_ADMIN_ROLE or TREASURY_SIGNER_ROLE privilege for EmergencyWithdrawalFacet."
-      },
-      "preconditions": [
-        {
-          "kind": "authorization",
-          "description": "The signer must hold the applicable EMERGENCY_ADMIN_ROLE or TREASURY_SIGNER_ROLE privilege for EmergencyWithdrawalFacet."
-        },
-        {
-          "kind": "argument",
-          "description": "All required address inputs are non-zero, distinct where required, and authorized for their declared relationship."
-        },
-        {
-          "kind": "argument",
-          "description": "Numeric amounts, rates, shares, thresholds, and durations remain within the contract-defined non-zero and upper bounds."
-        },
-        {
-          "kind": "funding",
-          "description": "Required balances, allowances, escrow, caps, and protocol liquidity are sufficient before submission."
-        },
-        {
-          "kind": "protocol-state",
-          "description": "The protocol and affected resource are in the lifecycle state required by this transition and are not blocked by pause or freeze controls."
-        }
-      ],
-      "postStateReadbacks": {
-        "mode": "required",
-        "checks": [
-          {
-            "method": "EmergencyWithdrawalFacet.isRecipientWhitelisted",
-            "assertion": "EmergencyWithdrawalFacet.isRecipientWhitelisted reflects the receipt-confirmed EmergencyWithdrawalFacet.requestEmergencyWithdrawal transition for the affected identifiers and actor."
-          }
-        ],
-        "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
-      },
-      "emittedEvents": {
-        "mode": "one-of",
-        "events": [
-          "EmergencyWithdrawalFacet.EmergencyEthWithdrawalApproved",
-          "EmergencyWithdrawalFacet.EmergencyEthWithdrawalExecuted",
-          "EmergencyWithdrawalFacet.EmergencyEthWithdrawalRequested",
-          "EmergencyWithdrawalFacet.EmergencyWithdrawal",
-          "EmergencyWithdrawalFacet.EmergencyWithdrawalApproved",
-          "EmergencyWithdrawalFacet.EmergencyWithdrawalExecuted",
-          "EmergencyWithdrawalFacet.EmergencyWithdrawalRequested"
-        ],
-        "rationale": "The successful path must emit the applicable canonical event variant."
-      },
-      "balanceEffects": {
-        "mode": "tracked",
-        "effects": [
-          {
-            "asset": "erc20",
-            "direction": "unlock",
-            "accounts": [
-              "caller",
-              "affected owner or beneficiary",
-              "protocol custody/treasury when applicable"
-            ],
-            "assertion": "Pre/post balances and allowances reconcile exactly with receipt amounts, fees, burns, mints, custody, and protocol-accounting deltas; failed or replayed calls move no value."
-          }
-        ],
-        "rationale": "This method can change ownership, custody, allowance, entitlement, supply, or a withdrawable balance."
-      },
-      "replayConstraints": {
-        "mode": "state-transition",
-        "keyFields": [
-          "token",
-          "amount",
-          "recipient"
-        ],
-        "assertion": "A second submission must observe the advanced lifecycle state and cannot repeat one-time ownership, value, or entitlement effects."
-      },
-      "liveNetworkSafety": {
-        "classification": "fork-only",
-        "requiresExplicitOptIn": true,
-        "rationale": "This privileged or protocol-wide mutation is destructive to shared state and is permitted only on an isolated fork by default."
-      },
-      "indexerExpectations": {
-        "mode": "required",
-        "events": [
-          "EmergencyWithdrawalFacet.EmergencyEthWithdrawalApproved",
-          "EmergencyWithdrawalFacet.EmergencyEthWithdrawalExecuted",
-          "EmergencyWithdrawalFacet.EmergencyEthWithdrawalRequested",
-          "EmergencyWithdrawalFacet.EmergencyWithdrawal",
-          "EmergencyWithdrawalFacet.EmergencyWithdrawalApproved",
-          "EmergencyWithdrawalFacet.EmergencyWithdrawalExecuted",
-          "EmergencyWithdrawalFacet.EmergencyWithdrawalRequested"
         ],
         "projections": [
           "emergency_withdrawals:current"
@@ -7750,7 +7567,7 @@
   ],
   "limitations": [
     "The 260-key inventory is a static reviewed catalog and does not establish that all methods are fixed.",
-    "The 155-method cumulative proof report is local-fork evidence and does not establish deployed production acceptance.",
+    "The cumulative proof report is local-fork evidence and does not establish deployed production acceptance.",
     "Methods requiring Diamond self-calls, owners, or unavailable lifecycle funding need their reviewed actor and safety prerequisites; no direct-call bypass is valid proof."
   ]
 }

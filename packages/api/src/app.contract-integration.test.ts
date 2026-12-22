@@ -602,6 +602,7 @@ describeLive("HTTP API contract integration", () => {
   let directSetPausedEvidence: Record<string, unknown> | null = null;
   const echoScoreMethodEvidence: Array<Record<string, unknown>> = [];
   const emergencyMethodEvidence: Array<Record<string, unknown>> = [];
+  const emergencyWithdrawalMethodEvidence: Array<Record<string, unknown>> = [];
 
   async function captureReceiptSnapshot() {
     return {
@@ -1052,12 +1053,13 @@ describeLive("HTTP API contract integration", () => {
         rolledBackReceiptObservations,
         transactionHashes: [...confirmedTransactionHashes].sort((left, right) => left.localeCompare(right)),
         ...(
-          directSetPausedEvidence || echoScoreMethodEvidence.length > 0 || emergencyMethodEvidence.length > 0
+          directSetPausedEvidence || echoScoreMethodEvidence.length > 0 || emergencyMethodEvidence.length > 0 || emergencyWithdrawalMethodEvidence.length > 0
             ? {
                 methodEvidence: [
                   ...(directSetPausedEvidence ? [directSetPausedEvidence] : []),
                   ...echoScoreMethodEvidence,
                   ...emergencyMethodEvidence,
+                  ...emergencyWithdrawalMethodEvidence,
                 ],
               }
             : {}
@@ -4096,7 +4098,8 @@ describeLive("HTTP API contract integration", () => {
       { address: licenseeWallet.address, minimumWei: ethers.parseEther("0.000006") },
     ])) return;
 
-    const snapshot = await captureReceiptSnapshot();
+    const preserveReceiptProof = process.env.API_LAYER_PRESERVE_EMERGENCY_WITHDRAWAL_RECEIPTS === "1";
+    const snapshot = preserveReceiptProof ? null : await captureReceiptSnapshot();
     let proofCompleted = false;
     try {
       for (const role of [id("EMERGENCY_ADMIN_ROLE"), id("FEE_MANAGER_ROLE")]) {
@@ -4166,6 +4169,22 @@ describeLive("HTTP API contract integration", () => {
         withdrawalState: { executed: boolean };
       };
       await expectReceipt(withdrawalPayload.request.txHash);
+      const requestReceipt = await provider.getTransactionReceipt(withdrawalPayload.request.txHash);
+      expect(requestReceipt?.status).toBe(1);
+      const requestEvent = requestReceipt!.logs
+        .map((log) => {
+          try {
+            return emergencyWithdrawalFacet.interface.parseLog(log);
+          } catch {
+            return null;
+          }
+        })
+        .find((event) => event?.name === "EmergencyWithdrawalRequested");
+      expect(requestEvent).toBeDefined();
+      expect(requestEvent!.args.requestId).toBe(withdrawalPayload.request.requestId);
+      expect(requestEvent!.args.token).toBe(diamondAddress);
+      expect(requestEvent!.args.amount).toBe(amount);
+      expect(requestEvent!.args.recipient).toBe(licenseeWallet.address);
       expect(withdrawalPayload.approvals).toHaveLength(1);
       await expectReceipt(withdrawalPayload.approvals[0]!.txHash);
       expect(withdrawalPayload.approvals[0]!.executedEventCount).toBeGreaterThan(0);
@@ -4202,10 +4221,31 @@ describeLive("HTTP API contract integration", () => {
         recipient: BigInt(await tokenSupplyFacet.tokenBalanceOf(licenseeWallet.address)),
         totalSupply: BigInt(await tokenSupplyFacet.totalSupply()),
       });
+      if (preserveReceiptProof) {
+        emergencyWithdrawalMethodEvidence.push({
+          methodKey: "EmergencyWithdrawalFacet.requestEmergencyWithdrawal",
+          route: "POST /v1/workflows/emergency-withdrawal-sequence",
+          transactionHash: withdrawalPayload.request.txHash,
+          requestId: withdrawalPayload.request.requestId,
+          receiptStatus: requestReceipt.status,
+          eventObserved: true,
+          eventName: requestEvent!.name,
+          eventArguments: {
+            requestId: requestEvent!.args.requestId,
+            token: requestEvent!.args.token,
+            amount: requestEvent!.args.amount.toString(),
+            recipient: requestEvent!.args.recipient,
+          },
+          withdrawalCompletedAfterApproval: withdrawalPayload.withdrawalState.executed,
+          exactCustodyAndRecipientDelta: true,
+          replayRejectedWithoutEconomicSideEffects: true,
+          localFork: isLoopbackRpcUrl(activeRpcUrl),
+        });
+      }
       proofCompleted = true;
     } finally {
-      const reverted = await restoreReceiptSnapshot(snapshot).catch(() => false);
-      if (proofCompleted) {
+      const reverted = snapshot ? await restoreReceiptSnapshot(snapshot).catch(() => false) : true;
+      if (proofCompleted && snapshot) {
         expect(reverted).toBe(true);
       }
     }
