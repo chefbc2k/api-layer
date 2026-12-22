@@ -154,6 +154,9 @@ describe("local-fork proof planning and reporting", () => {
     expect(plan.find((stage) => stage.id === "event-indexer-proof")?.artifactPath).toContain("event-indexer.json");
     expect(plan.find((stage) => stage.id === "provision-read-fixtures")?.destructive).toBe(true);
     expect(plan.find((stage) => stage.id === "provision-read-fixtures")?.requiredArtifactStatus).toBe("created");
+    const accessControlProof = plan.find((stage) => stage.id === "access-control-indexer-proof");
+    expect(accessControlProof?.args).toContain("proves reachable AccessControl writes, direct setPaused receipts, and the excluded HTTP route");
+    expect(accessControlProof?.requiredMethodKeys).toEqual(["AccessControlFacet.setPaused"]);
   });
 
   it("executes sequentially, captures artifacts, and stops at the first failure by default", async () => {
@@ -303,6 +306,33 @@ describe("local-fork proof planning and reporting", () => {
       },
     });
     expect(results[0]).toMatchObject({ status: "passed", exitCode: 0 });
+  });
+
+  it("fails a successful command when its artifact omits required method evidence", async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "local-fork-method-evidence-"));
+    tempDirs.push(dir);
+    const artifactPath = path.join(dir, "proof.json");
+    const stage: ProofStage = {
+      id: "method-proof",
+      description: "method proof",
+      command: "test",
+      args: [],
+      destructive: false,
+      artifactPath,
+      requiredArtifactSummary: "proven working",
+      requiredMethodKeys: ["AccessControlFacet.setPaused"],
+    };
+    const results = await runProofStages({
+      stages: [stage],
+      env: {},
+      continueOnGap: false,
+      execute: async () => {
+        fs.writeFileSync(artifactPath, JSON.stringify({ summary: "proven working", methodEvidence: [] }));
+        return { exitCode: 0, stdout: "", stderr: "" };
+      },
+    });
+    expect(results[0]).toMatchObject({ status: "failed", exitCode: 1 });
+    expect(results[0].stderrTail).toContain("AccessControlFacet.setPaused");
   });
 
   it("fails fixture provisioning when nested setup status is blocked", async () => {
