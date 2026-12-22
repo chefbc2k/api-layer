@@ -3,9 +3,9 @@
   "generatedOn": "2026-12-22",
   "sourceEvidence": {
     "cumulativeProofReport": "verify-local-fork-indexer-output.json",
-    "cumulativeProofCommit": "d684a51206128ca14abce12ffa1801bb27c3bd35",
-    "cumulativeProofSha256": "427fc874efc6202153933b6db83b1fdddda8bbe9dad6d99b54e9c90102c79d57",
-    "cumulativeProofGeneratedAt": "2026-12-22T15:28:13.247Z",
+    "cumulativeProofCommit": "110c465d47d2c2d1e325df9c2b908e710d3da548",
+    "cumulativeProofSha256": "11744ca0c5022faf1581097302e1cd7a84e3341cadf5f122fb312c1a015a316d",
+    "cumulativeProofGeneratedAt": "2026-12-22T19:55:31.065Z",
     "reviewedInventory": "reviewed/reviewed-write-invariants.json",
     "reviewedInventoryCommit": "75e00520dadfd100a05f8aff1982cdb3e54822e1",
     "reviewedInventorySha256": "0711963c852a7b879f60de696fc07f24d25ba317257c985588252b4b1632fa8e",
@@ -14,92 +14,30 @@
   "reconciliation": {
     "rule": "remainingMethodKeys = keys(reviewed-write-invariants.methods) - keys(verify-local-fork-indexer-output.reports)",
     "durableProofAcceptance": "A method is proven only when receipt, decoded expected events, required post-state/balance effects, PostgreSQL persistence/projection, and idempotent replay evidence meet its reviewed invariant. This set difference alone does not prove a fix.",
-    "provenMethodCount": 157,
+    "provenMethodCount": 158,
     "catalogMethodCount": 260,
-    "remainingMethodCount": 103,
+    "remainingMethodCount": 102,
     "actorKindCounts": {
+      "role": 53,
       "contract": 14,
+      "self": 13,
       "owner-or-approved": 19,
       "pending-owner": 1,
-      "permissionless": 2,
-      "role": 54,
-      "self": 13
+      "permissionless": 2
     },
     "cumulativeReceiptTotals": {
-      "artifactTransactionHashes": 4429,
-      "includedArtifacts": 21,
+      "artifactTransactionHashes": 4467,
+      "includedArtifacts": 22,
       "skippedArtifacts": 0,
-      "indexedReceipts": 4429,
-      "provenWriteMethods": 157,
+      "indexedReceipts": 4467,
+      "provenWriteMethods": 158,
       "catalogWriteMethods": 260,
-      "remainingWriteMethods": 103,
-      "rawEvents": 6702,
-      "projectionRows": 4452
+      "remainingWriteMethods": 102,
+      "rawEvents": 6751,
+      "projectionRows": 4485
     }
   },
   "remainingMethods": [
-    {
-      "methodKey": "AccessControlFacet.setPaused",
-      "abiSignature": "setPaused(bool)",
-      "requiredActor": {
-        "kind": "role",
-        "roles": [
-          "FOUNDER_ROLE",
-          "TIMELOCK_ROLE"
-        ],
-        "description": "Before founder sunset, the signer must hold FOUNDER_ROLE; after founder sunset, the signer must hold TIMELOCK_ROLE."
-      },
-      "preconditions": [
-        {
-          "kind": "authorization",
-          "description": "Before founder sunset, the signer must hold FOUNDER_ROLE; after founder sunset, the signer must hold TIMELOCK_ROLE."
-        }
-      ],
-      "postStateReadbacks": {
-        "mode": "required",
-        "checks": [
-          {
-            "method": "EmergencyFacet.getEmergencyState",
-            "assertion": "EmergencyFacet.getEmergencyState reflects the receipt-confirmed AccessControlFacet.setPaused transition for the affected identifiers and actor."
-          }
-        ],
-        "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
-      },
-      "emittedEvents": {
-        "mode": "all",
-        "events": [
-          "EmergencyFacet.EmergencyStateChanged"
-        ],
-        "rationale": "Every listed canonical transition event must be present in the successful receipt."
-      },
-      "balanceEffects": {
-        "mode": "none",
-        "effects": [],
-        "rationale": "This write changes protocol configuration or lifecycle state without moving an asset balance."
-      },
-      "replayConstraints": {
-        "mode": "idempotent",
-        "keyFields": [
-          "paused"
-        ],
-        "assertion": "Repeating the same target state either leaves state unchanged or reverts without additional balance, event-projection, or lifecycle effects."
-      },
-      "liveNetworkSafety": {
-        "classification": "fork-only",
-        "requiresExplicitOptIn": true,
-        "rationale": "This privileged or protocol-wide mutation is destructive to shared state and is permitted only on an isolated fork by default."
-      },
-      "indexerExpectations": {
-        "mode": "required",
-        "events": [
-          "EmergencyFacet.EmergencyStateChanged"
-        ],
-        "projections": [
-          "emergency_incidents:ledger"
-        ],
-        "assertion": "Every expected log is decoded and projected once; duplicate ingestion is idempotent and the current/ledger projection matches post-state readbacks."
-      }
-    },
     {
       "methodKey": "DiamondCutFacet.diamondCut",
       "abiSignature": "diamondCut((address,uint8,bytes4[])[],address,bytes)",
