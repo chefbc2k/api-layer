@@ -485,6 +485,16 @@ describe("safe-read fixture values", () => {
     expect(fixtureValue({ name: "proposalId", type: "uint256" }, fixture, 99, 123, { proposalId: "77" })).toBe("77");
   });
 
+  it("reuses an upgrade identifier when the read fixture already exists", () => {
+    const upgradeId = `0x${"ab".repeat(32)}`;
+    expect(proofFixtureOverrides("UpgradeControllerFacet.getUpgrade", {
+      readFixtures: { status: "already_present", upgradeId },
+    })).toEqual({ upgradeId });
+    expect(proofFixtureOverrides("UpgradeControllerFacet.isUpgradeApproved", {
+      readFixtures: { status: "already_present", upgradeId },
+    })).toEqual({ upgradeId });
+  });
+
   it("credits successful license reads only when the fixture receipt is on the active fork", () => {
     const txHash = `0x${"ab".repeat(32)}`;
     const blockHash = `0x${"cd".repeat(32)}`;
