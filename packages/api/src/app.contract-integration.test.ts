@@ -741,8 +741,8 @@ describeLive("HTTP API contract integration", () => {
       });
     };
 
-    await submitConfig(targetSigners, BigInt(targetSigners.length));
     try {
+      await submitConfig(targetSigners, BigInt(targetSigners.length));
       await run();
     } finally {
       const current = await readConfig();
