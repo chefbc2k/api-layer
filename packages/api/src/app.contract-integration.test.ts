@@ -4357,6 +4357,44 @@ describeLive("HTTP API contract integration", () => {
         }
       }
 
+      const publicAmount = 20_003n * 10n ** 10n + 7n;
+      const revokedAmount = 8_009n * 10n ** 10n + 3n;
+      const requiredFounderBalance = publicAmount + revokedAmount;
+      if (BigInt(await tokenSupplyFacet.tokenBalanceOf(founderAddress)) < requiredFounderBalance) {
+        const minterRole = id("MINTER_ROLE");
+        if (!(await accessControl.hasRole(minterRole, founderAddress))) {
+          const roleReceipt = await (
+            await accessControl.connect(founderWallet).grantRole(minterRole, founderAddress, ethers.MaxUint256)
+          ).wait();
+          expect(roleReceipt?.status).toBe(1);
+        }
+
+        // This proof runs only on an isolated local fork. Open the disposable
+        // mint window and cap needed to provision the vesting reserve fixture.
+        const tokenStorageBase = BigInt(id("speak.token.storage"));
+        const tokenFlagsSlot = tokenStorageBase + 11n;
+        const maxSupplySlot = tokenStorageBase + 12n;
+        const tokenFlags = BigInt(await provider.getStorage(diamondAddress, ethers.toBeHex(tokenFlagsSlot, 32)));
+        const disposableTokenFlags = tokenFlags & ~(0xffn << 8n);
+        const fixtureSupply = BigInt(await tokenSupplyFacet.totalSupply());
+        await provider.send("anvil_setStorageAt", [
+          diamondAddress,
+          ethers.toBeHex(tokenFlagsSlot, 32),
+          ethers.toBeHex(disposableTokenFlags, 32),
+        ]);
+        await provider.send("anvil_setStorageAt", [
+          diamondAddress,
+          ethers.toBeHex(maxSupplySlot, 32),
+          ethers.toBeHex(fixtureSupply + requiredFounderBalance, 32),
+        ]);
+        await provider.send("evm_mine", []);
+        const fundingReceipt = await (
+          await tokenSupplyFacet.connect(founderWallet).supplyMintTokens(founderAddress, requiredFounderBalance)
+        ).wait();
+        expect(fundingReceipt?.status).toBe(1);
+        expect(await tokenSupplyFacet.tokenBalanceOf(founderAddress)).toBeGreaterThanOrEqual(requiredFounderBalance);
+      }
+
       const readSchedule = async (beneficiary: string) => {
         if (!(await vestingFacet.hasVestingSchedule(beneficiary))) {
           return {
@@ -4390,7 +4428,6 @@ describeLive("HTTP API contract integration", () => {
         return txHash;
       };
 
-      const publicAmount = 20_003n * 10n ** 10n + 7n;
       const publicBefore = await readVestingEconomics(outsiderWallet.address);
       expect(await vestingFacet.hasVestingSchedule(outsiderWallet.address)).toBe(false);
       const publicCreate = await apiCall(port, "POST", "/v1/workflows/create-beneficiary-vesting", {
@@ -4493,7 +4530,6 @@ describeLive("HTTP API contract integration", () => {
       );
       expect(repeatReleaseAfter.scheduleReleased).toBeGreaterThanOrEqual(repeatReleaseBefore.scheduleReleased);
 
-      const revokedAmount = 8_009n * 10n ** 10n + 3n;
       const revokeBeforeCreate = await readVestingEconomics(transfereeWallet.address);
       expect(await vestingFacet.hasVestingSchedule(transfereeWallet.address)).toBe(false);
       const revokeCreate = await apiCall(port, "POST", "/v1/workflows/create-beneficiary-vesting", {
