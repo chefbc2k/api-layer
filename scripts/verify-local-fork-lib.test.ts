@@ -153,7 +153,7 @@ describe("local-fork proof planning and reporting", () => {
     expect(plan.find((stage) => stage.id === "probe-safe-reads")?.artifactPath).toContain("safe-reads.json");
     expect(plan.find((stage) => stage.id === "event-indexer-proof")?.artifactPath).toContain("event-indexer.json");
     expect(plan.find((stage) => stage.id === "provision-read-fixtures")?.destructive).toBe(true);
-    expect(plan.find((stage) => stage.id === "provision-read-fixtures")?.requiredArtifactStatus).toBe("created");
+    expect(plan.find((stage) => stage.id === "provision-read-fixtures")?.requiredArtifactStatus).toEqual(["created", "already_present"]);
     const accessControlProof = plan.find((stage) => stage.id === "access-control-indexer-proof");
     expect(accessControlProof?.args).toContain("proves reachable AccessControl writes, direct setPaused receipts, and the excluded HTTP route");
     expect(accessControlProof?.args).toContain("API_LAYER_PRESERVE_SET_PAUSED_RECEIPTS=1");
@@ -284,7 +284,7 @@ describe("local-fork proof planning and reporting", () => {
     expect(fs.existsSync(artifactPath)).toBe(false);
   });
 
-  it("validates stage artifacts that expose a status instead of a summary", async () => {
+  it.each(["created", "already_present"] as const)("validates stage artifacts with fixture status %s", async (status) => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "local-fork-status-artifact-"));
     tempDirs.push(dir);
     const artifactPath = path.join(dir, "proof.json");
@@ -295,14 +295,14 @@ describe("local-fork proof planning and reporting", () => {
       args: [],
       destructive: true,
       artifactPath,
-      requiredArtifactStatus: "proven working",
+      requiredArtifactStatus: ["created", "already_present"],
     };
     const results = await runProofStages({
       stages: [stage],
       env: {},
       continueOnGap: false,
       execute: async () => {
-        fs.writeFileSync(artifactPath, JSON.stringify({ status: "proven working" }));
+        fs.writeFileSync(artifactPath, JSON.stringify({ status }));
         return { exitCode: 0, stdout: "", stderr: "" };
       },
     });

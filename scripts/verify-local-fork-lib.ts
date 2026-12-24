@@ -22,7 +22,7 @@ export type ProofStage = {
   artifactPath?: string;
   maxAttempts?: number;
   requiredArtifactSummary?: string;
-  requiredArtifactStatus?: string;
+  requiredArtifactStatus?: string | string[];
   requiredArtifactStatusPath?: string;
   requiredMethodKeys?: string[];
   retainArtifactOnFailure?: boolean;
@@ -354,7 +354,7 @@ export function buildLocalForkProofPlan(): ProofStage[] {
       args: ["tsx", "scripts/provision-local-fork-read-fixtures.ts", "--output", path.join(PROOF_DIR, "read-fixtures.json")],
       destructive: true,
       artifactPath: path.join(PROOF_DIR, "read-fixtures.json"),
-      requiredArtifactStatus: "created",
+      requiredArtifactStatus: ["created", "already_present"],
     },
     {
       id: "probe-safe-reads",
@@ -508,7 +508,12 @@ export async function runProofStages(args: {
           : null;
         const status = getArtifactPathValue(attemptArtifact, stage.requiredArtifactStatusPath ?? "status");
         const summaryMatches = !stage.requiredArtifactSummary || record === stage.requiredArtifactSummary;
-        const statusMatches = !stage.requiredArtifactStatus || status === stage.requiredArtifactStatus;
+        const acceptedStatuses = stage.requiredArtifactStatus === undefined
+          ? []
+          : Array.isArray(stage.requiredArtifactStatus)
+            ? stage.requiredArtifactStatus
+            : [stage.requiredArtifactStatus];
+        const statusMatches = acceptedStatuses.length === 0 || (typeof status === "string" && acceptedStatuses.includes(status));
         const methodEvidence = attemptArtifact && typeof attemptArtifact === "object"
           ? (attemptArtifact as Record<string, unknown>).methodEvidence
           : null;
