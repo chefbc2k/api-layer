@@ -11,11 +11,11 @@
     "totalTopLevelItems": 14,
     "acceptanceCompletionPercent": 28.6,
     "metricsAreDistinct": {
-      "writeInvariantInventory": "260/260 catalogued write methods have static write invariants inventoried/reviewed. This completes the inventory and invariant definitions; it does not mean 260 methods were fixed, runtime-executed, or individually proven.",
-      "durableMethodReceipts": "158/260 distinct write methods have durable receipt/event/PostgreSQL/replay evidence delivered and post-merge verified on current default (60.8%); 102 exact keys remain. 260/260 is static inventory only. “260 fixed methods” means all catalogued methods have reviewed invariant definitions, not that all implementations were fixed or individually proven.",
-      "codeCoverage": "Post-merge default API Quality run 51099012352 on commit 15eac6c5383780f926d8ded48356eb265615a4ab passed all gates. Its artifact reports 6,889/6,889 lines, 7,423/7,423 statements, 1,655/1,655 functions, and 6,393/6,393 branches (100% each). This is source-location coverage, not per-method receipt evidence. PR #114 exact-head API Quality run 51127401617 passed every configured gate on 0d1585d04d1e9018354c086e02e6761a088c875b; PR #114 merged as 3ce80b815fdb0cc9ab82ed1dfa793e3f34e60bf2. Post-merge default run 51129710525 passed; latest default run 51140040654 on merge f29c8ab85f6f44ce9c8a8a79b4e7bee92b0b436c also passed."
+      "writeInvariantInventory": "260/260 catalogued write methods have static write invariants inventoried/reviewed. This completes inventory work; it does not mean 260 methods were fixed, runtime-executed, or individually proven.",
+      "durableMethodReceipts": "158/260 distinct write methods have durable receipt/event/PostgreSQL/replay evidence delivered and post-merge verified on current default (60.8%); 102 exact keys remain. 260/260 is static inventory only. Do not describe this as 260 fixed methods.",
+      "codeCoverage": "The latest ledger-verified canonical API Quality coverage artifact reports 100% lines, statements, functions, and branches. This measures covered source locations, not successful receipt/event/PostgreSQL/replay proof for each method. PR #125 exact-head CI passed; its post-merge CI was still running at this observation, so this entry does not claim a newer default coverage artifact."
     },
-    "scopeNote": "Top-level accepted checklist completion is 4/14 (28.6%). User requirements are acceptance gates under existing items; they do not add rows to the denominator. Coverage, invariant inventory, and durable per-method evidence are separate metrics.",
+    "scopeNote": "Top-level accepted checklist completion is 4/14 (28.6%). The user's expanded requirements are gates under existing checklist items and are not added to the denominator. Static inventory, code coverage, and durable per-method receipts measure different things.",
     "expandedScope": {
       "recordedOn": "2026-12-20",
       "userRequested": "Review and disposition all 83 frozen records, prioritizing the 31 originally reported candidates (later reconciled to 34 candidates); review the proposal packet and currently used contract interface for APLA readability/correctness, make needed changes and verify redeployment; implement/deploy treasury rule changes if needed and prove roles, approval observability, beneficiary payout/credit and beneficiary best-practice evidence; create and fund the required actors/accounts; after prerequisites, explicitly opt in and run the two approved RPC7/Base Sepolia workflows; then complete authorized API privacy rollout, migration/grants verification, rollback readiness and security-advisory disposition. Additional clarification: user states 260 methods are fixed, but ledger evidence proves 260/260 only as static reviewed invariant inventory; preserve this distinction unless stronger runtime evidence is supplied. User explicitly requests closure and default-branch merge of 83 open/frozen records and prioritization of 31 candidate dispositions; current unique candidate reconciliation is 34. User further authorizes contract/APLA review and required packet changes/redeployment; treasury role changes and funding accounts/actors if required; subsequent express live opt-in and RPC7 approval; then API production deployment and privacy/security rollout evidence.",
@@ -45,7 +45,7 @@
       "rateAndEstimate": "Default top-level acceptance is 4/14 = 28.6%. Default durable method evidence is 157/260 = 60.4% (103 keys remain); 260/260 static invariant inventory and 100% canonical line/statement/function/branch coverage are separate measures. Additional user requirements remain under existing checklist items and do not change the denominator. No credible calendar ETA until restored CONTRACTS account billing/spending capacity and hosted checks, APLA/deployment, canonical token/funded actors/RPC, missing payload restoration and privacy owner inputs have dates. Historical method-only throughput implies roughly 35–103 work sessions for 103 keys if local proof remains possible; external dependencies are unbounded. Reforecast when owners provide dates.",
       "etaPolicy": "Keep goal active. Report top-level acceptance, method receipts, code coverage, and static inventory separately. Execute newly authorized scoped deployment steps only after their prerequisite evidence and provider/owner controls are present. Reforecast once external owners provide dates. Do not infer completion from elapsed time or source-level tests."
     },
-    "rateAndEstimate": "Default top-level acceptance is 4/14 = 28.6%. Default durable method evidence is 158/260 = 60.8% (102 keys remain); 260/260 static invariant inventory and code coverage are separate measures. PR #121 exact-head API Quality run 51572063480 passed, but it is test-fixture-only and adds no method evidence. Additional requirements remain under existing checklist items. Calendar ETA remains indeterminate until contract billing/hosted checks, APLA approval/deployment, token/RPC/funding, three missing payloads, and privacy/security owner inputs have dates. Previous method-only throughput range 35–103 sessions was based on 103 keys and should be recalculated from observed current cadence; it excludes external dependencies, which remain unbounded."
+    "rateAndEstimate": "As of 2026-12-24: top-level acceptance is 4/14 (28.6%); durable method evidence is 158/260 (60.8%), leaving 102 keys; static invariant inventory is 260/260; canonical source coverage is 100% on the latest ledger-verified artifact. The latest confirmed net increase was one method between the 157/260 baseline and PR #118 delivery on 2026-12-22. That short interval is too small to establish a reliable rate; a rough 1 method per 3 calendar days would project about 306 days (10 months) for method receipts alone, with rework and dependency delays excluded. This is a scenario, not a release ETA. The expanded requirements are already gates under API-04/06/07/08, DELIVERY-01, PRIV-ROLLOUT and COORD-01. Contract CI billing, APLA/contract deployment, canonical token/RPC and funded actors, 3 missing payloads, privacy identities/grants/rollback/security decisions, and current local proof failures lack owner dates; full completion has no bounded calendar date."
   },
   "allowedItemStatuses": [
     "open",
@@ -3919,10 +3919,68 @@
             "No public-chain writes. No method-count increase."
           ],
           "limitation": "Improves reproducibility and cleanup safety for local-fork proofs. It does not establish deployed contract behavior or add method receipts."
+        },
+        {
+          "observedOn": "2026-12-24",
+          "sourceCommit": "b0cff81797310d18180bfb9bcd2a98ecd2dda07d",
+          "status": "default_test_fixtures_merged_local_assurance_failed_no_method_count_change",
+          "pullRequests": [
+            {
+              "number": 124,
+              "url": "https://github.com/chefbc2k/api-layer/pull/124",
+              "mergeCommit": "992e557383f36b522b10e7da2c0c4943e511ca03",
+              "exactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/51613078171",
+              "postMergeCi": "https://github.com/chefbc2k/api-layer/actions/runs/51615894698"
+            },
+            {
+              "number": 125,
+              "url": "https://github.com/chefbc2k/api-layer/pull/125",
+              "mergeCommit": "b0cff81797310d18180bfb9bcd2a98ecd2dda07d",
+              "exactHeadCi": "https://github.com/chefbc2k/api-layer/actions/runs/51614221918",
+              "postMergeCi": "https://github.com/chefbc2k/api-layer/actions/runs/51616566939"
+            }
+          ],
+          "result": "PR #124 makes the local read-fixture stage accept its documented already_present result; PR #125 funds the vesting founder only inside a disposable local-fork snapshot so the vesting proof can reach its expected beneficiary-credit and custody-deficit assertions. Exact-head CI passed for both changes. PR #124 post-merge run 51615894698 was cancelled after a later default commit superseded it; PR #125 post-merge run 51616566939 was still running at this observation. Neither change adds durable API-05 method evidence.",
+          "localAssurance": {
+            "reportGeneratedAt": "2026-12-24T15:45:57.473Z",
+            "result": "failed",
+            "stagesPassed": [
+              "generate-inventory",
+              "control-plane-admin-proof",
+              "layer1-completion-proof",
+              "layer1-remaining-proof",
+              "provision-read-fixtures",
+              "probe-safe-reads",
+              "access-control-indexer-proof"
+            ],
+            "failedStages": [
+              "provision-fixtures",
+              "http-contract-proof",
+              "layer1-core-proof",
+              "marketplace-purchase-proof",
+              "governance-proof",
+              "event-indexer-proof"
+            ],
+            "safeReadGaps": 15,
+            "keyFailures": [
+              "Fixture setup remained partial because the promoted governance baseline did not meet proposal threshold readiness; setup requires inspection instead of API-side bootstrap repair.",
+              "Governance proposal submission reverted with InvalidProposalThreshold(uint256,uint256).",
+              "HTTP contract suite had 5 failures, including a proposal workflow returning 400 where 202 was expected.",
+              "Local temporary PostgreSQL initialization for event-indexer proof failed with no space left on device."
+            ],
+            "publicChainWrites": false
+          },
+          "resultCounts": {
+            "staticInvariantInventory": "260/260",
+            "defaultDurableMethodEvidence": "158/260",
+            "remainingExactMethodKeys": 102,
+            "codeCoverageArtifact": "100% lines/statements/functions/branches"
+          },
+          "limitation": "Diagnostic local-fork run only. It adds no accepted method receipt and does not establish deployed contract or public testnet behavior."
         }
       ],
       "deliveredCommit": null,
-      "blocker": null,
+      "blocker": "102 exact method receipt/indexer keys remain. Current local aggregate has governance threshold, HTTP/marketplace/layer1 setup, 15 safe-read gaps, and temporary PostgreSQL disk-space failures; post-merge CI on PR #125 was pending as of 2026-12-24.",
       "scopeReconciliation": {
         "frozenWriteInvariantKeys": 260,
         "mountedHttpWriteKeys": 258,
@@ -3940,7 +3998,7 @@
         ],
         "countInterpretation": "Current default is 151/260 distinct durable receipt-proven write methods; 109 exact keys remain. EchoScoreFacetV3.updateScore was delivered by PR #93 and verified by passing exact-head CI 50560554393 and post-merge default CI 50561444865. Counts are distinct method keys, not transaction count, static invariant inventory, or code coverage."
       },
-      "currentProgress": "158/260 default accepted; 102 exact method keys remain. PR #121 test fixture merged with passing exact-head and post-merge CI; no method count increase."
+      "currentProgress": "158/260 durable method receipts accepted on default (60.8%); 102 exact keys remain. Static invariant inventory is 260/260; these are definitions/catalogue entries, not 260 fixed implementations. Source coverage is separately measured at 100% in the latest ledger-verified artifact. PRs #124/#125 merged with exact-head CI passing; the current-default local assurance still has 6 failed stages and 15 safe-read gaps. Post-merge CI for #125 is in progress as of this observation."
     },
     {
       "id": "API-06",
