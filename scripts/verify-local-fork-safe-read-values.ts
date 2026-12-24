@@ -120,7 +120,11 @@ export function proofFixtureOverrides(methodKey: string, artifacts: ProofArtifac
   }
   if (methodKey.startsWith("UpgradeControllerFacet.")) {
     const fixture = asRecord(artifacts.readFixtures);
-    if (fixture?.status === "created" && typeof fixture.upgradeId === "string") {
+    if (
+      fixture
+      && (fixture.status === "created" || fixture.status === "already_present")
+      && typeof fixture.upgradeId === "string"
+    ) {
       overrides.upgradeId = fixture.upgradeId;
     }
   }
