@@ -13,7 +13,7 @@
     "metricsAreDistinct": {
       "writeInvariantInventory": "260/260 catalogued write methods have static write invariants inventoried/reviewed. This completes inventory work; it does not mean 260 methods were fixed, runtime-executed, or individually proven.",
       "durableMethodReceipts": "158/260 distinct write methods have durable receipt/event/PostgreSQL/replay evidence delivered and post-merge verified on current default (60.8%); 102 exact keys remain. 260/260 is static inventory only. Do not describe this as 260 fixed methods.",
-      "codeCoverage": "The latest ledger-verified canonical API Quality coverage artifact reports 100% lines, statements, functions, and branches. This measures covered source locations, not successful receipt/event/PostgreSQL/replay proof for each method. PR #125 exact-head CI passed; its post-merge CI 51616566939 passed (artifact 17781822155), so this entry does not claim a newer default coverage artifact."
+      "codeCoverage": "API Quality post-merge run 51616566939 on b0cff81797310d18180bfb9bcd2a98ecd2dda07d reports 6,890/6,890 lines, 7,424/7,424 statements, 1,656/1,656 functions, and 6,395/6,395 branches (100% each; artifact 17781822155). This measures source-location coverage, not successful receipt/event/PostgreSQL/replay proof for each method."
     },
     "scopeNote": "Top-level accepted checklist completion is 4/14 (28.6%). The user's expanded requirements are gates under existing checklist items and are not added to the denominator. Static inventory, code coverage, and durable per-method receipts measure different things.",
     "expandedScope": {
@@ -3976,14 +3976,22 @@
             "staticInvariantInventory": "260/260",
             "defaultDurableMethodEvidence": "158/260",
             "remainingExactMethodKeys": 102,
-            "codeCoverageArtifact": "100% lines/statements/functions/branches"
+            "codeCoverageArtifact": "100% lines/statements/functions/branches",
+            "coverage": {
+              "artifactId": 17781822155,
+              "lines": "6890/6890 (100%)",
+              "statements": "7424/7424 (100%)",
+              "functions": "1656/1656 (100%)",
+              "branches": "6395/6395 (100%)"
+            }
           },
           "limitation": "Diagnostic local-fork run only. It adds no accepted method receipt and does not establish deployed contract or public testnet behavior.",
           "checks": [
             "PR #124 exact-head API Quality run 51613078171 passed. Its post-merge run 51615894698 was cancelled when PR #125 advanced default.",
             "PR #125 exact-head API Quality run 51614221918 passed; PR #125 merged as b0cff81797310d18180bfb9bcd2a98ecd2dda07d.",
             "PR #125 post-merge API Quality run 51616566939 completed successfully; artifact 17781822155.",
-            "Current-default local assurance report generated 2026-12-24T15:45:57.473Z still failed six stages and retained 15 safe-read gaps; method evidence remains 158/260."
+            "Current-default local assurance report generated 2026-12-24T15:45:57.473Z still failed six stages and retained 15 safe-read gaps; method evidence remains 158/260.",
+            "API Quality post-merge run 51616566939 on b0cff81797310d18180bfb9bcd2a98ecd2dda07d; artifact 17781822155. Exact report counts were downloaded and read from coverage/coverage-summary.json."
           ]
         }
       ],
