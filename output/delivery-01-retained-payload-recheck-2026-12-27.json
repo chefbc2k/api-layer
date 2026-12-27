@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-27",
+  "sourceDefaultCommit": "5dda09a8c0f1d6e2bd8db9e087d4a4afd87b5e50",
+  "scope": "Read-only recheck of the three retained frozen worktree records that prevent DELIVERY-01 closure.",
+  "records": [
+    {
+      "branch": "codex/api-assurance-gap-completion-20261115",
+      "path": "/private/tmp/api-assurance-gap-20261115",
+      "frozenCommit": "99f61893231b07fcdfa2d3582fbf43e6ca122984",
+      "currentPathState": "directory exists; no top-level source files and no Git metadata",
+      "frozenCommitState": "commit exists in current API repository and is already in default history",
+      "disposition": "retained_unresolved",
+      "reason": "Historical audit recorded 787 tracked deletions and three untracked node_modules directories. The current path cannot reveal the intended dirty state; do not infer or merge mass deletions."
+    },
+    {
+      "branch": "codex/contracts-api-20261115",
+      "path": "/private/tmp/contracts-api-20261115",
+      "frozenCommit": "c6a5334b88ad5dcd07508d15769879f5adef14b0",
+      "currentPathState": "directory exists; no top-level source files and no Git metadata",
+      "frozenCommitState": "GitHub commit lookup returned no commit in current CONTRACTS or API repositories",
+      "disposition": "retained_unresolved",
+      "reason": "The contract passenger and uncommitted state cannot be inspected or recovered from the current repositories."
+    },
+    {
+      "branch": "codex/red-team-harness-20261115",
+      "path": "/private/tmp/red-team-harness-20261115",
+      "frozenCommit": "1b1e0700edcd53d0ed9d51aa383d2ce47d57a9ca",
+      "currentPathState": "directory exists; no top-level source files and no Git metadata",
+      "frozenCommitState": "commit exists in current API repository and is already in default history; it changes only docs/COINBASE_USDC_BUILD_LOG.md",
+      "disposition": "retained_unresolved",
+      "reason": "The frozen commit does not contain the missing red-team passenger; the prior audit recorded 791 uncommitted entries, whose contents cannot be inspected from this path."
+    }
+  ],
+  "delivery01Status": "in_progress",
+  "conclusion": "The read-only recheck confirms these three rows cannot be closed as delivered or superseded from available evidence. Preserve their retained dispositions and require a user-provided export/backup or repository owner recovery for the missing dirty payloads. No files were restored, deleted, staged, or inferred during this check."
+}
