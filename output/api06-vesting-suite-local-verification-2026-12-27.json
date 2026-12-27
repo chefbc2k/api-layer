@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-27",
+  "sourceDefaultCommit": "7e9d2400e20de4513f8c1c5360ae615f38d0721b",
+  "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+  "contractHead": "75fc50d9c57d830aee7682010890cfe843659bad",
+  "runMode": "local Foundry against isolated PR source; no deployed contract or public-chain transaction",
+  "command": "forge test --match-path 'test/foundry/token/vesting/**/*.t.sol' -vv",
+  "result": "passed",
+  "testSuites": 11,
+  "testsPassed": 175,
+  "testsFailed": 0,
+  "testsSkipped": 0,
+  "compiler": "Solc 0.8.28",
+  "includedRegression": "test_StandardRelease_CreditsBeneficiaryAndConservesSupply",
+  "relevantBehavior": "Standard vesting release credits the beneficiary and conserves total supply; adjacent vesting release and revocation tests also pass.",
+  "hostedContractChecks": {
+    "foundryRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/51107047029",
+    "securityRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/51107047196",
+    "result": "not started",
+    "runnerId": 0,
+    "annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased."
+  },
+  "acceptance": "API-06 remains in_progress. The 175/175 result is local source evidence only; hosted checks, contract-owner review, deployment and deployed beneficiary payout/supply evidence remain outstanding."
+}
