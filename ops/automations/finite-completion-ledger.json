@@ -1515,6 +1515,22 @@
         "Draft PR #193 documents fee accounting, allocation mismatch, and unsupported deployment claims; no contract deployment evidence is included."
       ],
       "limitation": "Owner decision, approved proposal packet, passing hosted contract checks, deployment authorization, transaction/block evidence, and deployed readback remain required."
+    },
+    {
+      "sourceCommit": "4170ad61c39714c924a18d60b2a31c6d91b99971",
+      "url": "https://github.com/chefbc2k/CONTRACTS/pull/189",
+      "contractHeadCommit": "4170ad61c39714c924a18d60b2a31c6d91b99971",
+      "ciRuns": [
+        "https://github.com/chefbc2k/CONTRACTS/actions/runs/51169213501",
+        "https://github.com/chefbc2k/CONTRACTS/actions/runs/51169213747"
+      ],
+      "result": "Retried the current contract checks on 2026-12-27. Foundry, Slither, and Aderyn jobs again failed before starting; GitHub job annotations state that recent account payments failed or the spending limit needs to be increased. The jobs had runner_id 0 and no test steps ran. Halmos remained skipped. This confirms the hosted contract gate remains unavailable; no contract source acceptance, deployment, or corrected ProposalFacet.queue readback is claimed.",
+      "checks": [
+        "Run 51169213501 job 161061955188: Foundry job not started; runner_id 0.",
+        "Run 51169213747 jobs 161061960242 and 161061960685: Aderyn and Slither not started; runner_id 0. Halmos skipped.",
+        "GitHub annotation: the job was not started because recent account payments have failed or the spending limit needs to be increased."
+      ],
+      "limitation": "Repository billing/spending capacity must be restored before hosted contract tests can run. Owner review/deployment and a clean API-04 aggregate remain required afterward."
         }
       ],
       "deliveredCommit": null,
