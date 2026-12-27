@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-27",
+  "repositories": {
+    "apiLayer": {
+      "defaultHead": "1a17404230915ab99e85c5cbfa17ddfde6e98909",
+      "pr129": "merged",
+      "postMergeApiQualityRun": {
+        "id": 52049605899,
+        "conclusion": "success",
+        "url": "https://github.com/chefbc2k/api-layer/actions/runs/52049605899"
+      }
+    },
+    "contracts": {
+      "defaultBranch": "Main",
+      "defaultHead": "dda484e5568db61fa96bd10e6837614b7aa9bd1c",
+      "primaryCheckoutHead": "3b814442ca9eea1b56bd8683b8b7b19343c9c383",
+      "primaryCheckoutChanges": "preserved: .codex/AGENTS.md modified and api-layer/ untracked"
+    }
+  },
+  "proposalPacket": {
+    "aplaNamedArtifact": "not found in tracked CONTRACTS files",
+    "proposalPacketArtifact": "not found in tracked CONTRACTS files",
+    "availableLaunchMaterialFiles": [
+      "docs/LBP_Launch_Materials/LBP_FAQ.md",
+      "docs/LBP_Launch_Materials/USPEAKS_LITE_PAPER.md",
+      "docs/LBP_Launch_Materials/executive_summary_lbp.md",
+      "docs/LBP_Launch_Materials/funding_community_memo.md",
+      "docs/LBP_Launch_Materials/lbp_landing_page.md"
+    ],
+    "reviewFinding": "The Lite Paper and LBP Tokenomics Model are launch materials, not an identified approved APLA/governance proposal packet. The Lite Paper is dated January 2026 and makes deployed/on-chain-status claims without corresponding deployment evidence in this release. Do not substitute either file for an approved packet or deploy it as a governance proposal."
+  },
+  "documentConsistencyFindings": [
+    {
+      "files": [
+        "docs/LBP_Launch_Materials/USPEAKS_LITE_PAPER.md",
+        "docs/LBP_Launch_Materials/LBP_TOKENOMICS_MODEL.md"
+      ],
+      "finding": "Allocation conflict: Lite Paper states community/ecosystem 59% and insiders 41%; LBP Tokenomics Model states 54% and 46%."
+    },
+    {
+      "files": [
+        "docs/LBP_Launch_Materials/USPEAKS_LITE_PAPER.md"
+      ],
+      "finding": "The $100 fee example lists union 1%, development 2.5%, and gifts 5% (already the full 8.5%), then presents staking and buyback as additional amounts. Contract code carves these allocations from the platform-fee component; they must not be added to the same sale a second time."
+    },
+    {
+      "files": [
+        "docs/LBP_Launch_Materials/USPEAKS_LITE_PAPER.md",
+        "contracts/marketplace/facets/PaymentFacet.sol"
+      ],
+      "finding": "91.5% is the creator amount before applicable dataset royalty. The document\u2019s blanket \u201ccreator receives 91.5% immediately\u201d needs that qualification."
+    },
+    {
+      "files": [
+        "docs/LBP_Launch_Materials/USPEAKS_LITE_PAPER.md"
+      ],
+      "finding": "\u201cImplemented and tested on-chain\u201d platform-status claim is not supported by current deployed evidence gathered for this release; distinguish source implementation/local tests from deployed acceptance."
+    }
+  ],
+  "codeEvidence": [
+    {
+      "path": "contracts/marketplace/facets/PaymentFacet.sol",
+      "functions": "_calculateFeesAndRoyalties, _distributePlatformFees",
+      "details": "Fee components sum to total platform fees; buyback and staking deductions draw from fees.platformAmount. Applicable dataset royalty is deducted from creator proceeds."
+    },
+    {
+      "path": "contracts/marketplace/initializers/MarketplaceInit.sol",
+      "details": "Initializer caps the sum of platformFee, unionShare, devFund and timewaveGift at 850 bps; this does not establish the live deployed configuration."
+    }
+  ],
+  "contractDeploymentStatus": {
+    "proposalQueue": "PR #189 remains draft/open. Latest focused local ProposalFacet suite in prior evidence passed 57/57, but hosted Foundry/Security checks fail and no corrected deployed queue transaction/readback is present.",
+    "treasuryAndBeneficiary": "PRs #190\u2013#192 remain draft/open; current hosted checks fail. No deployed role/approval/payout evidence is present.",
+    "action": "Keep API-04/API-06 and external deployment gates open. An owner-approved packet, authoritative economics, passing hosted contract checks, deployment target/owner authorization and deployed readback are required before packet deployment."
+  },
+  "frozenRecordRecheck": {
+    "inventoryRows": 83,
+    "dispositions": {
+      "delivered": 21,
+      "superseded": 51,
+      "retained": 11
+    },
+    "historicalCandidateCount": 31,
+    "reconciledCandidateCount": 34,
+    "candidateDelivery": "All 34 reconciled pending-default rows were delivered by PR #16; PR #16 is merged and its merge commit 87fd9c949078f1b3efaaa7a1e98353466bed726e is an ancestor of current default.",
+    "retainedWorktrees": [
+      {
+        "path": "/private/tmp/api-assurance-gap-20261115",
+        "sourceFiles": 0,
+        "gitMetadata": false
+      },
+      {
+        "path": "/private/tmp/contracts-api-20261115",
+        "sourceFiles": 0,
+        "gitMetadata": false
+      },
+      {
+        "path": "/private/tmp/red-team-harness-20261115",
+        "sourceFiles": 0,
+        "gitMetadata": false
+      }
+    ],
+    "limitation": "The three dirty uncommitted payloads cannot be reconstructed from their retained Git commits; the directories currently contain dependencies but no source files or .git metadata. Preserve the three records as unresolved and do not infer their contents."
+  }
+}
