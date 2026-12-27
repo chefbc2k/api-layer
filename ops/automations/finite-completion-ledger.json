@@ -5047,6 +5047,24 @@
             "GitHub job 157817110999 reports runner_id 0 and the explicit payment/spending-limit annotation; no hosted tests ran."
           ],
           "limitation": "API-06 remains in_progress pending hosted contract checks, contract-owner review, deployment, and end-to-end deployed beneficiary balance/supply evidence."
+        },
+        {
+          "sourceCommit": "d84dc1c91c19d19f1658b4527fad3fd5534ae0da",
+          "url": "https://github.com/chefbc2k/api-layer/pull/133",
+          "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "contractCommit": "75fc50d9c57d830aee7682010890cfe843659bad",
+          "exactHeadCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/52127104367",
+          "exactHeadCiConclusion": "success",
+          "mergeCommit": "d84dc1c91c19d19f1658b4527fad3fd5534ae0da",
+          "postMergeCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/52128673303",
+          "postMergeCiConclusion": "success",
+          "result": "Merged the API-06 local beneficiary-payout regression record to default. Exact-head and post-merge API Quality CI passed. This delivers the local Foundry evidence artifact and provenance only; API-06 remains in_progress because hosted contract checks, deployment, and deployed beneficiary payout proof are outstanding.",
+          "checks": [
+            "API PR #133 merged as d84dc1c91c19d19f1658b4527fad3fd5534ae0da.",
+            "Exact-head API Quality run 52127104367 passed.",
+            "Post-merge API Quality run 52128673303 passed on the default merge commit.",
+            "No API-06 acceptance status or API-05 method count changed."
+          ]
         }
       ],
       "deliveredCommit": null,
