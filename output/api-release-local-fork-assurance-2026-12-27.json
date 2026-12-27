@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-27",
+  "sourceCommit": "ef90e4a",
+  "runMode": "loopback-only local fork; no public-chain transactions",
+  "status": "failed",
+  "stageTotals": {
+    "total": 13,
+    "passed": 8,
+    "failed": 5
+  },
+  "gaps": 18,
+  "indexer": {
+    "artifactTransactionHashes": 38,
+    "includedArtifacts": 4,
+    "skippedArtifacts": 0,
+    "indexedReceipts": 38,
+    "provenWriteMethods": 33,
+    "catalogWriteMethods": 260,
+    "remainingWriteMethods": 227,
+    "rawEvents": 49,
+    "projectionRows": 33
+  },
+  "defaultDurableMethodAcceptance": "unchanged at 158/260; this local aggregate did not establish cumulative set comparison or default delivery",
+  "failedStageIds": [
+    "provision-fixtures",
+    "http-contract-proof",
+    "layer1-core-proof",
+    "marketplace-purchase-proof",
+    "governance-proof"
+  ],
+  "safeReadGapKeys": [
+    "ProposalFacet.proposalDeadline",
+    "ProposalFacet.proposalSnapshot",
+    "ProposalFacet.prState",
+    "ProposalFacet.queue",
+    "ProposalFacet.state",
+    "StakingFacet.getPendingRewards",
+    "StakingFacet.getRewardBreakdown",
+    "StakingFacet.getStakeInfo",
+    "StakingFacet.getStakingStats",
+    "VoiceDatasetFacet.containsAsset",
+    "VoiceDatasetFacet.getDataset",
+    "VoiceDatasetFacet.royaltyInfo",
+    "VoiceLicenseTemplateFacet.getTemplate"
+  ],
+  "fullLocalReportSha256": "f9526ff71fc4a1916b9be7f2018f156a44a0be2c6feb957378135dabedc1b3d5",
+  "localIndexerArtifactSha256": "08b16577f5d12233e1320b6a7ff8687ad0d966fecc72bc91b4bc1970cd85b71b"
+}
