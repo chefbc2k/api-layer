@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-27T17:25:26.219Z",
+  "sourceDefaultCommit": "e672a9a4de292ae290ae7edc57c629b128deb515",
+  "command": "promote-base-sepolia-scenarios.ts --preflight",
+  "runMode": "read-only; no actor setup or transactions",
+  "readiness": {
+    "status": "blocked",
+    "passedChecks": 7,
+    "totalChecks": 10,
+    "passedCheckNames": [
+      "env-file",
+      "network",
+      "chain-id",
+      "diamond-address",
+      "required-actors",
+      "distinct-actors",
+      "founder-sender"
+    ],
+    "blockedChecks": [
+      {
+        "name": "explicit-live-opt-in",
+        "requiredSetting": "API_LAYER_BASE_SEPOLIA_PROMOTION_READY=true",
+        "currentState": "not enabled"
+      },
+      {
+        "name": "direct-live-rpc",
+        "requiredSettings": ["RPC_URL", "CBDP_RPC_URL"],
+        "currentState": "configured origin is loopback and not accepted for live readiness"
+      },
+      {
+        "name": "direct-diagnostics-rpc",
+        "requiredSetting": "ALCHEMY_RPC_URL",
+        "currentState": "configured origin is loopback and not accepted for live readiness"
+      }
+    ]
+  },
+  "liveTarget": {
+    "checked": false,
+    "reason": "Preflight readiness blockers returned before the live RPC target check.",
+    "configuredChainId": 84532
+  },
+  "scenarioEvidence": {
+    "transactions": 0,
+    "scenarioRuns": 0
+  },
+  "acceptance": "API-07 remains waiting_dependency. Owner-approved direct Base Sepolia RPC and diagnostics RPC settings are required. Live opt-in must remain disabled until the previously ordered contract/economic prerequisites are accepted."
+}
