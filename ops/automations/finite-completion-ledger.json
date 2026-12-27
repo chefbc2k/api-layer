@@ -5402,6 +5402,21 @@
             "Evidence preservation"
           ],
           "ciLimitation": "This verifies the API-07 read-only evidence and ledger delivery on this PR head only. It does not accept API-07 or establish API-04 deployment, token configuration approval, actor funding, or promotion transactions."
+        },
+        {
+          "sourceCommit": "e672a9a4de292ae290ae7edc57c629b128deb515",
+          "artifact": "output/api07-base-sepolia-live-preflight-2026-12-27.json",
+          "artifactSha256": "a4fe9e0e191ce61f114cb1f564484159ea861799fd37095c591f5f4b75dc5717",
+          "observedAt": "2026-12-27T17:25:26.219Z",
+          "command": "promote-base-sepolia-scenarios.ts --preflight",
+          "result": "Fresh preflight passed 7/10 readiness checks. Environment file, Base Sepolia network/chain configuration, diamond address, required actor key validity/distinctness, and founder/SENDER match passed. It blocked on explicit live opt-in, direct RPC_URL/CBDP_RPC_URL, and direct ALCHEMY_RPC_URL because both configured RPC origins are loopback. The preflight returned before live-target lookup; no scenario ran and no transaction was sent.",
+          "checks": [
+            "API_LAYER_BASE_SEPOLIA_PROMOTION_READY=true is not enabled.",
+            "RPC_URL or CBDP_RPC_URL must point to an approved non-loopback Base Sepolia RPC.",
+            "ALCHEMY_RPC_URL must point to an approved non-loopback diagnostics RPC.",
+            "Actor private keys are present, valid, distinct, and match the configured founder/SENDER relationship; no addresses or key values are recorded."
+          ],
+          "limitation": "API-07 remains waiting_dependency. Per the requested sequence, do not enable live promotion until contract/economic prerequisites are accepted; no remote live target was checked because required RPC settings are absent."
         }
       ],
       "deliveredCommit": null,
