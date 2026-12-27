@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "observedOn": "2026-12-27",
+  "sourceDefaultCommit": "53b7d8c7844818f2ae01c516319d0f88b9e79fd6",
+  "contractPullRequest": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+  "contractHead": "75fc50d9c57d830aee7682010890cfe843659bad",
+  "finding": "Current API integration coverage documents a standard vesting release that advances the schedule and emits a release but produces no beneficiary balance credit; the API workflow then returns 500 on its required beneficiary-balance check. CONTRACTS PR #191 moves the released amount from locked to liquid beneficiary balance and adds a direct conservation regression.",
+  "focusedFoundryTest": {
+    "command": "forge test --match-path test/foundry/token/vesting/VestingEdgeCaseTest.t.sol --match-test test_StandardRelease_CreditsBeneficiaryAndConservesSupply -vv",
+    "result": "passed",
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "compileSeconds": 28.30,
+    "testExecutionMilliseconds": 12.96,
+    "assertions": "released amount is credited to beneficiary and total supply remains constant"
+  },
+  "hostedContractChecks": {
+    "foundryRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/51107047029",
+    "securityRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/51107047196",
+    "result": "not started",
+    "runnerId": 0,
+    "annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased."
+  },
+  "deployment": "No contract deployment, transaction, deployed readback, or beneficiary payout evidence is claimed.",
+  "acceptance": "API-06 remains in_progress. Local source regression validates the proposed accounting correction; hosted contract gates, contract-owner review, deployment, and end-to-end deployed payout evidence remain outstanding."
+}
