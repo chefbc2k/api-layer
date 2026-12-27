@@ -5065,14 +5065,28 @@
             "Post-merge API Quality run 52128673303 passed on the default merge commit.",
             "No API-06 acceptance status or API-05 method count changed."
           ]
+        },
+        {
+          "sourceCommit": "7e9d2400e20de4513f8c1c5360ae615f38d0721b",
+          "contractCommit": "75fc50d9c57d830aee7682010890cfe843659bad",
+          "artifact": "output/api06-vesting-suite-local-verification-2026-12-27.json",
+          "artifactSha256": "d26075c5f2488b7e85a3d772749e24fcbd259e6d4cf8a193e9764b7df857de4f",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "result": "Ran the complete vesting Foundry suite on current CONTRACTS PR #191 head 75fc50d9. All 175 tests across 11 suites passed, including the beneficiary-credit and supply-conservation regression. This is broader local source validation than the previous 133/133 ledger snapshot; it does not close API-06 because hosted contract checks remain unavailable and deployed payout evidence is absent.",
+          "checks": [
+            "forge test --match-path 'test/foundry/token/vesting/**/*.t.sol' -vv: 175 passed, 0 failed, 0 skipped across 11 suites.",
+            "Solc 0.8.28 compiled the current PR source.",
+            "Hosted Foundry/Security jobs remain not-started with runner_id 0 under the repository billing/spending-limit block."
+          ],
+          "limitation": "No contract deployment, post-deployment readback, beneficiary balance change, or deployed supply-conservation proof is evidenced."
         }
       ],
       "deliveredCommit": null,
       "blocker": {
         "owner": "Contract release owner and deployed treasury role admin",
-        "action": "PR #190 and PR #191 remain draft/open. PR #191 latest head 75fc50d9c57d830aee7682010890cfe843659bad passes the complete local vesting Foundry suite 133/133; releaseStandardVestingFor credits the beneficiary and has completed NatSpec. Hosted Foundry/Slither/Aderyn jobs across PRs #190 and #191 did not start because GitHub reports failed account payments or an insufficient spending limit (PR #191 run annotations 51107047029/51107047196; PR #190 annotations 50281603119/50281603136). Restore contract-repo billing, rerun hosted checks, then deploy reviewed PaymentFacet/VestingFacet changes, provision TREASURY_SIGNER_ROLE through the supported role-admin path, and provide deployed approval observability plus beneficiary-credit/supply-conservation proof. No deployment or role grant is evidenced."
+        "action": "PR #190 and PR #191 remain draft/open. PR #191 latest head 75fc50d9c57d830aee7682010890cfe843659bad passes the complete local vesting Foundry suite 175/175 across 11 suites; releaseStandardVestingFor credits the beneficiary and conserves total supply in the regression. Hosted Foundry/Slither/Aderyn jobs across PRs #190 and #191 did not start because GitHub reports failed account payments or an insufficient spending limit (PR #191 run annotations 51107047029/51107047196; PR #190 annotations 50281603119/50281603136). Restore contract-repo billing, rerun hosted checks, then deploy reviewed PaymentFacet/VestingFacet changes, provision TREASURY_SIGNER_ROLE through the supported role-admin path, and provide deployed approval observability plus beneficiary-credit/supply-conservation proof. No deployment or role grant is evidenced."
       },
-      "completionNote": "Current CONTRACTS PR #190 passes 39/39 local PaymentFacet tests and #191 passes the 1/1 beneficiary-credit regression. Hosted checks, merge/deployment, role provisioning, deployed approval observability and beneficiary payout proof remain required."
+      "completionNote": "Current CONTRACTS PR #190 passes 39/39 local PaymentFacet tests and #191 passes 175/175 local vesting tests including the beneficiary-credit regression. Hosted checks, merge/deployment, role provisioning, deployed approval observability and beneficiary payout proof remain required."
     },
     {
       "id": "API-07",
