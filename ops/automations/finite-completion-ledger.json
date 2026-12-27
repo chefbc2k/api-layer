@@ -1503,6 +1503,18 @@
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/52049605899",
           "ciConclusion": "success",
           "result": "Searched the current CONTRACTS default tree for an APLA or proposal packet. None is present. The LBP Lite Paper/Tokenomics Model are launch materials and conflict on allocation (59/41 versus 54/46); the fee example double counts staking/buyback relative to the 8.5% fee split, and the deployed/on-chain status claims lack release deployment proof. PR #189\u2013#192 remain draft/open with failed hosted checks and no deployment evidence. Keep API-04/API-06 open until an approved packet/economics source, hosted contract gates, deployment and readback are available."
+    },
+    {
+      "sourceCommit": "231a166040d1034d1789ab1583ec81132b29702e",
+      "url": "https://github.com/chefbc2k/CONTRACTS/pull/193",
+      "artifact": "docs/LBP_Launch_Materials/APLA_READINESS_REVIEW_2026-12-27.md",
+      "ciRun": "https://github.com/chefbc2k/CONTRACTS/actions/runs/52077840790",
+      "result": "Draft CONTRACTS PR #193 corrects the Lite Paper fee example and deployment-status wording and records the 41% named-insider sum versus 46% stated total, leaving 5% unassigned; TokenConstants.sol instead implies a 59/41 split. The hosted Foundry job failed before tests started because GitHub reported account payment/spending-limit issues. No contract tests ran, no owner economics decision or approved APLA packet was supplied, and no deployment/readback occurred. These document edits are a review candidate only; API-04/API-06 remain open.",
+      "checks": [
+        "https://github.com/chefbc2k/CONTRACTS/actions/runs/52077840790 — Foundry job failed before test execution due to repository billing/spending-limit status.",
+        "Draft PR #193 documents fee accounting, allocation mismatch, and unsupported deployment claims; no contract deployment evidence is included."
+      ],
+      "limitation": "Owner decision, approved proposal packet, passing hosted contract checks, deployment authorization, transaction/block evidence, and deployed readback remain required."
         }
       ],
       "deliveredCommit": null,
