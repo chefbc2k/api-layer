@@ -5029,6 +5029,24 @@
             "Post-merge API Quality workflow 51044379173 completed successfully.",
             "No acceptance status or method-proof count changed."
           ]
+        },
+        {
+          "sourceCommit": "53b7d8c7844818f2ae01c516319d0f88b9e79fd6",
+          "contractCommit": "75fc50d9c57d830aee7682010890cfe843659bad",
+          "artifact": "output/api06-beneficiary-payout-local-verification-2026-12-27.json",
+          "artifactSha256": "e56d95d35fcc28765618d91337bf2fd08f30e7a79f58dc66d6e1ba9cbd17ae29",
+          "url": "https://github.com/chefbc2k/CONTRACTS/pull/191",
+          "ciRuns": [
+            "https://github.com/chefbc2k/CONTRACTS/actions/runs/51107047029",
+            "https://github.com/chefbc2k/CONTRACTS/actions/runs/51107047196"
+          ],
+          "result": "Re-ran the exact beneficiary-credit regression from current CONTRACTS PR #191 head 75fc50d. The focused Foundry test passed 1/1 after restoring the pinned submodule file from its own Git object. The regression proves local source accounting only: releaseStandardVestingFor credits the beneficiary and conserves supply. Hosted Foundry/Security jobs remain not-started with runner_id 0 because of repository billing/spending-limit status. No deployed payout or contract acceptance is claimed.",
+          "checks": [
+            "forge test --match-path test/foundry/token/vesting/VestingEdgeCaseTest.t.sol --match-test test_StandardRelease_CreditsBeneficiaryAndConservesSupply -vv: 1 passed, 0 failed, 0 skipped.",
+            "Foundry compiled 300 files with Solc 0.8.28; focused test execution was 12.96 ms.",
+            "GitHub job 157817110999 reports runner_id 0 and the explicit payment/spending-limit annotation; no hosted tests ran."
+          ],
+          "limitation": "API-06 remains in_progress pending hosted contract checks, contract-owner review, deployment, and end-to-end deployed beneficiary balance/supply evidence."
         }
       ],
       "deliveredCommit": null,
