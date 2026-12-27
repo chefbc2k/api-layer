@@ -12166,6 +12166,18 @@
           "ciRun": "https://github.com/chefbc2k/api-layer/actions/runs/52049605899",
           "ciConclusion": "success",
           "result": "Fresh check on current default confirms the 83-row inventory is 21 delivered, 51 superseded and 11 retained. All 34 reconciled pending-default candidates (originally reported as 31) were delivered through merged PR #16; merge commit 87fd9c9 is an ancestor of current default. Eight retained records have review dispositions; the remaining three retained dirty payload directories currently have no source files or Git metadata. DELIVERY-01 remains in_progress for those unavailable uncommitted payloads; no unrelated worktree state was changed."
+        },
+        {
+          "sourceCommit": "5dda09a8c0f1d6e2bd8db9e087d4a4afd87b5e50",
+          "artifact": "output/delivery-01-retained-payload-recheck-2026-12-27.json",
+          "artifactSha256": "659ba213f100cee506dfe198da130403a7113e9df7963a1f6f4df7b6ec6a500d",
+          "result": "Read-only recheck on current default confirmed all three retained worktree paths have no top-level source files or Git metadata. The contracts frozen commit is still unfindable in both current GitHub repositories. The red-team frozen commit is in API default but changes only docs/COINBASE_USDC_BUILD_LOG.md, so it does not recover the missing dirty passenger. DELIVERY-01 remains in_progress; no missing content or deletions were inferred.",
+          "checks": [
+            "GitHub commit lookup for c6a5334b88ad5dcd07508d15769879f5adef14b0 returned no commit in chefbc2k/CONTRACTS or chefbc2k/api-layer.",
+            "GitHub commit lookup for 1b1e0700edcd53d0ed9d51aa383d2ce47d57a9ca shows only docs/COINBASE_USDC_BUILD_LOG.md.",
+            "The three retained paths exist but have no top-level files or .git metadata."
+          ],
+          "limitation": "The uncommitted payload contents remain unavailable; keep the three records retained/unresolved until a backup/export or repository-owner recovery supplies their content."
         }
       ],
       "deliveredCommit": "87fd9c949078f1b3efaaa7a1e98353466bed726e",
