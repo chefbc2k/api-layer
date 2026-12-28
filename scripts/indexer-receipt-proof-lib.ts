@@ -75,6 +75,22 @@ export const defaultReceiptProofArtifactProducers: Record<string, string> = {
   "access-control-indexer-receipts.json": "packages/api/src/app.contract-integration.test.ts",
 };
 
+// This runner persists cumulative evidence explicitly classified as local-fork.
+// Never accept a remote endpoint (including a malformed URL mentioning localhost)
+// or reveal an RPC credential in the refusal.
+export function assertLocalForkReceiptRpcUrl(rpcUrl: string): void {
+  let url: URL;
+  try {
+    url = new URL(rpcUrl);
+  } catch {
+    throw new Error("local-fork receipt proof requires a valid loopback HTTP(S) RPC URL");
+  }
+  if (!["http:", "https:"].includes(url.protocol)
+    || !["127.0.0.1", "localhost", "[::1]"].includes(url.hostname)) {
+    throw new Error("local-fork receipt proof refuses non-loopback HTTP(S) RPC URLs");
+  }
+}
+
 const TX_HASH_PATTERN = /^0x[0-9a-fA-F]{64}$/u;
 
 export function receiptProofArtifactEligibility(value: unknown): ReceiptProofArtifactEligibility {

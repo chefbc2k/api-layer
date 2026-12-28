@@ -12,6 +12,7 @@ import { getAllWriteInvariantDefinitions } from "../packages/client/src/index.js
 import { EventIndexer } from "../packages/indexer/src/worker.js";
 import { projectionTables } from "../packages/indexer/src/projections/tables.js";
 import {
+  assertLocalForkReceiptRpcUrl,
   buildWriteSelectorMap,
   collectTransactionHashes,
   describeProvenMethodSurface,
@@ -459,6 +460,7 @@ async function main(): Promise<void> {
   if (!rpcUrl || !diamondAddress) {
     throw new Error("RPC_URL/CBDP_RPC_URL and DIAMOND_ADDRESS are required for the local-fork indexer receipt proof");
   }
+  assertLocalForkReceiptRpcUrl(rpcUrl);
   const provider = new JsonRpcProvider(rpcUrl);
   const artifacts = await loadArtifactHashes();
   const proofs = await loadReceiptProofs(provider, diamondAddress, artifacts.hashes);

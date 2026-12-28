@@ -1,3 +1,7 @@
+## 2026-12-28 — Harden and restore reproducible local-fork receipt proofs
+
+Declare the root PostgreSQL client dependency used by the receipt/indexer and funding scripts so a frozen clean workspace install resolves it. Reject non-loopback or malformed RPC URLs before the receipt-proof runner accesses an endpoint or writes cumulative local-fork evidence; the rejection does not disclose RPC credentials. Add focused regression coverage. This change does not claim a new method-level proof or release acceptance.
+
 ## 2026-12-17 — DELIVERY-01 retained worktree review
 
 Reviewed eight accessible retained worktrees: the root metadata patch and local-fork nonce fix are represented on current default; older automation notes/preflight/indexer outputs are superseded; two dirty method-policy copies contain 20 unmounted stale keys rejected by the current manifest generator and remain preserved. Three retained dirty/unreadable worktrees still require restoration/export before their uncommitted contents can be reviewed. API-04 through API-07 acceptance remains unchanged.

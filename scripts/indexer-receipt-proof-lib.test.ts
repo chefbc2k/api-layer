@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import {
+  assertLocalForkReceiptRpcUrl,
   buildWriteSelectorMap,
   collectTransactionHashes,
   describeProvenMethodSurface,
@@ -16,6 +17,24 @@ import {
 } from "./indexer-receipt-proof-lib.js";
 
 describe("local-fork receipt-to-indexer proof", () => {
+  it("accepts only parsed loopback HTTP(S) receipt proof RPC URLs", () => {
+    for (const url of ["http://127.0.0.1:8545", "http://localhost:8545", "https://[::1]:8545"]) {
+      expect(() => assertLocalForkReceiptRpcUrl(url)).not.toThrow();
+    }
+    for (const url of [
+      "https://sepolia.base.org", "https://localhost.example.org", "https://localhost@rpc.example.org",
+      "https://rpc.example.org/127.0.0.1?token=private-token", "file://localhost/tmp/rpc",
+    ]) {
+      expect(() => assertLocalForkReceiptRpcUrl(url)).toThrow("refuses non-loopback HTTP(S) RPC URLs");
+    }
+    expect(() => assertLocalForkReceiptRpcUrl("invalid localhost URL")).toThrow("requires a valid loopback HTTP(S) RPC URL");
+    try {
+      assertLocalForkReceiptRpcUrl("https://rpc.example.org/secret-token");
+    } catch (error) {
+      expect(String(error)).not.toContain("secret-token");
+    }
+  });
+
   it("describes contract-only writes without inventing HTTP routes", () => {
     expect(describeProvenMethodSurface(undefined)).toEqual({
       routes: [],
