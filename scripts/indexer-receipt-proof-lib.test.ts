@@ -17,6 +17,18 @@ import {
 } from "./indexer-receipt-proof-lib.js";
 
 describe("local-fork receipt-to-indexer proof", () => {
+  it("cross-checks the new mounted rights-group receipt with durable PostgreSQL replay evidence", () => {
+    const source = JSON.parse(readFileSync("output/api05-rights-group-receipt-2026-12-29.json", "utf8"));
+    const indexer = JSON.parse(readFileSync("output/api05-rights-group-indexer-proof-2026-12-29.json", "utf8"));
+    const ledger = JSON.parse(readFileSync("verify-local-fork-indexer-output.json", "utf8"));
+    expect(defaultReceiptProofArtifactProducers["rights-group-receipt.json"]).toBe("scripts/prove-local-fork-rights-group.ts");
+    expect(source).toMatchObject({ methodKey: "RightsFacet.createRightsGroup", http: { status: 202 }, receiptStatus: 1, stateBefore: { exists: false }, stateAfter: { active: true }, replay: { unchanged: true, secondGroupAbsent: true } });
+    expect(source.event.name).toBe("RightsGroupCreated");
+    expect(indexer.provenMethodKeys).toEqual([source.methodKey]);
+    expect(indexer.receipts[0]).toMatchObject({ txHash: source.txHash, receiptStatus: 1, replay: { status: "idempotent" }, postgres: { rawEvents: { rowCount: 1 }, blockJournal: { rowCount: 1 } } });
+    expect(ledger.reports[source.methodKey].evidence[0]).toMatchObject({ txHash: source.txHash, localFork: true, replay: { unchanged: true } });
+  });
+
   it("accepts only parsed loopback HTTP(S) receipt proof RPC URLs", () => {
     for (const url of ["http://127.0.0.1:8545", "http://localhost:8545", "https://[::1]:8545"]) {
       expect(() => assertLocalForkReceiptRpcUrl(url)).not.toThrow();

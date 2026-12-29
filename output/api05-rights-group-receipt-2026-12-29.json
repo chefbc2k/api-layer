@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "status": "proven working",
+  "methodKey": "RightsFacet.createRightsGroup",
+  "chainId": 84532,
+  "rpcKind": "local-fork",
+  "forkBlock": 78066103,
+  "diamond": "0xa14088acbf0639ef1c3655768a3001e6b8dc9669",
+  "diamondCodeHash": "0x8cc1213fd8604c14e8b0665570b0715504d50aaf2249792de026ca41b7c546c9",
+  "owner": "0x521BD61344EEC016096006F4F3f383a338A9F33C",
+  "voiceHash": "0x2a132d547b385a9e8ac683209534f163ab1ad6ae722ec40582dbf392f80e34d7",
+  "fixtureRegistrationReceipt": "0xb4c6127119efe3332753ce4f05a538584eeef8e275c069cf9c56948ae4a07222",
+  "http": {
+    "method": "POST",
+    "route": "/v1/licensing/rights/create-rights-group",
+    "status": 202
+  },
+  "txHash": "0xcbe1e7d7101ac50de511468b29fd86fd11b9d4a50cf981f26a84f867cad29e7f",
+  "blockNumber": 78066105,
+  "blockHash": "0x89d8c46f38526e56a02ce9f3e460ebfc6b0d95ccab1d14e1798b468a83752da3",
+  "receiptStatus": 1,
+  "event": {
+    "name": "RightsGroupCreated",
+    "voiceHash": "0x2a132d547b385a9e8ac683209534f163ab1ad6ae722ec40582dbf392f80e34d7",
+    "groupName": "api05-local-rights-proof",
+    "memberCount": "1",
+    "timestamp": "1798535118"
+  },
+  "stateBefore": {
+    "groupIndex": 0,
+    "exists": false,
+    "owner": "0x521BD61344EEC016096006F4F3f383a338A9F33C"
+  },
+  "stateAfter": {
+    "name": "api05-local-rights-proof",
+    "active": true,
+    "member": "0x8298ED28CbA39302E25810cE52fFA596955fF2E7",
+    "createdAt": "1798535118",
+    "right": {
+      "rightType": "commercial",
+      "startTime": "1798535112",
+      "endTime": "1798621512",
+      "transferable": true,
+      "restrictions": [
+        "isolated-fork"
+      ],
+      "revocable": true
+    }
+  },
+  "replay": {
+    "identicalSignedTransaction": "rejected-duplicate",
+    "unchanged": true,
+    "secondGroupAbsent": true
+  }
+}
