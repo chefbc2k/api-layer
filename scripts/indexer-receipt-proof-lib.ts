@@ -64,6 +64,7 @@ export function describeProvenMethodSurface(endpoint: { httpMethod: string; path
 }
 
 export const defaultReceiptProofArtifactProducers: Record<string, string> = {
+  "rights-collaborator-receipts.json": "scripts/prove-local-fork-rights-collaborators.ts",
   "rights-group-receipt.json": "scripts/prove-local-fork-rights-group.ts",
   "http-contract-receipts.json": "packages/api/src/app.contract-integration.test.ts",
   "api05-emergency-recovery-execution-receipts-2026-12-22.json": "packages/api/src/app.contract-integration.test.ts",

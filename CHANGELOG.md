@@ -1,3 +1,7 @@
+## 2026-12-29 — Prove mounted collaborator lifecycle on isolated fork
+
+Executed `RightsFacet.addCollaborator`, `updateCollaboratorShare`, and `removeCollaborator` through the mounted HTTP routes on a fresh disposable owner asset. Verified each receipt, `CollaboratorUpdated` event, exact collaborator share/active readback, unchanged asset ownership and duplicate signed transaction rejection; indexed three raw events and block journals with unchanged replay. Candidate total 162/260, 98 remaining; default acceptance requires delivery and post-merge CI. No public-chain writes.
+
 ## 2026-12-29 — Prove mounted rights-group creation on an isolated fork
 
 Executed `RightsFacet.createRightsGroup` via the mounted POST route with a disposable owner on a pinned Base Sepolia Anvil fork; verified receipt, `RightsGroupCreated`, exact canonical group state and unchanged asset ownership, identical signed transaction replay rejection, and PostgreSQL raw-event and block-journal replay. The cumulative artifact adds exactly one new method (159/260 candidate, 101 remaining); default acceptance requires exact-head and post-merge CI. Make disposable receipt-indexer PostgreSQL use loopback TCP only to avoid unavailable system socket directories. No public-chain write.
