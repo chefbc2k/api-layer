@@ -6218,3 +6218,7 @@ Recorded a fresh disposable-fork assurance run in `output/api-release-local-fork
 ## 2026-12-17 — Refresh contract release checks
 
 Recorded current CONTRACTS PR #189/#190/#191 heads and their latest failed hosted Foundry/Security runs in `output/contracts-api-release-status-2026-12-17.json`. All remain open drafts without merge or deployed acceptance evidence. API Quality CI passed on API commit `20f7d98` (run 50113285102); DELIVERY-01 still has three retained records awaiting restoration/export.
+
+## 2026-12-29 — Resolve Axios dependency security advisories
+
+Raise the existing Axios override to 1.22.0 for all API workspace consumers (Coinbase CDP SDK and Alchemy SDK). This addresses Dependabot alerts #124 (high) and #125 (medium); frozen installation resolves one Axios version and npm audit reports no Axios, high or critical advisories. Focused SDK/HTTP diagnostic tests pass 36/36. Remaining unrelated moderate/low advisories are not claimed resolved.
