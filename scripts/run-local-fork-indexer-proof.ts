@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { mkdtemp, mkdir, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { createServer } from "node:net";
 import os from "node:os";
 import path from "node:path";
@@ -476,8 +476,7 @@ async function main(): Promise<void> {
   let started = false;
   try {
     await run(initdb, ["-D", data, "-A", "trust", "-U", "postgres", "--no-locale"]);
-    await mkdir(path.join(temporaryRoot, "socket"));
-    await run(pgCtl, ["-D", data, "-o", `-p ${port} -h 127.0.0.1`, "-l", log, "start"]);
+    await run(pgCtl, ["-D", data, "-o", `-p ${port} -h 127.0.0.1 -k ''`, "-l", log, "start"]);
     started = true;
     await applyMigrations(psql, port);
     await runProof(`postgresql://postgres@127.0.0.1:${port}/postgres`, provider, proofs, artifacts);

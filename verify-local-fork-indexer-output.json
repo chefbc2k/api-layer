@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T19:55:31.065Z",
+  "generatedAt": "2026-12-29T09:14:08.721Z",
   "summary": "proven working",
   "totals": {
-    "artifactTransactionHashes": 4467,
-    "includedArtifacts": 22,
+    "artifactTransactionHashes": 4471,
+    "includedArtifacts": 24,
     "skippedArtifacts": 0,
-    "indexedReceipts": 4467,
-    "provenWriteMethods": 158,
+    "indexedReceipts": 4471,
+    "provenWriteMethods": 162,
     "catalogWriteMethods": 260,
-    "remainingWriteMethods": 102,
-    "rawEvents": 6751,
+    "remainingWriteMethods": 98,
+    "rawEvents": 6755,
     "projectionRows": 4485
   },
   "reports": {
@@ -84969,6 +84969,274 @@
             ],
             "producers": [
               "scripts/verify-governance-workflows.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "RightsFacet.addCollaborator": {
+      "routes": [
+        "POST /v1/licensing/commands/add-collaborator"
+      ],
+      "surface": "http-mounted",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "RightsFacet.addCollaborator",
+          "affectedFacet": "RightsFacet",
+          "methodSignature": "addCollaborator(bytes32,address,uint256)",
+          "txHash": "0xc8c3005768316e2145817b37fa77fecb3b07b85ac4039483a103c90d3d6a5028",
+          "blockNumber": 78066105,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "1",
+              "logIndex": 0,
+              "eventKey": "RightsFacet.CollaboratorUpdated(bytes32,address,uint256,bool)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "1"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "78066105",
+                  "block_hash": "0x434360c2b003c2b449e248584957596a10a4e462745f53730619fabb76fab514"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/rights-collaborator-receipts.json"
+            ],
+            "producers": [
+              "scripts/prove-local-fork-rights-collaborators.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "RightsFacet.createRightsGroup": {
+      "routes": [
+        "POST /v1/licensing/rights/create-rights-group"
+      ],
+      "surface": "http-mounted",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "RightsFacet.createRightsGroup",
+          "affectedFacet": "RightsFacet",
+          "methodSignature": "createRightsGroup(bytes32,string,(string,uint256,uint256,bool,string[],bool)[],address[])",
+          "txHash": "0xcbe1e7d7101ac50de511468b29fd86fd11b9d4a50cf981f26a84f867cad29e7f",
+          "blockNumber": 78066105,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "1",
+              "logIndex": 0,
+              "eventKey": "RightsFacet.RightsGroupCreated(bytes32,string,uint256,uint256)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "1"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "78066105",
+                  "block_hash": "0x89d8c46f38526e56a02ce9f3e460ebfc6b0d95ccab1d14e1798b468a83752da3"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/rights-group-receipt.json"
+            ],
+            "producers": [
+              "scripts/prove-local-fork-rights-group.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "RightsFacet.removeCollaborator": {
+      "routes": [
+        "DELETE /v1/licensing/commands/remove-collaborator"
+      ],
+      "surface": "http-mounted",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "RightsFacet.removeCollaborator",
+          "affectedFacet": "RightsFacet",
+          "methodSignature": "removeCollaborator(bytes32,address)",
+          "txHash": "0x2ff041f1612a3ec6dcaf0fb5f36787c20f9b6da76d83f2d1af3f678dec097839",
+          "blockNumber": 78066107,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "3",
+              "logIndex": 0,
+              "eventKey": "RightsFacet.CollaboratorUpdated(bytes32,address,uint256,bool)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "3"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "78066107",
+                  "block_hash": "0x6c73ee5a7cd7734ffe479d2140ddef0156dc20aafb7102f5d68f234b5ed21afa"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/rights-collaborator-receipts.json"
+            ],
+            "producers": [
+              "scripts/prove-local-fork-rights-collaborators.ts"
+            ],
+            "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+          }
+        }
+      ],
+      "finalClassification": "proven working",
+      "classification": "proven working",
+      "result": "proven working"
+    },
+    "RightsFacet.updateCollaboratorShare": {
+      "routes": [
+        "PATCH /v1/licensing/commands/update-collaborator-share"
+      ],
+      "surface": "http-mounted",
+      "executionResult": "HTTP-mounted method receipt, decoded-event, PostgreSQL persistence, and idempotent-replay proof passed",
+      "actors": [
+        "local-fork-fixture"
+      ],
+      "evidence": [
+        {
+          "localFork": true,
+          "methodKey": "RightsFacet.updateCollaboratorShare",
+          "affectedFacet": "RightsFacet",
+          "methodSignature": "updateCollaboratorShare(bytes32,address,uint256)",
+          "txHash": "0x4fae2a819373788886db493f7f3bed3e3f7ce2c145047b9af09f44c3a23e5d1b",
+          "blockNumber": 78066106,
+          "receipt": {
+            "status": 1,
+            "logCount": 1
+          },
+          "decodedEvents": [
+            {
+              "rawEventId": "2",
+              "logIndex": 0,
+              "eventKey": "RightsFacet.CollaboratorUpdated(bytes32,address,uint256,bool)"
+            }
+          ],
+          "postgres": {
+            "rawEvents": {
+              "table": "raw_events",
+              "rowCount": 1,
+              "rowIds": [
+                "2"
+              ]
+            },
+            "projections": [],
+            "blockJournal": {
+              "table": "indexer_blocks",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "block_number": "78066106",
+                  "block_hash": "0x95917137308501ab060e8ea0359e551a7a86b584902dcca301457dde072e4939"
+                }
+              ]
+            }
+          },
+          "replay": {
+            "status": "idempotent",
+            "unchanged": true
+          },
+          "source": {
+            "workflowArtifacts": [
+              ".runtime/local-fork-proofs/rights-collaborator-receipts.json"
+            ],
+            "producers": [
+              "scripts/prove-local-fork-rights-collaborators.ts"
             ],
             "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
           }

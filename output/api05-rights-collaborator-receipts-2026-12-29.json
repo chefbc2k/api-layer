@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "status": "proven working",
+  "chainId": 84532,
+  "rpcKind": "local-fork",
+  "forkBlock": 78066103,
+  "diamond": "0xa14088acbf0639ef1c3655768a3001e6b8dc9669",
+  "diamondCodeHash": "0x8cc1213fd8604c14e8b0665570b0715504d50aaf2249792de026ca41b7c546c9",
+  "owner": "0xeD96B58F0db27ABFA48737E42ce85356BB1a761e",
+  "voiceHash": "0xc1958e175ab44eccfabecfe45a25d7223e8b865c70278316dbae782ca635f2fa",
+  "collaborator": "0x464FbB86D748052Ed8c715e8708D774edb6e6952",
+  "fixtureRegistrationReceipt": "0x5e2de29c5968f30a5481cd9afb24f9b9b13e38c0399bc832cba00fa0987e42e3",
+  "evidence": [
+    {
+      "methodKey": "RightsFacet.addCollaborator",
+      "http": {
+        "method": "POST",
+        "route": "/v1/licensing/commands/add-collaborator",
+        "status": 202
+      },
+      "txHash": "0xc8c3005768316e2145817b37fa77fecb3b07b85ac4039483a103c90d3d6a5028",
+      "blockNumber": 78066105,
+      "blockHash": "0x434360c2b003c2b449e248584957596a10a4e462745f53730619fabb76fab514",
+      "receiptStatus": 1,
+      "event": {
+        "name": "CollaboratorUpdated",
+        "voiceHash": "0xc1958e175ab44eccfabecfe45a25d7223e8b865c70278316dbae782ca635f2fa",
+        "collaborator": "0x464FbB86D748052Ed8c715e8708D774edb6e6952",
+        "active": true,
+        "share": "2500"
+      },
+      "before": {
+        "active": false,
+        "share": "0"
+      },
+      "after": {
+        "active": true,
+        "share": "2500"
+      },
+      "replay": {
+        "identicalSignedTransaction": "rejected-duplicate",
+        "unchanged": true
+      }
+    },
+    {
+      "methodKey": "RightsFacet.updateCollaboratorShare",
+      "http": {
+        "method": "PATCH",
+        "route": "/v1/licensing/commands/update-collaborator-share",
+        "status": 202
+      },
+      "txHash": "0x4fae2a819373788886db493f7f3bed3e3f7ce2c145047b9af09f44c3a23e5d1b",
+      "blockNumber": 78066106,
+      "blockHash": "0x95917137308501ab060e8ea0359e551a7a86b584902dcca301457dde072e4939",
+      "receiptStatus": 1,
+      "event": {
+        "name": "CollaboratorUpdated",
+        "voiceHash": "0xc1958e175ab44eccfabecfe45a25d7223e8b865c70278316dbae782ca635f2fa",
+        "collaborator": "0x464FbB86D748052Ed8c715e8708D774edb6e6952",
+        "active": true,
+        "share": "1750"
+      },
+      "before": {
+        "active": true,
+        "share": "2500"
+      },
+      "after": {
+        "active": true,
+        "share": "1750"
+      },
+      "replay": {
+        "identicalSignedTransaction": "rejected-duplicate",
+        "unchanged": true
+      }
+    },
+    {
+      "methodKey": "RightsFacet.removeCollaborator",
+      "http": {
+        "method": "DELETE",
+        "route": "/v1/licensing/commands/remove-collaborator",
+        "status": 202
+      },
+      "txHash": "0x2ff041f1612a3ec6dcaf0fb5f36787c20f9b6da76d83f2d1af3f678dec097839",
+      "blockNumber": 78066107,
+      "blockHash": "0x6c73ee5a7cd7734ffe479d2140ddef0156dc20aafb7102f5d68f234b5ed21afa",
+      "receiptStatus": 1,
+      "event": {
+        "name": "CollaboratorUpdated",
+        "voiceHash": "0xc1958e175ab44eccfabecfe45a25d7223e8b865c70278316dbae782ca635f2fa",
+        "collaborator": "0x464FbB86D748052Ed8c715e8708D774edb6e6952",
+        "active": false,
+        "share": "0"
+      },
+      "before": {
+        "active": true,
+        "share": "1750"
+      },
+      "after": {
+        "active": false,
+        "share": "0"
+      },
+      "replay": {
+        "identicalSignedTransaction": "rejected-duplicate",
+        "unchanged": true
+      }
+    }
+  ]
+}
