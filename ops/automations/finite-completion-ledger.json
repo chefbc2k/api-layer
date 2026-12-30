@@ -5425,6 +5425,22 @@
             "Actor private keys are present, valid, distinct, and match the configured founder/SENDER relationship; no addresses or key values are recorded."
           ],
           "limitation": "API-07 remains waiting_dependency. Per the requested sequence, do not enable live promotion until contract/economic prerequisites are accepted; no remote live target was checked because required RPC settings are absent."
+        },
+        {
+          "observedOn": "2026-12-27",
+          "sourceCommit": "4249b3ed88915542fe8399264fe2c1012288bd03",
+          "pullRequest": "https://github.com/chefbc2k/api-layer/pull/136",
+          "exactHeadCiRunId": 52145066394,
+          "postMergeCiRunId": 52146726678,
+          "postMergeCiRun": "https://github.com/chefbc2k/api-layer/actions/runs/52146726678",
+          "postMergeCiConclusion": "success",
+          "result": "The API-07 preflight evidence update is merged and the post-merge API Quality workflow completed successfully on the default merge commit. Configured quality and assurance gates passed. This verifies the ledger/preflight change only; the live promotion preflight remains blocked and API-07 remains waiting_dependency.",
+          "checks": [
+            "Post-merge run 52146726678 completed successfully on merge commit 4249b3ed88915542fe8399264fe2c1012288bd03.",
+            "Coverage, API surface, actor boundaries, red team, indexer assurance, and evidence preservation completed successfully.",
+            "No live target query or Base Sepolia workflow transaction was performed by this CI run."
+          ],
+          "limitation": "The successful CI run does not satisfy contract/economic prerequisites, explicit opt-in, approved non-loopback RPC configuration, funded actor readiness, or the two live scenario evidence requirements."
         }
       ],
       "deliveredCommit": null,
