@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "status": "proven working",
+  "methodKey": "VoiceLicenseFacet.updateLicenseTerms",
+  "chainId": 84532,
+  "rpcKind": "local-fork",
+  "forkBlock": 78066103,
+  "diamond": "0xa14088acbf0639ef1c3655768a3001e6b8dc9669",
+  "diamondCodeHash": "0x8cc1213fd8604c14e8b0665570b0715504d50aaf2249792de026ca41b7c546c9",
+  "owner": "0xB20D405873c85Fce5101f58F4f9D798Db3b4c2d8",
+  "templateHash": "0xb908a94a5aa8d62006887a55af19a173f85fb4b0efdbc1ccb12b53f3b3412886",
+  "fixtureTemplateReceipt": "0x30eb871eb33a214c22ea226faba06664a9a800913ca0f4ac6152bcbe0307d6ba",
+  "authorizedRole": "0x6906f436fc390f9133ad373774cc38c4aa0356c26e6e60fa181881215f6b80e3",
+  "adminRole": "0x5246556c0ab216b5b325ad7c539bfbd1a07c768773cdf810fecd3c3375c27407",
+  "grantor": "0x3605020bb497c0ad07635E9ca0021Ba60f1244a2",
+  "fixtureRoleGrantReceipt": "0xa19797c3109b14d5ea8e1b34918b8ee226814d4ad26d3144476d3c43b4a58418",
+  "unauthorizedBeforeGrantRejected": true,
+  "fixtureRegistrationReceipt": "0xbcd4d3adc064200ca32ae1904e4501780b43ae7ac980ee79a68cf3aeabb207f1",
+  "http": {
+    "method": "PATCH",
+    "route": "/v1/licensing/commands/update-license-terms",
+    "status": 202
+  },
+  "txHash": "0xce82c7ed0245cdc911ac5e2ac02358a21763fda299afdc87b997991617face19",
+  "blockNumber": 78066107,
+  "blockHash": "0x1b2846822328e38a6318fdbd713c0cdc2c7229307eaf0c395247f25a10aa0a40",
+  "receiptStatus": 1,
+  "event": {
+    "name": "LicenseTermsUpdated",
+    "voiceHash": "0xfc9771a5bceeeafecff773149287a07034d136b2d7a21626afc9c36942eaed3d",
+    "templateHash": "0xb908a94a5aa8d62006887a55af19a173f85fb4b0efdbc1ccb12b53f3b3412886",
+    "price": "20000",
+    "duration": "5184000"
+  },
+  "before": {
+    "creator": "0xB20D405873c85Fce5101f58F4f9D798Db3b4c2d8",
+    "active": true,
+    "transferable": true,
+    "defaultPrice": "15000",
+    "defaultDuration": "3888000",
+    "termsHash": "0xb908a94a5aa8d62006887a55af19a173f85fb4b0efdbc1ccb12b53f3b3412886",
+    "createdAt": "1798535105",
+    "updatedAt": "1798535105",
+    "maxUses": "12",
+    "defaultRights": [
+      "Narration"
+    ],
+    "defaultRestrictions": [
+      "no-sublicense"
+    ]
+  },
+  "after": {
+    "creator": "0xB20D405873c85Fce5101f58F4f9D798Db3b4c2d8",
+    "active": true,
+    "transferable": true,
+    "defaultPrice": "20000",
+    "defaultDuration": "5184000",
+    "termsHash": "0xcb1f9b258b49ee1bf0ffa0a50e019bde8b6945bcc489c4b6deeb728af0593d52",
+    "createdAt": "1798535105",
+    "updatedAt": "1798535121",
+    "maxUses": "12",
+    "defaultRights": [
+      "Narration"
+    ],
+    "defaultRestrictions": [
+      "no-sublicense"
+    ]
+  },
+  "replay": {
+    "identicalSignedTransaction": "rejected-duplicate",
+    "unchanged": true
+  }
+}

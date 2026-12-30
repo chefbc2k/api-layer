@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "status": "proven working",
+  "chainId": 84532,
+  "rpcKind": "local-fork",
+  "forkBlock": 78066103,
+  "diamond": "0xa14088acbf0639ef1c3655768a3001e6b8dc9669",
+  "diamondCodeHash": "0x8cc1213fd8604c14e8b0665570b0715504d50aaf2249792de026ca41b7c546c9",
+  "actor": "0xC1c5ecA81bbDe6a307298b04A505AF8c8BB251dc",
+  "authorizedRole": "0xd6766cfdb455907fac8731e3c20aa10fb2657995c2e3228695b4cc96a0d71270",
+  "adminRole": "0x5246556c0ab216b5b325ad7c539bfbd1a07c768773cdf810fecd3c3375c27407",
+  "grantor": "0x3605020bb497c0ad07635E9ca0021Ba60f1244a2",
+  "fixtureRoleGrantReceipt": "0xd25506ddf56ab1bf701b71bedf83a37bf9919d13d85b97334d59b06b3f27040c",
+  "unauthorizedBeforeGrantRejected": true,
+  "fixtureContracts": [
+    "0x9a56105c4cF857135b5572D6ff0907Fcc8Bbe203",
+    "0x9069D3fe7d6A772cEc955adEbD958C406082A7D4"
+  ],
+  "fixtureDeploymentReceipts": [
+    "0xd4734e3b7a1adeb47f73f124d54292f76398f9cc63f7711accd11280a4875777",
+    "0x0382433a856ed7540b86c20280c8388ae38fcb415dbd71e197bf31711a91b665"
+  ],
+  "evidence": [
+    {
+      "methodKey": "RightsFacet.registerRightContract",
+      "http": {
+        "method": "POST",
+        "route": "/v1/licensing/rights/register-right-contract",
+        "status": 202
+      },
+      "txHash": "0x081ee1579004f01c16927cc744d07f1fc6cdfc206abd9c6f073fc073fa7881b2",
+      "blockNumber": 78066107,
+      "blockHash": "0x2ba508ee8ae4cbe4b237932fc8ecc8ac140307c4004327726eb6276b2115510f",
+      "receiptStatus": 1,
+      "event": {
+        "name": "RightContractRegistered",
+        "category": "Animation",
+        "rightId": "Animation-00001",
+        "contractAddress": "0x9a56105c4cF857135b5572D6ff0907Fcc8Bbe203"
+      },
+      "before": {
+        "category": "Animation",
+        "ids": []
+      },
+      "after": {
+        "rightId": "Animation-00001",
+        "category": "Animation",
+        "exists": true,
+        "contractAddress": "0x9a56105c4cF857135b5572D6ff0907Fcc8Bbe203",
+        "ids": [
+          "Animation-00001"
+        ]
+      },
+      "replay": {
+        "identicalSignedTransaction": "rejected-duplicate",
+        "unchanged": true
+      }
+    },
+    {
+      "methodKey": "RightsFacet.updateRightContract",
+      "http": {
+        "method": "PATCH",
+        "route": "/v1/licensing/commands/update-right-contract",
+        "status": 202
+      },
+      "txHash": "0x0a55103435f03dbdfad13c39fe18c0056f7e6b94f0840f9e1a47c9921428495e",
+      "blockNumber": 78066108,
+      "blockHash": "0xc9d93563bba187f22a33a8ee33ecf334a4059a78109b33fb6fe1b426879e5739",
+      "receiptStatus": 1,
+      "event": {
+        "name": "RightContractUpdated",
+        "rightId": "Animation-00001",
+        "oldContract": "0x9a56105c4cF857135b5572D6ff0907Fcc8Bbe203",
+        "newContract": "0x9069D3fe7d6A772cEc955adEbD958C406082A7D4"
+      },
+      "before": {
+        "rightId": "Animation-00001",
+        "category": "Animation",
+        "exists": true,
+        "contractAddress": "0x9a56105c4cF857135b5572D6ff0907Fcc8Bbe203",
+        "ids": [
+          "Animation-00001"
+        ]
+      },
+      "after": {
+        "rightId": "Animation-00001",
+        "category": "Animation",
+        "exists": true,
+        "contractAddress": "0x9069D3fe7d6A772cEc955adEbD958C406082A7D4",
+        "ids": [
+          "Animation-00001"
+        ]
+      },
+      "replay": {
+        "identicalSignedTransaction": "rejected-duplicate",
+        "unchanged": true
+      }
+    }
+  ]
+}

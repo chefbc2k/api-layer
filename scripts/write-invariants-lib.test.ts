@@ -78,6 +78,55 @@ function reviewed(method: WriteInvariant = invariant()): ReviewedWriteInvariantF
 }
 
 describe("write invariant metadata", () => {
+  it("requires license-manager asset ownership and reads the changed license template", () => {
+    const key = "VoiceLicenseFacet.updateLicenseTerms";
+    const methods: AbiRegistry["methods"] = {
+      [key]: { facetName: "VoiceLicenseFacet", wrapperKey: "updateLicenseTerms", methodName: "updateLicenseTerms", signature: "updateLicenseTerms(bytes32,bytes32,uint256,uint256,string)", category: "write", inputs: [] },
+      "VoiceLicenseTemplateFacet.getTemplate": { facetName: "VoiceLicenseTemplateFacet", wrapperKey: "getTemplate", methodName: "getTemplate", signature: "getTemplate(bytes32)", category: "read", inputs: [] },
+      "VoiceLicenseFacet.getLicenseTerms": { facetName: "VoiceLicenseFacet", wrapperKey: "getLicenseTerms", methodName: "getLicenseTerms", signature: "getLicenseTerms(bytes32)", category: "read", inputs: [] },
+    };
+    const derived = deriveWriteInvariant(key, methods[key], { methods, events: {} });
+    expect(derived.requiredActor).toMatchObject({ kind: "role", roles: ["LICENSE_MANAGER_ROLE"] });
+    expect(derived.requiredActor.description).toContain("recorded voice asset owner");
+    expect(derived.postStateReadbacks).toMatchObject({ mode: "required", checks: [{ method: "VoiceLicenseTemplateFacet.getTemplate" }] });
+  });
+
+  it("models mounted usage attribution using the recorder role and canonical usage state", () => {
+    const methods = Object.fromEntries([
+      ["recordUsageFrom", "recordUsageFrom(bytes32,bytes32,address)", "write"],
+      ["getVoiceAsset", "getVoiceAsset(bytes32)", "read"],
+      ["isAuthorized", "isAuthorized(bytes32,address)", "read"],
+    ].map(([methodName, signature, category]) => [`VoiceAssetFacet.${methodName}`, { facetName: "VoiceAssetFacet", wrapperKey: methodName, methodName, signature, category, inputs: [] } as AbiMethod]));
+    const key = "VoiceAssetFacet.recordUsageFrom";
+    const derived = deriveWriteInvariant(key, methods[key], { methods, events: {} });
+    expect(derived.requiredActor).toMatchObject({ kind: "role", roles: ["VOICE_USAGE_RECORDER_ROLE"] });
+    expect(derived.postStateReadbacks).toMatchObject({ mode: "required", checks: [{ method: "VoiceAssetFacet.getVoiceAsset" }] });
+  });
+
+  it("uses the source-defined voice administrator for rights registry writes", () => {
+    const methods = Object.fromEntries(["registerRightContract", "updateRightContract"].map((methodName) => [`RightsFacet.${methodName}`, { facetName: "RightsFacet", wrapperKey: methodName, methodName, signature: `${methodName}()`, category: "write", inputs: [] } satisfies AbiMethod]));
+    const registry: AbiRegistry = { methods, events: {} };
+    for (const [key, method] of Object.entries(methods)) {
+      const derived = deriveWriteInvariant(key, method, registry);
+      expect(derived.requiredActor).toMatchObject({ kind: "role", roles: ["VOICE_ADMIN_ROLE"] });
+      expect(derived.preconditions[0].description).toContain("VOICE_ADMIN_ROLE");
+    }
+  });
+
+  it("derives the affected user's rights rather than the unrelated right-category registry", () => {
+    const methods = Object.fromEntries([
+      ["getUserRights", "getUserRights(bytes32,address)", "read"],
+      ["getRightCategory", "getRightCategory(string)", "read"],
+      ["grantRight", "grantRight(bytes32,address,(string,uint256,uint256,bool,string[],bool))", "write"],
+      ["revokeRight", "revokeRight(bytes32,address,string)", "write"],
+    ].map(([methodName, signature, category]) => [`RightsFacet.${methodName}`, { facetName: "RightsFacet", wrapperKey: methodName, methodName, signature, category, inputs: [] } as AbiMethod]));
+    const registry: AbiRegistry = { methods, events: {} };
+    for (const key of ["RightsFacet.grantRight", "RightsFacet.revokeRight"]) {
+      const derived = deriveWriteInvariant(key, methods[key], registry);
+      expect(derived.postStateReadbacks).toMatchObject({ mode: "required", checks: [{ method: "RightsFacet.getUserRights" }] });
+    }
+  });
+
   it("models GovernorFacet onlyGovernance setters as Diamond self-calls with truthful readbacks", () => {
     const names = [
       "setDefaultGasLimit",

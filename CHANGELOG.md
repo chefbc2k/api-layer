@@ -1,3 +1,7 @@
+## 2026-12-30 — Six mounted rights, voice usage and license terms proofs
+
+Verified `RightsFacet.grantRight`, `revokeRight`, `registerRightContract`, `updateRightContract`, `VoiceAssetFacet.recordUsageFrom`, and `VoiceLicenseFacet.updateLicenseTerms` on disposable pinned Base Sepolia forks. Every actual mounted HTTP write has receipt, event, exact post-state, PostgreSQL persistence and idempotent replay. Correct source-backed role/readback metadata from CONTRACTS Main (user rights, voice admin registry, recorder role and usage count, manager plus owner and template state). Prior 162 reports preserved; candidate 168/260, 92 remaining, promotion requires exact-head and post-merge CI. No public-chain writes.
+
 ## 2026-12-29 — Prove mounted collaborator lifecycle on isolated fork
 
 Executed `RightsFacet.addCollaborator`, `updateCollaboratorShare`, and `removeCollaborator` through the mounted HTTP routes on a fresh disposable owner asset. Verified each receipt, `CollaboratorUpdated` event, exact collaborator share/active readback, unchanged asset ownership and duplicate signed transaction rejection; indexed three raw events and block journals with unchanged replay. Candidate total 162/260, 98 remaining; default acceptance requires delivery and post-merge CI. No public-chain writes.

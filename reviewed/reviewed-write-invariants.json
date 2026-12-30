@@ -9770,8 +9770,8 @@
         "mode": "required",
         "checks": [
           {
-            "method": "RightsFacet.getRightCategory",
-            "assertion": "RightsFacet.getRightCategory reflects the receipt-confirmed RightsFacet.grantRight transition for the affected identifiers and actor."
+            "method": "RightsFacet.getUserRights",
+            "assertion": "RightsFacet.getUserRights reflects the receipt-confirmed RightsFacet.grantRight transition for the affected identifiers and actor."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
@@ -9816,15 +9816,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "LICENSE_MANAGER_ROLE",
-          "VOICE_OPERATOR_ROLE"
+          "VOICE_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable LICENSE_MANAGER_ROLE or VOICE_OPERATOR_ROLE privilege for RightsFacet."
+        "description": "The signer must hold VOICE_ADMIN_ROLE for the rights enforcement contract registry."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable LICENSE_MANAGER_ROLE or VOICE_OPERATOR_ROLE privilege for RightsFacet."
+          "description": "The signer must hold VOICE_ADMIN_ROLE for the rights enforcement contract registry."
         },
         {
           "kind": "argument",
@@ -9975,8 +9974,8 @@
         "mode": "required",
         "checks": [
           {
-            "method": "RightsFacet.getRightCategory",
-            "assertion": "RightsFacet.getRightCategory reflects the receipt-confirmed RightsFacet.revokeRight transition for the affected identifiers and actor."
+            "method": "RightsFacet.getUserRights",
+            "assertion": "RightsFacet.getUserRights reflects the receipt-confirmed RightsFacet.revokeRight transition for the affected identifiers and actor."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
@@ -10090,15 +10089,14 @@
       "requiredActor": {
         "kind": "role",
         "roles": [
-          "LICENSE_MANAGER_ROLE",
-          "VOICE_OPERATOR_ROLE"
+          "VOICE_ADMIN_ROLE"
         ],
-        "description": "The signer must hold the applicable LICENSE_MANAGER_ROLE or VOICE_OPERATOR_ROLE privilege for RightsFacet."
+        "description": "The signer must hold VOICE_ADMIN_ROLE for the rights enforcement contract registry."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The signer must hold the applicable LICENSE_MANAGER_ROLE or VOICE_OPERATOR_ROLE privilege for RightsFacet."
+          "description": "The signer must hold VOICE_ADMIN_ROLE for the rights enforcement contract registry."
         },
         {
           "kind": "argument",
@@ -14795,16 +14793,16 @@
     "VoiceAssetFacet.recordUsageFrom": {
       "abiSignature": "recordUsageFrom(bytes32,bytes32,address)",
       "requiredActor": {
-        "kind": "contract",
+        "kind": "role",
         "roles": [
-          "AUTHORIZED_PROTOCOL_CONTRACT"
+          "VOICE_USAGE_RECORDER_ROLE"
         ],
-        "description": "An authorized protocol facet or integration contract performs this internal state transition."
+        "description": "A mounted external caller must hold VOICE_USAGE_RECORDER_ROLE; internal Diamond self-calls are a separate authorized path."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "An authorized protocol facet or integration contract performs this internal state transition."
+          "description": "A mounted external caller must hold VOICE_USAGE_RECORDER_ROLE; internal Diamond self-calls are a separate authorized path."
         },
         {
           "kind": "argument",
@@ -14819,8 +14817,8 @@
         "mode": "required",
         "checks": [
           {
-            "method": "VoiceAssetFacet.isAuthorized",
-            "assertion": "VoiceAssetFacet.isAuthorized reflects the receipt-confirmed VoiceAssetFacet.recordUsageFrom transition for the affected identifiers and actor."
+            "method": "VoiceAssetFacet.getVoiceAsset",
+            "assertion": "VoiceAssetFacet.getVoiceAsset reflects the receipt-confirmed VoiceAssetFacet.recordUsageFrom transition for the affected identifiers and actor."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
@@ -16748,17 +16746,16 @@
     "VoiceLicenseFacet.updateLicenseTerms": {
       "abiSignature": "updateLicenseTerms(bytes32,bytes32,uint256,uint256,string)",
       "requiredActor": {
-        "kind": "owner-or-approved",
+        "kind": "role",
         "roles": [
-          "RESOURCE_OWNER",
-          "APPROVED_OPERATOR"
+          "LICENSE_MANAGER_ROLE"
         ],
-        "description": "The affected resource owner or an explicitly approved operator must authorize the write."
+        "description": "The signer must hold LICENSE_MANAGER_ROLE and be the recorded voice asset owner."
       },
       "preconditions": [
         {
           "kind": "authorization",
-          "description": "The affected resource owner or an explicitly approved operator must authorize the write."
+          "description": "The signer must hold LICENSE_MANAGER_ROLE and be the recorded voice asset owner."
         },
         {
           "kind": "protocol-state",
@@ -16769,8 +16766,8 @@
         "mode": "required",
         "checks": [
           {
-            "method": "VoiceLicenseFacet.getLicenseTerms",
-            "assertion": "VoiceLicenseFacet.getLicenseTerms reflects the receipt-confirmed VoiceLicenseFacet.updateLicenseTerms transition for the affected identifiers and actor."
+            "method": "VoiceLicenseTemplateFacet.getTemplate",
+            "assertion": "VoiceLicenseTemplateFacet.getTemplate reflects the receipt-confirmed VoiceLicenseFacet.updateLicenseTerms transition for the affected identifiers and actor."
           }
         ],
         "rationale": "Receipt success alone is insufficient; read the canonical affected state after finality."
