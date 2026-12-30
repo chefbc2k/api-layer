@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "status": "proven working",
+  "chainId": 84532,
+  "rpcKind": "local-fork",
+  "forkBlock": 78066103,
+  "diamond": "0xa14088acbf0639ef1c3655768a3001e6b8dc9669",
+  "diamondCodeHash": "0x8cc1213fd8604c14e8b0665570b0715504d50aaf2249792de026ca41b7c546c9",
+  "owner": "0x960455e725dA88c749cA001A254A60a50028d956",
+  "voiceHash": "0xd0e0900630507ab06ae2d72700b148087d800b9fb02eec9aa10d72415a2bb53b",
+  "holder": "0x789152c269af9435BacA4C2aE303dE0E90be2254",
+  "fixtureRegistrationReceipt": "0x33fa07ab1ba254b9ccefee1318309fdf6c41428a3523aedd30b6844fd925d825",
+  "evidence": [
+    {
+      "methodKey": "RightsFacet.grantRight",
+      "http": {
+        "method": "POST",
+        "route": "/v1/licensing/commands/grant-right",
+        "status": 202
+      },
+      "txHash": "0xddc838dfba3e8c4aa29a52871164bf7ead56f57b813fa3c10b28b0eb04c905aa",
+      "blockNumber": 78066105,
+      "blockHash": "0x76c30460e00f731ee78f9577f58394852021b6579fb64091069548ea9d0d7ac7",
+      "receiptStatus": 1,
+      "event": {
+        "name": "RightGranted",
+        "voiceHash": "0xd0e0900630507ab06ae2d72700b148087d800b9fb02eec9aa10d72415a2bb53b",
+        "holder": "0x789152c269af9435BacA4C2aE303dE0E90be2254",
+        "rightType": "Animation",
+        "startTime": "1798535106",
+        "endTime": "1798621506"
+      },
+      "before": [],
+      "after": [
+        {
+          "rightType": "Animation",
+          "startTime": "1798535106",
+          "endTime": "1798621506",
+          "transferable": true,
+          "restrictions": [
+            "isolated-fork"
+          ],
+          "revocable": true
+        }
+      ],
+      "replay": {
+        "identicalSignedTransaction": "rejected-duplicate",
+        "unchanged": true
+      }
+    },
+    {
+      "methodKey": "RightsFacet.revokeRight",
+      "http": {
+        "method": "DELETE",
+        "route": "/v1/licensing/commands/revoke-right",
+        "status": 202
+      },
+      "txHash": "0x5d933f6710753c4b59de86a0678454a90753227e7946cbab9599c8807f0863fe",
+      "blockNumber": 78066106,
+      "blockHash": "0xb7fb2cfc71f46eb9a3299e837e3469b8d4d99035210be59dff8ce34c912d28a6",
+      "receiptStatus": 1,
+      "event": {
+        "name": "RightRevoked",
+        "voiceHash": "0xd0e0900630507ab06ae2d72700b148087d800b9fb02eec9aa10d72415a2bb53b",
+        "holder": "0x789152c269af9435BacA4C2aE303dE0E90be2254",
+        "rightType": "Animation",
+        "timestamp": "1798535112"
+      },
+      "before": [
+        {
+          "rightType": "Animation",
+          "startTime": "1798535106",
+          "endTime": "1798621506",
+          "transferable": true,
+          "restrictions": [
+            "isolated-fork"
+          ],
+          "revocable": true
+        }
+      ],
+      "after": [],
+      "replay": {
+        "identicalSignedTransaction": "rejected-duplicate",
+        "unchanged": true,
+        "duplicateSemanticRevokeRejected": true
+      }
+    }
+  ]
+}

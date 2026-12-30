@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "status": "proven working",
+  "methodKey": "VoiceAssetFacet.recordUsageFrom",
+  "chainId": 84532,
+  "rpcKind": "local-fork",
+  "forkBlock": 78066103,
+  "diamond": "0xa14088acbf0639ef1c3655768a3001e6b8dc9669",
+  "diamondCodeHash": "0x8cc1213fd8604c14e8b0665570b0715504d50aaf2249792de026ca41b7c546c9",
+  "recorder": "0x0485bcE76B8534C2Bd8Dfa3A0d4E863E77bD21be",
+  "attributedCaller": "0x6702A979b0935e717a72dc11705157cC6F046917",
+  "authorizedRole": "0x71cc2fe66b0bf6a3ce1cbece9e232490614040398f107e6dc32a16bd1d2d32ee",
+  "adminRole": "0xd6766cfdb455907fac8731e3c20aa10fb2657995c2e3228695b4cc96a0d71270",
+  "grantor": "0x3605020bb497c0ad07635E9ca0021Ba60f1244a2",
+  "fixtureRoleGrantReceipt": "0x20d608cc80e4c45e193b870bf262722808915a38a54f141e84f2967864a413cd",
+  "unauthorizedBeforeGrantRejected": true,
+  "fixtureRegistrationReceipt": "0x15bc0772b9a5dcf1d221ac008ba7c497af256eb8e857b1e72cf311e6980f5cb2",
+  "http": {
+    "method": "POST",
+    "route": "/v1/voice-assets/commands/record-usage-from",
+    "status": 202
+  },
+  "txHash": "0xf1cd776055fb82c07ae67fa61c6110e17993fedbd7bc1d631d9b69e863c36138",
+  "blockNumber": 78066106,
+  "blockHash": "0xa0c5d36bd440a07f5e0330456402d4a8b72b78fc61287ec5dc9a2810180bca7c",
+  "receiptStatus": 1,
+  "event": {
+    "name": "VoiceAssetUsed",
+    "voiceHash": "0x09e611cb98e9b782fb1f4a3061b3d2df5050b26d56fe467b76137be52c543e80",
+    "usageRef": "0x408ab7a38792912cb99f40f6e7b68dd66e76a9379b711b2e9de1715025d8b238",
+    "user": "0x6702A979b0935e717a72dc11705157cC6F046917"
+  },
+  "before": {
+    "owner": "0x0485bcE76B8534C2Bd8Dfa3A0d4E863E77bD21be",
+    "ipfsHash": "QmApi05VoiceUsageDisposable-0x0485bcE76B8534C2Bd8Dfa3A0d4E863E77bD21be",
+    "royaltyRate": "175",
+    "isLocked": false,
+    "usageCount": "0",
+    "createdAt": "1798535100"
+  },
+  "after": {
+    "owner": "0x0485bcE76B8534C2Bd8Dfa3A0d4E863E77bD21be",
+    "ipfsHash": "QmApi05VoiceUsageDisposable-0x0485bcE76B8534C2Bd8Dfa3A0d4E863E77bD21be",
+    "royaltyRate": "175",
+    "isLocked": false,
+    "usageCount": "1",
+    "createdAt": "1798535100"
+  },
+  "replay": {
+    "identicalSignedTransaction": "rejected-duplicate",
+    "duplicateSemanticUsageRejected": true,
+    "unchanged": true
+  }
+}

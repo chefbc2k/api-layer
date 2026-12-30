@@ -17,6 +17,39 @@ import {
 } from "./indexer-receipt-proof-lib.js";
 
 describe("local-fork receipt-to-indexer proof", () => {
+  it("cross-checks the six new usage rights, registry, attribution and license-terms receipts", () => {
+    const cumulative = JSON.parse(readFileSync("verify-local-fork-indexer-output.json", "utf8"));
+    const groups = [
+      ["api05-rights-usage-receipts-2026-12-30.json", "api05-rights-usage-indexer-proof-2026-12-30.json", 2, 0],
+      ["api05-rights-registry-receipts-2026-12-30.json", "api05-rights-registry-indexer-proof-2026-12-30.json", 2, 0],
+      ["api05-voice-usage-from-receipt-2026-12-30.json", "api05-voice-usage-from-indexer-proof-2026-12-30.json", 1, 1],
+      ["api05-license-terms-update-receipt-2026-12-30.json", "api05-license-terms-update-indexer-proof-2026-12-30.json", 1, 1],
+    ] as const;
+    for (const [receiptName, indexerName, count, rows] of groups) {
+      const source = JSON.parse(readFileSync(`output/${receiptName}`, "utf8"));
+      const indexer = JSON.parse(readFileSync(`output/${indexerName}`, "utf8"));
+      const receipts = source.evidence ?? [source];
+      expect(receipts).toHaveLength(count);
+      expect(indexer.totals).toMatchObject({ provenWriteMethods: count, rawEvents: count, projectionRows: rows });
+      for (const entry of receipts) {
+        expect(entry).toMatchObject({ http: { status: 202 }, receiptStatus: 1, replay: { unchanged: true } });
+        expect(indexer.receipts.find((row: { txHash: string }) => row.txHash === entry.txHash)).toMatchObject({ receiptStatus: 1, replay: { status: "idempotent" }, postgres: { rawEvents: { rowCount: 1 }, blockJournal: { rowCount: 1 } } });
+        expect(cumulative.reports[entry.methodKey].evidence[0]).toMatchObject({ txHash: entry.txHash, localFork: true, replay: { unchanged: true } });
+      }
+    }
+    const usage = JSON.parse(readFileSync("output/api05-rights-usage-receipts-2026-12-30.json", "utf8"));
+    expect(usage.evidence[0].after).toHaveLength(1);
+    expect(usage.evidence[1]).toMatchObject({ after: [], replay: { duplicateSemanticRevokeRejected: true } });
+    const registry = JSON.parse(readFileSync("output/api05-rights-registry-receipts-2026-12-30.json", "utf8"));
+    expect(registry.unauthorizedBeforeGrantRejected).toBe(true);
+    expect(registry.evidence[1].before.contractAddress).not.toBe(registry.evidence[1].after.contractAddress);
+    const attribution = JSON.parse(readFileSync("output/api05-voice-usage-from-receipt-2026-12-30.json", "utf8"));
+    expect(attribution).toMatchObject({ before: { usageCount: "0" }, after: { usageCount: "1" }, replay: { duplicateSemanticUsageRejected: true } });
+    const terms = JSON.parse(readFileSync("output/api05-license-terms-update-receipt-2026-12-30.json", "utf8"));
+    expect(terms.before.defaultPrice).not.toBe(terms.after.defaultPrice);
+    expect(terms.before.termsHash).not.toBe(terms.after.termsHash);
+  });
+
   it("cross-checks three mounted collaborator lifecycle receipts and replay evidence", () => {
     const source = JSON.parse(readFileSync("output/api05-rights-collaborator-receipts-2026-12-29.json", "utf8"));
     const indexer = JSON.parse(readFileSync("output/api05-rights-collaborator-indexer-proof-2026-12-29.json", "utf8"));

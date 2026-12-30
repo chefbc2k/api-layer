@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T09:04:21.683Z",
+  "status": "proven working",
+  "network": {
+    "chainId": 84532,
+    "rpcKind": "local-fork",
+    "callTracer": {
+      "status": "supported"
+    }
+  },
+  "totals": {
+    "artifactTransactionHashes": 1,
+    "includedArtifacts": 1,
+    "skippedArtifacts": 0,
+    "indexedReceipts": 1,
+    "provenWriteMethods": 1,
+    "catalogWriteMethods": 260,
+    "remainingWriteMethods": 259,
+    "rawEvents": 1,
+    "projectionRows": 1
+  },
+  "replay": {
+    "status": "idempotent",
+    "before": {
+      "raw_events": 1,
+      "voice_assets": 1,
+      "voice_datasets": 0,
+      "voice_dataset_members": 0,
+      "voice_license_templates": 0,
+      "voice_licenses": 0,
+      "market_listings": 0,
+      "market_sales": 0,
+      "payment_flows": 0,
+      "payment_withdrawals": 0,
+      "staking_positions": 0,
+      "staking_rewards": 0,
+      "reward_campaigns": 0,
+      "reward_claims": 0,
+      "governance_proposals": 0,
+      "governance_votes": 0,
+      "governance_delegations": 0,
+      "timelock_operations": 0,
+      "emergency_incidents": 0,
+      "emergency_withdrawals": 0,
+      "vesting_schedules": 0,
+      "vesting_releases": 0,
+      "multisig_operations": 0,
+      "upgrade_requests": 0,
+      "ownership_transfers": 0
+    },
+    "after": {
+      "raw_events": 1,
+      "voice_assets": 1,
+      "voice_datasets": 0,
+      "voice_dataset_members": 0,
+      "voice_license_templates": 0,
+      "voice_licenses": 0,
+      "market_listings": 0,
+      "market_sales": 0,
+      "payment_flows": 0,
+      "payment_withdrawals": 0,
+      "staking_positions": 0,
+      "staking_rewards": 0,
+      "reward_campaigns": 0,
+      "reward_claims": 0,
+      "governance_proposals": 0,
+      "governance_votes": 0,
+      "governance_delegations": 0,
+      "timelock_operations": 0,
+      "emergency_incidents": 0,
+      "emergency_withdrawals": 0,
+      "vesting_schedules": 0,
+      "vesting_releases": 0,
+      "multisig_operations": 0,
+      "upgrade_requests": 0,
+      "ownership_transfers": 0
+    }
+  },
+  "artifacts": {
+    "included": [
+      ".runtime/local-fork-proofs/voice-usage-from-receipt.json"
+    ],
+    "skipped": []
+  },
+  "provenMethodKeys": [
+    "VoiceAssetFacet.recordUsageFrom"
+  ],
+  "remainingMethodKeys": [
+    "AccessControlFacet.configureRole",
+    "AccessControlFacet.emergencyForceAdd",
+    "AccessControlFacet.executeFounderSunset",
+    "AccessControlFacet.grantRole",
+    "AccessControlFacet.renounceRole",
+    "AccessControlFacet.revokeRole",
+    "AccessControlFacet.scheduleFounderSunset",
+    "AccessControlFacet.setDefaultValidityPeriod",
+    "AccessControlFacet.setMinValidations",
+    "AccessControlFacet.setPaused",
+    "AccessControlFacet.setRecoveryActive",
+    "AccessControlFacet.setRoleAdmin",
+    "BurnThresholdFacet.thresholdBurnExcess",
+    "BurnThresholdFacet.thresholdBurnTokens",
+    "BurnThresholdFacet.thresholdBurnTokensFrom",
+    "BurnThresholdFacet.thresholdSetBurnLimit",
+    "CommunityRewardsFacet.claim",
+    "CommunityRewardsFacet.createCampaign",
+    "CommunityRewardsFacet.pauseCampaign",
+    "CommunityRewardsFacet.setMerkleRoot",
+    "CommunityRewardsFacet.unpauseCampaign",
+    "DelegationFacet.delegate",
+    "DelegationFacet.delegateBySig",
+    "DelegationFacet.updateDelegatedVotingPower",
+    "DelegationFacet.updateDelegatedVotingPowerBatch",
+    "DiamondCutFacet.diamondCut",
+    "DiamondCutFacet.setTrustedInitCodehash",
+    "DiamondCutFacet.setTrustedInitContract",
+    "DiamondCutFacet.setTrustedInitSelector",
+    "EchoScoreFacetV3.batchUpdateScores",
+    "EchoScoreFacetV3.pauseEchoScoreV3",
+    "EchoScoreFacetV3.setEchoScoreOracleV3",
+    "EchoScoreFacetV3.setOracleFutureDriftConfig",
+    "EchoScoreFacetV3.setOracleQuorumSigners",
+    "EchoScoreFacetV3.setOracleStalenessConfig",
+    "EchoScoreFacetV3.unpauseEchoScoreV3",
+    "EchoScoreFacetV3.updateScore",
+    "EmergencyFacet.approveRecovery",
+    "EmergencyFacet.completeRecovery",
+    "EmergencyFacet.emergencyResume",
+    "EmergencyFacet.emergencyStop",
+    "EmergencyFacet.executeRecoveryAction",
+    "EmergencyFacet.executeRecoveryStep",
+    "EmergencyFacet.executeResponse",
+    "EmergencyFacet.executeScheduledResume",
+    "EmergencyFacet.extendPausedUntil",
+    "EmergencyFacet.freezeAssets",
+    "EmergencyFacet.reportIncident",
+    "EmergencyFacet.scheduleEmergencyResume",
+    "EmergencyFacet.setEmergencyTimeout",
+    "EmergencyFacet.setResumeDelay",
+    "EmergencyFacet.startRecovery",
+    "EmergencyFacet.triggerEmergency",
+    "EmergencyFacet.unfreezeAssets",
+    "EmergencyWithdrawalFacet.approveEmergencyWithdrawal",
+    "EmergencyWithdrawalFacet.executeWithdrawal",
+    "EmergencyWithdrawalFacet.requestEmergencyWithdrawal",
+    "EmergencyWithdrawalFacet.setRecipientWhitelist",
+    "EmergencyWithdrawalFacet.updateWithdrawalConfig",
+    "EscrowFacet.escrowAsset",
+    "EscrowFacet.onERC721Received",
+    "EscrowFacet.releaseAsset",
+    "EscrowFacet.updateAssetState",
+    "GovernorFacet.setDefaultGasLimit",
+    "GovernorFacet.setTrustedTarget",
+    "GovernorFacet.updateProposalThreshold",
+    "GovernorFacet.updateQuorumNumerator",
+    "GovernorFacet.updateVotingDelay",
+    "GovernorFacet.updateVotingPeriod",
+    "LegacyExecutionFacet.approveInheritance",
+    "LegacyExecutionFacet.delegateRights",
+    "LegacyExecutionFacet.executeInheritance",
+    "LegacyExecutionFacet.initiateInheritance",
+    "LegacyFacet.addBeneficiary",
+    "LegacyFacet.addDatasets",
+    "LegacyFacet.addInheritanceRequirement",
+    "LegacyFacet.addVoiceAssets",
+    "LegacyFacet.createLegacyPlan",
+    "LegacyFacet.setBeneficiaryRelationship",
+    "LegacyFacet.setInheritanceConditions",
+    "LegacyFacet.setMaxBeneficiaries",
+    "LegacyFacet.setMinTimelockPeriod",
+    "LegacyFacet.updateBeneficiary",
+    "MarketplaceFacet.cancelListing",
+    "MarketplaceFacet.listAsset",
+    "MarketplaceFacet.pause",
+    "MarketplaceFacet.purchaseAsset",
+    "MarketplaceFacet.unpause",
+    "MarketplaceFacet.updateListingPrice",
+    "MultiSigFacet.addOperationType",
+    "MultiSigFacet.addOperator",
+    "MultiSigFacet.approveOperation",
+    "MultiSigFacet.cancelOperation",
+    "MultiSigFacet.execute",
+    "MultiSigFacet.executeOperation",
+    "MultiSigFacet.muSetPaused",
+    "MultiSigFacet.proposeOperation",
+    "MultiSigFacet.removeOperator",
+    "MultiSigFacet.setOperationConfig",
+    "MultiSigFacet.submitTransaction",
+    "OwnershipFacet.acceptOwnership",
+    "OwnershipFacet.cancelOwnershipTransfer",
+    "OwnershipFacet.proposeOwnershipTransfer",
+    "OwnershipFacet.setApprovedOwnerTarget",
+    "OwnershipFacet.setOwnershipPolicyEnforced",
+    "OwnershipFacet.transferOwnership",
+    "PaymentFacet.approveMultisigWithdrawal",
+    "PaymentFacet.commitDistribution",
+    "PaymentFacet.commitWithdraw",
+    "PaymentFacet.distributePayment",
+    "PaymentFacet.distributePaymentFrom",
+    "PaymentFacet.distributePaymentFromWithDeadline",
+    "PaymentFacet.distributePaymentWithDeadline",
+    "PaymentFacet.executeMultisigWithdrawal",
+    "PaymentFacet.executeQuarterlyBuyback",
+    "PaymentFacet.pauseBuybacks",
+    "PaymentFacet.revealDistribution",
+    "PaymentFacet.revealDistributionStruct",
+    "PaymentFacet.revealWithdraw",
+    "PaymentFacet.setBuybackConfig",
+    "PaymentFacet.setBuybackConfigStruct",
+    "PaymentFacet.setMevProtectionConfig",
+    "PaymentFacet.setPaymentPaused",
+    "PaymentFacet.setStakingConfig",
+    "PaymentFacet.setTreasuryWithdrawalLimit",
+    "PaymentFacet.setUsdcToken",
+    "PaymentFacet.updateDevFundAddress",
+    "PaymentFacet.updateFeeConfiguration",
+    "PaymentFacet.updateTreasuryAddress",
+    "PaymentFacet.updateUnionTreasuryAddress",
+    "PaymentFacet.withdrawPayments",
+    "PaymentFacet.withdrawPaymentsWithDeadline",
+    "ProposalFacet.cancelProposal",
+    "ProposalFacet.prCastVote",
+    "ProposalFacet.prExecute",
+    "ProposalFacet.propose(address[],uint256[],bytes[],string,uint8)",
+    "ProposalFacet.propose(string,string,address[],uint256[],bytes[],uint8)",
+    "ProposalFacet.prQueue",
+    "ProposalFacet.setProposalTypeConfig",
+    "RightsFacet.addCollaborator",
+    "RightsFacet.createRightsGroup",
+    "RightsFacet.grantRight",
+    "RightsFacet.registerRightContract",
+    "RightsFacet.removeCollaborator",
+    "RightsFacet.revokeRight",
+    "RightsFacet.updateCollaboratorShare",
+    "RightsFacet.updateRightContract",
+    "StakingFacet.advanceEpoch",
+    "StakingFacet.claimRewards",
+    "StakingFacet.executeUnstake",
+    "StakingFacet.fundRewardPool",
+    "StakingFacet.initStaking",
+    "StakingFacet.initStakingWithToken",
+    "StakingFacet.queueTierConfigUpdate",
+    "StakingFacet.requestUnstake",
+    "StakingFacet.setDegradedModeConfig",
+    "StakingFacet.setEchoScoreBoost",
+    "StakingFacet.setStakingPaused",
+    "StakingFacet.stake",
+    "TimelockFacet.cancel",
+    "TimelockFacet.execute",
+    "TimelockFacet.schedule",
+    "TimelockFacet.updateMinDelay",
+    "TimewaveGiftFacet.batchReleaseTwaveVesting",
+    "TimewaveGiftFacet.createUsdcVestingSchedule",
+    "TimewaveGiftFacet.releaseTwaveVesting",
+    "TimewaveGiftFacet.releaseTwaveVestingFor",
+    "TimewaveGiftFacet.revokeTwaveVesting",
+    "TimewaveGiftFacet.setMinimumTwaveVestingDuration",
+    "TimewaveGiftFacet.setQuarterlyUnlockRate",
+    "TimewaveGiftFacet.transferTwaveVesting",
+    "TokenSupplyFacet.approve",
+    "TokenSupplyFacet.burn",
+    "TokenSupplyFacet.burnFrom",
+    "TokenSupplyFacet.initializeToken",
+    "TokenSupplyFacet.supplyFinishMinting",
+    "TokenSupplyFacet.supplyMintTokens",
+    "TokenSupplyFacet.supplySetMaximum",
+    "TokenSupplyFacet.tokenApprove",
+    "TokenSupplyFacet.tokenTransferFrom",
+    "TokenSupplyFacet.transfer",
+    "TokenSupplyFacet.transferFrom",
+    "UpgradeControllerFacet.approveUpgrade",
+    "UpgradeControllerFacet.executeUpgrade",
+    "UpgradeControllerFacet.freezeUpgradeControl",
+    "UpgradeControllerFacet.initUpgradeController",
+    "UpgradeControllerFacet.proposeDiamondCut",
+    "UpgradeControllerFacet.setUpgradeControlEnforced",
+    "VestingFacet.createCexVesting",
+    "VestingFacet.createDevFundVesting",
+    "VestingFacet.createFounderVesting",
+    "VestingFacet.createPublicVesting",
+    "VestingFacet.createTeamVesting",
+    "VestingFacet.releaseStandardVesting",
+    "VestingFacet.releaseStandardVestingFor",
+    "VestingFacet.releaseTokensFor",
+    "VestingFacet.releaseVestedTokens",
+    "VestingFacet.revokeVestingSchedule",
+    "VestingFacet.setMinimumVestingDuration",
+    "VestingFacet.transferVestingSchedule",
+    "VoiceAssetFacet.approveVoiceAsset",
+    "VoiceAssetFacet.authorizeUser",
+    "VoiceAssetFacet.customizeRoyaltyRate",
+    "VoiceAssetFacet.lockVoiceAsset",
+    "VoiceAssetFacet.recordRoyaltyPayment",
+    "VoiceAssetFacet.recordRoyaltyPaymentFrom",
+    "VoiceAssetFacet.recordUsage",
+    "VoiceAssetFacet.registerVoiceAsset",
+    "VoiceAssetFacet.registerVoiceAssetForCaller",
+    "VoiceAssetFacet.revokeUser",
+    "VoiceAssetFacet.safeTransferFrom(address,address,uint256,bytes)",
+    "VoiceAssetFacet.safeTransferFrom(address,address,uint256)",
+    "VoiceAssetFacet.setApprovalForAll",
+    "VoiceAssetFacet.setDefaultPlatformFee",
+    "VoiceAssetFacet.setDefaultRoyaltyRate",
+    "VoiceAssetFacet.setRegistrationPaused",
+    "VoiceAssetFacet.transferFromVoiceAsset",
+    "VoiceAssetFacet.unlockVoiceAsset",
+    "VoiceDatasetFacet.appendAssets",
+    "VoiceDatasetFacet.burnDataset",
+    "VoiceDatasetFacet.createDataset",
+    "VoiceDatasetFacet.removeAsset",
+    "VoiceDatasetFacet.setDatasetStatus",
+    "VoiceDatasetFacet.setLicense",
+    "VoiceDatasetFacet.setMaxAssetsPerDataset",
+    "VoiceDatasetFacet.setMetadata",
+    "VoiceDatasetFacet.setRoyalty",
+    "VoiceLicenseFacet.createLicense",
+    "VoiceLicenseFacet.createLicenseWithMarketplace",
+    "VoiceLicenseFacet.issueLicense",
+    "VoiceLicenseFacet.recordLicensedUsage",
+    "VoiceLicenseFacet.revokeLicense",
+    "VoiceLicenseFacet.transferLicense",
+    "VoiceLicenseFacet.updateLicenseTerms",
+    "VoiceLicenseFacet.withdrawLicenseRevenue",
+    "VoiceLicenseTemplateFacet.createLicenseFromTemplate",
+    "VoiceLicenseTemplateFacet.createTemplate",
+    "VoiceLicenseTemplateFacet.setTemplateStatus",
+    "VoiceLicenseTemplateFacet.updateTemplate",
+    "VoiceMetadataFacet.setAnalysisVersion",
+    "VoiceMetadataFacet.updateBasicAcousticFeatures",
+    "VoiceMetadataFacet.updateClassificationCategory",
+    "VoiceMetadataFacet.updateGeographicData",
+    "VoiceMetadataFacet.updateVoiceClassifications",
+    "VotingPowerFacet.setMaxLockDuration",
+    "VotingPowerFacet.setRoleMultiplier",
+    "VotingPowerFacet.setupInitialVotingPower",
+    "VotingPowerFacet.setZeroLockDuration",
+    "VotingPowerFacet.updateLockDuration",
+    "VotingPowerFacet.updateVotingPower",
+    "VotingPowerFacet.updateVotingPowerBatch",
+    "WhisperBlockFacet.generateAndSetEncryptionKey",
+    "WhisperBlockFacet.grantAccess",
+    "WhisperBlockFacet.registerVoiceFingerprint",
+    "WhisperBlockFacet.revokeAccess",
+    "WhisperBlockFacet.setAuditEnabled",
+    "WhisperBlockFacet.setOffchainEntropy",
+    "WhisperBlockFacet.setTrustedOracle",
+    "WhisperBlockFacet.updateSystemParameters"
+  ],
+  "receipts": [
+    {
+      "txHash": "0xf1cd776055fb82c07ae67fa61c6110e17993fedbd7bc1d631d9b69e863c36138",
+      "methodKey": "VoiceAssetFacet.recordUsageFrom",
+      "expectedEventMode": "all",
+      "expectedEventKeys": [
+        "VoiceAssetFacet.VoiceAssetUsed"
+      ],
+      "indexedEventKeys": [
+        "VoiceAssetFacet.VoiceAssetUsed"
+      ],
+      "expectedProjectionTables": [
+        "voice_assets"
+      ],
+      "projectedTables": [
+        "voice_assets"
+      ],
+      "failures": [],
+      "blockNumber": 78066106,
+      "receiptStatus": 1,
+      "receiptLogCount": 1,
+      "transactionSelector": "0x48b4cd1f",
+      "affectedFacet": "VoiceAssetFacet",
+      "methodSignature": "recordUsageFrom(bytes32,bytes32,address)",
+      "decodedEvents": [
+        {
+          "rawEventId": "1",
+          "logIndex": 0,
+          "facetName": "VoiceAssetFacet",
+          "eventName": "VoiceAssetUsed",
+          "eventSignature": "VoiceAssetUsed(bytes32,bytes32,address)",
+          "decodedArgs": {
+            "user": "0x6702A979b0935e717a72dc11705157cC6F046917",
+            "usageRef": "0x408ab7a38792912cb99f40f6e7b68dd66e76a9379b711b2e9de1715025d8b238",
+            "voiceHash": "0x09e611cb98e9b782fb1f4a3061b3d2df5050b26d56fe467b76137be52c543e80"
+          }
+        }
+      ],
+      "postgres": {
+        "rawEvents": {
+          "table": "raw_events",
+          "rowCount": 1,
+          "rows": [
+            {
+              "id": "1",
+              "log_index": 0,
+              "facet_name": "VoiceAssetFacet",
+              "event_name": "VoiceAssetUsed",
+              "event_signature": "VoiceAssetUsed(bytes32,bytes32,address)",
+              "decoded_args": {
+                "user": "0x6702A979b0935e717a72dc11705157cC6F046917",
+                "usageRef": "0x408ab7a38792912cb99f40f6e7b68dd66e76a9379b711b2e9de1715025d8b238",
+                "voiceHash": "0x09e611cb98e9b782fb1f4a3061b3d2df5050b26d56fe467b76137be52c543e80"
+              }
+            }
+          ]
+        },
+        "projections": [
+          {
+            "table": "voice_assets",
+            "rowCount": 1,
+            "rows": [
+              {
+                "row_id": "1",
+                "source_raw_event_id": "1"
+              }
+            ]
+          }
+        ],
+        "blockJournal": {
+          "table": "indexer_blocks",
+          "rowCount": 1,
+          "rows": [
+            {
+              "block_number": "78066106",
+              "block_hash": "0xa0c5d36bd440a07f5e0330456402d4a8b72b78fc61287ec5dc9a2810180bca7c"
+            }
+          ]
+        }
+      },
+      "source": {
+        "workflowArtifacts": [
+          ".runtime/local-fork-proofs/voice-usage-from-receipt.json"
+        ],
+        "producers": [
+          "scripts/prove-local-fork-voice-usage.ts"
+        ],
+        "ingestionScript": "scripts/run-local-fork-indexer-proof.ts"
+      },
+      "replay": {
+        "status": "idempotent",
+        "before": {
+          "rawEvents": {
+            "table": "raw_events",
+            "rowCount": 1,
+            "rows": [
+              {
+                "id": "1",
+                "log_index": 0,
+                "facet_name": "VoiceAssetFacet",
+                "event_name": "VoiceAssetUsed",
+                "event_signature": "VoiceAssetUsed(bytes32,bytes32,address)",
+                "decoded_args": {
+                  "user": "0x6702A979b0935e717a72dc11705157cC6F046917",
+                  "usageRef": "0x408ab7a38792912cb99f40f6e7b68dd66e76a9379b711b2e9de1715025d8b238",
+                  "voiceHash": "0x09e611cb98e9b782fb1f4a3061b3d2df5050b26d56fe467b76137be52c543e80"
+                }
+              }
+            ]
+          },
+          "projections": [
+            {
+              "table": "voice_assets",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "row_id": "1",
+                  "source_raw_event_id": "1"
+                }
+              ]
+            }
+          ],
+          "blockJournal": {
+            "table": "indexer_blocks",
+            "rowCount": 1,
+            "rows": [
+              {
+                "block_number": "78066106",
+                "block_hash": "0xa0c5d36bd440a07f5e0330456402d4a8b72b78fc61287ec5dc9a2810180bca7c"
+              }
+            ]
+          }
+        },
+        "after": {
+          "rawEvents": {
+            "table": "raw_events",
+            "rowCount": 1,
+            "rows": [
+              {
+                "id": "1",
+                "log_index": 0,
+                "facet_name": "VoiceAssetFacet",
+                "event_name": "VoiceAssetUsed",
+                "event_signature": "VoiceAssetUsed(bytes32,bytes32,address)",
+                "decoded_args": {
+                  "user": "0x6702A979b0935e717a72dc11705157cC6F046917",
+                  "usageRef": "0x408ab7a38792912cb99f40f6e7b68dd66e76a9379b711b2e9de1715025d8b238",
+                  "voiceHash": "0x09e611cb98e9b782fb1f4a3061b3d2df5050b26d56fe467b76137be52c543e80"
+                }
+              }
+            ]
+          },
+          "projections": [
+            {
+              "table": "voice_assets",
+              "rowCount": 1,
+              "rows": [
+                {
+                  "row_id": "1",
+                  "source_raw_event_id": "1"
+                }
+              ]
+            }
+          ],
+          "blockJournal": {
+            "table": "indexer_blocks",
+            "rowCount": 1,
+            "rows": [
+              {
+                "block_number": "78066106",
+                "block_hash": "0xa0c5d36bd440a07f5e0330456402d4a8b72b78fc61287ec5dc9a2810180bca7c"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

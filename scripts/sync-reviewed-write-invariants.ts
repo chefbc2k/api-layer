@@ -168,6 +168,11 @@ const allEventsRequiredMethods = new Set([
 ]);
 
 const readbackOverrides: Record<string, string[]> = {
+  "VoiceLicenseFacet.updateLicenseTerms": ["VoiceLicenseTemplateFacet.getTemplate"],
+  "VoiceAssetFacet.recordUsageFrom": ["VoiceAssetFacet.getVoiceAsset"],
+  // RightsFacet grant/revoke mutate userRights[voiceHash][holder], not the global category registry.
+  "RightsFacet.grantRight": ["RightsFacet.getUserRights"],
+  "RightsFacet.revokeRight": ["RightsFacet.getUserRights"],
   "GovernorFacet.updateProposalThreshold": ["GovernorFacet.getVotingConfig"],
   "GovernorFacet.updateQuorumNumerator": ["GovernorFacet.getVotingConfig"],
   "GovernorFacet.updateVotingDelay": ["GovernorFacet.getVotingConfig"],
@@ -230,6 +235,15 @@ function similarity(left: string, right: string): number {
 }
 
 function actorFor(method: AbiMethod): WriteInvariant["requiredActor"] {
+  if (method.facetName === "VoiceLicenseFacet" && method.methodName === "updateLicenseTerms") {
+    return { kind: "role", roles: ["LICENSE_MANAGER_ROLE"], description: "The signer must hold LICENSE_MANAGER_ROLE and be the recorded voice asset owner." };
+  }
+  if (method.facetName === "VoiceAssetFacet" && method.methodName === "recordUsageFrom") {
+    return { kind: "role", roles: ["VOICE_USAGE_RECORDER_ROLE"], description: "A mounted external caller must hold VOICE_USAGE_RECORDER_ROLE; internal Diamond self-calls are a separate authorized path." };
+  }
+  if (method.facetName === "RightsFacet" && /^(registerRightContract|updateRightContract)$/u.test(method.methodName)) {
+    return { kind: "role", roles: ["VOICE_ADMIN_ROLE"], description: "The signer must hold VOICE_ADMIN_ROLE for the rights enforcement contract registry." };
+  }
   if (method.facetName === "GovernorFacet" && governorSelfCallMethod.test(method.methodName)) {
     return {
       kind: "contract",

@@ -6,13 +6,13 @@
   "releaseCandidateCommit": "8d821fc4a152f8109afdfd25157c9fd12c9c30e2",
   "percentagePolicy": "Only evidence-accepted items count; nested fixed method/project criteria retain their original denominators. Ticket closure is not product acceptance. Do not average heterogeneous criteria into production readiness.",
   "currentProgressSnapshot": {
-    "observedOn": "2026-12-29",
+    "observedOn": "2026-12-30",
     "acceptedTopLevelItems": 4,
     "totalTopLevelItems": 14,
     "acceptanceCompletionPercent": 28.6,
     "metricsAreDistinct": {
       "writeInvariantInventory": "260/260 catalogued write methods have static write invariants inventoried/reviewed. This completes inventory work; it does not mean 260 methods were fixed, runtime-executed, or individually proven.",
-      "durableMethodReceipts": "162/260 distinct methods in this cumulative artifact (62.3%); 98 exact keys remain. Four newly executed mounted rights lifecycle proofs are eligible for default acceptance only after this implementation PR passes exact-head CI, merges to default and passes post-merge CI. Until then the previously accepted baseline is 158/260. Static inventory remains 260/260; this is not production deployment acceptance.",
+      "durableMethodReceipts": "168/260 distinct methods in this cumulative artifact (64.6%); 92 exact keys remain. Six new mounted methods proved on isolated forks; promote only after exact-head CI, merge and post-merge CI pass. Prior default accepted 162/260 (62.3%) verified by #139 exact-head CI 52489273141 and post-merge run 52647947729. Static inventory remains 260/260; this does not establish production deployment acceptance.",
       "codeCoverage": "API Quality post-merge run 51616566939 on b0cff81797310d18180bfb9bcd2a98ecd2dda07d reports 6,890/6,890 lines, 7,424/7,424 statements, 1,656/1,656 functions, and 6,395/6,395 branches (100% each; artifact 17781822155). This measures source-location coverage, not successful receipt/event/PostgreSQL/replay proof for each method."
     },
     "scopeNote": "Top-level accepted checklist completion is 4/14 (28.6%). The user's expanded requirements are gates under existing checklist items and are not added to the denominator. Static inventory, code coverage, and durable per-method receipts measure different things.",
@@ -45,7 +45,7 @@
       "rateAndEstimate": "Default top-level acceptance is 4/14 = 28.6%. Default durable method evidence is 157/260 = 60.4% (103 keys remain); 260/260 static invariant inventory and 100% canonical line/statement/function/branch coverage are separate measures. Additional user requirements remain under existing checklist items and do not change the denominator. No credible calendar ETA until restored CONTRACTS account billing/spending capacity and hosted checks, APLA/deployment, canonical token/funded actors/RPC, missing payload restoration and privacy owner inputs have dates. Historical method-only throughput implies roughly 35–103 work sessions for 103 keys if local proof remains possible; external dependencies are unbounded. Reforecast when owners provide dates.",
       "etaPolicy": "Keep goal active. Report top-level acceptance, method receipts, code coverage, and static inventory separately. Execute newly authorized scoped deployment steps only after their prerequisite evidence and provider/owner controls are present. Reforecast once external owners provide dates. Do not infer completion from elapsed time or source-level tests."
     },
-    "rateAndEstimate": "Original top-level acceptance remains 4/14 (28.6%). Rights group creation plus three collaborator lifecycle methods were locally executed and indexed on isolated Base Sepolia forks (162/260 candidate, 98 remaining) with receipt/event, post-state and replay proofs. Promote each implementation change only after exact-head and post-merge default checks succeed. Full release remains without a defensible date because contract hosted CI/deployment, APLA, treasury, live fixture funding/RPC7, frozen payload restoration and API privacy readiness remain unresolved."
+    "rateAndEstimate": "Original top-level acceptance remains 4/14 (28.6%). PR #139 delivered four new methods to default af924783 and post-merge CI 52647947729 passed, increasing accepted evidence to 162/260. This change adds six candidate method proofs, 168/260 (64.6%), 92 outstanding, awaiting its CI/default delivery. Full release has no defensible completion date because contract hosted CI/deployment, APLA, treasury, live fixture funding/RPC7, frozen payload restoration and API privacy prerequisites remain unresolved."
   },
   "allowedItemStatuses": [
     "open",
@@ -1550,7 +1550,7 @@
       ],
       "acceptance": "Reconcile and deliver stronger proof artifact, then full exact-method execution/post-state/PostgreSQL/replay evidence for every fixed mounted key; contract-only exceptions need explicit reviewed policy.",
       "baseline": {
-        "localAcceptedMethods": 162,
+        "localAcceptedMethods": 168,
         "mountedMethods": 260,
         "openMethodKeys": [
           "DiamondCutFacet.diamondCut",
@@ -1609,10 +1609,6 @@
           "ProposalFacet.prQueue",
           "ProposalFacet.propose(string,string,address[],uint256[],bytes[],uint8)",
           "ProposalFacet.setProposalTypeConfig",
-          "RightsFacet.grantRight",
-          "RightsFacet.registerRightContract",
-          "RightsFacet.revokeRight",
-          "RightsFacet.updateRightContract",
           "StakingFacet.initStaking",
           "StakingFacet.initStakingWithToken",
           "StakingFacet.setDegradedModeConfig",
@@ -1644,15 +1640,13 @@
           "VestingFacet.transferVestingSchedule",
           "VoiceAssetFacet.recordRoyaltyPayment",
           "VoiceAssetFacet.recordRoyaltyPaymentFrom",
-          "VoiceAssetFacet.recordUsageFrom",
           "VoiceAssetFacet.registerVoiceAssetForCaller",
           "VoiceLicenseFacet.createLicenseWithMarketplace",
           "VoiceLicenseFacet.issueLicense",
           "VoiceLicenseFacet.transferLicense",
-          "VoiceLicenseFacet.updateLicenseTerms",
           "VoiceLicenseFacet.withdrawLicenseRevenue"
         ],
-        "defaultAcceptedMethods": 158,
+        "defaultAcceptedMethods": 162,
         "inventoryReconciliationRequired": false,
         "reconciledAgainst": {
           "sourceCommit": "5728697ee8951e6f7f8201519562c8079b2031fd",
@@ -1721,13 +1715,9 @@
           "ProposalFacet.prQueue",
           "ProposalFacet.propose(string,string,address[],uint256[],bytes[],uint8)",
           "ProposalFacet.setProposalTypeConfig",
-          "RightsFacet.addCollaborator",
-          "RightsFacet.createRightsGroup",
           "RightsFacet.grantRight",
           "RightsFacet.registerRightContract",
-          "RightsFacet.removeCollaborator",
           "RightsFacet.revokeRight",
-          "RightsFacet.updateCollaboratorShare",
           "RightsFacet.updateRightContract",
           "StakingFacet.initStaking",
           "StakingFacet.initStakingWithToken",
@@ -1768,7 +1758,7 @@
           "VoiceLicenseFacet.updateLicenseTerms",
           "VoiceLicenseFacet.withdrawLicenseRevenue"
         ],
-        "countInterpretation": "Previously accepted default 158/260; candidate cumulative artifact 162/260 with 98 remaining, conditioned on exact-head and post-merge CI."
+        "countInterpretation": "162/260 previously accepted on default (PR #139 exact-head and post-merge verified); candidate cumulative artifact 168/260, 92 remaining, conditioned on exact-head and post-merge CI for this change."
       },
       "evidence": [
         {
@@ -4046,10 +4036,54 @@
           "indexerArtifactSha256": "ef018744309ebddf015b9fc0153638b31c1bebdc4b59b12d0e0f0c2304b39d71",
           "cumulativeProofArtifact": "verify-local-fork-indexer-output.json",
           "cumulativeProofSha256": "cd32ea5d1201050b7855b5565557a65df89f5c276fa0d426a9089412c2cd6897"
+        },
+        {
+          "date": "2026-12-30",
+          "summary": "PR #139 merged af924783a24595a58e98145c610070d77d1ce420; hosted exact-head 52489273141 and post-merge 52647947729 passed all 26 steps. Four additional mounted rights lifecycle methods accepted, cumulative default 162/260."
+        },
+        {
+          "date": "2026-12-30",
+          "summary": "Six candidate mounted write methods executed on fresh disposable Anvil forks at block 78066103. Usage rights grant/revoke exact getUserRights; registry role grant via actual access-control path on isolated fork and canonical getRightContract/registry state; voice usage attribution role and unique-reference rejection, getVoiceAsset usageCount, voice_assets projection; license manager plus asset ownership and exact getTemplate terms readback, voice_licenses projection. All successful receipt/events, canonical state, PostgreSQL persisted and unchanged replay; previous 162 reports unchanged. Source-backed readback/actor metadata corrected from CONTRACTS Main dda484e5568db61fa96bd10e6837614b7aa9bd1c without changing denominator. No public-chain writes. Promotion requires this PR CI/default delivery.",
+          "artifacts": [
+            {
+              "path": "output/api05-rights-usage-receipts-2026-12-30.json",
+              "sha256": "8e9b8e4572a7906f7576881c4d55642cb15697f02e727439c57749c79df30110"
+            },
+            {
+              "path": "output/api05-rights-usage-indexer-proof-2026-12-30.json",
+              "sha256": "76ccb9a6ea47219a943ddb17d02fc6bf9330dc7c2a6518b0658bf51a808f50c8"
+            },
+            {
+              "path": "output/api05-rights-registry-receipts-2026-12-30.json",
+              "sha256": "f2ede63ded5878716ff07e28ea9a910238a1f0ce681b3aeb889a04a3c0eb5ec6"
+            },
+            {
+              "path": "output/api05-rights-registry-indexer-proof-2026-12-30.json",
+              "sha256": "d2c22b148664cf069b6956403f33adf35a1883ecd8b0e036222210efe2609cf6"
+            },
+            {
+              "path": "output/api05-voice-usage-from-receipt-2026-12-30.json",
+              "sha256": "a897c041144c58df1031f869cb980bf356ff306f28d00365d06ca06cd5eaf609"
+            },
+            {
+              "path": "output/api05-voice-usage-from-indexer-proof-2026-12-30.json",
+              "sha256": "1655c88c45d2a679d46592016e48869251771a377ccdb7cfc40b9b7797b342aa"
+            },
+            {
+              "path": "output/api05-license-terms-update-receipt-2026-12-30.json",
+              "sha256": "266da561de9c101fba5eb17678d00fb400e62d1f850203378fcf2337587a7917"
+            },
+            {
+              "path": "output/api05-license-terms-update-indexer-proof-2026-12-30.json",
+              "sha256": "2064d332057c3a0ac86217be118969f1b7f4c2e8980a6e4f8f97951eddb8a138"
+            }
+          ],
+          "cumulativeProofArtifact": "verify-local-fork-indexer-output.json",
+          "cumulativeProofSha256": "42ad309a694f26dadea9d3e9f11caf2f65d8e4daa3d24b4d006efea4777ee71a"
         }
       ],
       "deliveredCommit": null,
-      "blocker": "98 exact keys remain after this candidate; previous default accepted count is 158/260 pending this PR merge and post-merge CI. Cloud Linux isolated fork with PostgreSQL is available independently of Mac storage. Other methods require reviewed roles, resource fixtures and lifecycle prerequisites.",
+      "blocker": "92 exact keys remain after candidate promotion; accepted default remains 162/260 until this PR merge and post-merge CI. Isolated Linux fork proves eligible methods independently of Mac storage; remaining methods require reviewed roles, resource fixtures, and lifecycle prerequisites.",
       "scopeReconciliation": {
         "frozenWriteInvariantKeys": 260,
         "mountedHttpWriteKeys": 258,
@@ -4065,9 +4099,9 @@
             "status": "provisional_fail_closed_exclusion"
           }
         ],
-        "countInterpretation": "Fixed 260-key count; previously default accepted 158, candidate 162 conditioned on this PR exact-head and post-merge CI. No denominator change."
+        "countInterpretation": "Fixed 260-key count; 162 default accepted, 168 candidate conditioned on this PR CI/default delivery. No denominator change."
       },
-      "currentProgress": "Candidate 162/260 (62.3%) exact method proofs, 98 remaining. Four new mounted rights lifecycle proofs (create rights group, add collaborator, update share, remove collaborator), each HTTP 202, successful receipt and expected event, exact canonical post-state, unchanged voice asset, duplicate raw transaction rejection and PostgreSQL replay. All 158 previously accepted reports unchanged. Count only after exact-head CI, default delivery and post-merge CI. No public-chain writes."
+      "currentProgress": "162/260 default accepted after PR #139 post-merge CI. Six new candidate mounted methods: RightsFacet.grantRight/revokeRight/registerRightContract/updateRightContract, VoiceAssetFacet.recordUsageFrom, VoiceLicenseFacet.updateLicenseTerms. Actual HTTP 202 receipt/event, canonical state, role guard where applicable, PostgreSQL raw-event/block-journal and required projections and replay. All previous 162 reports unchanged; count new candidate only after exact-head, default merge and post-merge CI. No public-chain writes."
     },
     {
       "id": "API-06",
@@ -8894,6 +8928,10 @@
             "Post-merge default API Quality run 51584013091 passed all configured gates.",
             "API-08 remains open pending all dependent contract/APLA, method-proof, treasury, workflow, privacy/security and delivery requirements."
           ]
+        },
+        {
+          "date": "2026-12-30",
+          "summary": "Axios dependency security fix PR #140 merged e7ee9e70d438c76d4f5b48225a15af667eb388e3, exact-head CI 52489924987 and post-merge 52716397059 all 26 steps passed. Remote default package override is 1.22.0; focused audit showed no Axios/high/critical advisories. This mitigates #124/#125 but does not accept the remaining security, deployed privacy or release gates."
         }
       ],
       "deliveredCommit": null,
